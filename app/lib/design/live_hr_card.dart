@@ -135,6 +135,7 @@ class _LiveHrCardState extends State<LiveHrCard> with SingleTickerProviderStateM
 
     return SandCard(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -179,7 +180,7 @@ class _LiveHrCardState extends State<LiveHrCard> with SingleTickerProviderStateM
               const SizedBox(width: Gap.s12),
               Expanded(
                 child: SizedBox(
-                  height: 56,
+                  height: 72,
                   child: CustomPaint(
                     painter: _TracePainter(
                       beats: List<double>.of(_clock.beats),
@@ -259,7 +260,7 @@ class _TracePainter extends CustomPainter {
         final dt = t - b;
         if (dt > -40 && dt < 140) y += stylisedBeat(dt);
       }
-      final py = baseY - y * size.height * 0.52;
+      final py = baseY - y * size.height * 0.46;
       if (!started) {
         path.moveTo(x, py);
         started = true;
@@ -270,19 +271,19 @@ class _TracePainter extends CustomPainter {
 
     final fade = Paint()
       ..shader = LinearGradient(
-        colors: [color.withValues(alpha: 0), color.withValues(alpha: 0.95)],
+        colors: [color.withValues(alpha: 0.05), color.withValues(alpha: 1)],
       ).createShader(Offset.zero & size)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4
+      ..strokeWidth = 2.6
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
     final glow = Paint()
       ..shader = fade.shader
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
-      ..color = color.withValues(alpha: 0.45);
+      ..strokeWidth = 8
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5)
+      ..color = color.withValues(alpha: 0.7);
 
     canvas.drawPath(path, glow);
     canvas.drawPath(path, fade);
@@ -298,7 +299,7 @@ class _TracePainter extends CustomPainter {
       final dt = t - b;
       if (dt > -40 && dt < 140) y += stylisedBeat(dt);
     }
-    return size.height * 0.62 - y * size.height * 0.52;
+    return size.height * 0.62 - y * size.height * 0.46;
   }
 
   @override

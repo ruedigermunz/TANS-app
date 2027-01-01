@@ -24,9 +24,9 @@ void main() {
         theme: signalTheme(SignalColors.dark),
         home: Scaffold(
           backgroundColor: SignalColors.dark.canvas,
-          body: Padding(
+          body: ListView(
             padding: const EdgeInsets.all(20),
-            child: LiveHrCard(bpm: 62, rr: rr, moving: moving, usualHrvMs: usual, animate: false),
+            children: [LiveHrCard(bpm: 62, rr: rr, moving: moving, usualHrvMs: usual, animate: false)],
           ),
         ),
       ),
