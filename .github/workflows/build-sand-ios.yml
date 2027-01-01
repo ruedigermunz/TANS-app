@@ -15,8 +15,7 @@ concurrency:
 
 jobs:
   build:
-    # macos-latest is the current GitHub-hosted macOS image (macOS 26).
-    # The explicit macos-26 label never acquired a runner on this repo.
+    # Current GitHub-hosted macOS image. Tests run on Ubuntu so this job can get a Mac.
     runs-on: macos-latest
     timeout-minutes: 45
     env:
