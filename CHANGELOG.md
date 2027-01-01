@@ -17,6 +17,7 @@ App version in `app/pubspec.yaml`: `0.3.0+687`.
 - Bundle identifier, app group, database and keychain names, and the export file format are unchanged, so an update keeps existing data. Restore still accepts SAND exports as well as TANS exports.
 - TANS is based on [SAND by rohit0709](https://github.com/rohit0709/sand-app) under AGPL-3.0. "SAND" and its logo remain the upstream author's marks and are not used by this fork.
 - WHOOP-like mode now uses WHOOP's names and formats everywhere it is on: Recovery as %, Strain on 0–21 with one decimal and no unit, Sleep performance as %, Sleep need as h:mm, and Zone 1–5 as % of heart-rate reserve. The Today "So far today" card, rings, detail screens, sleep tab, widgets, history charts and the comparison page follow that switch. With the mode off, TANS names and values stay as before.
+- Today’s beach hero replaces the three score rings with three segmented semicircle gauges across the card. Strain, Recovery and Sleep keep the same sources, tap targets and German labels. A missing value shows `--` with empty segments. WHOOP-like mode shows Strain on 0–21. The gauges fill once on load, and stay still under Reduce Motion.
 
 ## [0.2.3] - 2027-01-01
 

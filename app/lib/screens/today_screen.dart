@@ -1460,7 +1460,7 @@ class _WindowCard extends StatelessWidget {
           children: [
             Positioned(top: -(Tide.above + top), left: 0, right: 0, bottom: 0, child: window),
             ConstrainedBox(
-              constraints: BoxConstraints(minHeight: height + (foot == null ? 0 : footRoom) + (rings == null ? 0 : 188)),
+              constraints: BoxConstraints(minHeight: height + (foot == null ? 0 : footRoom) + (rings == null ? 0 : 132)),
               child: Padding(
                 padding: EdgeInsets.fromLTRB(Gap.margin, Gap.margin, Gap.margin, Gap.s24 + (foot == null ? 0 : footRoom)),
                 child: rings == null

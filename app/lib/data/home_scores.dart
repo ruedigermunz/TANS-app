@@ -11,12 +11,16 @@ const double kLoadRingFullPoints = 25;
 /// One ring: a 0–100 value, and whether it is an OpenStrap estimate rather
 /// than SAND's own reading.
 class HomeScore {
-  const HomeScore(this.pct, {this.estimated = false, this.whoopLike = false});
+  const HomeScore(this.pct, {this.estimated = false, this.whoopLike = false, this.raw});
   final double pct;
   final bool estimated;
 
   /// WHOOP-like mode is feeding this ring.
   final bool whoopLike;
+
+  /// Unscaled WHOOP value when [whoopLike] is set. Strain is 0–21; Recovery
+  /// and Sleep performance stay on 0–100 and match [pct].
+  final double? raw;
 }
 
 /// The three Today rings. A null score means not enough data (`--`).
@@ -42,11 +46,13 @@ HomeScores homeScores({TankToday? tank, DayToday? day, SleepPicture? picture}) {
   final overlay = tank == null ? null : whoopLikeScoresFor(tank.wake);
   if (overlay != null) {
     return HomeScores(
-      strain: overlay.strain == null ? _strain(tank, day) : HomeScore((overlay.strain! / 21 * 100).clamp(0.0, 100.0), whoopLike: true),
-      recovery: overlay.recovery == null ? _recovery(tank!) : HomeScore(overlay.recovery!.clamp(0.0, 100.0), whoopLike: true),
+      strain: overlay.strain == null
+          ? _strain(tank, day)
+          : HomeScore((overlay.strain! / 21 * 100).clamp(0.0, 100.0), whoopLike: true, raw: overlay.strain),
+      recovery: overlay.recovery == null ? _recovery(tank!) : HomeScore(overlay.recovery!.clamp(0.0, 100.0), whoopLike: true, raw: overlay.recovery),
       sleep: overlay.sleepPerformance == null
           ? (picture == null ? null : _sleep(picture))
-          : HomeScore(overlay.sleepPerformance!.clamp(0.0, 100.0), whoopLike: true),
+          : HomeScore(overlay.sleepPerformance!.clamp(0.0, 100.0), whoopLike: true, raw: overlay.sleepPerformance),
     );
   }
   return HomeScores(
