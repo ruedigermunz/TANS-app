@@ -496,6 +496,7 @@ class _DataTabState extends State<DataTab> {
     final recent = nights.length > 30 ? nights.sublist(nights.length - 30) : nights;
     final series = spo2Series([for (final n in recent) n.spo2]);
     final last = series.isEmpty ? null : series.last;
+    final lastStrap = recent.isEmpty ? null : recent.last.strapSpo2;
     ImportedDay? importedLast;
     if (recent.isNotEmpty) {
       final d = DateTime.fromMillisecondsSinceEpoch(recent.last.wake * 1000);
@@ -517,7 +518,11 @@ class _DataTabState extends State<DataTab> {
     final String value;
     final String? unit;
     final String note;
-    if (last != null) {
+    if (lastStrap != null) {
+      value = lastStrap.pct.toStringAsFixed(0);
+      unit = '%';
+      note = sandL10n.strapSpo2WindowsShort(lastStrap.windows);
+    } else if (last != null) {
       value = last.meanRelR.toStringAsFixed(2);
       unit = sandL10n.indexUnit;
       note = sandL10n.estimateNotMedical;
@@ -536,7 +541,9 @@ class _DataTabState extends State<DataTab> {
       value: value,
       unit: unit,
       note: note,
-      picture: hasTrend
+      picture: recent.where((n) => n.strapSpo2 != null).length >= 2
+          ? TrendPicture(values: [for (final n in recent) n.strapSpo2?.pct], color: c.recovery)
+          : hasTrend
           ? TrendPicture(values: trend, color: c.recovery)
           : hasImportTrend
               ? TrendPicture(values: importTrend, color: c.recovery)
@@ -604,7 +611,16 @@ class _SportChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sports = [('all', sandL10n.all), ('lift', sandL10n.lifting), ('bjj', 'BJJ'), ('run', sandL10n.running), ('swim', sandL10n.swimming)];
+    final sports = [
+      ('all', sandL10n.all),
+      ('lift', sandL10n.lifting),
+      ('bjj', 'BJJ'),
+      ('run', sandL10n.running),
+      ('swim', sandL10n.swimming),
+      ('padel', sandL10n.padel),
+      ('spinning', sandL10n.spinning),
+      ('tabletennis', sandL10n.tableTennis),
+    ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(children: [

@@ -1204,6 +1204,7 @@
   "followARoute": "Follow a route",
   "followItAgainOnAnotherDay": "Follow it again on another day",
   "football": "Football",
+  "padel": "Padel",
   "forLabel": "For",
   "forEachRunOf15MinutesOr": "For each run of 15 minutes or more, the minutes after the first five are paired as heart rate and pace, and a line ",
   "forFixingBluetoothProblemsAtMost8": "For fixing Bluetooth problems; at most 8 MB",
@@ -3011,6 +3012,7 @@
   "returnLabel": "Return",
   "ribs": "Ribs",
   "ride": "Ride",
+  "spinning": "Spinning",
   "rightTheBenchmarkAgainstSleepLabRecordings": "right. The benchmark against sleep-lab recordings is in docs/metrics/22.",
   "risingSteeplyWithIntensitySoHardMinutes": "rising steeply with intensity, so hard minutes count far more than easy ones; 0.048 points per unit, ",
   "rmssdOverCleanBeatIntervalsInEach": "RMSSD over clean beat intervals in each 5-minute window of sleep (artefacts removed: outside ",
@@ -3543,6 +3545,18 @@
   "steepStretchesAreWhereTheDayCost": "Steep stretches are where the day cost most",
   "step": "Step",
   "steps": "Steps",
+  "strapSteps": "Strap",
+  "iPhoneSteps": "iPhone",
+  "unverifiedOnThisFirmware": "Unverified on this firmware",
+  "strapStepsAreTheDailyCountWhenTheStrap": "Strap steps are the daily count when the strap carried a counter. iPhone steps fill only stretches the strap missed. The strap counter is not yet verified on firmware 50.38.1.0.",
+  "strapAndIPhoneStepsDifferBy": "Strap and iPhone differ by {p0}.",
+  "@strapAndIPhoneStepsDifferBy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "stillLearningYourUsual": "Still learning your usual",
   "stillRefusedThisIPhoneMayHoldAn": "Still refused? This iPhone may hold an old pairing: open Settings → Bluetooth, ",
   "stillSyncingLastNight": "Still syncing last night.",
@@ -3743,6 +3757,7 @@
   "sweepsAndPasses": "Sweeps and passes",
   "swim": "Swim",
   "swimming": "Swimming",
+  "tableTennis": "Table tennis",
   "swipeForEarlierWeeks": "Swipe for earlier weeks",
   "sympatheticTensionBandsBaevskySUnder50": "sympathetic tension. Bands: Baevsky's (under 50 calm, 50 to 150 normal, 150 to 500 stressed, over 500 high) ",
   "syncNow": "Sync now",
@@ -7491,6 +7506,28 @@
   "bloodOxygen": "Blood oxygen",
   "estimateNotMedical": "Estimate, not medical",
   "relativeIndexLastNight": "Relative index, last night",
+  "strapSpo2LastNight": "Strap SpO₂, last night",
+  "noStrapSpo2Windows": "No valid strap SpO₂ windows last night",
+  "strapSpo2Windows": "{n} valid windows · low {min} %",
+  "@strapSpo2Windows": {
+    "placeholders": {
+      "n": { "type": "int" },
+      "min": { "type": "String" }
+    }
+  },
+  "strapSpo2WindowsShort": "{n} strap windows",
+  "@strapSpo2WindowsShort": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "strapVsWhoopSpo2": "Strap minus WHOOP export: {delta} points.",
+  "@strapVsWhoopSpo2": {
+    "placeholders": {
+      "delta": { "type": "String" }
+    }
+  },
+  "spo2MethodStrap": "WHOOP 5.0 layout 18 stores a byte at inner[74]. Values 70–100 are treated as SpO₂ percent from the strap; other values are status codes. SAND groups valid seconds into measurement windows, takes each window’s median when it has at least 5 valid seconds, and reports the mean of those medians inside the sleep window, with the lowest window and the window count. This encoding is not yet verified on firmware 50.38.1.0.",
   "spo2NightLine": "Low {low}  ·  {dips} dips/h{delta}",
   "@spo2NightLine": {
     "placeholders": {
@@ -7529,7 +7566,7 @@
   "howThisIsWorkedOut": "How this is worked out",
   "spo2MethodRatio": "Pulse oximetry compares how much red and infrared light the blood absorbs. SAND reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.",
   "spo2MethodNight": "Each night SAND reports the mean index, the night's high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.",
-  "spo2MethodByte": "The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.",
+  "spo2MethodByte": "Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.",
   "indexUnit": "index",
   "whoopExportEstimate": "WHOOP export · Estimate, not medical",
   "plusFood": "+ Food",

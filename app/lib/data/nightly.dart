@@ -7,7 +7,7 @@ import 'package:store/store.dart';
 
 /// Version of the methods that produced a stored night. Bump when a metric
 /// changes so stored nights are recomputed.
-const kNightAlgorithm = 'sleep-v4+hrv-v1+stages-v2+breath-v3+spo2-v1'; // spo2-v1: relative red/IR estimate, never an absolute %
+const kNightAlgorithm = 'sleep-v5+hrv-v1+stages-v2+breath-v3+spo2-v2'; // spo2-v2: layout-18 bytes 70–100 as strap SpO₂ %, window medians; relative index kept separately
 
 Second _toSecond(StrapSampleRow r) => Second(
   ts: r.tsEpoch,
@@ -17,6 +17,7 @@ Second _toSecond(StrapSampleRow r) => Second(
   ay: r.accelY,
   az: r.accelZ,
   skinTempC: r.skinTempC,
+  sleepState: r.sleepState,
 );
 
 Spo2Second _toSpo2(StrapSampleRow r) => Spo2Second(
@@ -25,6 +26,7 @@ Spo2Second _toSpo2(StrapSampleRow r) => Spo2Second(
   irDc: r.spo2Ir,
   redAc: r.spo2RedAc,
   irAc: r.spo2IrAc,
+  spo2Raw: r.spo2Raw,
 );
 
 /// Local noon that starts the analysis day containing [t]'s most recent
@@ -132,6 +134,7 @@ Map<String, Object?>? _analyse(List<Second> seconds, int dayStart, List<Spo2Seco
     // WHOOP 4.0 1 Hz red/IR are one drifting signal: estimate only when a
     // WHOOP 5.0 optical window stored a per-second AC.
     'spo2': spo2.any((s) => s.redAc != null && s.irAc != null) ? nightlySpo2(spo2, n.onset, n.wake)?.toJson() : null,
+    'strapSpo2': nightlyStrapSpo2(spo2, n.onset, n.wake)?.toJson(),
     'stages': st?.encode(),
     'stagesStart': st?.start,
     'stagesEpoch': st?.epochSec,
@@ -184,6 +187,9 @@ class StoredNight {
 
   /// Relative overnight oxygen estimate, or null. Never an absolute %.
   Spo2Night? get spo2 => Spo2Night.fromJson(p['spo2'] as Map<String, dynamic>?);
+
+  /// Strap SpO₂ percent from layout-18 bytes 70–100, or null with no valid windows.
+  StrapSpo2Night? get strapSpo2 => StrapSpo2Night.fromJson(p['strapSpo2'] as Map<String, dynamic>?);
 
   /// Sleep stages (an estimate; docs/metrics/22-sleep-stages.md), or null.
   SleepStages? get stages {

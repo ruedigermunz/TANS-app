@@ -25,6 +25,9 @@ Verified on 1 January 2027.
 | SpO2 | SpO₂ | WHOOP German Recovery article: “SpO₂ (Sauerstoffsättigung)”. | WHOOP-Recovery?language=de |
 | Heart rate zones | Herzfrequenzzonen | WHOOP German membership page. | join.whoop.com/de/de |
 | Strap / band | Band | WHOOP German shop copy uses Band (CoreKnit-Band, SuperKnit-Band). | join.whoop.com/de/de |
+| Padel | Padel | WHOOP German activity list. | [List of WHOOP Activities, language=de](https://support.whoop.com/s/article/List-of-WHOOP-Activities?language=de) |
+| Spinning | Spinning | WHOOP German activity list (English list: Spin). | same |
+| Table tennis | Tischtennis | WHOOP German activity list: Tischtennis / Pingpong. SAND uses Tischtennis. | same |
 
 ### Notes on sources
 

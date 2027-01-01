@@ -1838,6 +1838,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get football => 'Football';
 
   @override
+  String get padel => 'Padel';
+
+  @override
   String get forLabel => 'For';
 
   @override
@@ -4234,6 +4237,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ride => 'Ride';
 
   @override
+  String get spinning => 'Spinning';
+
+  @override
   String get rightTheBenchmarkAgainstSleepLabRecordings =>
       'right. The benchmark against sleep-lab recordings is in docs/metrics/22.';
 
@@ -4895,6 +4901,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get steps => 'Steps';
 
   @override
+  String get strapSteps => 'Strap';
+
+  @override
+  String get iPhoneSteps => 'iPhone';
+
+  @override
+  String get unverifiedOnThisFirmware => 'Unverified on this firmware';
+
+  @override
+  String get strapStepsAreTheDailyCountWhenTheStrap =>
+      'Strap steps are the daily count when the strap carried a counter. iPhone steps fill only stretches the strap missed. The strap counter is not yet verified on firmware 50.38.1.0.';
+
+  @override
+  String strapAndIPhoneStepsDifferBy(String p0) {
+    return 'Strap and iPhone differ by $p0.';
+  }
+
+  @override
   String get stillLearningYourUsual => 'Still learning your usual';
 
   @override
@@ -5108,6 +5132,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swimming => 'Swimming';
+
+  @override
+  String get tableTennis => 'Table tennis';
 
   @override
   String get swipeForEarlierWeeks => 'Swipe for earlier weeks';
@@ -7731,6 +7758,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get relativeIndexLastNight => 'Relative index, last night';
 
   @override
+  String get strapSpo2LastNight => 'Strap SpO₂, last night';
+
+  @override
+  String get noStrapSpo2Windows => 'No valid strap SpO₂ windows last night';
+
+  @override
+  String strapSpo2Windows(int n, String min) {
+    return '$n valid windows · low $min %';
+  }
+
+  @override
+  String strapSpo2WindowsShort(int n) {
+    return '$n strap windows';
+  }
+
+  @override
+  String strapVsWhoopSpo2(String delta) {
+    return 'Strap minus WHOOP export: $delta points.';
+  }
+
+  @override
+  String get spo2MethodStrap =>
+      'WHOOP 5.0 layout 18 stores a byte at inner[74]. Values 70–100 are treated as SpO₂ percent from the strap; other values are status codes. SAND groups valid seconds into measurement windows, takes each window’s median when it has at least 5 valid seconds, and reports the mean of those medians inside the sleep window, with the lowest window and the window count. This encoding is not yet verified on firmware 50.38.1.0.';
+
+  @override
   String spo2NightLine(String low, String dips, String delta) {
     return 'Low $low  ·  $dips dips/h$delta';
   }
@@ -7775,7 +7827,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spo2MethodByte =>
-      'The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.';
+      'Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.';
 
   @override
   String get indexUnit => 'index';

@@ -281,7 +281,15 @@ class _ActivityTabState extends State<ActivityTab> {
 
   List<Widget> _bySport(BuildContext context, _WeekData w) {
     final cards = <Widget>[];
-    for (final (sport, name) in [('lift', sandL10n.lifting), ('bjj', 'BJJ'), ('run', sandL10n.running), ('swim', sandL10n.swimming)]) {
+    for (final (sport, name) in [
+      ('lift', sandL10n.lifting),
+      ('bjj', 'BJJ'),
+      ('run', sandL10n.running),
+      ('swim', sandL10n.swimming),
+      ('padel', sandL10n.padel),
+      ('spinning', sandL10n.spinning),
+      ('tabletennis', sandL10n.tableTennis),
+    ]) {
       final done = w.done.where((s) => s.sport == sport).toList();
       final plannedN = w.plannedBySport[sport] ?? 0;
       if (plannedN == 0 && done.isEmpty) continue;

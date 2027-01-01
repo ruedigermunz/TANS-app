@@ -64,7 +64,7 @@ extension Spo2Repair on AppDatabase {
     final devices = {for (final d in await select(strapDevices).get()) d.id: d.uuid};
 
     final packed = await (select(strapHours)
-          ..where((t) => t.format.isIn([kSecondsFormat, kSecondsFormatV1]))
+          ..where((t) => t.format.isIn([kSecondsFormat, kSecondsFormatV3, kSecondsFormatV1]))
           ..orderBy([(t) => OrderingTerm.asc(t.hour)]))
         .get();
     for (final h in packed) {

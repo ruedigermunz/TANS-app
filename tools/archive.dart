@@ -186,6 +186,8 @@ StrapSample _sample(StrapSampleRow r) => StrapSample(
       spo2RedAc: r.spo2RedAc,
       spo2IrAc: r.spo2IrAc,
       spo2Raw: r.spo2Raw,
+      stepCount: r.stepCount,
+      sleepState: r.sleepState,
       layoutVersion: r.layoutVersion,
     );
 

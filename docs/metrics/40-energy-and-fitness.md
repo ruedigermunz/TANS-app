@@ -3,7 +3,7 @@
 Status: built 2026-10-18 (`packages/metrics/lib/src/energy.dart`, `fitness.dart`; phone data via `app/lib/devices/phone_motion.dart`). Tests: `packages/metrics/test/energy_fitness_test.dart`.
 
 ## Steps, distance, floors
-- Source: the iPhone's motion coprocessor (CoreMotion `CMPedometer`), since local midnight. The WHOOP 4.0 records its accelerometer once per second, far too coarsely to count steps (walking cadence is about 2 steps per second), so the strap is not used for steps.
+- Source: the WHOOP 5.0 on-chip counter (layout 18 inner[49:51], OpenStrap) when the strap carried it; otherwise the iPhone's motion coprocessor (CoreMotion `CMPedometer`), since local midnight. Daily strap steps are the sum of plausible counter deltas, recovering a u16 wrap and dropping resets. iPhone steps fill only stretches where strap data is missing. The WHOOP 4.0 has no such counter. Whether the counter counts real steps on firmware 50.38.1.0 is unverified, so the steps reading shows strap and iPhone side by side.
 - Needs the Motion & Fitness permission. Counts only when the phone is carried.
 - **Which day (day-v7, 2026-11-03).** Steps and calories belong to the calendar day you woke on, midnight to midnight. Up past midnight, Today keeps that day's total; the hours after midnight belong to the next wake's day, so nothing is counted twice or lost. Before day-v7 the window started at the midnight before the *next* sleep, so a day ending at 03:00 kept only 3 hours (the owner's stored days: 36–4,121 kcal, steps 0–44 on four of seven days). Steps stored before day-v7 are not kept when a day is rebuilt after the phone has dropped them (7 days): unknown, not too few.
 

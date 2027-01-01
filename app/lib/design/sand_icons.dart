@@ -56,6 +56,9 @@ abstract final class SandIcons {
   static const ride = IconData(0xe734, fontFamily: 'SandIconsLight'); // personSimpleBike
   static const swim = IconData(0xe736, fontFamily: 'SandIconsLight'); // personSimpleSwim
   static const football = IconData(0xe716, fontFamily: 'SandIconsLight'); // soccerBall
+  static const padel = IconData(0xe720, fontFamily: 'SandIconsLight'); // tennisBall
+  static const spinning = IconData(0xe0d6, fontFamily: 'SandIconsLight'); // bicycle
+  static const tableTennis = IconData(0xea42, fontFamily: 'SandIconsLight'); // pingPong
   static const mobility = IconData(0xed5c, fontFamily: 'SandIconsLight'); // personSimpleTaiChi
   static const activity = IconData(0xe000, fontFamily: 'SandIconsLight'); // pulse
 
@@ -144,6 +147,9 @@ abstract final class SandIcons {
     ride: 'figure.outdoor.cycle',
     swim: 'figure.pool.swim',
     football: 'soccerball',
+    padel: 'figure.tennis',
+    spinning: 'figure.indoor.cycle',
+    tableTennis: 'figure.table.tennis',
     mobility: 'figure.flexibility',
     activity: 'waveform.path.ecg',
     sleep: 'moon.stars.fill',

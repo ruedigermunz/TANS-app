@@ -7,6 +7,8 @@
 //   accel x, y, z (×10⁴) · ppg green · optical · ambient · skin (×100) · layout
 // Format 3 adds SpO2 columns after layout:
 //   spo2 red · spo2 ir · spo2 red AC · spo2 ir AC · spo2 raw
+// Format 4 adds the WHOOP 5.0 step counter and sleep/wake nibble after SpO2:
+//   extra presence mask · step count · sleep state
 // A missing value repeats the previous one, so it costs one zero byte before
 // compression. Lossless for the decoders' output (accel 4 decimals, skin 2).
 
@@ -18,11 +20,13 @@ import 'package:archive/archive.dart';
 import 'database.dart';
 
 const int kSecondsFormatV1 = 1;
-const int kSecondsFormat = 3;
+const int kSecondsFormatV3 = 3;
+const int kSecondsFormat = 4;
 const int kRawFormat = 1;
 
 const _hr = 1, _ax = 2, _ay = 4, _az = 8, _ppg = 16, _opt = 32, _amb = 64, _skin = 128;
 const _spo2Red = 1, _spo2Ir = 2, _spo2RedAc = 4, _spo2IrAc = 8, _spo2Raw = 16;
+const _step = 1, _sleep = 2;
 
 class _Out {
   final b = BytesBuilder(copy: false);
@@ -136,17 +140,23 @@ Uint8List packSeconds(List<StrapSampleRow> rows, {required int hourStart}) {
   _column(o, s.map((r) => r.spo2RedAc), 0);
   _column(o, s.map((r) => r.spo2IrAc), 0);
   _column(o, s.map((r) => r.spo2Raw), 0);
+  for (final r in s) {
+    o.uv((r.stepCount != null ? _step : 0) | (r.sleepState != null ? _sleep : 0));
+  }
+  _column(o, s.map((r) => r.stepCount), 0);
+  _column(o, s.map((r) => r.sleepState), 0);
   return Uint8List.fromList(const ZLibEncoder().encodeBytes(o.b.takeBytes(), level: 6));
 }
 
-/// The rows of a blob from [packSeconds] (format 3) or a format-1 hour,
-/// oldest first. Format 1 has no SpO2 columns.
+/// The rows of a blob from [packSeconds] (format 4), a format-3 hour, or a
+/// format-1 hour, oldest first. Format 1 has no SpO2 columns; format 3 has
+/// no step counter or sleep state.
 List<StrapSampleRow> unpackSeconds(Uint8List blob, {required String deviceId, required int hourStart, int format = kSecondsFormat}) {
   final r = _In(Uint8List.fromList(const ZLibDecoder().decodeBytes(blob)));
   final n = r.uv();
   final ts = _readColumn(r, n, hourStart);
   final mask = [for (var k = 0; k < n; k++) r.uv()];
-  final spo2Mask = format >= kSecondsFormat ? [for (var k = 0; k < n; k++) r.uv()] : null;
+  final spo2Mask = format >= kSecondsFormatV3 ? [for (var k = 0; k < n; k++) r.uv()] : null;
   final hr = _readColumn(r, n, 0);
   final rr = <String>[];
   for (var k = 0; k < n; k++) {
@@ -161,6 +171,9 @@ List<StrapSampleRow> unpackSeconds(Uint8List blob, {required String deviceId, re
   final redAc = spo2Mask == null ? null : _readColumn(r, n, 0);
   final irAc = spo2Mask == null ? null : _readColumn(r, n, 0);
   final raw = spo2Mask == null ? null : _readColumn(r, n, 0);
+  final extraMask = format >= kSecondsFormat ? [for (var k = 0; k < n; k++) r.uv()] : null;
+  final steps = extraMask == null ? null : _readColumn(r, n, 0);
+  final sleep = extraMask == null ? null : _readColumn(r, n, 0);
   return [
     for (var k = 0; k < n; k++)
       StrapSampleRow(
@@ -180,6 +193,8 @@ List<StrapSampleRow> unpackSeconds(Uint8List blob, {required String deviceId, re
         spo2RedAc: spo2Mask != null && spo2Mask[k] & _spo2RedAc != 0 ? redAc![k] : null,
         spo2IrAc: spo2Mask != null && spo2Mask[k] & _spo2IrAc != 0 ? irAc![k] : null,
         spo2Raw: spo2Mask != null && spo2Mask[k] & _spo2Raw != 0 ? raw![k] : null,
+        stepCount: extraMask != null && extraMask[k] & _step != 0 ? steps![k] : null,
+        sleepState: extraMask != null && extraMask[k] & _sleep != 0 ? sleep![k] : null,
         layoutVersion: layout[k],
       ),
   ];
@@ -324,6 +339,7 @@ List<StrapSampleRow> unpackThin(Uint8List blob, {required String deviceId, requi
 List<StrapSampleRow> unpackHour(int format, Uint8List blob, {required String deviceId, required int hourStart}) =>
     switch (format) {
       kSecondsFormatV1 => unpackSeconds(blob, deviceId: deviceId, hourStart: hourStart, format: kSecondsFormatV1),
+      kSecondsFormatV3 => unpackSeconds(blob, deviceId: deviceId, hourStart: hourStart, format: kSecondsFormatV3),
       kSecondsFormat => unpackSeconds(blob, deviceId: deviceId, hourStart: hourStart, format: kSecondsFormat),
       kThinFormat => unpackThin(blob, deviceId: deviceId, hourStart: hourStart),
       _ => throw FormatException('strap hour format $format is newer than this app'),

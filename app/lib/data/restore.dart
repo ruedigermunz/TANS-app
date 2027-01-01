@@ -72,7 +72,7 @@ Future<File?> pickSandExport() async {
 /// Reads [file] (`.sqlite.gz` or `.sqlite`), checks it is a SAND database,
 /// and migrates a copy if its schema is older than this app.
 Future<RestorePreview> inspectSandExport(File file, {int? currentSchema}) async {
-  final supported = currentSchema ?? 17;
+  final supported = currentSchema ?? 18;
   final work = await Directory.systemTemp.createTemp('sand-restore');
   try {
     final prepared = await _unpack(file, work);

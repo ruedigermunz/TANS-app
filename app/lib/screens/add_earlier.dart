@@ -16,7 +16,7 @@ import 'training/common.dart' show sportIcon;
 import 'training/start_flow.dart' show labelForSport;
 import '../sand_l10n.dart';
 
-/// The 3 × 3 sport grid in its fixed order (add-sheet.md §5.2).
+/// The sport grid in its fixed order (add-sheet.md §5.2), three tiles a row.
 class SportGrid extends StatelessWidget {
   const SportGrid({super.key, required this.onPick});
   final ValueChanged<String> onPick;
@@ -44,13 +44,17 @@ class SportGrid extends StatelessWidget {
         );
     return Column(
       children: [
-        for (var r = 0; r < 3; r++) ...[
+        for (var r = 0; r < (kSports.length / 3).ceil(); r++) ...[
           if (r > 0) const SizedBox(height: Gap.s8),
           Row(
             children: [
               for (var k = 0; k < 3; k++) ...[
                 if (k > 0) const SizedBox(width: Gap.s8),
-                Expanded(child: tile(kSports.entries.elementAt(r * 3 + k))),
+                Expanded(
+                  child: r * 3 + k < kSports.length
+                      ? tile(kSports.entries.elementAt(r * 3 + k))
+                      : const SizedBox.shrink(),
+                ),
               ],
             ],
           ),

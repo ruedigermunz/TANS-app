@@ -42,6 +42,8 @@ StrapSample strapSampleOf(StrapSecond s, String deviceId) {
     spo2Red: s.spo2Red,
     spo2Ir: s.spo2Ir,
     spo2Raw: s.spo2Raw,
+    stepCount: s.stepCount,
+    sleepState: s.sleepState,
     layoutVersion: s.layout,
   );
 }
@@ -64,6 +66,8 @@ StrapSample mergeOptical(StrapSample s, OpticalSecond o) => StrapSample(
       spo2RedAc: o.redAc,
       spo2IrAc: o.irAc,
       spo2Raw: s.spo2Raw,
+      stepCount: s.stepCount,
+      sleepState: s.sleepState,
       layoutVersion: s.layoutVersion,
     );
 

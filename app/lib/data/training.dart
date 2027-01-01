@@ -18,6 +18,9 @@ final kSports = {
   'ride': sandL10n.ride,
   'swim': sandL10n.swim,
   'football': sandL10n.football,
+  'padel': sandL10n.padel,
+  'spinning': sandL10n.spinning,
+  'tabletennis': sandL10n.tableTennis,
   'mobility': sandL10n.mobility,
   'other': sandL10n.other,
 };

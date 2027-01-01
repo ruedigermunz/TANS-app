@@ -54,6 +54,7 @@ import 'gap_words.dart';
 import 'no_night_cards.dart';
 import 'reading_data.dart' show baselineOf;
 import 'sleep_measured_screen.dart';
+import 'steps_screen.dart';
 import 'strap_entry.dart';
 import 'stress_screen.dart';
 import 'tab_common.dart' show openPage, LiveReading, PullSyncHeader;
@@ -1177,6 +1178,7 @@ class _SoFar extends StatelessWidget {
                   color: c.sand,
                   value: _activeTime(t.day.whoMinutes),
                   note: steps == null ? null : '${_thousands(steps)} steps',
+                  onTap: () => openPage(context, StepsScreen(day: t.day, past: past)),
                 ),
               if (eat != null && t.day.energy != null)
                 DashCard(

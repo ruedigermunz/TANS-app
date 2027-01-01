@@ -86,7 +86,7 @@ void main() {
     });
 
     test('an outing with a ride in it is a commute; without one it is errands', () {
-      Recognition r(ActivityLabel l) => Recognition([(l, 0.95), for (final o in ActivityLabel.values) if (o != l) (o, 0.05 / 11)], const []);
+      Recognition r(ActivityLabel l) => Recognition([(l, 0.95), for (final o in ActivityLabel.values) if (o != l) (o, 0.05 / (ActivityLabel.values.length - 1))], const []);
       // 2026-10-20: 17 min on foot (read as errands), then 13 min riding.
       final travel = mergeRecognitions([(r(ActivityLabel.chores), 17), (r(ActivityLabel.commute), 13)]);
       expect(travel.top, ActivityLabel.commute);

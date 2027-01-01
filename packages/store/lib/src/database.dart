@@ -38,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -138,6 +138,15 @@ class AppDatabase extends _$AppDatabase {
         // v17: food log and starred foods.
         await m.createTable(foodEntries);
         await m.createTable(foodFavourites);
+      }
+      if (from < 18) {
+        // v18: WHOOP 5.0 step counter and sleep/wake nibble. Filled from
+        // archived raw packets by the app's store repair 5.
+        final cols = {
+          for (final r in await customSelect('PRAGMA table_info(strap_samples)').get()) r.read<String>('name'),
+        };
+        if (!cols.contains('step_count')) await m.addColumn(strapSamples, strapSamples.stepCount);
+        if (!cols.contains('sleep_state')) await m.addColumn(strapSamples, strapSamples.sleepState);
       }
     },
   );
@@ -962,7 +971,7 @@ class AppDatabase extends _$AppDatabase {
   /// Returns how many were thinned.
   Future<int> thinStrapHours({required int before, int limit = 48}) async {
     final old = await (select(strapHours)
-          ..where((t) => t.format.isIn([kSecondsFormat, kSecondsFormatV1]) & t.hour.isSmallerThanValue(before))
+          ..where((t) => t.format.isIn([kSecondsFormat, kSecondsFormatV3, kSecondsFormatV1]) & t.hour.isSmallerThanValue(before))
           ..orderBy([(t) => OrderingTerm.asc(t.hour)])
           ..limit(limit))
         .get();
@@ -1090,6 +1099,8 @@ class AppDatabase extends _$AppDatabase {
     spo2RedAc: Value(s.spo2RedAc),
     spo2IrAc: Value(s.spo2IrAc),
     spo2Raw: Value(s.spo2Raw),
+    stepCount: Value(s.stepCount),
+    sleepState: Value(s.sleepState),
     layoutVersion: s.layoutVersion,
   );
 

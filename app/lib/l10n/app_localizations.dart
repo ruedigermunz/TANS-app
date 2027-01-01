@@ -3242,6 +3242,12 @@ abstract class AppLocalizations {
   /// **'Football'**
   String get football;
 
+  /// No description provided for @padel.
+  ///
+  /// In en, this message translates to:
+  /// **'Padel'**
+  String get padel;
+
   /// No description provided for @forLabel.
   ///
   /// In en, this message translates to:
@@ -7316,6 +7322,12 @@ abstract class AppLocalizations {
   /// **'Ride'**
   String get ride;
 
+  /// No description provided for @spinning.
+  ///
+  /// In en, this message translates to:
+  /// **'Spinning'**
+  String get spinning;
+
   /// No description provided for @rightTheBenchmarkAgainstSleepLabRecordings.
   ///
   /// In en, this message translates to:
@@ -8420,6 +8432,36 @@ abstract class AppLocalizations {
   /// **'Steps'**
   String get steps;
 
+  /// No description provided for @strapSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap'**
+  String get strapSteps;
+
+  /// No description provided for @iPhoneSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone'**
+  String get iPhoneSteps;
+
+  /// No description provided for @unverifiedOnThisFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified on this firmware'**
+  String get unverifiedOnThisFirmware;
+
+  /// No description provided for @strapStepsAreTheDailyCountWhenTheStrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap steps are the daily count when the strap carried a counter. iPhone steps fill only stretches the strap missed. The strap counter is not yet verified on firmware 50.38.1.0.'**
+  String get strapStepsAreTheDailyCountWhenTheStrap;
+
+  /// No description provided for @strapAndIPhoneStepsDifferBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap and iPhone differ by {p0}.'**
+  String strapAndIPhoneStepsDifferBy(String p0);
+
   /// No description provided for @stillLearningYourUsual.
   ///
   /// In en, this message translates to:
@@ -8760,6 +8802,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swimming'**
   String get swimming;
+
+  /// No description provided for @tableTennis.
+  ///
+  /// In en, this message translates to:
+  /// **'Table tennis'**
+  String get tableTennis;
 
   /// No description provided for @swipeForEarlierWeeks.
   ///
@@ -12513,6 +12561,42 @@ abstract class AppLocalizations {
   /// **'Relative index, last night'**
   String get relativeIndexLastNight;
 
+  /// No description provided for @strapSpo2LastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap SpO₂, last night'**
+  String get strapSpo2LastNight;
+
+  /// No description provided for @noStrapSpo2Windows.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid strap SpO₂ windows last night'**
+  String get noStrapSpo2Windows;
+
+  /// No description provided for @strapSpo2Windows.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} valid windows · low {min} %'**
+  String strapSpo2Windows(int n, String min);
+
+  /// No description provided for @strapSpo2WindowsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} strap windows'**
+  String strapSpo2WindowsShort(int n);
+
+  /// No description provided for @strapVsWhoopSpo2.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap minus WHOOP export: {delta} points.'**
+  String strapVsWhoopSpo2(String delta);
+
+  /// No description provided for @spo2MethodStrap.
+  ///
+  /// In en, this message translates to:
+  /// **'WHOOP 5.0 layout 18 stores a byte at inner[74]. Values 70–100 are treated as SpO₂ percent from the strap; other values are status codes. SAND groups valid seconds into measurement windows, takes each window’s median when it has at least 5 valid seconds, and reports the mean of those medians inside the sleep window, with the lowest window and the window count. This encoding is not yet verified on firmware 50.38.1.0.'**
+  String get spo2MethodStrap;
+
   /// No description provided for @spo2NightLine.
   ///
   /// In en, this message translates to:
@@ -12582,7 +12666,7 @@ abstract class AppLocalizations {
   /// No description provided for @spo2MethodByte.
   ///
   /// In en, this message translates to:
-  /// **'The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.'**
+  /// **'Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.'**
   String get spo2MethodByte;
 
   /// No description provided for @indexUnit.

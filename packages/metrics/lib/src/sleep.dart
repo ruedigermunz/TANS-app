@@ -36,6 +36,16 @@ const int kSearchAfter = 60;
 // The heart-rate window must overlap this share of the motion window to trim
 // it (the 60 % already used for "methods agree").
 const double kHrTrimMinShare = 0.6;
+// WHOOP 5.0 strap sleep/wake (layout 18 inner[73] bits 4–5). Envelope only;
+// OpenStrap reports ~10 min lag after true onset. HR/motion stay authoritative.
+const int kStrapSleepLagSeconds = 10 * 60;
+const int kStrapOnsetSlackSeconds = 15 * 60;
+const int kStrapWakeHoldSeconds = 10 * 60;
+const int kStrapWakeSearchSeconds = 30 * 60;
+const int kStrapStateWake = 0;
+const int kStrapStateStill = 1;
+const int kStrapStateSleep = 2;
+const int kStrapStateUp = 3;
 
 /// One detected main sleep.
 class SleepNight {
@@ -163,6 +173,13 @@ SleepNight? detectSleep(List<Second> seconds, int dayStart, {int dayLength = 864
     }
   }
 
+  // Strap sleep/wake confirms or slightly refines the HR/motion window. It
+  // never opens or closes a night on its own, and onset is not delayed for
+  // the strap's ~10 min lag.
+  final refined = refineSleepWindowWithStrap(seconds, onset, wake);
+  onset = refined.$1;
+  wake = refined.$2;
+
   // ---- Sleep inside the window (sustained inactivity) ------------------------
   final e0 = (onset - dayStart) ~/ kEpoch, e1 = (wake - dayStart) ~/ kEpoch;
   var asleepEpochs = 0, withData = 0, runStart = e0;
@@ -250,6 +267,94 @@ SleepNight? detectSleep(List<Second> seconds, int dayStart, {int dayLength = 864
     wakeBouts: bouts,
     naps: naps,
   );
+}
+
+/// Confirms or slightly refines [onset]/[wake] with the strap's own sleep/wake
+/// envelope. Heart rate and motion stay authoritative: the strap cannot open
+/// a night, cannot delay onset for its lag, and cannot wake someone whose
+/// heart rate and wrist still look asleep.
+(int, int) refineSleepWindowWithStrap(List<Second> seconds, int onset, int wake) {
+  final states = <int, int>{
+    for (final s in seconds)
+      if (s.sleepState != null) s.ts: s.sleepState!,
+  };
+  if (states.length < 60) return (onset, wake);
+  final hrBySecond = <int, int>{
+    for (final s in seconds)
+      if (s.hr != null && s.hr! >= 25 && s.hr! <= 230) s.ts: s.hr!,
+  };
+
+  var nextOnset = onset;
+  var nextWake = wake;
+
+  // Onset: if HR/motion started sleep well before the strap's lag-adjusted
+  // sleep, and the prefix still looks awake (strap not in sleep, heart rate
+  // still high), move onset later to the lag-adjusted strap time. A strap
+  // sleep that starts ~10 min after HR/motion onset is expected lag: leave
+  // onset where HR/motion put it.
+  int? strapSleep;
+  for (var t = onset - 5 * 60; t < onset + 45 * 60; t++) {
+    if (states[t] == kStrapStateSleep) {
+      strapSleep = t;
+      break;
+    }
+  }
+  if (strapSleep != null) {
+    final expected = strapSleep - kStrapSleepLagSeconds;
+    if (onset < expected - kStrapOnsetSlackSeconds) {
+      final prefix = [for (var t = onset; t < expected; t++) ?states[t]];
+      final asleepShare = prefix.isEmpty ? 1.0 : prefix.where((s) => s == kStrapStateSleep).length / prefix.length;
+      final prefixHr = [for (var t = onset; t < expected; t++) ?hrBySecond[t]];
+      final sleepHr = [for (var t = expected; t < math.min(wake, expected + 30 * 60); t++) ?hrBySecond[t]];
+      final hrAgrees = prefixHr.length < 60 ||
+          sleepHr.length < 60 ||
+          mean([for (final h in prefixHr) h.toDouble()]) >= mean([for (final h in sleepHr) h.toDouble()]) + 5;
+      if (asleepShare < 0.3 && hrAgrees) nextOnset = expected;
+    }
+  }
+
+  // Wake: a sustained strap up/wake before the HR/motion wake, with heart
+  // rate or motion also leaving sleep around then, pulls wake earlier.
+  // Strap sleep continuing after HR/motion wake does not extend the night.
+  final searchFrom = math.max(nextOnset + 30 * 60, wake - kStrapWakeSearchSeconds);
+  int? strapWake;
+  var run = 0;
+  int? runStart;
+  for (var t = searchFrom; t < wake; t++) {
+    final s = states[t];
+    final awake = s == kStrapStateWake || s == kStrapStateUp;
+    if (awake) {
+      runStart ??= t;
+      run++;
+      if (run >= kStrapWakeHoldSeconds) {
+        strapWake = runStart;
+        break;
+      }
+    } else {
+      run = 0;
+      runStart = null;
+    }
+  }
+  if (strapWake != null && strapWake < nextWake - 60) {
+    final around = [for (var t = strapWake; t < math.min(wake, strapWake + 15 * 60); t++) ?hrBySecond[t]];
+    final before = [for (var t = math.max(nextOnset, strapWake - 20 * 60); t < strapWake; t++) ?hrBySecond[t]];
+    var moved = false;
+    double? lastZ;
+    for (final s in seconds) {
+      if (s.ts < strapWake || s.ts >= strapWake + 10 * 60) continue;
+      final z = zAngle(s);
+      if (z == null) continue;
+      if (lastZ != null && (z - lastZ).abs() > 5) moved = true;
+      lastZ = z;
+    }
+    final hrRose = around.length >= 60 &&
+        before.length >= 60 &&
+        mean([for (final h in around) h.toDouble()]) >= mean([for (final h in before) h.toDouble()]) + 4;
+    if (moved || hrRose) nextWake = strapWake;
+  }
+
+  if (nextWake - nextOnset < 30 * 60) return (onset, wake);
+  return (nextOnset, nextWake);
 }
 
 /// Per-minute heart-rate sleep labels (below the personal quantile, 5-min

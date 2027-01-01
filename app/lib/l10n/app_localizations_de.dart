@@ -1844,6 +1844,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get football => 'Fußball';
 
   @override
+  String get padel => 'Padel';
+
+  @override
   String get forLabel => 'Dauer';
 
   @override
@@ -4253,6 +4256,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ride => 'Radfahren';
 
   @override
+  String get spinning => 'Spinning';
+
+  @override
   String get rightTheBenchmarkAgainstSleepLabRecordings =>
       'stimmt. Der Vergleich mit Schlaflabor-Aufnahmen steht in docs/metrics/22.';
 
@@ -4915,6 +4921,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get steps => 'Schritte';
 
   @override
+  String get strapSteps => 'Band';
+
+  @override
+  String get iPhoneSteps => 'iPhone';
+
+  @override
+  String get unverifiedOnThisFirmware =>
+      'Auf dieser Firmware noch nicht geprüft';
+
+  @override
+  String get strapStepsAreTheDailyCountWhenTheStrap =>
+      'Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+
+  @override
+  String strapAndIPhoneStepsDifferBy(String p0) {
+    return 'Band und iPhone unterscheiden sich um $p0.';
+  }
+
+  @override
   String get stillLearningYourUsual => 'Lernt noch dein Übliches';
 
   @override
@@ -5128,6 +5153,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get swimming => 'Schwimmen';
+
+  @override
+  String get tableTennis => 'Tischtennis';
 
   @override
   String get swipeForEarlierWeeks => 'Wisch für frühere Wochen';
@@ -7761,6 +7789,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get relativeIndexLastNight => 'Relativer Index, letzte Nacht';
 
   @override
+  String get strapSpo2LastNight => 'SpO₂ vom Band, letzte Nacht';
+
+  @override
+  String get noStrapSpo2Windows =>
+      'Keine gültigen SpO₂-Fenster vom Band letzte Nacht';
+
+  @override
+  String strapSpo2Windows(int n, String min) {
+    return '$n gültige Fenster · Tief $min %';
+  }
+
+  @override
+  String strapSpo2WindowsShort(int n) {
+    return '$n Fenster vom Band';
+  }
+
+  @override
+  String strapVsWhoopSpo2(String delta) {
+    return 'Band minus WHOOP-Export: $delta Punkte.';
+  }
+
+  @override
+  String get spo2MethodStrap =>
+      'Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. SAND fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+
+  @override
   String spo2NightLine(String low, String dips, String delta) {
     return 'Tief $low  ·  $dips Abfälle/h$delta';
   }
@@ -7806,7 +7860,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spo2MethodByte =>
-      'Das Band speichert außerdem ein mögliches SpO₂-Byte, dessen Kodierung nicht feststeht. SAND behält es und zeigt es nicht als Prozentwert. Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.';
+      'Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.';
 
   @override
   String get indexUnit => 'Index';

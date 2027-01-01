@@ -130,12 +130,12 @@ void main() {
     sql.execute('PRAGMA user_version = 14');
     sql.close();
 
-    final preview = await inspectSandExport(raw, currentSchema: 17);
+    final preview = await inspectSandExport(raw, currentSchema: 18);
     addTearDown(preview.dispose);
     expect(preview.nights, 2);
-    expect(preview.schemaVersion, 17);
+    expect(preview.schemaVersion, 18);
     final migrated = sqlite3.open(preview.prepared.path);
-    expect(migrated.select('PRAGMA user_version').first.values.first, 17);
+    expect(migrated.select('PRAGMA user_version').first.values.first, 18);
     expect(
       migrated.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'weight_entries'"),
       isNotEmpty,
@@ -161,9 +161,9 @@ void main() {
 
     final preview = await inspectSandExport(raw);
     addTearDown(preview.dispose);
-    expect(preview.schemaVersion, 17);
+    expect(preview.schemaVersion, 18);
     final migrated = sqlite3.open(preview.prepared.path);
-    expect(migrated.select('PRAGMA user_version').first.values.first, 17);
+    expect(migrated.select('PRAGMA user_version').first.values.first, 18);
     expect(
       migrated.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'food_entries'"),
       isNotEmpty,
@@ -179,7 +179,7 @@ void main() {
     final sql = sqlite3.open(raw.path);
     sql.execute('PRAGMA user_version = 99');
     sql.close();
-    await expectLater(inspectSandExport(raw, currentSchema: 17), throwsA(isA<RestoreNewer>()));
+    await expectLater(inspectSandExport(raw, currentSchema: 18), throwsA(isA<RestoreNewer>()));
   });
 
   test('a file that is not a SAND database is refused', () async {

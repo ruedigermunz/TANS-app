@@ -10,6 +10,7 @@ class Second {
     this.ay,
     this.az,
     this.skinTempC,
+    this.sleepState,
   });
 
   /// Unix seconds.
@@ -26,6 +27,11 @@ class Second {
 
   /// Skin temperature (°C), on straps that measure it.
   final double? skinTempC;
+
+  /// WHOOP 5.0 coarse sleep/wake: 0 wake, 1 still, 2 sleep, 3 up. Null when
+  /// the strap did not report it (WHOOP 4.0, or a second stored before the
+  /// field was decoded). Envelope only, not a stage; lags onset ~10 min.
+  final int? sleepState;
 }
 
 /// Median of a non-empty list.

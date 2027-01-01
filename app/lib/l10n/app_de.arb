@@ -1204,6 +1204,7 @@
   "followARoute": "Einer Route folgen",
   "followItAgainOnAnotherDay": "An einem anderen Tag nochmal folgen",
   "football": "Fußball",
+  "padel": "Padel",
   "forLabel": "Dauer",
   "forEachRunOf15MinutesOr": "Für jeden Lauf ab 15 Minuten werden die Minuten nach den ersten fünf als Herzfrequenz und Tempo gepaart, und eine Linie ",
   "forFixingBluetoothProblemsAtMost8": "Zum Beheben von Bluetooth-Problemen; höchstens 8 MB",
@@ -3011,6 +3012,7 @@
   "returnLabel": "Hin und zurück",
   "ribs": "Rippen",
   "ride": "Radfahren",
+  "spinning": "Spinning",
   "rightTheBenchmarkAgainstSleepLabRecordings": "stimmt. Der Vergleich mit Schlaflabor-Aufnahmen steht in docs/metrics/22.",
   "risingSteeplyWithIntensitySoHardMinutes": "steil ansteigend mit der Intensität, sodass harte Minuten viel mehr zählen als leichte; 0,048 Punkte pro Einheit, ",
   "rmssdOverCleanBeatIntervalsInEach": "RMSSD über saubere Schlagintervalle in jedem 5-Minuten-Fenster des Schlafs (Artefakte entfernt: außerhalb ",
@@ -3543,6 +3545,18 @@
   "steepStretchesAreWhereTheDayCost": "Steile Abschnitte sind, wo der Tag am meisten gekostet hat",
   "step": "Schritt",
   "steps": "Schritte",
+  "strapSteps": "Band",
+  "iPhoneSteps": "iPhone",
+  "unverifiedOnThisFirmware": "Auf dieser Firmware noch nicht geprüft",
+  "strapStepsAreTheDailyCountWhenTheStrap": "Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf Firmware 50.38.1.0 noch nicht geprüft.",
+  "strapAndIPhoneStepsDifferBy": "Band und iPhone unterscheiden sich um {p0}.",
+  "@strapAndIPhoneStepsDifferBy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "stillLearningYourUsual": "Lernt noch dein Übliches",
   "stillRefusedThisIPhoneMayHoldAn": "Immer noch abgelehnt? Dieses iPhone hat vielleicht eine alte Kopplung: öffne Einstellungen → Bluetooth, ",
   "stillSyncingLastNight": "Letzte Nacht wird noch synchronisiert.",
@@ -3743,6 +3757,7 @@
   "sweepsAndPasses": "Sweeps und Pässe",
   "swim": "Schwimmen",
   "swimming": "Schwimmen",
+  "tableTennis": "Tischtennis",
   "swipeForEarlierWeeks": "Wisch für frühere Wochen",
   "sympatheticTensionBandsBaevskySUnder50": "sympathische Anspannung. Bänder: Baevskys (unter 50 ruhig, 50 bis 150 normal, 150 bis 500 gestresst, über 500 hoch) ",
   "syncNow": "Jetzt synchronisieren",
@@ -7491,6 +7506,28 @@
   "bloodOxygen": "Sauerstoffsättigung",
   "estimateNotMedical": "Schätzung, nicht medizinisch",
   "relativeIndexLastNight": "Relativer Index, letzte Nacht",
+  "strapSpo2LastNight": "SpO₂ vom Band, letzte Nacht",
+  "noStrapSpo2Windows": "Keine gültigen SpO₂-Fenster vom Band letzte Nacht",
+  "strapSpo2Windows": "{n} gültige Fenster · Tief {min} %",
+  "@strapSpo2Windows": {
+    "placeholders": {
+      "n": { "type": "int" },
+      "min": { "type": "String" }
+    }
+  },
+  "strapSpo2WindowsShort": "{n} Fenster vom Band",
+  "@strapSpo2WindowsShort": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "strapVsWhoopSpo2": "Band minus WHOOP-Export: {delta} Punkte.",
+  "@strapVsWhoopSpo2": {
+    "placeholders": {
+      "delta": { "type": "String" }
+    }
+  },
+  "spo2MethodStrap": "Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. SAND fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.",
   "spo2NightLine": "Tief {low}  ·  {dips} Abfälle/h{delta}",
   "@spo2NightLine": {
     "placeholders": {
@@ -7529,7 +7566,7 @@
   "howThisIsWorkedOut": "So wird das gerechnet",
   "spo2MethodRatio": "Die Pulsoxymetrie vergleicht, wie viel rotes und infrarotes Licht das Blut aufnimmt. SAND liest diese beiden Kanäle aus den optischen Fenstern der WHOOP 5.0 und bildet ein relatives Verhältnis. Ein höherer Index steht für eine niedrigere Sauerstoffsättigung. Es gibt keinen Abgleich mit Blutproben, deshalb erscheint die Zahl nie als Prozentwert.",
   "spo2MethodNight": "Jede Nacht nennt SAND den mittleren Index, den Höchstwert der Nacht (das Ende mit wenig Sauerstoff), einen Entsättigungsindex für Abfälle von mindestens 3 % über einer Basis von 120 Sekunden und die Veränderung gegenüber deinen früheren Nächten. Die WHOOP 4.0 speichert nur einen roten und einen infraroten Wert pro Sekunde, und diese beiden Bytes driften gemeinsam. Deshalb gibt es für die WHOOP 4.0 keine Schätzung.",
-  "spo2MethodByte": "Das Band speichert außerdem ein mögliches SpO₂-Byte, dessen Kodierung nicht feststeht. SAND behält es und zeigt es nicht als Prozentwert. Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.",
+  "spo2MethodByte": "Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.",
   "indexUnit": "Index",
   "whoopExportEstimate": "WHOOP-Export · Schätzung, nicht medizinisch",
   "plusFood": "+ Essen",

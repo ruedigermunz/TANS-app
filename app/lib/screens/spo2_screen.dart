@@ -23,11 +23,14 @@ class Spo2Screen extends StatelessWidget {
     final series = spo2Series([for (final n in nights) n.spo2]);
     final last = nights.isEmpty ? null : nights.last;
     final lastEst = series.isEmpty ? null : series.last;
+    final lastStrap = last?.strapSpo2;
     final lastImport = _importFor(last);
+    final strapTrend = [for (final n in nights) n.strapSpo2?.pct];
     final trend = [
       for (var i = 0; i < nights.length; i++) series[i]?.meanRelR,
     ];
     final importTrend = _importTrend();
+    final hasStrapTrend = strapTrend.whereType<double>().length >= 2;
 
     return SandPage(
       title: sandL10n.bloodOxygen,
@@ -37,8 +40,21 @@ class Spo2Screen extends StatelessWidget {
       children: [
         Text(sandL10n.estimateNotMedical, style: SandType.footnote.copyWith(color: c.textTertiary)),
         const SizedBox(height: Gap.s16),
+        if (lastStrap != null) ...[
+          Text('${lastStrap.pct.toStringAsFixed(0)} %', style: SandType.title.copyWith(color: c.text)),
+          Text(sandL10n.strapSpo2LastNight, style: SandType.subhead.copyWith(color: c.textSecondary)),
+          const SizedBox(height: Gap.s8),
+          Text(
+            sandL10n.strapSpo2Windows(lastStrap.windows, lastStrap.minPct.toStringAsFixed(0)),
+            style: SandType.footnote.copyWith(color: c.textSecondary),
+          ),
+        ] else ...[
+          Text('—', style: SandType.title.copyWith(color: c.textTertiary)),
+          Text(sandL10n.noStrapSpo2Windows, style: SandType.subhead.copyWith(color: c.textTertiary)),
+        ],
         if (lastEst != null) ...[
-          Text(lastEst.meanRelR.toStringAsFixed(3), style: SandType.title.copyWith(color: c.text)),
+          const SizedBox(height: Gap.s16),
+          Text(lastEst.meanRelR.toStringAsFixed(3), style: SandType.headline.copyWith(color: c.text)),
           Text(sandL10n.relativeIndexLastNight, style: SandType.subhead.copyWith(color: c.textSecondary)),
           const SizedBox(height: Gap.s8),
           Text(
@@ -49,29 +65,34 @@ class Spo2Screen extends StatelessWidget {
             ),
             style: SandType.footnote.copyWith(color: c.textSecondary),
           ),
-        ] else if (lastImport != null) ...[
-          Text('${lastImport.toStringAsFixed(0)} %', style: SandType.title.copyWith(color: c.text)),
-          Text(sandL10n.fromWhoopExportLastNight, style: SandType.subhead.copyWith(color: c.textSecondary)),
-        ] else
-          Text(
-            sandL10n.noOvernightOxygenDetail,
-            style: SandType.subhead.copyWith(color: c.textSecondary),
-          ),
-        SandSectionTitle(sandL10n.last30Nights),
-        if (trend.whereType<double>().length >= 2)
-          SizedBox(height: 96, child: TrendPicture(values: trend, color: c.recovery))
-        else if (importTrend.whereType<double>().length >= 2)
-          SizedBox(height: 96, child: TrendPicture(values: importTrend, color: c.recovery))
-        else
-          Text(sandL10n.trendAppearsSecondNight, style: SandType.footnote.copyWith(color: c.textTertiary)),
-        if (lastImport != null && lastEst != null) ...[
+        ],
+        if (lastImport != null) ...[
           const SizedBox(height: Gap.s12),
           Text(
             sandL10n.whoopExportReference(lastImport.toStringAsFixed(0)),
             style: SandType.footnote.copyWith(color: c.textSecondary),
           ),
+          if (lastStrap != null)
+            Text(
+              sandL10n.strapVsWhoopSpo2(_signed(lastStrap.pct - lastImport)),
+              style: SandType.footnote.copyWith(color: c.textSecondary),
+            ),
         ],
+        SandSectionTitle(sandL10n.last30Nights),
+        if (hasStrapTrend)
+          SizedBox(height: 96, child: TrendPicture(values: strapTrend, color: c.recovery))
+        else if (trend.whereType<double>().length >= 2)
+          SizedBox(height: 96, child: TrendPicture(values: trend, color: c.recovery))
+        else if (importTrend.whereType<double>().length >= 2)
+          SizedBox(height: 96, child: TrendPicture(values: importTrend, color: c.recovery))
+        else
+          Text(sandL10n.trendAppearsSecondNight, style: SandType.footnote.copyWith(color: c.textTertiary)),
         SandSectionTitle(sandL10n.howThisIsWorkedOut),
+        Text(
+          sandL10n.spo2MethodStrap,
+          style: SandType.body.copyWith(color: c.text),
+        ),
+        const SizedBox(height: Gap.s12),
         Text(
           sandL10n.spo2MethodRatio,
           style: SandType.body.copyWith(color: c.text),
@@ -89,6 +110,8 @@ class Spo2Screen extends StatelessWidget {
       ],
     );
   }
+
+  String _signed(double d) => '${d >= 0 ? '+' : ''}${d.toStringAsFixed(1)}';
 
   double? _importFor(StoredNight? night) {
     if (night == null) return null;
