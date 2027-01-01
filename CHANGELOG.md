@@ -6,6 +6,16 @@ All notable changes in this fork are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.3.1] - 2027-01-01
+
+App version in `app/pubspec.yaml`: `0.3.1+688`.
+
+### Added
+
+- Data tab cards for last night's respiratory rate (breaths/min, one decimal, personal normal range, 30-night trend) and skin temperature (deviation from the personal baseline in °C, plus a trend). Tapping a card opens the existing night metric screen. WHOOP-like mode uses WHOOP's official names (Respiratory Rate / Atemfrequenz, Skin temperature / Hauttemperatur).
+- Today and the other tabs use German for previously hard-coded English lines (sync header, since waking, woke/usual/bed, overnight/today, Now, and the room sentence).
+- Today gauges keep plain labels (Sleep / Schlaf, Strain, Recovery) even when a value is an OpenStrap fallback. The estimate note appears only on the tapped detail screen.
+
 ## [0.3.0] - 2027-01-01
 
 App version in `app/pubspec.yaml`: `0.3.0+687`.

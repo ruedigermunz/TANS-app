@@ -49,7 +49,7 @@ String gapTime(DateTime t, {required DateTime now}) {
   final today = DateTime(now.year, now.month, now.day);
   final back = DateTime.utc(today.year, today.month, today.day).difference(DateTime.utc(day.year, day.month, day.day)).inDays;
   if (back <= 0) return hhmm(t);
-  if (back == 1) return '${hhmm(t)} yesterday';
+  if (back == 1) return sandL10n.p0Yesterday(hhmm(t));
   if (back < 7) return '${hhmm(t)} ${_weekdays[t.weekday - 1]}';
   return '${t.day} ${_months[t.month - 1]}';
 }

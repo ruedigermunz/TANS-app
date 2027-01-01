@@ -8060,4 +8060,308 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sleepNeed => 'Schlafbedarf';
+
+  @override
+  String get respiratoryRate => 'Atemfrequenz';
+
+  @override
+  String get whoopRespiratoryRate => 'Atemfrequenz';
+
+  @override
+  String get breathsPerMin => 'Atemzüge/min';
+
+  @override
+  String usualRangeP0P1(String p0, String p1) {
+    return 'üblich $p0–$p1';
+  }
+
+  @override
+  String get noOvernightBreathingYet => 'Noch keine Atemfrequenz über Nacht';
+
+  @override
+  String get noSkinTemperatureYet => 'Noch keine Hauttemperatur über Nacht';
+
+  @override
+  String get steady => 'gleichbleibend';
+
+  @override
+  String get andJoin => ' und ';
+
+  @override
+  String minAgoP0(String p0) {
+    return 'vor $p0 Min.';
+  }
+
+  @override
+  String hAgoP0(String p0) {
+    return 'vor $p0 Std.';
+  }
+
+  @override
+  String syncedAgoStrapP0P1(String p0, String p1) {
+    return 'Synchronisiert $p0 · Band $p1 %';
+  }
+
+  @override
+  String strapAtP0PutTheBatteryPackOn(String p0) {
+    return 'Band bei $p0 %, steck den Akku-Pack an';
+  }
+
+  @override
+  String pctDotP0(String p0) {
+    return ' · $p0 %';
+  }
+
+  @override
+  String strapPctDotP0(String p0) {
+    return ' · Band $p0 %';
+  }
+
+  @override
+  String get forecast => 'Prognose';
+
+  @override
+  String get nightWord => 'Nacht';
+
+  @override
+  String get nightsWord => 'Nächte';
+
+  @override
+  String get dayWord => 'Tag';
+
+  @override
+  String get daysWord => 'Tage';
+
+  @override
+  String get reLearningYourNormal => 'Lernt deinen Normalwert neu';
+
+  @override
+  String get tansIsLearningYourNormal => 'TANS lernt deinen Normalwert';
+
+  @override
+  String get worthWatching => 'Im Blick behalten';
+
+  @override
+  String get anEasierDayAndAnEarlyNightWouldHelp =>
+      ' Ein leichterer Tag und eine frühe Nacht würden helfen.';
+
+  @override
+  String hardP0P1(String p0, String p1) {
+    return '$p0 harte $p1';
+  }
+
+  @override
+  String reserveEndedTheDayAtP0(String p0) {
+    return 'Reserve hat den Tag bei $p0 beendet.';
+  }
+
+  @override
+  String loadTodayPtsP0(String p0) {
+    return 'Last heute $p0 Pkt';
+  }
+
+  @override
+  String youStrapStateP0P1(String p0, String p1) {
+    return 'Du. Band $p0$p1';
+  }
+
+  @override
+  String get connectedLower => 'verbunden';
+
+  @override
+  String get notConnectedLower => 'nicht verbunden';
+
+  @override
+  String batteryP0Percent(String p0) {
+    return ', Akku $p0 Prozent';
+  }
+
+  @override
+  String theSessionCostP0(String p0) {
+    return 'Die Einheit hat $p0 gekostet';
+  }
+
+  @override
+  String soTonightMovesP0MinEarlier(String p0) {
+    return ', deshalb rückt heute Nacht um $p0 Min. nach vorn.';
+  }
+
+  @override
+  String p0UsedMostOfTodaysRoomTonightWouldTakeP1Past(String p0, String p1) {
+    return '$p0 hat den heutigen Spielraum weitgehend genutzt. Die Einheit heute Nacht würde dich etwa $p1 darüber bringen.';
+  }
+
+  @override
+  String get strapWasOffWristLastNight =>
+      'Dein Band war letzte Nacht nicht am Handgelenk, deshalb gibt es keine Nacht zum Lesen.';
+
+  @override
+  String strapBackAfterP0P1(String p0, String p1) {
+    return 'Dein Band ist nach $p0 $p1 zurück. Trag es heute Nacht, dann kommt Reserve am Morgen wieder.';
+  }
+
+  @override
+  String measuredUntilP0OffWrist(String p0) {
+    return 'Gemessen bis $p0, als das Band vom Handgelenk kam.';
+  }
+
+  @override
+  String measuredUntilP0Flat(String p0) {
+    return 'Gemessen bis $p0, als das Band leer war.';
+  }
+
+  @override
+  String measuredUntilP0ProbablyFlat(String p0) {
+    return 'Gemessen bis $p0, als das Band wahrscheinlich leer war.';
+  }
+
+  @override
+  String p0TodayLower(String p0) {
+    return '$p0 heute';
+  }
+
+  @override
+  String itWasOffWristFromP0ToP1P2SoP3HasNoData(
+    String p0,
+    String p1,
+    String p2,
+    String p3,
+  ) {
+    return 'Es war von $p0 bis $p1$p2 nicht am Handgelenk, deshalb hat $p3 keine Daten.';
+  }
+
+  @override
+  String itWasFlatFromP0ToP1P2SoP3HasNoDataNormals(
+    String p0,
+    String p1,
+    String p2,
+    String p3,
+    String p4,
+  ) {
+    return '$p0 von $p1 bis $p2$p3, deshalb hat $p4 keine Daten. Deine Normalwerte lassen sie aus.';
+  }
+
+  @override
+  String andP0OffWrist(String p0) {
+    return ' und $p0 nicht am Handgelenk';
+  }
+
+  @override
+  String andP0Flat(String p0) {
+    return ' und $p0 leer';
+  }
+
+  @override
+  String thoseP0Days(String p0) {
+    return 'diese $p0 Tage';
+  }
+
+  @override
+  String get lastNightHas => 'letzte Nacht';
+
+  @override
+  String get thatDayHas => 'dieser Tag';
+
+  @override
+  String get aBrokenNight => 'Eine unruhige Nacht.';
+
+  @override
+  String windDownFromP0InBedByP1ForP2(String p0, String p1, String p2) {
+    return 'Zur Ruhe kommen ab $p0, im Bett bis $p1 für $p2 Schlaf.';
+  }
+
+  @override
+  String hrvMsP0(String p0) {
+    return ' · HFV $p0 ms';
+  }
+
+  @override
+  String restingBpmP0(String p0) {
+    return ' · Ruhe $p0 bpm';
+  }
+
+  @override
+  String moreThanTheP0WeeksBefore(String p0, String p1) {
+    return '↑ $p0 mehr als in den $p1 Wochen davor';
+  }
+
+  @override
+  String fewerThanTheP0WeeksBefore(String p0, String p1) {
+    return '$p0 weniger als in den $p1 Wochen davor';
+  }
+
+  @override
+  String get sessionsWord => 'Einheiten';
+
+  @override
+  String get sessionWord => 'Einheit';
+
+  @override
+  String nightsFromBeforeTansP0(String p0) {
+    return '$p0 Nächte von vor TANS';
+  }
+
+  @override
+  String get yourFirstNightAppearsHere =>
+      'Deine erste Nacht erscheint hier, sobald das Band sie synchronisiert.';
+
+  @override
+  String get thisWeekWord => 'Diese Woche';
+
+  @override
+  String get nothingMeasuredThisWeekYet => 'Diese Woche noch nichts gemessen.';
+
+  @override
+  String get nothingMeasuredThatWeek => 'In dieser Woche nichts gemessen.';
+
+  @override
+  String get openStrapFallbackNote =>
+      'Dieser Wert ist eine OpenStrap-Schätzung, nur weil TANS noch keine eigene Messung hat.';
+
+  @override
+  String get soLastNightHasNoData => 'deshalb hat letzte Nacht keine Daten.';
+
+  @override
+  String soThoseP0DaysHaveNoData(String p0) {
+    return 'deshalb haben diese $p0 Tage keine Daten.';
+  }
+
+  @override
+  String get soThatDayHasNoDataNormals =>
+      'deshalb hat dieser Tag keine Daten. Deine Normalwerte lassen sie aus.';
+
+  @override
+  String soThoseP0DaysHaveNoDataNormals(String p0) {
+    return 'deshalb haben diese $p0 Tage keine Daten. Deine Normalwerte lassen sie aus.';
+  }
+
+  @override
+  String itWasOffWristFromP0ToP1P2(String p0, String p1, String p2) {
+    return 'Es war von $p0 bis $p1$p2 nicht am Handgelenk, ';
+  }
+
+  @override
+  String p0FromP1ToP2P3(String p0, String p1, String p2, String p3) {
+    return '$p0 von $p1 bis $p2$p3, ';
+  }
+
+  @override
+  String p0AtDayEnd(String p0) {
+    return '$p0 am Tagesende';
+  }
+
+  @override
+  String get ptUnit => 'Pkt';
+
+  @override
+  String get ptsUnit => 'Pkt';
+
+  @override
+  String get wokeShort => 'aufgewacht';
+
+  @override
+  String get usualShort => 'üblich';
+
+  @override
+  String get bedShort => 'Bett';
 }

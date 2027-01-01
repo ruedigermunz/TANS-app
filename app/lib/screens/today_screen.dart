@@ -374,13 +374,13 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   /// "−6 since 08:10", or since waking when you have not looked yet today.
   String? _sinceLine(TankToday t, double live, DateTime now) {
-    String moved(double d) => d.round() == 0 ? 'steady' : '${d < 0 ? '−' : '+'}${d.round().abs()}';
+    String moved(double d) => d.round() == 0 ? sandL10n.steady : '${d < 0 ? '−' : '+'}${d.round().abs()}';
     final s = _seen;
     if (s != null && s.at.isAfter(t.wake) && now.difference(s.at).inMinutes >= 10) {
-      return '${moved(live - s.value)} since ${hhmm(s.at)}';
+      return sandL10n.p0SinceP1(moved(live - s.value), hhmm(s.at));
     }
     final woke = t.reserve?.wakeValue ?? t.morning.score;
-    return woke == null ? null : '${moved(live - woke)} since waking';
+    return woke == null ? null : sandL10n.p0SinceWaking(moved(live - woke));
   }
 
   @override
@@ -566,12 +566,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final top = summary?.topPr;
     String sentence;
     if (lateNow) {
-      sentence = 'Sleep as soon as you can. You need ${hm(plan.need)} of sleep.';
+      sentence = sandL10n.sleepAsSoonAsYouCanYou(hm(plan.need));
     } else if (!past && gapSentence(_gap, noNight: t == null) != null) {
       sentence = gapSentence(_gap, noNight: t == null)!;
     } else if (past) {
-      final lead = t == null ? 'Nothing recorded this day.' : 'Slept ${hoursMinutesLong(t.night.asleep / 60)}.';
-      sentence = live == null ? lead : '$lead Reserve ended the day at ${live.round()}.';
+      final lead = t == null ? sandL10n.nothingRecordedThisDay : sandL10n.sleptP0(hoursMinutesLong(t.night.asleep / 60));
+      sentence = live == null ? lead : '$lead ${sandL10n.reserveEndedTheDayAtP0('${live.round()}')}';
     } else {
       sentence = todaySentence(TodayVerdictInput(
         tank: t,
@@ -636,7 +636,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               scene: TideScene.at(moment: now, place: _place ?? skyPlaceFromZone(now), reserve: live, colors: c, width: DayShareCard.width),
               date: _dateTitle(shownDay),
               value: live == null ? null : (whoopLikeOn && overlay?.recovery != null ? formatRecovery(live) : live.round().toString()),
-              label: live == null ? null : (past ? '${recoveryLabel()} at day end' : recoveryNowLabel()),
+              label: live == null ? null : (past ? sandL10n.p0AtDayEnd(recoveryLabel()) : recoveryNowLabel()),
               word: live == null ? null : todayWord(t),
               note: note,
               rows: rows,
@@ -670,7 +670,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             title: _dateTitle(shownDay),
             line: line?.$1,
             lineColor: live ? c.strain : (line?.$2 == true ? c.load : c.textSecondary),
-            latestLabel: _day != null ? 'Latest' : null,
+            latestLabel: _day != null ? sandL10n.latest : null,
             onLatest: () => _go(null),
             dropDown: DayMarksBuilder(
               since: _dates.isEmpty ? null : _dates.first,
@@ -742,8 +742,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 child: VerdictBlock(
                   sentence: tide.momentLine(m),
                   value: tide.reserveAt(m)?.round().toString(),
-                  label: 'Reserve at ${hhmm(m)}',
-                  word: m.isAfter(now) ? 'forecast' : null,
+                  label: sandL10n.reserveAtP0(hhmm(m)),
+                  word: m.isAfter(now) ? sandL10n.forecast : null,
                   wordColor: sm.ink2,
                   onTap: openReserve,
                 ),
@@ -761,9 +761,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               // Late, the sentence says sleep now and the number is Reserve.
               value: bedHero ? hhmm(plan!.inBedBy!) : (live == null ? null : (whoopLikeOn && overlay?.recovery != null ? formatRecovery(live) : live.round().toString())),
               valueColor: bedHero ? scene.sleep : null,
-              label: bedHero ? 'in bed by' : (live == null ? null : (past ? '${recoveryLabel()} at day end' : recoveryNowLabel())),
+              label: bedHero ? sandL10n.inBedBy : (live == null ? null : (past ? sandL10n.p0AtDayEnd(recoveryLabel()) : recoveryNowLabel())),
               // How it moved since you last looked; the sentence says how it is.
-              word: bedHero ? '${formatSleepNeed(plan!.need, longForm: hoursMinutesLong)} of sleep' : (live == null || past || (whoopLikeOn && overlay?.recovery != null) ? null : _sinceLine(t!, live, now)),
+              word: bedHero ? sandL10n.p0OfSleep(formatSleepNeed(plan!.need, longForm: hoursMinutesLong)) : (live == null || past || (whoopLikeOn && overlay?.recovery != null) ? null : _sinceLine(t!, live, now)),
               wordColor: bedHero ? scene.ink2 : scene.reserve,
               // On the window: the slim scale, so the number has its 0–100.
               below: _keyed(bedHero
@@ -787,7 +787,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           if (learning) ...[
             const SizedBox(height: Gap.s12),
             Text(
-              '${t.relearnNightsToGo != null ? 'Re-learning your normal' : 'TANS is learning your normal'} HRV, resting heart rate and sleep. Wear the strap each night.',
+              sandL10n.p0HRVRestingHeartRateAndSleep(t.relearnNightsToGo != null ? sandL10n.reLearningYourNormal : sandL10n.tansIsLearningYourNormal),
               style: SandType.footnote.copyWith(color: c.textSecondary),
             ),
           ],
@@ -795,7 +795,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           if (!learning && t != null && t.morning.score != null && t.morning.importedNights > 0) ...[
             const SizedBox(height: Gap.s12),
             Text(
-              'Reserve uses ${t.morning.importedNights} ${t.morning.importedNights == 1 ? 'night' : 'nights'} from your earlier app until TANS has measured its own.',
+              sandL10n.reserveUsesP0P1FromYourEarlier('${t.morning.importedNights}', t.morning.importedNights == 1 ? sandL10n.nightWord : sandL10n.nightsWord),
               style: SandType.footnote.copyWith(color: c.textSecondary),
             ),
           ],
@@ -860,7 +860,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 Text(sandL10n.soFarToday, style: SandType.headline.copyWith(color: c.text)),
                 const SizedBox(height: Gap.s4),
                 Text(
-                  gap is ProbablyFlat ? 'Not measured today: strap flat' : sandL10n.notMeasuredYetToday,
+                  gap is ProbablyFlat ? sandL10n.notMeasuredTodayStrapFlat : sandL10n.notMeasuredYetToday,
                   style: SandType.subhead.copyWith(color: c.textSecondary),
                 ),
               ],
@@ -873,11 +873,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(dateOnly(lastWake) == dateOnly(now.subtract(const Duration(days: 1))) ? 'Yesterday' : _dateTitle(lastWake),
+                Text(dateOnly(lastWake) == dateOnly(now.subtract(const Duration(days: 1))) ? sandL10n.yesterday : _dateTitle(lastWake),
                     style: SandType.headline.copyWith(color: c.text)),
                 const SizedBox(height: Gap.s4),
                 Text(
-                  'Slept ${hm(last.asleep)}${last.hrv == null ? '' : ' · HRV ${last.hrv!.round()} ms'}${last.rhr == null ? '' : ' · resting ${last.rhr!.round()} bpm'}',
+                  '${sandL10n.sleptP0(hm(last.asleep)).replaceFirst(RegExp(r'\.$'), '')}${last.hrv == null ? '' : sandL10n.hrvMsP0('${last.hrv!.round()}')}${last.rhr == null ? '' : sandL10n.restingBpmP0('${last.rhr!.round()}')}',
                   style: SandType.subhead.copyWith(color: c.textSecondary),
                 ),
               ],
@@ -932,7 +932,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               final l = liveSession;
               final hr = strapHeartRate();
               return LiveSessionCard(
-                elapsed: '${_clockLong(now.difference(start))} in session',
+                elapsed: sandL10n.p0InSession(_clockLong(now.difference(start))),
                 title: sess.title,
                 hr: hr,
                 hrCurve: mine ? [...l.hrCurve] : const [],
@@ -951,7 +951,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 loadLine: () {
                   final strain = whoopLikeScoresFor(t.wake)?.strain;
                   if (strain != null) return '${strainLabel()} ${formatStrain(strain)}';
-                  return 'Load today ${t.loadSoFar.toStringAsFixed(1)} pts';
+                  return sandL10n.loadTodayPtsP0(t.loadSoFar.toStringAsFixed(1));
                 }(),
                 onOpen: () => _open(sessionPage(sess)),
               );
@@ -1062,7 +1062,7 @@ class _YourDay extends StatelessWidget {
       timed.add(DayStop(
         at: b.start,
         time: hhmm(b.start),
-        title: ask ? '${b.activity?.title ?? 'Exercise'}?' : b.label,
+        title: ask ? (b.activity?.title == null ? sandL10n.exercise : '${b.activity!.title}?') : b.label,
         effect: signed(-b.points, digits: 1),
         effectColor: b.isTraining || ask ? c.load : c.textSecondary,
         ask: ask,
@@ -1080,7 +1080,7 @@ class _YourDay extends StatelessWidget {
       moments.add(DayStop(
         at: at,
         time: hhmm(at),
-        title: liveStart == null ? 'Now' : sandL10n.inSession,
+                title: liveStart == null ? sandL10n.now : sandL10n.inSession,
         effect: live?.round().toString(),
         effectColor: c.reserveHigh,
         onTap: () => slide.value = null,
@@ -1091,7 +1091,7 @@ class _YourDay extends StatelessWidget {
           at: wind,
           time: hhmm(wind),
           title: sandL10n.windDown2,
-          effect: r == null ? null : 'about ${r.bedtimeValue.round()}',
+          effect: r == null ? null : sandL10n.aboutP0('${r.bedtimeValue.round()}'),
           toCome: true,
           onTap: () => go(wind),
         ));
@@ -1103,8 +1103,8 @@ class _YourDay extends StatelessWidget {
     final note = r == null || live == null
         ? null
         : [
-            '${signed(r.wakeValue - r.yesterdayEnd)} overnight',
-            '${signed(live - r.wakeValue)} today',
+            sandL10n.p0Overnight(signed(r.wakeValue - r.yesterdayEnd)),
+            sandL10n.p0Today(signed(live - r.wakeValue)),
             if (isHard) sandL10n.aHardDay,
           ].join(' · ');
     final everyday = t.loadSoFar - t.bouts.fold<double>(0, (a, b) => a + b.points);
@@ -1169,7 +1169,7 @@ class _SoFar extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SandSectionTitle(past ? 'That day' : sandL10n.soFarToday, top: Gap.s16),
+            SandSectionTitle(past ? sandL10n.thatDay : sandL10n.soFarToday, top: Gap.s16),
             DashGrid([
               DashCard(
                 title: strainLabel(),
@@ -1189,7 +1189,7 @@ class _SoFar extends StatelessWidget {
                   title: sandL10n.active,
                   color: c.sand,
                   value: _activeTime(t.day.whoMinutes),
-                  note: steps == null ? null : '${_thousands(steps)} steps',
+                  note: steps == null ? null : sandL10n.p0Steps(_thousands(steps)),
                   onTap: () => openPage(context, StepsScreen(day: t.day, past: past)),
                 ),
               if (eat != null && t.day.energy != null)
@@ -1198,7 +1198,7 @@ class _SoFar extends StatelessWidget {
                   color: c.recovery,
                   value: _thousands(t.day.energy!.totalKcal.round()),
                   unit: 'kcal',
-                  note: 'eat ${_thousands(eat.kcal.round())} today',
+                  note: sandL10n.eatP0Today(_thousands(eat.kcal.round())),
                   onTap: () => TodayScope.go(context, AppTab.nutrition),
                 ),
               if (stressLearned && stress.scoredMinutes > 0)
@@ -1213,7 +1213,7 @@ class _SoFar extends StatelessWidget {
                     segments: [for (final (a, b, l) in stressRuns(stress)) (a, b, stressColor(c, l))],
                   ),
                   pictureHeight: 52,
-                  note: stress.stressedMinutes * 4 < stress.scoredMinutes ? 'mostly calm' : sandL10n.aTenseDay,
+                  note: stress.stressedMinutes * 4 < stress.scoredMinutes ? sandL10n.mostlyCalm : sandL10n.aTenseDay,
                   onTap: () => open(follow((t, now) => StressReading(today: t.day.stress, wake: t.wake, now: now))),
                 ),
             ]),
@@ -1243,9 +1243,9 @@ class _WeekBlock extends StatelessWidget {
     final soFar = w.done.whereType<double>().fold<double>(0, (a, b) => a + b);
     final line = usual == null
         ? (w.hardPlanned == 0
-              ? (soFar < 0.05 ? 'nothing yet' : '${soFar.toStringAsFixed(soFar >= 10 ? 0 : 1)} pts so far')
-              : '${w.hardPlanned} hard ${w.hardPlanned == 1 ? 'day' : 'days'}')
-        : '${w.hardPlanned} hard ${w.hardPlanned == 1 ? 'day' : 'days'} planned, usual $usual';
+              ? (soFar < 0.05 ? sandL10n.nothingYet2 : sandL10n.p0PtsSoFar(soFar.toStringAsFixed(soFar >= 10 ? 0 : 1)))
+              : sandL10n.hardP0P1('${w.hardPlanned}', w.hardPlanned == 1 ? sandL10n.dayWord : sandL10n.daysWord))
+        : sandL10n.p0HardP1PlannedUsualP2('${w.hardPlanned}', w.hardPlanned == 1 ? sandL10n.dayWord : sandL10n.daysWord, '$usual');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1308,14 +1308,14 @@ class _TonightRow extends StatelessWidget {
       child: CompactRow(
         icon: SandIcons.bedtime,
         tint: context.signal.sleep,
-        title: plan.late ? 'Sleep as soon as you can' : 'Tonight: in bed by ${hhmm(bed)}',
+        title: plan.late ? sandL10n.sleepAsSoonAsYouCan : sandL10n.tonightInBedByP0(hhmm(bed)),
         detail: detail ?? (plan.late
-            ? (plan.learned ? '$sleep of sleep' : '$sleep of sleep. $usingDefaultNeed')
+            ? (plan.learned ? sandL10n.p0OfSleep(sleep) : sandL10n.p0OfSleepP1(sleep, usingDefaultNeed))
             : !plan.learned
-            ? '$sleep of sleep. $usingDefaultNeed'
+            ? sandL10n.p0OfSleepP1(sleep, usingDefaultNeed)
             : extra >= 1
-            ? '$sleep of sleep, $extra min more than usual'
-            : 'for your usual ${hoursMinutesLong(plan.usualNeed / 60)}'),
+            ? sandL10n.p0OfSleepP1MinMoreThan(sleep, '$extra')
+            : sandL10n.forYourUsualP0(hoursMinutesLong(plan.usualNeed / 60))),
         onTap: () => TodayScope.go(context, AppTab.sleep),
       ),
     );
@@ -1347,7 +1347,7 @@ class _StrapAvatar extends StatelessWidget {
           button: true,
           label: g == null
               ? sandL10n.youStrapNotPaired
-              : 'You. Strap ${connected ? 'connected' : 'not connected'}${pct == null ? '' : ', battery ${pct.round()} percent'}',
+              : sandL10n.youStrapStateP0P1(connected ? sandL10n.connectedLower : sandL10n.notConnectedLower, pct == null ? '' : sandL10n.batteryP0Percent('${pct.round()}')),
           excludeSemantics: true,
           child: SandPress(
             onTap: onTap,
@@ -1389,11 +1389,11 @@ class _LearningBelow extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Reserve starts in $left ${left == 1 ? 'night' : 'nights'}',
+                sandL10n.reserveStartsInP0P1('$left', left == 1 ? sandL10n.nightWord : sandL10n.nightsWord),
                 style: SandType.headline.copyWith(color: c.text),
               ),
             ),
-            Text('$have of $kMorningMinNights', style: SandType.footnote.copyWith(color: c.textSecondary)),
+            Text(sandL10n.p0OfP1('$have', '$kMorningMinNights'), style: SandType.footnote.copyWith(color: c.textSecondary)),
           ],
         ),
         const SizedBox(height: Gap.s12),
@@ -1588,8 +1588,8 @@ class _IllnessNote extends StatelessWidget {
           const SizedBox(width: Gap.s12),
           Expanded(
             child: Text(
-              '${possible ? 'Your body may be fighting something' : 'Worth watching'}: ${reasons.join(', ')}.'
-              '${possible ? ' An easier day and an early night would help.' : ''}',
+              '${possible ? sandL10n.yourBodyMayBeFightingSomething : sandL10n.worthWatching}: ${reasons.join(', ')}.'
+              '${possible ? sandL10n.anEasierDayAndAnEarlyNightWouldHelp : ''}',
               style: SandType.subhead.copyWith(color: c.text),
             ),
           ),

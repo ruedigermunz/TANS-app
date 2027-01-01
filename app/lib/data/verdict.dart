@@ -53,7 +53,7 @@ List<Cause> bodyCauses(SleepPicture pic) {
 /// At most two causes: "Slept short and your HRV is down. " (empty when none).
 String causesSentence(List<Cause> c) {
   if (c.isEmpty) return '';
-  final text = [for (final x in c.take(2)) x.phrase].join(' and ');
+  final text = [for (final x in c.take(2)) x.phrase].join(sandL10n.andJoin);
   return '${text[0].toUpperCase()}${text.substring(1)}. ';
 }
 
@@ -97,20 +97,20 @@ String todaySentence(TodayVerdictInput i) {
   final plan = i.plan;
   if (plan != null && plan.inBedBy != null && plan.eveningNow(i.now)) {
     final down = plan.windDown!;
-    final lead = i.now.isBefore(down) ? 'Wind down at ${_hhmm(down)}.' : sandL10n.timeToWindDown;
-    return '$lead In bed by ${_hhmm(plan.inBedBy!)} puts tomorrow back near your usual.';
+    final lead = i.now.isBefore(down) ? sandL10n.windDownAtP0(_hhmm(down)) : sandL10n.timeToWindDown;
+    return sandL10n.p0InBedByP1PutsTomorrow(lead, _hhmm(plan.inBedBy!));
   }
   final s = i.lastSession;
   if (s != null && !i.now.isBefore(s.end) && i.now.difference(s.end) <= const Duration(hours: 2)) {
     final earlier = i.tonightEarlierMin;
-    return '${s.record == null ? '' : '${s.record}. '}The session cost ${_pts(s.cost)}'
-        '${earlier == null || earlier < 5 ? '.' : ', so tonight moves $earlier min earlier.'}';
+    return '${s.record == null ? '' : '${s.record}. '}${sandL10n.theSessionCostP0(_pts(s.cost))}'
+        '${earlier == null || earlier < 5 ? '.' : sandL10n.soTonightMovesP0MinEarlier('$earlier')}';
   }
   final room = t.loadRoom;
   final next = i.nextPlannedCost;
   if (room != null && room < 0.5 && t.bouts.isNotEmpty && next != null) {
     final biggest = t.bouts.reduce((a, b) => b.points > a.points ? b : a);
-    return "${biggest.label} used most of today's room. Tonight's session would take you about ${_pts(next)} past it.";
+    return sandL10n.p0UsedMostOfTodaysRoomTonightWouldTakeP1Past(biggest.label, _pts(next));
   }
   final diff = level - _usual(t, level);
   final word = diff >= 10
@@ -123,7 +123,7 @@ String todaySentence(TodayVerdictInput i) {
               ? sandL10n.stillLearningYourUsual
               : sandL10n.aUsualMorning;
   final why = i.picture == null ? '' : causesSentence(bodyCauses(i.picture!));
-  return room == null ? '$why$word.' : '$why$word: about ${_pts(room)} of room.';
+  return room == null ? '$why$word.' : sandL10n.p0P1AboutP2OfRoom(why, word, _pts(room));
 }
 
 /// The status word for "Reserve now".
@@ -134,7 +134,7 @@ String todayWord(TankToday t) {
 }
 
 /// "1 pt", "3 pts".
-String _pts(double v) => v.round() == 1 ? '1 pt' : '${v.round()} pts';
+String _pts(double v) => v.round() == 1 ? sandL10n.n1Pt : sandL10n.p0Pts('${v.round()}');
 
 /// Reserve's usual waking band, null while fewer than 7 mornings are known.
 (double, double)? _reserveNormal(TankToday t) =>

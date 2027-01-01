@@ -829,9 +829,9 @@ class ReserveGlass extends StatelessWidget {
     final strong = small.copyWith(color: c.text, fontWeight: FontWeight.w600);
     Widget pair(String label, String value) => Text.rich(TextSpan(text: '$label ', children: [TextSpan(text: value, style: strong)]), style: small);
     final words = [
-      if (woke != null) ('woke', '${woke!.round()}'),
-      if (usual != null) ('usual', '${usual!.$1.round()}–${usual!.$2.round()}'),
-      if (bed != null) ('bed', '~${bed!.round()}'),
+      if (woke != null) (sandL10n.wokeShort, '${woke!.round()}'),
+      if (usual != null) (sandL10n.usualShort, '${usual!.$1.round()}–${usual!.$2.round()}'),
+      if (bed != null) (sandL10n.bedShort, '~${bed!.round()}'),
     ];
     return Semantics(
       label: 'Reserve ${now.round()} of 100. ${[for (final (l, v) in words) '$l $v'].join(', ')}',
@@ -932,9 +932,9 @@ class ReserveScale extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.signal;
     final words = [
-      if (woke != null) 'woke ${woke!.round()}',
-      if (usual != null) 'usual ${usual!.$1.round()}–${usual!.$2.round()}',
-      if (bed != null) 'about ${bed!.round()} by bed',
+      if (woke != null) sandL10n.wokeP0('${woke!.round()}'),
+      if (usual != null) sandL10n.usualP0P1('${usual!.$1.round()}', '${usual!.$2.round()}'),
+      if (bed != null) sandL10n.aboutP0ByBed('${bed!.round()}'),
     ].join(' · ');
     // Light ink on the window sits right above the horizon, the sky's
     // brightest band: a soft halo keeps the small words readable there.

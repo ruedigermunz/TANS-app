@@ -153,8 +153,8 @@ class _SleepTabState extends State<SleepTab> {
         onRefresh: strapSync,
         children: [
           SandHero(
-            lead: d.loaded ? 'No night yet.' : sandL10n.readingYourNights,
-            rest: d.loaded ? 'Your first night appears here after the strap syncs it.' : null,
+            lead: d.loaded ? sandL10n.noNightYet : sandL10n.readingYourNights,
+            rest: d.loaded ? sandL10n.yourFirstNightAppearsHere : null,
           ),
         ],
       );
@@ -200,8 +200,8 @@ class _SleepTabState extends State<SleepTab> {
       turn: pic.last.wake,
       header: PullSyncHeader(builder: (sync) => PeriodHeader(
  syncLine: sync,
-        title: stale != null ? 'Night of ${_evening(pic.last).day} ${_mon[_evening(pic.last).month - 1]}' : _title(pic.last),
-        line: stale != null ? 'No night since · ${stale.reason}' : _line(pic.last),
+        title: stale != null ? sandL10n.nightOfP0P1('${_evening(pic.last).day}', _mon[_evening(pic.last).month - 1]) : _title(pic.last),
+        line: stale != null ? sandL10n.noNightSinceP0(stale.reason) : _line(pic.last),
         lineColor: stale != null ? context.signal.load : null,
         dropDown: _days(pic),
         latestLabel: _wake != null ? 'Latest' : null,
@@ -253,7 +253,7 @@ class _SleepTabState extends State<SleepTab> {
   static DateTime _evening(StoredNight n) => _dayOf(n.wake).subtract(const Duration(days: 1));
   static String _dayName(DateTime t) => '${_wd[t.weekday - 1]} ${t.day}';
 
-  String _title(StoredNight n) => _wake == null ? 'Last night' : 'Night of ${_dayName(_evening(n))}';
+  String _title(StoredNight n) => _wake == null ? sandL10n.lastNight2 : sandL10n.nightOfP0(_dayName(_evening(n)));
 
   static String _line(StoredNight n) {
     String at(int s) => hhmm(DateTime.fromMillisecondsSinceEpoch(s * 1000));

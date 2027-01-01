@@ -10,8 +10,9 @@ import 'signal.dart';
 import '../sand_l10n.dart';
 
 /// Three segmented semicircle gauges at the top of Today's tide window:
-/// Strain, Recovery, Sleep. Empty gauges show `--`. An estimated gauge is
-/// labelled est. Together the three gauges span the card width.
+/// Strain, Recovery, Sleep. Empty gauges show `--`. Labels stay plain even
+/// when a value is an OpenStrap fallback; that note lives on the detail
+/// screen. Together the three gauges span the card width.
 class ScoreRings extends StatelessWidget {
   const ScoreRings({
     super.key,
@@ -81,17 +82,12 @@ class _SemiGauge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pct = score?.pct;
-    final estimated = score?.estimated ?? false;
     final text = _valueText(score, strainScale: strainScale);
     final fill = pct == null ? 0.0 : (pct / 100).clamp(0.0, 1.0);
     final still = Motion.still(context);
     final gauge = Semantics(
       button: onTap != null,
-      label: pct == null
-          ? '$label, not enough data'
-          : estimated
-              ? '$label $text, estimate'
-              : '$label $text',
+      label: pct == null ? '$label, not enough data' : '$label $text',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -109,7 +105,7 @@ class _SemiGauge extends StatelessWidget {
                   builder: (context, t, _) => CustomPaint(
                     painter: _SegmentGaugePainter(
                       progress: pct == null ? 0 : t,
-                      color: estimated ? color.withValues(alpha: 0.55) : color,
+                      color: color,
                       empty: Colors.white.withValues(alpha: 0.28),
                     ),
                     child: Align(
@@ -126,7 +122,7 @@ class _SemiGauge extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            estimated ? sandL10n.labelEst(label) : label,
+            label,
             textAlign: TextAlign.center,
             style: SandType.tabLabel.copyWith(color: ink2),
           ),

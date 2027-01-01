@@ -13004,6 +13004,449 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sleep need'**
   String get sleepNeed;
+
+  /// No description provided for @respiratoryRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Respiratory rate'**
+  String get respiratoryRate;
+
+  /// No description provided for @whoopRespiratoryRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Respiratory Rate'**
+  String get whoopRespiratoryRate;
+
+  /// No description provided for @breathsPerMin.
+  ///
+  /// In en, this message translates to:
+  /// **'breaths/min'**
+  String get breathsPerMin;
+
+  /// No description provided for @usualRangeP0P1.
+  ///
+  /// In en, this message translates to:
+  /// **'usual {p0}–{p1}'**
+  String usualRangeP0P1(String p0, String p1);
+
+  /// No description provided for @noOvernightBreathingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No overnight respiratory rate yet'**
+  String get noOvernightBreathingYet;
+
+  /// No description provided for @noSkinTemperatureYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No overnight skin temperature yet'**
+  String get noSkinTemperatureYet;
+
+  /// No description provided for @steady.
+  ///
+  /// In en, this message translates to:
+  /// **'steady'**
+  String get steady;
+
+  /// No description provided for @andJoin.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get andJoin;
+
+  /// No description provided for @minAgoP0.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} min ago'**
+  String minAgoP0(String p0);
+
+  /// No description provided for @hAgoP0.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} h ago'**
+  String hAgoP0(String p0);
+
+  /// No description provided for @syncedAgoStrapP0P1.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {p0} · strap {p1} %'**
+  String syncedAgoStrapP0P1(String p0, String p1);
+
+  /// No description provided for @strapAtP0PutTheBatteryPackOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap at {p0} %, put the battery pack on'**
+  String strapAtP0PutTheBatteryPackOn(String p0);
+
+  /// No description provided for @pctDotP0.
+  ///
+  /// In en, this message translates to:
+  /// **' · {p0} %'**
+  String pctDotP0(String p0);
+
+  /// No description provided for @strapPctDotP0.
+  ///
+  /// In en, this message translates to:
+  /// **' · strap {p0} %'**
+  String strapPctDotP0(String p0);
+
+  /// No description provided for @forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'forecast'**
+  String get forecast;
+
+  /// No description provided for @nightWord.
+  ///
+  /// In en, this message translates to:
+  /// **'night'**
+  String get nightWord;
+
+  /// No description provided for @nightsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'nights'**
+  String get nightsWord;
+
+  /// No description provided for @dayWord.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get dayWord;
+
+  /// No description provided for @daysWord.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get daysWord;
+
+  /// No description provided for @reLearningYourNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-learning your normal'**
+  String get reLearningYourNormal;
+
+  /// No description provided for @tansIsLearningYourNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'TANS is learning your normal'**
+  String get tansIsLearningYourNormal;
+
+  /// No description provided for @worthWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth watching'**
+  String get worthWatching;
+
+  /// No description provided for @anEasierDayAndAnEarlyNightWouldHelp.
+  ///
+  /// In en, this message translates to:
+  /// **' An easier day and an early night would help.'**
+  String get anEasierDayAndAnEarlyNightWouldHelp;
+
+  /// No description provided for @hardP0P1.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} hard {p1}'**
+  String hardP0P1(String p0, String p1);
+
+  /// No description provided for @reserveEndedTheDayAtP0.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve ended the day at {p0}.'**
+  String reserveEndedTheDayAtP0(String p0);
+
+  /// No description provided for @loadTodayPtsP0.
+  ///
+  /// In en, this message translates to:
+  /// **'Load today {p0} pts'**
+  String loadTodayPtsP0(String p0);
+
+  /// No description provided for @youStrapStateP0P1.
+  ///
+  /// In en, this message translates to:
+  /// **'You. Strap {p0}{p1}'**
+  String youStrapStateP0P1(String p0, String p1);
+
+  /// No description provided for @connectedLower.
+  ///
+  /// In en, this message translates to:
+  /// **'connected'**
+  String get connectedLower;
+
+  /// No description provided for @notConnectedLower.
+  ///
+  /// In en, this message translates to:
+  /// **'not connected'**
+  String get notConnectedLower;
+
+  /// No description provided for @batteryP0Percent.
+  ///
+  /// In en, this message translates to:
+  /// **', battery {p0} percent'**
+  String batteryP0Percent(String p0);
+
+  /// No description provided for @theSessionCostP0.
+  ///
+  /// In en, this message translates to:
+  /// **'The session cost {p0}'**
+  String theSessionCostP0(String p0);
+
+  /// No description provided for @soTonightMovesP0MinEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **', so tonight moves {p0} min earlier.'**
+  String soTonightMovesP0MinEarlier(String p0);
+
+  /// No description provided for @p0UsedMostOfTodaysRoomTonightWouldTakeP1Past.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} used most of today\'s room. Tonight\'s session would take you about {p1} past it.'**
+  String p0UsedMostOfTodaysRoomTonightWouldTakeP1Past(String p0, String p1);
+
+  /// No description provided for @strapWasOffWristLastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your strap was off your wrist last night, so there is no night to read.'**
+  String get strapWasOffWristLastNight;
+
+  /// No description provided for @strapBackAfterP0P1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your strap is back after {p0} {p1}. Wear it tonight and Reserve returns in the morning.'**
+  String strapBackAfterP0P1(String p0, String p1);
+
+  /// No description provided for @measuredUntilP0OffWrist.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured until {p0}, when the strap came off your wrist.'**
+  String measuredUntilP0OffWrist(String p0);
+
+  /// No description provided for @measuredUntilP0Flat.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured until {p0}, when the strap ran flat.'**
+  String measuredUntilP0Flat(String p0);
+
+  /// No description provided for @measuredUntilP0ProbablyFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured until {p0}, when the strap probably ran flat.'**
+  String measuredUntilP0ProbablyFlat(String p0);
+
+  /// No description provided for @p0TodayLower.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} today'**
+  String p0TodayLower(String p0);
+
+  /// No description provided for @itWasOffWristFromP0ToP1P2SoP3HasNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'It was off your wrist from {p0} to {p1}{p2}, so {p3} has no data.'**
+  String itWasOffWristFromP0ToP1P2SoP3HasNoData(
+    String p0,
+    String p1,
+    String p2,
+    String p3,
+  );
+
+  /// No description provided for @itWasFlatFromP0ToP1P2SoP3HasNoDataNormals.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} from {p1} to {p2}{p3}, so {p4} has no data. Your normals leave them out.'**
+  String itWasFlatFromP0ToP1P2SoP3HasNoDataNormals(
+    String p0,
+    String p1,
+    String p2,
+    String p3,
+    String p4,
+  );
+
+  /// No description provided for @andP0OffWrist.
+  ///
+  /// In en, this message translates to:
+  /// **' and {p0} off your wrist'**
+  String andP0OffWrist(String p0);
+
+  /// No description provided for @andP0Flat.
+  ///
+  /// In en, this message translates to:
+  /// **' and {p0} flat'**
+  String andP0Flat(String p0);
+
+  /// No description provided for @thoseP0Days.
+  ///
+  /// In en, this message translates to:
+  /// **'those {p0} days'**
+  String thoseP0Days(String p0);
+
+  /// No description provided for @lastNightHas.
+  ///
+  /// In en, this message translates to:
+  /// **'last night'**
+  String get lastNightHas;
+
+  /// No description provided for @thatDayHas.
+  ///
+  /// In en, this message translates to:
+  /// **'that day'**
+  String get thatDayHas;
+
+  /// No description provided for @aBrokenNight.
+  ///
+  /// In en, this message translates to:
+  /// **'A broken night.'**
+  String get aBrokenNight;
+
+  /// No description provided for @windDownFromP0InBedByP1ForP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind down from {p0}, in bed by {p1} for {p2} of sleep.'**
+  String windDownFromP0InBedByP1ForP2(String p0, String p1, String p2);
+
+  /// No description provided for @hrvMsP0.
+  ///
+  /// In en, this message translates to:
+  /// **' · HRV {p0} ms'**
+  String hrvMsP0(String p0);
+
+  /// No description provided for @restingBpmP0.
+  ///
+  /// In en, this message translates to:
+  /// **' · resting {p0} bpm'**
+  String restingBpmP0(String p0);
+
+  /// No description provided for @moreThanTheP0WeeksBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'↑ {p0} more than the {p1} weeks before'**
+  String moreThanTheP0WeeksBefore(String p0, String p1);
+
+  /// No description provided for @fewerThanTheP0WeeksBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} fewer than the {p1} weeks before'**
+  String fewerThanTheP0WeeksBefore(String p0, String p1);
+
+  /// No description provided for @sessionsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'sessions'**
+  String get sessionsWord;
+
+  /// No description provided for @sessionWord.
+  ///
+  /// In en, this message translates to:
+  /// **'session'**
+  String get sessionWord;
+
+  /// No description provided for @nightsFromBeforeTansP0.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} nights from before TANS'**
+  String nightsFromBeforeTansP0(String p0);
+
+  /// No description provided for @yourFirstNightAppearsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first night appears here after the strap syncs it.'**
+  String get yourFirstNightAppearsHere;
+
+  /// No description provided for @thisWeekWord.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeekWord;
+
+  /// No description provided for @nothingMeasuredThisWeekYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing measured this week yet.'**
+  String get nothingMeasuredThisWeekYet;
+
+  /// No description provided for @nothingMeasuredThatWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing measured that week.'**
+  String get nothingMeasuredThatWeek;
+
+  /// No description provided for @openStrapFallbackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This value is an OpenStrap estimate, used only because TANS has no reading of its own yet.'**
+  String get openStrapFallbackNote;
+
+  /// No description provided for @soLastNightHasNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'so last night has no data.'**
+  String get soLastNightHasNoData;
+
+  /// No description provided for @soThoseP0DaysHaveNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'so those {p0} days have no data.'**
+  String soThoseP0DaysHaveNoData(String p0);
+
+  /// No description provided for @soThatDayHasNoDataNormals.
+  ///
+  /// In en, this message translates to:
+  /// **'so that day has no data. Your normals leave them out.'**
+  String get soThatDayHasNoDataNormals;
+
+  /// No description provided for @soThoseP0DaysHaveNoDataNormals.
+  ///
+  /// In en, this message translates to:
+  /// **'so those {p0} days have no data. Your normals leave them out.'**
+  String soThoseP0DaysHaveNoDataNormals(String p0);
+
+  /// No description provided for @itWasOffWristFromP0ToP1P2.
+  ///
+  /// In en, this message translates to:
+  /// **'It was off your wrist from {p0} to {p1}{p2}, '**
+  String itWasOffWristFromP0ToP1P2(String p0, String p1, String p2);
+
+  /// No description provided for @p0FromP1ToP2P3.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} from {p1} to {p2}{p3}, '**
+  String p0FromP1ToP2P3(String p0, String p1, String p2, String p3);
+
+  /// No description provided for @p0AtDayEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} at day end'**
+  String p0AtDayEnd(String p0);
+
+  /// No description provided for @ptUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'pt'**
+  String get ptUnit;
+
+  /// No description provided for @ptsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'pts'**
+  String get ptsUnit;
+
+  /// No description provided for @wokeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'woke'**
+  String get wokeShort;
+
+  /// No description provided for @usualShort.
+  ///
+  /// In en, this message translates to:
+  /// **'usual'**
+  String get usualShort;
+
+  /// No description provided for @bedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'bed'**
+  String get bedShort;
 }
 
 class _AppLocalizationsDelegate

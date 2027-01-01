@@ -26,6 +26,26 @@ String sleepPerformanceLabel() => sandL10n.sleepPerformance;
 
 String sleepNeedLabel() => sandL10n.sleepNeed;
 
+/// Respiratory rate. WHOOP-like mode uses WHOOP's official name
+/// (Respiratory Rate / Atemfrequenz).
+String respiratoryRateLabel() => whoopLikeOn ? sandL10n.whoopRespiratoryRate : sandL10n.respiratoryRate;
+
+/// Skin temperature. WHOOP's official names match TANS (Skin temperature /
+/// Hauttemperatur).
+String skinTemperatureLabel() => sandL10n.skinTemperature;
+
+String respiratoryRateUnit() => sandL10n.breathsPerMin;
+
+/// Last night's respiratory rate, one decimal, locale separator.
+String formatRespiratoryRate(double value) => formatDecimal(value);
+
+/// Skin-temperature deviation from the personal baseline, ± with one decimal
+/// (WHOOP's overnight format).
+String formatSkinTempDeviation(double value) {
+  final sign = value >= 0 ? '+' : '−';
+  return '$sign${formatDecimal(value.abs())}';
+}
+
 String formatRecovery(double value) => whoopLikeOn ? '${value.round()} %' : '${value.round()}';
 
 String formatStrain(double value) => formatDecimal(value);
