@@ -52,6 +52,8 @@ const _prefName = 'strap.name';
 const _prefFamily = 'strap.family';
 const _prefContact = 'strap.lastContact';
 const _prefAway = 'strap.awaySpans';
+const _prefFirmware = 'strap.firmware';
+const _prefSerial = 'strap.serial';
 
 class FoundStrap {
   FoundStrap(this.device, this.name, this.rssi, {this.family = StrapGen.whoop4});
@@ -95,6 +97,14 @@ class Whoop4Link extends ChangeNotifier {
 
   /// WHOOP 5.0's HELLO reply: serial, firmware, battery, wrist, clock.
   Hello? hello;
+
+  /// Firmware version string, from DIS 0x2A26 when the strap exposes it,
+  /// otherwise from the WHOOP HELLO (5.0) or REPORT_VERSION_INFO (4.0).
+  /// Kept with the remembered strap so the Strap page can show it offline.
+  String? firmware;
+
+  /// Serial from the WHOOP 5.0 HELLO, stored with [firmware].
+  String? serial;
 
   /// Latest HR from the strap's own realtime packets (0x28).
   int? hr;
@@ -458,6 +468,8 @@ class Whoop4Link extends ChangeNotifier {
     savedId = prefs.getString(_prefId);
     savedName = prefs.getString(_prefName);
     family = prefs.getString(_prefFamily) == 'gen5' ? StrapGen.whoop5 : StrapGen.whoop4;
+    firmware = prefs.getString(_prefFirmware);
+    serial = prefs.getString(_prefSerial);
     if (!_lifeLoaded) {
       final restored = BatteryLife.fromJson(prefs.getString(_prefBattery));
       for (final p in _life.points) {
@@ -486,8 +498,13 @@ class Whoop4Link extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_prefId);
     await prefs.remove(_prefName);
+    await prefs.remove(_prefFirmware);
+    await prefs.remove(_prefSerial);
     savedId = null;
     savedName = null;
+    firmware = null;
+    serial = null;
+    hello = null;
     await disconnect();
     notifyListeners();
   }
@@ -616,6 +633,7 @@ class Whoop4Link extends ChangeNotifier {
       if (service(StrapGen.whoop4.uuids.service) != null) family = StrapGen.whoop4;
       _log('strap: $modelName');
       await _subscribeAll(service(family.uuids.service), service(heartRateService), service(batteryService));
+      await _readDisFirmware(service(deviceInfoService));
 
       if (_cmdTo == null) {
         _log('no command characteristic; cannot start the strap');
@@ -723,6 +741,7 @@ class Whoop4Link extends ChangeNotifier {
     await _send(_cmd.setClock(_nextSeq(), DateTime.now()));
     await _send(_cmd.realtimeHr(_nextSeq(), true));
     await readName();
+    await _readWhoop4Firmware();
     await _send(_cmd.sendEvents(_nextSeq()));
     await _startBatteryPoll();
   }
@@ -742,6 +761,8 @@ class Whoop4Link extends ChangeNotifier {
     if (h != null) {
       _log('HELLO: serial ${h.serial}, firmware ${h.firmware}, battery ${h.batteryPct} %, '
           'charging ${h.charging}, on wrist ${h.onWrist}');
+      if (h.serial.isNotEmpty) await _storeSerial(h.serial);
+      if (_plausibleFirmware(h.firmware)) await _storeFirmware(h.firmware);
       if (h.batteryPct != null) {
         batteryPct = h.batteryPct!.toDouble();
         batteryAt = DateTime.now();
@@ -851,6 +872,59 @@ class Whoop4Link extends ChangeNotifier {
   }
 
   BluetoothCharacteristic? _basChar;
+
+  /// Standard Device Information firmware, when the strap exposes 0x180A.
+  Future<void> _readDisFirmware(BluetoothService? dis) async {
+    final c = dis?.characteristics.where((ch) => ch.uuid.str128.toLowerCase() == firmwareRevision).firstOrNull;
+    if (c == null) {
+      _log('no standard Device Information firmware (0x2A26) exposed');
+      return;
+    }
+    try {
+      final text = firmwareFromDisBytes(await c.read());
+      if (text != null) {
+        _log('firmware from Device Information: $text');
+        await _storeFirmware(text);
+      }
+    } catch (e) {
+      _log('Device Information firmware read failed: $e');
+    }
+  }
+
+  /// WHOOP 4.0 REPORT_VERSION_INFO. WHOOP 5.0 keeps its version in HELLO.
+  Future<void> _readWhoop4Firmware() async {
+    if (family != StrapGen.whoop4) return;
+    final reply = await _ask(_cmd.reportVersion(_nextSeq()));
+    final text = reply == null ? null : firmwareOfVersionReply(reply);
+    if (text == null) {
+      _log('REPORT_VERSION_INFO: no firmware in the reply');
+      return;
+    }
+    _log('firmware from REPORT_VERSION_INFO: $text');
+    await _storeFirmware(text);
+  }
+
+  bool _plausibleFirmware(String v) {
+    final parts = v.split('.');
+    if (parts.length < 3) return false;
+    if (!parts.every((p) => int.tryParse(p) != null)) return false;
+    return parts.any((p) => int.parse(p) != 0);
+  }
+
+  Future<void> _storeFirmware(String value) async {
+    firmware = value;
+    notifyListeners();
+    try {
+      await (await SharedPreferences.getInstance()).setString(_prefFirmware, value);
+    } catch (_) {}
+  }
+
+  Future<void> _storeSerial(String value) async {
+    serial = value;
+    try {
+      await (await SharedPreferences.getInstance()).setString(_prefSerial, value);
+    } catch (_) {}
+  }
 
   Future<void> _readBas() async {
     final c = _basChar;

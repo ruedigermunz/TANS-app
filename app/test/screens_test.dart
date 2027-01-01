@@ -34,6 +34,9 @@ void main() {
         // No strap paired in tests: pairing comes first, with its button.
         expect(find.text('Pair your strap, then wear it tonight.'), findsOneWidget);
         expect(find.text('Pair your strap'), findsOneWidget);
+        expect(find.text('Strain'), findsOneWidget);
+        expect(find.text('Recovery'), findsOneWidget);
+        expect(find.text('--'), findsNWidgets(3));
         expectClean(tester, 'Today');
         for (final tab in ['Sleep', 'Activity', 'Nutrition', 'Data', 'Today']) {
           await tester.tap(find.text(tab).last);
@@ -77,6 +80,8 @@ void main() {
       final db = await seededDb(tester, 8);
       await pumpApp(tester, db, sizes['small']!, mode);
       expect(find.text('Reserve now'), findsWidgets);
+      expect(find.text('Strain'), findsOneWidget);
+      expect(find.text('Recovery'), findsOneWidget);
       expect(find.byWidgetPredicate((w) => w is Text && RegExp(r'^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day \d+ ').hasMatch(w.data ?? '')), findsOneWidget);
       expect(find.text('Your day'), findsOneWidget);
       expectClean(tester, 'Today, measured');

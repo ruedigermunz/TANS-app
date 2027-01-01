@@ -52,7 +52,7 @@ class Hello {
   final int clockFraction;
   final String serial;
 
-  /// Major.minor.build.
+  /// Major.minor.patch.build, e.g. `50.38.1.0`.
   final String firmware;
   final bool onWrist;
 
@@ -77,7 +77,10 @@ class Hello {
       clockSeconds: _u32(body, 6),
       clockFraction: _u32(body, 10),
       serial: serial.toString(),
-      firmware: '${body[91]}.${body[92]}.${body[93]}',
+      // major.minor.build.unreleased. Offsets from OpenStrap protocol
+      // Gen5HelloInfo (https://github.com/OpenStrap/protocol, AGPL-3.0):
+      // body[91], [92], [93], and u32 LE at [94].
+      firmware: '${body[91]}.${body[92]}.${body[93]}.${_u32(body, 94)}',
       onWrist: body[102] == 1,
     );
   }
@@ -223,6 +226,23 @@ String consoleText(Uint8List inner) {
     stop--;
   }
   return String.fromCharCodes(inner.sublist(12, stop).map((c) => c >= 0x20 && c < 0x7F ? c : 0x20));
+}
+
+/// WHOOP 4.0 REPORT_VERSION_INFO (opcode 7): Harvard firmware as
+/// major.minor.patch.build. The 68-byte body holds a revision at 0 and four
+/// little-endian u32 components at 1. Layout from open protocol notes
+/// (NOOP PROTOCOL_COMMANDS.md, WHOOP 4; my-whoop FINDINGS.md). This decoder
+/// is SAND's own. WHOOP 5.0 does not serve this command; its version is in
+/// the HELLO reply.
+String? firmwareOfVersionReply(Reply r) {
+  if (r.opcode != Op.reportVersion) return null;
+  if (r.status != null && r.status != 1) return null;
+  final b = r.body;
+  if (b.length < 17) return null;
+  int u32(int at) => (b[at] | b[at + 1] << 8 | b[at + 2] << 16 | b[at + 3] << 24) & 0xFFFFFFFF;
+  final parts = [u32(1), u32(5), u32(9), u32(13)];
+  if (parts[0] <= 0 || parts.any((p) => p > 255)) return null;
+  return parts.join('.');
 }
 
 /// The printable name in a WHOOP 4.0 GET_ADVERTISING_NAME reply.
