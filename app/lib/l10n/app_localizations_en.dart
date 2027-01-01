@@ -1838,6 +1838,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get football => 'Football';
 
   @override
+  String get padel => 'Padel';
+
+  @override
   String get forLabel => 'For';
 
   @override
@@ -4234,6 +4237,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ride => 'Ride';
 
   @override
+  String get spinning => 'Spinning';
+
+  @override
   String get rightTheBenchmarkAgainstSleepLabRecordings =>
       'right. The benchmark against sleep-lab recordings is in docs/metrics/22.';
 
@@ -4895,6 +4901,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get steps => 'Steps';
 
   @override
+  String get strapSteps => 'Strap';
+
+  @override
+  String get iPhoneSteps => 'iPhone';
+
+  @override
+  String get unverifiedOnThisFirmware => 'Unverified on this firmware';
+
+  @override
+  String get strapStepsAreTheDailyCountWhenTheStrap =>
+      'Strap steps are the daily count when the strap carried a counter. iPhone steps fill only stretches the strap missed. The strap counter is not yet verified on firmware 50.38.1.0.';
+
+  @override
+  String strapAndIPhoneStepsDifferBy(String p0) {
+    return 'Strap and iPhone differ by $p0.';
+  }
+
+  @override
   String get stillLearningYourUsual => 'Still learning your usual';
 
   @override
@@ -5108,6 +5132,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swimming => 'Swimming';
+
+  @override
+  String get tableTennis => 'Table tennis';
 
   @override
   String get swipeForEarlierWeeks => 'Swipe for earlier weeks';

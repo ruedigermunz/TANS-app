@@ -15,6 +15,9 @@ IconData sportIcon(String sport) => switch (sport) {
       'ride' => SandIcons.ride,
       'swim' => SandIcons.swim,
       'football' => SandIcons.football,
+      'padel' => SandIcons.padel,
+      'spinning' => SandIcons.spinning,
+      'tabletennis' => SandIcons.tableTennis,
       'mobility' => SandIcons.mobility,
       _ => SandIcons.activity,
     };

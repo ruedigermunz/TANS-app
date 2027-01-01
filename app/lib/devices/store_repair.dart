@@ -14,8 +14,10 @@ import 'strap_gaps.dart';
 ///  3. Minutes with data (schema 14) filled in from the stored seconds of the
 ///     last 60 days, and the gaps record worked out again from them.
 ///  4. SpO2 columns (schema 16) filled from archived raw packets.
+///  5. Step counter and sleep/wake (schema 18) filled from raw packets still
+///     on the phone, including day files waiting for the Mac (~14 days).
 const repairsDoneKey = 'store.repairsDone';
-const kStoreRepairs = 4;
+const kStoreRepairs = 5;
 
 /// Runs the repairs this phone has not finished. [archive] is the folder of
 /// day files waiting for the Mac (devices/day_archive.dart). Returns a line
@@ -42,10 +44,58 @@ Future<String?> runStoreRepairs(AppDatabase db, Directory archive) async {
     await prefs.setInt(repairsDoneKey, 3);
     lines.add('minutes with data: $hours hours filled in');
   }
-  final spo2Hours = await db.repairSpo2Seconds();
-  await prefs.setInt(repairsDoneKey, 4);
-  lines.add('spo2 channels: $spo2Hours hours filled from raw packets');
+  if (done < 4) {
+    final spo2Hours = await db.repairSpo2Seconds();
+    await prefs.setInt(repairsDoneKey, 4);
+    lines.add('spo2 channels: $spo2Hours hours filled from raw packets');
+  }
+  final steps = await repairStepArchive(db, archive);
+  await prefs.setInt(repairsDoneKey, 5);
+  lines.add('strap steps and sleep/wake: database ${steps.database}; day files ${steps.files}');
   return lines.join('; ');
+}
+
+/// Repair 5. Day files still on the phone are filled from their own raw
+/// packets, then the database seconds from raw packets in the database or
+/// those files.
+Future<({int database, int files})> repairStepArchive(AppDatabase db, Directory archive) async {
+  var filesChanged = 0;
+  final where = <(String, int), File>{};
+  final files = archive.existsSync()
+      ? archive.listSync().whereType<File>().where((f) => f.path.endsWith('.sandday')).toList()
+      : <File>[];
+  for (final f in files) {
+    final DayFile d;
+    try {
+      d = DayFile.parse(await f.readAsBytes());
+    } on FormatException {
+      continue;
+    }
+    for (final p in d.parts) {
+      if (p.kind == 'raw') where[(d.device, p.hour)] = f;
+    }
+    final filled = fillStepsDayFile(d);
+    if (filled == null) continue;
+    final tmp = File('${f.path}.tmp');
+    await tmp.writeAsBytes(filled.toBytes(), flush: true);
+    DayFile.parse(await tmp.readAsBytes());
+    await tmp.rename(f.path);
+    filesChanged++;
+  }
+
+  File? open;
+  var raw = <int, List<RawStrapRow>>{};
+  List<RawStrapRow>? fromFiles(String device, int hour) {
+    final f = where[(device, hour)];
+    if (f == null) return null;
+    if (f != open) {
+      raw = rawHoursOf(DayFile.parse(f.readAsBytesSync()));
+      open = f;
+    }
+    return raw[hour];
+  }
+
+  return (database: await db.repairStepSeconds(extraRaw: fromFiles), files: filesChanged);
 }
 
 /// Repair 2. Drops a raw packet's stamp when it is more than two minutes

@@ -1204,6 +1204,7 @@
   "followARoute": "Follow a route",
   "followItAgainOnAnotherDay": "Follow it again on another day",
   "football": "Football",
+  "padel": "Padel",
   "forLabel": "For",
   "forEachRunOf15MinutesOr": "For each run of 15 minutes or more, the minutes after the first five are paired as heart rate and pace, and a line ",
   "forFixingBluetoothProblemsAtMost8": "For fixing Bluetooth problems; at most 8 MB",
@@ -3011,6 +3012,7 @@
   "returnLabel": "Return",
   "ribs": "Ribs",
   "ride": "Ride",
+  "spinning": "Spinning",
   "rightTheBenchmarkAgainstSleepLabRecordings": "right. The benchmark against sleep-lab recordings is in docs/metrics/22.",
   "risingSteeplyWithIntensitySoHardMinutes": "rising steeply with intensity, so hard minutes count far more than easy ones; 0.048 points per unit, ",
   "rmssdOverCleanBeatIntervalsInEach": "RMSSD over clean beat intervals in each 5-minute window of sleep (artefacts removed: outside ",
@@ -3543,6 +3545,18 @@
   "steepStretchesAreWhereTheDayCost": "Steep stretches are where the day cost most",
   "step": "Step",
   "steps": "Steps",
+  "strapSteps": "Strap",
+  "iPhoneSteps": "iPhone",
+  "unverifiedOnThisFirmware": "Unverified on this firmware",
+  "strapStepsAreTheDailyCountWhenTheStrap": "Strap steps are the daily count when the strap carried a counter. iPhone steps fill only stretches the strap missed. The strap counter is not yet verified on firmware 50.38.1.0.",
+  "strapAndIPhoneStepsDifferBy": "Strap and iPhone differ by {p0}.",
+  "@strapAndIPhoneStepsDifferBy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "stillLearningYourUsual": "Still learning your usual",
   "stillRefusedThisIPhoneMayHoldAn": "Still refused? This iPhone may hold an old pairing: open Settings → Bluetooth, ",
   "stillSyncingLastNight": "Still syncing last night.",
@@ -3743,6 +3757,7 @@
   "sweepsAndPasses": "Sweeps and passes",
   "swim": "Swim",
   "swimming": "Swimming",
+  "tableTennis": "Table tennis",
   "swipeForEarlierWeeks": "Swipe for earlier weeks",
   "sympatheticTensionBandsBaevskySUnder50": "sympathetic tension. Bands: Baevsky's (under 50 calm, 50 to 150 normal, 150 to 500 stressed, over 500 high) ",
   "syncNow": "Sync now",

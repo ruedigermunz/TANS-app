@@ -3242,6 +3242,12 @@ abstract class AppLocalizations {
   /// **'Football'**
   String get football;
 
+  /// No description provided for @padel.
+  ///
+  /// In en, this message translates to:
+  /// **'Padel'**
+  String get padel;
+
   /// No description provided for @forLabel.
   ///
   /// In en, this message translates to:
@@ -7316,6 +7322,12 @@ abstract class AppLocalizations {
   /// **'Ride'**
   String get ride;
 
+  /// No description provided for @spinning.
+  ///
+  /// In en, this message translates to:
+  /// **'Spinning'**
+  String get spinning;
+
   /// No description provided for @rightTheBenchmarkAgainstSleepLabRecordings.
   ///
   /// In en, this message translates to:
@@ -8420,6 +8432,36 @@ abstract class AppLocalizations {
   /// **'Steps'**
   String get steps;
 
+  /// No description provided for @strapSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap'**
+  String get strapSteps;
+
+  /// No description provided for @iPhoneSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone'**
+  String get iPhoneSteps;
+
+  /// No description provided for @unverifiedOnThisFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified on this firmware'**
+  String get unverifiedOnThisFirmware;
+
+  /// No description provided for @strapStepsAreTheDailyCountWhenTheStrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap steps are the daily count when the strap carried a counter. iPhone steps fill only stretches the strap missed. The strap counter is not yet verified on firmware 50.38.1.0.'**
+  String get strapStepsAreTheDailyCountWhenTheStrap;
+
+  /// No description provided for @strapAndIPhoneStepsDifferBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap and iPhone differ by {p0}.'**
+  String strapAndIPhoneStepsDifferBy(String p0);
+
   /// No description provided for @stillLearningYourUsual.
   ///
   /// In en, this message translates to:
@@ -8760,6 +8802,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swimming'**
   String get swimming;
+
+  /// No description provided for @tableTennis.
+  ///
+  /// In en, this message translates to:
+  /// **'Table tennis'**
+  String get tableTennis;
 
   /// No description provided for @swipeForEarlierWeeks.
   ///

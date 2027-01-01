@@ -9,7 +9,7 @@ import 'tank.dart';
 
 /// Version of the methods behind a stored day. Bump when a daily measure
 /// changes so finished days are rebuilt.
-const kDayAlgorithm = 'day-v8'; // v8 (tank-v4): calories and steps over the calendar day you woke on (were from the midnight before the next sleep, so a day ending at 03:00 had 3 h of them); yesterday's carry-over on yesterday's waking rest; a finished day ends at the next night's motion onset (no nap inside the night) (metric sweep 2026-11); v7: rides (GPS speed) cut out and named Commute, errands need the phone carried (activity audit 2026-11); v6: morning baseline over 60 calendar days, re-learning after an absence, nights under 3 h unscored, no carry-over after a partial day; v5: one waking rest base (mean sleeping HR, 7-night median) for every daytime number, calorie flex at 40 %; v4: activity listing, naps, commute split; Load floor, own max and coefficients (tank-v2); v3: stress-v3
+const kDayAlgorithm = 'day-v9'; // v9: strap step counter is the primary daily step source, iPhone only where strap data is missing; v8 (tank-v4): calories and steps over the calendar day you woke on (were from the midnight before the next sleep, so a day ending at 03:00 had 3 h of them); yesterday's carry-over on yesterday's waking rest; a finished day ends at the next night's motion onset (no nap inside the night) (metric sweep 2026-11); v7: rides (GPS speed) cut out and named Commute, errands need the phone carried (activity audit 2026-11); v6: morning baseline over 60 calendar days, re-learning after an absence, nights under 3 h unscored, no carry-over after a partial day; v5: one waking rest base (mean sleeping HR, 7-night median) for every daytime number, calorie flex at 40 %; v4: activity listing, naps, commute split; Load floor, own max and coefficients (tank-v2); v3: stress-v3
 
 String dayKey(DateTime t) =>
     '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
@@ -30,6 +30,8 @@ Map<String, Object?> daySummary(TankToday t) {
     'trainingLoad': t.bouts.where((b) => b.isTraining).fold<double>(0, (a, b) => a + b.points),
     'energy': e == null ? null : {'resting': e.restingKcal, 'active': e.activeKcal, 'total': e.totalKcal},
     'steps': t.day.steps,
+    'strapSteps': t.day.strapSteps,
+    'phoneSteps': t.day.phoneSteps,
     'distanceM': t.day.distanceM,
     'floors': t.day.floors,
     'zones': t.day.zones,
@@ -82,10 +84,15 @@ Future<void> _save(AppDatabase db, TankToday t, {required bool isFinal}) async {
   final summary = daySummary(t);
   // The phone keeps steps for 7 days only: a rebuild keeps the count stored
   // earlier, unless it was counted before day-v8 (from the wrong midnight, so
-  // often a few hours' worth): unknown is better than too few.
+  // often a few hours' worth): unknown is better than too few. Strap steps
+  // can be rebuilt from stored seconds, so they do not need this keep.
   if (summary['steps'] == null) {
     final old = await db.dayFor(dayKey(t.wake));
-    if (old != null && dayVersion(old.algorithmVersion) >= 8) summary['steps'] = StoredDay(old).steps;
+    if (old != null && dayVersion(old.algorithmVersion) >= 8) {
+      summary['steps'] = StoredDay(old).steps;
+      summary['strapSteps'] ??= StoredDay(old).strapSteps;
+      summary['phoneSteps'] ??= StoredDay(old).phoneSteps;
+    }
   }
   await db.saveDay(DailySummariesCompanion.insert(
     day: dayKey(t.wake),
@@ -160,6 +167,8 @@ class StoredDay {
   double? get kcal => ((p['energy'] as Map?)?['total'] as num?)?.toDouble();
   double? get activeKcal => ((p['energy'] as Map?)?['active'] as num?)?.toDouble();
   int? get steps => (p['steps'] as num?)?.toInt();
+  int? get strapSteps => (p['strapSteps'] as num?)?.toInt();
+  int? get phoneSteps => (p['phoneSteps'] as num?)?.toInt();
   int get activeMinutes => (p['activeMinutes'] as num?)?.toInt() ?? 0;
   double? get impulse => n('impulse');
   StressDay get stress => StressDay(windows: [

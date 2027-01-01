@@ -3152,6 +3152,28 @@ class $StrapSamplesTable extends StrapSamples
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _stepCountMeta = const VerificationMeta(
+    'stepCount',
+  );
+  @override
+  late final GeneratedColumn<int> stepCount = GeneratedColumn<int>(
+    'step_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sleepStateMeta = const VerificationMeta(
+    'sleepState',
+  );
+  @override
+  late final GeneratedColumn<int> sleepState = GeneratedColumn<int>(
+    'sleep_state',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _layoutVersionMeta = const VerificationMeta(
     'layoutVersion',
   );
@@ -3181,6 +3203,8 @@ class $StrapSamplesTable extends StrapSamples
     spo2RedAc,
     spo2IrAc,
     spo2Raw,
+    stepCount,
+    sleepState,
     layoutVersion,
   ];
   @override
@@ -3292,6 +3316,18 @@ class $StrapSamplesTable extends StrapSamples
         spo2Raw.isAcceptableOrUnknown(data['spo2_raw']!, _spo2RawMeta),
       );
     }
+    if (data.containsKey('step_count')) {
+      context.handle(
+        _stepCountMeta,
+        stepCount.isAcceptableOrUnknown(data['step_count']!, _stepCountMeta),
+      );
+    }
+    if (data.containsKey('sleep_state')) {
+      context.handle(
+        _sleepStateMeta,
+        sleepState.isAcceptableOrUnknown(data['sleep_state']!, _sleepStateMeta),
+      );
+    }
     if (data.containsKey('layout_version')) {
       context.handle(
         _layoutVersionMeta,
@@ -3376,6 +3412,14 @@ class $StrapSamplesTable extends StrapSamples
         DriftSqlType.int,
         data['${effectivePrefix}spo2_raw'],
       ),
+      stepCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}step_count'],
+      ),
+      sleepState: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_state'],
+      ),
       layoutVersion: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}layout_version'],
@@ -3416,6 +3460,12 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
 
   /// WHOOP 5.0 SpO2 candidate byte; encoding not pinned.
   final int? spo2Raw;
+
+  /// WHOOP 5.0 cumulative on-chip counter (layout 18 inner[49:51]).
+  final int? stepCount;
+
+  /// WHOOP 5.0 sleep/wake nibble: 0 wake, 1 still, 2 sleep, 3 up.
+  final int? sleepState;
   final int layoutVersion;
   const StrapSampleRow({
     required this.deviceId,
@@ -3434,6 +3484,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     this.spo2RedAc,
     this.spo2IrAc,
     this.spo2Raw,
+    this.stepCount,
+    this.sleepState,
     required this.layoutVersion,
   });
   @override
@@ -3481,6 +3533,12 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     if (!nullToAbsent || spo2Raw != null) {
       map['spo2_raw'] = Variable<int>(spo2Raw);
     }
+    if (!nullToAbsent || stepCount != null) {
+      map['step_count'] = Variable<int>(stepCount);
+    }
+    if (!nullToAbsent || sleepState != null) {
+      map['sleep_state'] = Variable<int>(sleepState);
+    }
     map['layout_version'] = Variable<int>(layoutVersion);
     return map;
   }
@@ -3527,6 +3585,12 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       spo2Raw: spo2Raw == null && nullToAbsent
           ? const Value.absent()
           : Value(spo2Raw),
+      stepCount: stepCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stepCount),
+      sleepState: sleepState == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepState),
       layoutVersion: Value(layoutVersion),
     );
   }
@@ -3553,6 +3617,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       spo2RedAc: serializer.fromJson<int?>(json['spo2RedAc']),
       spo2IrAc: serializer.fromJson<int?>(json['spo2IrAc']),
       spo2Raw: serializer.fromJson<int?>(json['spo2Raw']),
+      stepCount: serializer.fromJson<int?>(json['stepCount']),
+      sleepState: serializer.fromJson<int?>(json['sleepState']),
       layoutVersion: serializer.fromJson<int>(json['layoutVersion']),
     );
   }
@@ -3576,6 +3642,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       'spo2RedAc': serializer.toJson<int?>(spo2RedAc),
       'spo2IrAc': serializer.toJson<int?>(spo2IrAc),
       'spo2Raw': serializer.toJson<int?>(spo2Raw),
+      'stepCount': serializer.toJson<int?>(stepCount),
+      'sleepState': serializer.toJson<int?>(sleepState),
       'layoutVersion': serializer.toJson<int>(layoutVersion),
     };
   }
@@ -3597,6 +3665,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     Value<int?> spo2RedAc = const Value.absent(),
     Value<int?> spo2IrAc = const Value.absent(),
     Value<int?> spo2Raw = const Value.absent(),
+    Value<int?> stepCount = const Value.absent(),
+    Value<int?> sleepState = const Value.absent(),
     int? layoutVersion,
   }) => StrapSampleRow(
     deviceId: deviceId ?? this.deviceId,
@@ -3615,6 +3685,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     spo2RedAc: spo2RedAc.present ? spo2RedAc.value : this.spo2RedAc,
     spo2IrAc: spo2IrAc.present ? spo2IrAc.value : this.spo2IrAc,
     spo2Raw: spo2Raw.present ? spo2Raw.value : this.spo2Raw,
+    stepCount: stepCount.present ? stepCount.value : this.stepCount,
+    sleepState: sleepState.present ? sleepState.value : this.sleepState,
     layoutVersion: layoutVersion ?? this.layoutVersion,
   );
   StrapSampleRow copyWithCompanion(StrapSamplesCompanion data) {
@@ -3639,6 +3711,10 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       spo2RedAc: data.spo2RedAc.present ? data.spo2RedAc.value : this.spo2RedAc,
       spo2IrAc: data.spo2IrAc.present ? data.spo2IrAc.value : this.spo2IrAc,
       spo2Raw: data.spo2Raw.present ? data.spo2Raw.value : this.spo2Raw,
+      stepCount: data.stepCount.present ? data.stepCount.value : this.stepCount,
+      sleepState: data.sleepState.present
+          ? data.sleepState.value
+          : this.sleepState,
       layoutVersion: data.layoutVersion.present
           ? data.layoutVersion.value
           : this.layoutVersion,
@@ -3664,6 +3740,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
           ..write('spo2RedAc: $spo2RedAc, ')
           ..write('spo2IrAc: $spo2IrAc, ')
           ..write('spo2Raw: $spo2Raw, ')
+          ..write('stepCount: $stepCount, ')
+          ..write('sleepState: $sleepState, ')
           ..write('layoutVersion: $layoutVersion')
           ..write(')'))
         .toString();
@@ -3687,6 +3765,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     spo2RedAc,
     spo2IrAc,
     spo2Raw,
+    stepCount,
+    sleepState,
     layoutVersion,
   );
   @override
@@ -3709,6 +3789,8 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
           other.spo2RedAc == this.spo2RedAc &&
           other.spo2IrAc == this.spo2IrAc &&
           other.spo2Raw == this.spo2Raw &&
+          other.stepCount == this.stepCount &&
+          other.sleepState == this.sleepState &&
           other.layoutVersion == this.layoutVersion);
 }
 
@@ -3729,6 +3811,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
   final Value<int?> spo2RedAc;
   final Value<int?> spo2IrAc;
   final Value<int?> spo2Raw;
+  final Value<int?> stepCount;
+  final Value<int?> sleepState;
   final Value<int> layoutVersion;
   final Value<int> rowid;
   const StrapSamplesCompanion({
@@ -3748,6 +3832,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     this.spo2RedAc = const Value.absent(),
     this.spo2IrAc = const Value.absent(),
     this.spo2Raw = const Value.absent(),
+    this.stepCount = const Value.absent(),
+    this.sleepState = const Value.absent(),
     this.layoutVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -3768,6 +3854,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     this.spo2RedAc = const Value.absent(),
     this.spo2IrAc = const Value.absent(),
     this.spo2Raw = const Value.absent(),
+    this.stepCount = const Value.absent(),
+    this.sleepState = const Value.absent(),
     required int layoutVersion,
     this.rowid = const Value.absent(),
   }) : deviceId = Value(deviceId),
@@ -3790,6 +3878,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     Expression<int>? spo2RedAc,
     Expression<int>? spo2IrAc,
     Expression<int>? spo2Raw,
+    Expression<int>? stepCount,
+    Expression<int>? sleepState,
     Expression<int>? layoutVersion,
     Expression<int>? rowid,
   }) {
@@ -3810,6 +3900,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
       if (spo2RedAc != null) 'spo2_red_ac': spo2RedAc,
       if (spo2IrAc != null) 'spo2_ir_ac': spo2IrAc,
       if (spo2Raw != null) 'spo2_raw': spo2Raw,
+      if (stepCount != null) 'step_count': stepCount,
+      if (sleepState != null) 'sleep_state': sleepState,
       if (layoutVersion != null) 'layout_version': layoutVersion,
       if (rowid != null) 'rowid': rowid,
     });
@@ -3832,6 +3924,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     Value<int?>? spo2RedAc,
     Value<int?>? spo2IrAc,
     Value<int?>? spo2Raw,
+    Value<int?>? stepCount,
+    Value<int?>? sleepState,
     Value<int>? layoutVersion,
     Value<int>? rowid,
   }) {
@@ -3852,6 +3946,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
       spo2RedAc: spo2RedAc ?? this.spo2RedAc,
       spo2IrAc: spo2IrAc ?? this.spo2IrAc,
       spo2Raw: spo2Raw ?? this.spo2Raw,
+      stepCount: stepCount ?? this.stepCount,
+      sleepState: sleepState ?? this.sleepState,
       layoutVersion: layoutVersion ?? this.layoutVersion,
       rowid: rowid ?? this.rowid,
     );
@@ -3908,6 +4004,12 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     if (spo2Raw.present) {
       map['spo2_raw'] = Variable<int>(spo2Raw.value);
     }
+    if (stepCount.present) {
+      map['step_count'] = Variable<int>(stepCount.value);
+    }
+    if (sleepState.present) {
+      map['sleep_state'] = Variable<int>(sleepState.value);
+    }
     if (layoutVersion.present) {
       map['layout_version'] = Variable<int>(layoutVersion.value);
     }
@@ -3936,6 +4038,8 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
           ..write('spo2RedAc: $spo2RedAc, ')
           ..write('spo2IrAc: $spo2IrAc, ')
           ..write('spo2Raw: $spo2Raw, ')
+          ..write('stepCount: $stepCount, ')
+          ..write('sleepState: $sleepState, ')
           ..write('layoutVersion: $layoutVersion, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -5992,7 +6096,7 @@ class ActivityLabelRow extends DataClass
   final int startUtc;
   final int endUtc;
 
-  /// An ActivityLabel name: lift, bjj, football, walk, …
+  /// An ActivityLabel name: lift, bjj, football, padel, walk, …
   final String label;
 
   /// Whether it counts as training (your choice, or the label's default).
@@ -7787,7 +7891,7 @@ class PlannedSessionRow extends DataClass
   final int programId;
   final String name;
 
-  /// lift, bjj, run, swim, football, mobility, other.
+  /// lift, bjj, run, swim, football, padel, spinning, tabletennis, mobility, other.
   final String sport;
 
   /// JSON: {kind: weekdays|perWeek|everyNDays, days: [1..7], times: n, n: n, at: 'HH:MM'}.
@@ -16822,6 +16926,8 @@ typedef $$StrapSamplesTableCreateCompanionBuilder =
       Value<int?> spo2RedAc,
       Value<int?> spo2IrAc,
       Value<int?> spo2Raw,
+      Value<int?> stepCount,
+      Value<int?> sleepState,
       required int layoutVersion,
       Value<int> rowid,
     });
@@ -16843,6 +16949,8 @@ typedef $$StrapSamplesTableUpdateCompanionBuilder =
       Value<int?> spo2RedAc,
       Value<int?> spo2IrAc,
       Value<int?> spo2Raw,
+      Value<int?> stepCount,
+      Value<int?> sleepState,
       Value<int> layoutVersion,
       Value<int> rowid,
     });
@@ -16933,6 +17041,16 @@ class $$StrapSamplesTableFilterComposer
 
   ColumnFilters<int> get spo2Raw => $composableBuilder(
     column: $table.spo2Raw,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get stepCount => $composableBuilder(
+    column: $table.stepCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sleepState => $composableBuilder(
+    column: $table.sleepState,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -17031,6 +17149,16 @@ class $$StrapSamplesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get stepCount => $composableBuilder(
+    column: $table.stepCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sleepState => $composableBuilder(
+    column: $table.sleepState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get layoutVersion => $composableBuilder(
     column: $table.layoutVersion,
     builder: (column) => ColumnOrderings(column),
@@ -17098,6 +17226,14 @@ class $$StrapSamplesTableAnnotationComposer
   GeneratedColumn<int> get spo2Raw =>
       $composableBuilder(column: $table.spo2Raw, builder: (column) => column);
 
+  GeneratedColumn<int> get stepCount =>
+      $composableBuilder(column: $table.stepCount, builder: (column) => column);
+
+  GeneratedColumn<int> get sleepState => $composableBuilder(
+    column: $table.sleepState,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get layoutVersion => $composableBuilder(
     column: $table.layoutVersion,
     builder: (column) => column,
@@ -17151,6 +17287,8 @@ class $$StrapSamplesTableTableManager
                 Value<int?> spo2RedAc = const Value.absent(),
                 Value<int?> spo2IrAc = const Value.absent(),
                 Value<int?> spo2Raw = const Value.absent(),
+                Value<int?> stepCount = const Value.absent(),
+                Value<int?> sleepState = const Value.absent(),
                 Value<int> layoutVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => StrapSamplesCompanion(
@@ -17170,6 +17308,8 @@ class $$StrapSamplesTableTableManager
                 spo2RedAc: spo2RedAc,
                 spo2IrAc: spo2IrAc,
                 spo2Raw: spo2Raw,
+                stepCount: stepCount,
+                sleepState: sleepState,
                 layoutVersion: layoutVersion,
                 rowid: rowid,
               ),
@@ -17191,6 +17331,8 @@ class $$StrapSamplesTableTableManager
                 Value<int?> spo2RedAc = const Value.absent(),
                 Value<int?> spo2IrAc = const Value.absent(),
                 Value<int?> spo2Raw = const Value.absent(),
+                Value<int?> stepCount = const Value.absent(),
+                Value<int?> sleepState = const Value.absent(),
                 required int layoutVersion,
                 Value<int> rowid = const Value.absent(),
               }) => StrapSamplesCompanion.insert(
@@ -17210,6 +17352,8 @@ class $$StrapSamplesTableTableManager
                 spo2RedAc: spo2RedAc,
                 spo2IrAc: spo2IrAc,
                 spo2Raw: spo2Raw,
+                stepCount: stepCount,
+                sleepState: sleepState,
                 layoutVersion: layoutVersion,
                 rowid: rowid,
               ),

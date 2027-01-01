@@ -21,6 +21,8 @@ class StrapSecond {
     this.spo2Red,
     this.spo2Ir,
     this.spo2Raw,
+    this.stepCount,
+    this.sleepState,
   });
 
   final int unix;
@@ -54,7 +56,20 @@ class StrapSecond {
   /// WHOOP 5.0 SpO2 estimate/status byte at inner[74]. Encoding is not pinned
   /// (OpenStrap); stored raw, never published as a percentage.
   final int? spo2Raw;
+
+  /// WHOOP 5.0 cumulative on-chip counter at inner[49:51] u16 LE (OpenStrap
+  /// `stepMotionCounter`). Wraps at 65536; not a daily total. Null on WHOOP 4.0.
+  /// Whether it counts real steps on firmware 50.38.1.0 is unverified.
+  final int? stepCount;
+
+  /// WHOOP 5.0 coarse sleep/wake envelope from inner[73] bits 4–5 (OpenStrap):
+  /// 0 wake, 1 still, 2 sleep, 3 up. Not a sleep stage. Lags onset by ~10 min.
+  /// Null on WHOOP 4.0.
+  final int? sleepState;
 }
+
+/// WHOOP 5.0 layout 18 sleep/wake nibble: bits 4–5 of [sleepStateByte].
+int whoop5SleepState(int sleepStateByte) => (sleepStateByte >> 4) & 0x03;
 
 /// One second of WHOOP 5.0 optical-buffer samples, reduced to DC (mean) and
 /// AC (population stddev) of the red and infrared blocks. Relative ADC only.
@@ -206,6 +221,9 @@ HistoryRecord? _whoop5(Uint8List inner) {
           gravity: gOk ? g : null,
           skinTempC: t == -5000 ? null : t / 100,
           spo2Raw: inner.length > 74 ? inner[74] : null,
+          // Full u16: the low byte alone is a known misread (OpenStrap).
+          stepCount: inner.length >= 51 ? v.getUint16(49, Endian.little) : null,
+          sleepState: inner.length > 73 ? whoop5SleepState(inner[73]) : null,
         ),
       );
     case 26:

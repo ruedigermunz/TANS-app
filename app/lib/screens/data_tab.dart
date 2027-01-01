@@ -604,7 +604,16 @@ class _SportChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sports = [('all', sandL10n.all), ('lift', sandL10n.lifting), ('bjj', 'BJJ'), ('run', sandL10n.running), ('swim', sandL10n.swimming)];
+    final sports = [
+      ('all', sandL10n.all),
+      ('lift', sandL10n.lifting),
+      ('bjj', 'BJJ'),
+      ('run', sandL10n.running),
+      ('swim', sandL10n.swimming),
+      ('padel', sandL10n.padel),
+      ('spinning', sandL10n.spinning),
+      ('tabletennis', sandL10n.tableTennis),
+    ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(children: [

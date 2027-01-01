@@ -11,6 +11,7 @@ import 'package:store/store.dart';
 import '../devices/phone_motion.dart';
 import '../today/today_model.dart';
 import 'clock.dart';
+import 'day_steps.dart';
 import 'imported_nights.dart';
 import 'gaps.dart'
     show DayCoverage, NotCounted, dayCoverage, kDayFromHour, kDayMissingPartial, kMinScoredSleepSeconds, kNightGapMin, notCounted;
@@ -146,8 +147,9 @@ class DayToday {
   final List<LoadBout> bouts;
   final List<LoadBout> minorBouts;
 
-  /// Steps come from the phone whatever the strap did. Without [measured],
-  /// everything else in it is empty: no energy, `zones` empty, `whoMinutes` 0.
+  /// Steps come from the strap counter when it is present, else the phone.
+  /// Without [measured], everything else in it is empty: no energy, `zones`
+  /// empty, `whoMinutes` 0.
   final DayActivity day;
 
   /// Logged today, oldest first, measured or not.
@@ -384,6 +386,8 @@ List<(int, int)> _awayFromHome(List<VisitRow> visits, List<PlaceRow> places) {
 class DayActivity {
   const DayActivity({
     required this.steps,
+    this.strapSteps,
+    this.phoneSteps,
     required this.distanceM,
     required this.floors,
     required this.energy,
@@ -406,8 +410,15 @@ class DayActivity {
   /// Load points so far).
   final List<(int, double?, double)> minutes;
 
-  /// From the phone, since midnight; null without motion data.
+  /// Primary daily steps: strap counter when present, else the phone.
+  /// Null when neither source had a count.
   final int? steps;
+
+  /// Strap counter deltas since midnight; null when the strap had no counter.
+  final int? strapSteps;
+
+  /// iPhone pedometer since midnight; null without motion data.
+  final int? phoneSteps;
   final double? distanceM;
   final int? floors;
 
@@ -432,6 +443,7 @@ Second _second(StrapSampleRow r) => Second(
       ax: r.accelX,
       ay: r.accelY,
       az: r.accelZ,
+      sleepState: r.sleepState,
     );
 
 String _phoneKind(PhoneActivityKind k) => switch (k) {
@@ -713,7 +725,7 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
   final busy = [for (final b in merged) (b.a.start, b.a.end)];
   final naps = detectNaps(seconds, restingHr: loadRest, hrMax: hrMax, exclude: busy, notBefore: last.wake + 3600);
   final illness = _illness(nights);
-  final day = await _dayActivity(nights, all, seconds, bouts, busy, midnight, now, loadRest, hrMax, sex, loadRest);
+  final day = await _dayActivity(nights, all, seconds, bouts, busy, midnight, now, loadRest, hrMax, sex, loadRest, samples);
 
   final level = morning.score;
   if (level == null) {
@@ -947,11 +959,17 @@ Future<DayToday> loadMeasuredDay(AppDatabase db, DateTime now) async {
 
   final DayActivity day;
   if (imp != null) {
-    day = await _dayActivity(nights, all, waking, bouts, busy, midnight, now, rest!, hrMax, sex, rest);
+    day = await _dayActivity(nights, all, waking, bouts, busy, midnight, now, rest!, hrMax, sex, rest, samples);
   } else {
-    final steps = await PhoneMotion.steps(midnight, now);
+    final midnightEpoch = midnight.millisecondsSinceEpoch ~/ 1000;
+    final stepSamples = fromEpoch == midnightEpoch
+        ? samples
+        : await db.strapSamplesBetween(midnightEpoch, nowEpoch + 1);
+    final resolved = await resolveDaySteps(stepSamples, midnight, now);
+    final phone = await PhoneMotion.steps(midnight, now);
     day = DayActivity(
-      steps: steps?.steps, distanceM: steps?.distanceM, floors: steps?.floorsUp,
+      steps: resolved.steps, strapSteps: resolved.strapSteps, phoneSteps: resolved.phoneSteps,
+      distanceM: phone?.distanceM, floors: phone?.floorsUp,
       energy: null, zones: const [], whoMinutes: 0, vo2max: null, restingHrTrend: null,
     );
   }
@@ -1108,10 +1126,12 @@ Future<DayActivity> _dayActivity(
   double hrMax,
   Sex sex,
   double loadRest,
+  List<StrapSampleRow> samples,
 ) async {
   // The calendar day from [midnight], up to now.
   final dayEnd = DateTime(midnight.year, midnight.month, midnight.day + 1);
   final until = now.isBefore(dayEnd) ? now : dayEnd;
+  final resolved = await resolveDaySteps(samples, midnight, until);
   final steps = await PhoneMotion.steps(midnight, until);
   final last = nights.last;
   bool asleep(int ts) =>
@@ -1155,7 +1175,9 @@ Future<DayActivity> _dayActivity(
   final trend = rhrs.length >= 5 ? rhrs[rhrs.length ~/ 2] : null;
 
   return DayActivity(
-    steps: steps?.steps,
+    steps: resolved.steps,
+    strapSteps: resolved.strapSteps,
+    phoneSteps: resolved.phoneSteps,
     distanceM: steps?.distanceM,
     floors: steps?.floorsUp,
     energy: energyToday,
@@ -1199,6 +1221,9 @@ ActivityLabel _labelForSport(String sport) => switch (sport) {
       'ride' => ActivityLabel.ride,
       'swim' => ActivityLabel.swim,
       'football' => ActivityLabel.football,
+      'padel' => ActivityLabel.padel,
+      'spinning' => ActivityLabel.spinning,
+      'tabletennis' => ActivityLabel.tabletennis,
       _ => ActivityLabel.other,
     };
 

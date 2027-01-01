@@ -1844,6 +1844,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get football => 'Fußball';
 
   @override
+  String get padel => 'Padel';
+
+  @override
   String get forLabel => 'Dauer';
 
   @override
@@ -4253,6 +4256,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ride => 'Radfahren';
 
   @override
+  String get spinning => 'Spinning';
+
+  @override
   String get rightTheBenchmarkAgainstSleepLabRecordings =>
       'stimmt. Der Vergleich mit Schlaflabor-Aufnahmen steht in docs/metrics/22.';
 
@@ -4915,6 +4921,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get steps => 'Schritte';
 
   @override
+  String get strapSteps => 'Band';
+
+  @override
+  String get iPhoneSteps => 'iPhone';
+
+  @override
+  String get unverifiedOnThisFirmware =>
+      'Auf dieser Firmware noch nicht geprüft';
+
+  @override
+  String get strapStepsAreTheDailyCountWhenTheStrap =>
+      'Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+
+  @override
+  String strapAndIPhoneStepsDifferBy(String p0) {
+    return 'Band und iPhone unterscheiden sich um $p0.';
+  }
+
+  @override
   String get stillLearningYourUsual => 'Lernt noch dein Übliches';
 
   @override
@@ -5128,6 +5153,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get swimming => 'Schwimmen';
+
+  @override
+  String get tableTennis => 'Tischtennis';
 
   @override
   String get swipeForEarlierWeeks => 'Wisch für frühere Wochen';

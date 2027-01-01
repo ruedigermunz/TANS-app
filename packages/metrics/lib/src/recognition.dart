@@ -25,6 +25,9 @@ enum ActivityLabel {
   bjj('BJJ', training: true),
   football('Football', training: true),
   swim('Swim', training: true),
+  padel('Padel', training: true),
+  spinning('Spinning', training: true),
+  tabletennis('Table tennis', training: true),
   play('Active play', training: false),
   other('Exercise', training: true),
   chores('Errands and chores', training: false),
@@ -455,7 +458,10 @@ const int kMinExamples = 3;
 Recognition recognise(ActivityFeatures f, {List<LabelledActivity> history = const []}) {
   // Firm rules: the phone was sure (same thresholds as detection v1).
   final rule = _rule(f);
-  if (rule != null) return Recognition([(rule.$1, 0.95), for (final l in ActivityLabel.values) if (l != rule.$1) (l, 0.05 / 11)], [rule.$2], byRule: true);
+  if (rule != null) {
+    final rest = 0.05 / (ActivityLabel.values.length - 1);
+    return Recognition([(rule.$1, 0.95), for (final l in ActivityLabel.values) if (l != rule.$1) (l, rest)], [rule.$2], byRule: true);
+  }
 
   final (scores, reasons) = _priors(f);
   final prior = _softmax(scores);
@@ -494,6 +500,7 @@ const kSportPlaces = {
   ActivityLabel.bjj: 'academy',
   ActivityLabel.football: 'pitch',
   ActivityLabel.swim: 'pool',
+  ActivityLabel.padel: 'pitch',
 };
 
 /// Confirmed activities of a sport that let SAND name it without its place.
@@ -560,6 +567,7 @@ const _trainingPlaces = {'gym', 'academy', 'pool', 'pitch'};
   add(ActivityLabel.lift, kind == 'gym' ? 3 : 0, 'at $at');
   add(ActivityLabel.bjj, kind == 'academy' ? 3 : 0, 'at $at');
   add(ActivityLabel.football, kind == 'pitch' ? 3 : 0, 'at $at');
+  add(ActivityLabel.padel, kind == 'pitch' ? 2.4 : 0, 'at $at');
   add(ActivityLabel.swim, kind == 'pool' ? 4 : 0, 'at $at');
   add(ActivityLabel.play, kind == 'home' ? 1.5 : 0, 'at home');
   add(ActivityLabel.chores, kind == 'home' ? 1.2 : 0, 'at home');
@@ -569,9 +577,12 @@ const _trainingPlaces = {'gym', 'academy', 'pool', 'pitch'};
     add(ActivityLabel.lift, 1.2, r);
     add(ActivityLabel.bjj, 1.2, r);
     add(ActivityLabel.football, 1.0, r);
+    add(ActivityLabel.padel, 1.0, r);
+    add(ActivityLabel.tabletennis, 0.9, r);
     add(ActivityLabel.play, 0.4);
   } else {
     add(ActivityLabel.swim, 0.6);
+    add(ActivityLabel.spinning, 0.5);
     add(ActivityLabel.other, 0.4);
   }
   // Lifting: the wrist rests between sets. Grappling and play: always moving.
@@ -579,12 +590,17 @@ const _trainingPlaces = {'gym', 'academy', 'pool', 'pitch'};
   if (f.busyShare >= 0.3) {
     add(ActivityLabel.bjj, 0.9, 'wrist busy throughout');
     add(ActivityLabel.football, 0.8, 'wrist busy throughout');
+    add(ActivityLabel.padel, 0.9, 'wrist busy throughout');
+    add(ActivityLabel.tabletennis, 0.8, 'wrist busy throughout');
     add(ActivityLabel.play, 0.5);
     add(ActivityLabel.lift, -0.8);
   }
   if (f.spread >= 0.4) add(ActivityLabel.bjj, 0.8, 'arm orientation changing constantly');
   if (f.phoneLeftBehind >= 0.5) {
     add(ActivityLabel.football, 0.4);
+    add(ActivityLabel.padel, 0.4);
+    add(ActivityLabel.tabletennis, 0.3);
+    add(ActivityLabel.spinning, 0.4);
     add(ActivityLabel.bjj, 0.4);
     add(ActivityLabel.swim, 0.4);
   }
@@ -597,6 +613,10 @@ const _trainingPlaces = {'gym', 'academy', 'pool', 'pitch'};
   add(ActivityLabel.walk, 3 * f.p('walking'));
   add(ActivityLabel.run, 4 * f.p('running'));
   add(ActivityLabel.ride, 4 * f.p('cycling'));
+  // Indoor cycling: the phone may say cycling, with little GPS speed.
+  if (f.p('cycling') >= 0.3 && (f.speedKmh == null || f.speedKmh! < 12) && (f.rideShare ?? 0) < 0.3) {
+    add(ActivityLabel.spinning, 2.2, 'the phone said cycling, without a road speed');
+  }
   add(ActivityLabel.commute, 4 * f.p('vehicle'));
   add(ActivityLabel.raisedAtRest, f.stillShare >= 0.7 ? 1.5 : -2);
   add(ActivityLabel.other, 0.3);

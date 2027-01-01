@@ -28,6 +28,7 @@ export 'src/run.dart';
 export 'src/performance.dart';
 export 'src/bjj.dart';
 export 'src/route.dart';
+export 'src/steps.dart';
 export 'src/motion_cnn.dart';
 export 'src/motion_windows.dart';
 export 'src/capture_trigger.dart';

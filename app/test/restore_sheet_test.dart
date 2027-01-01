@@ -14,7 +14,7 @@ void main() {
       nights: 12,
       sessions: 4,
       days: 20,
-      schemaVersion: 17,
+      schemaVersion: 18,
       exportedAt: DateTime(2026, 10, 31, 8, 5),
       prepared: File('${work.path}/x.sqlite'),
       work: work,

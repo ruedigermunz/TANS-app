@@ -26,6 +26,9 @@ ActivityLabel labelForSport(String sport) => switch (sport) {
       'ride' => ActivityLabel.ride,
       'swim' => ActivityLabel.swim,
       'football' => ActivityLabel.football,
+      'padel' => ActivityLabel.padel,
+      'spinning' => ActivityLabel.spinning,
+      'tabletennis' => ActivityLabel.tabletennis,
       _ => ActivityLabel.other,
     };
 

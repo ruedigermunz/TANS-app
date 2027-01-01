@@ -7,7 +7,7 @@ import 'package:store/store.dart';
 
 /// Version of the methods that produced a stored night. Bump when a metric
 /// changes so stored nights are recomputed.
-const kNightAlgorithm = 'sleep-v4+hrv-v1+stages-v2+breath-v3+spo2-v1'; // spo2-v1: relative red/IR estimate, never an absolute %
+const kNightAlgorithm = 'sleep-v5+hrv-v1+stages-v2+breath-v3+spo2-v1'; // sleep-v5: WHOOP 5 strap sleep/wake confirms onset and wake; HR/motion stay authoritative
 
 Second _toSecond(StrapSampleRow r) => Second(
   ts: r.tsEpoch,
@@ -17,6 +17,7 @@ Second _toSecond(StrapSampleRow r) => Second(
   ay: r.accelY,
   az: r.accelZ,
   skinTempC: r.skinTempC,
+  sleepState: r.sleepState,
 );
 
 Spo2Second _toSpo2(StrapSampleRow r) => Spo2Second(

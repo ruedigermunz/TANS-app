@@ -1204,6 +1204,7 @@
   "followARoute": "Einer Route folgen",
   "followItAgainOnAnotherDay": "An einem anderen Tag nochmal folgen",
   "football": "Fußball",
+  "padel": "Padel",
   "forLabel": "Dauer",
   "forEachRunOf15MinutesOr": "Für jeden Lauf ab 15 Minuten werden die Minuten nach den ersten fünf als Herzfrequenz und Tempo gepaart, und eine Linie ",
   "forFixingBluetoothProblemsAtMost8": "Zum Beheben von Bluetooth-Problemen; höchstens 8 MB",
@@ -3011,6 +3012,7 @@
   "returnLabel": "Hin und zurück",
   "ribs": "Rippen",
   "ride": "Radfahren",
+  "spinning": "Spinning",
   "rightTheBenchmarkAgainstSleepLabRecordings": "stimmt. Der Vergleich mit Schlaflabor-Aufnahmen steht in docs/metrics/22.",
   "risingSteeplyWithIntensitySoHardMinutes": "steil ansteigend mit der Intensität, sodass harte Minuten viel mehr zählen als leichte; 0,048 Punkte pro Einheit, ",
   "rmssdOverCleanBeatIntervalsInEach": "RMSSD über saubere Schlagintervalle in jedem 5-Minuten-Fenster des Schlafs (Artefakte entfernt: außerhalb ",
@@ -3543,6 +3545,18 @@
   "steepStretchesAreWhereTheDayCost": "Steile Abschnitte sind, wo der Tag am meisten gekostet hat",
   "step": "Schritt",
   "steps": "Schritte",
+  "strapSteps": "Band",
+  "iPhoneSteps": "iPhone",
+  "unverifiedOnThisFirmware": "Auf dieser Firmware noch nicht geprüft",
+  "strapStepsAreTheDailyCountWhenTheStrap": "Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf Firmware 50.38.1.0 noch nicht geprüft.",
+  "strapAndIPhoneStepsDifferBy": "Band und iPhone unterscheiden sich um {p0}.",
+  "@strapAndIPhoneStepsDifferBy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "stillLearningYourUsual": "Lernt noch dein Übliches",
   "stillRefusedThisIPhoneMayHoldAn": "Immer noch abgelehnt? Dieses iPhone hat vielleicht eine alte Kopplung: öffne Einstellungen → Bluetooth, ",
   "stillSyncingLastNight": "Letzte Nacht wird noch synchronisiert.",
@@ -3743,6 +3757,7 @@
   "sweepsAndPasses": "Sweeps und Pässe",
   "swim": "Schwimmen",
   "swimming": "Schwimmen",
+  "tableTennis": "Tischtennis",
   "swipeForEarlierWeeks": "Wisch für frühere Wochen",
   "sympatheticTensionBandsBaevskySUnder50": "sympathische Anspannung. Bänder: Baevskys (unter 50 ruhig, 50 bis 150 normal, 150 bis 500 gestresst, über 500 hoch) ",
   "syncNow": "Jetzt synchronisieren",

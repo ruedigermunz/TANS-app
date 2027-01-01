@@ -39,6 +39,9 @@ SAND is not a medical device and does not give medical advice. Its numbers are e
 | OpenStrap analytics score methods, ported; used on Today only when SAND has no Reserve, Load or sleep-need value | `packages/metrics/lib/src/scores.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
 | OpenStrap protocol WHOOP 5 HELLO firmware offsets | `packages/strap/lib/src/control.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap protocol SpO2 channel offsets (WHOOP 4 red/IR, WHOOP 5 candidate byte and layout-20 red/IR blocks) | `packages/strap/lib/src/history.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
+| OpenStrap protocol WHOOP 5 layout-18 step counter (inner[49:51]) and sleep/wake nibble (inner[73] bits 4–5) | `packages/strap/lib/src/history.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
+| OpenStrap Edge daily steps from the gen5 counter (wrap, reset, plausibility budget) | `packages/metrics/lib/src/steps.dart` | AGPL-3.0 (github.com/OpenStrap/edge) |
+| OpenStrap analytics use of the strap sleep/wake envelope as a confirming signal | `packages/metrics/lib/src/sleep.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
 | OpenStrap analytics relative oxygen-desaturation method | `packages/metrics/lib/src/spo2.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
 | OpenStrap Edge food log, barcode reader and Open Food Facts lookup, ported and adapted | `app/lib/screens/log_food.dart`, `app/lib/data/off_lookup.dart`, `app/lib/scan/barcode_reader.dart` | AGPL-3.0 (github.com/OpenStrap/edge) |
 | Open Food Facts product data (looked up when you scan a barcode) | fetched at scan time from world.openfoodfacts.org | Open Database License (ODbL) |

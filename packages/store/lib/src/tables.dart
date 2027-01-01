@@ -129,6 +129,12 @@ class StrapSamples extends Table {
 
   /// WHOOP 5.0 SpO2 candidate byte; encoding not pinned.
   IntColumn get spo2Raw => integer().nullable()();
+
+  /// WHOOP 5.0 cumulative on-chip counter (layout 18 inner[49:51]).
+  IntColumn get stepCount => integer().nullable()();
+
+  /// WHOOP 5.0 sleep/wake nibble: 0 wake, 1 still, 2 sleep, 3 up.
+  IntColumn get sleepState => integer().nullable()();
   IntColumn get layoutVersion => integer()();
 
   @override
@@ -253,7 +259,7 @@ class ActivityLabels extends Table {
   IntColumn get startUtc => integer()();
   IntColumn get endUtc => integer()();
 
-  /// An ActivityLabel name: lift, bjj, football, walk, …
+  /// An ActivityLabel name: lift, bjj, football, padel, walk, …
   TextColumn get label => text()();
 
   /// Whether it counts as training (your choice, or the label's default).
@@ -332,7 +338,7 @@ class PlannedSessions extends Table {
   IntColumn get programId => integer()();
   TextColumn get name => text()();
 
-  /// lift, bjj, run, swim, football, mobility, other.
+  /// lift, bjj, run, swim, football, padel, spinning, tabletennis, mobility, other.
   TextColumn get sport => text()();
 
   /// JSON: {kind: weekdays|perWeek|everyNDays, days: [1..7], times: n, n: n, at: 'HH:MM'}.

@@ -24,7 +24,8 @@ Both rely mainly on motion. Neither uses the published HDCZA threshold rule, and
 2. **Heart-rate window** (Perez-Pozuelo), with the full-day parameters Q = 0.325, L = 20, G = 90 and the volatility refinement.
 3. **Main sleep = the overlap** of the HDCZA window with the heart-rate window that overlaps it most. Motion catches getting up; heart rate trims lying still awake. If heart rate is missing, HDCZA alone, with lower confidence. If the two disagree badly (overlap < 60 % of the shorter), the night is flagged. **Since sleep-v4:** heart rate trims only when its window covers at least 60 % of the HDCZA window; a shorter heart-rate window (a patchy record, a few low-HR hours inside a long still night) leaves the HDCZA window as it is. On 31 PSG nights (sleep-accel) the unguarded overlap put onset 111 min late on average; guarded, 5 min early (prior-art/sleep-wake.md).
 4. **Inside the window:** sleep = sustained inactivity (van Hees 2015). Time asleep, wake after sleep onset (WASO), efficiency = asleep ÷ window.
-5. Each night is analysed from noon to noon (local time), as in HDCZA.
+5. **Strap sleep/wake (sleep-v5, WHOOP 5.0):** layout 18 inner[73] bits 4–5 are a coarse envelope (0 wake / 1 still / 2 sleep / 3 up), not stages. OpenStrap reports it lags onset by about 10 minutes. SAND uses it only to confirm or slightly refine onset and wake; heart rate, HRV and motion stay authoritative. The lag is not used to delay onset.
+6. Each night is analysed from noon to noon (local time), as in HDCZA.
 
 Limits: this detects a rest-sleep window and wake from wrist stillness; it is not polysomnography. Wake while lying perfectly still is counted as sleep (the known weakness of all wrist actigraphy, low specificity).
 

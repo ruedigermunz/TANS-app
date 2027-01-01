@@ -31,6 +31,8 @@ class SoFarNoNightCard extends StatelessWidget {
       if (load == null) flat ? 'Not measured today: strap flat' : sandL10n.notMeasuredYetToday
       else '${day.loadIsFloor ? 'At least ' : ''}${load.toStringAsFixed(0)} pts so far',
       if (steps != null) '${_thousands(steps)} steps',
+      if (day.day.strapSteps != null && day.day.phoneSteps != null)
+        '${sandL10n.strapSteps} ${_thousands(day.day.strapSteps!)} · ${sandL10n.iPhoneSteps} ${_thousands(day.day.phoneSteps!)}',
       if (day.measured && day.day.whoMinutes > 0) 'Active ${hm(day.day.whoMinutes * 60)}',
       if (energy != null) '${_thousands(energy.totalKcal.round())} kcal burned',
     ];
