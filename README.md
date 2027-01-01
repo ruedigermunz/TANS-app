@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rohit0709/sand-app/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/rohit0709/sand-app/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/ruedigermunz/sand-app/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/ruedigermunz/sand-app/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="Early beta" src="https://img.shields.io/badge/status-early%20beta-orange">
   <img alt="iOS" src="https://img.shields.io/badge/platform-iOS-lightgrey">
   <img alt="Flutter" src="https://img.shields.io/badge/built%20with-Flutter-02569B">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/screen-today.png" width="250" alt="Today: Reserve, your day and Load">
+  <img src=".github/assets/screen-today.png" width="250" alt="Today: Reserve, score rings, your day and Load">
   &nbsp;
   <img src=".github/assets/screen-sleep.png" width="250" alt="Sleep: last night, stages, HRV and resting heart rate">
   &nbsp;
