@@ -1,5 +1,7 @@
-// Renders the fork's current screens to docs/screenshots/ with synthetic
-// demo data. Nobody's real nights, heart rate or food.
+// Renders the fork's current screens with synthetic demo data.
+// Writes docs/screenshots/*.png and the three README heroes in
+// .github/assets/ (Today, Sleep, HRV) at 506×1100.
+// Nobody's real nights, heart rate or food.
 //
 //   cd app && flutter test test/screenshots/ui_screenshots_test.dart
 //
@@ -32,6 +34,9 @@ import 'package:training_os/screens/strap_screen.dart' show strapLink;
 const _phone = Size(393, 852);
 const _dpr = 3.0;
 
+/// README hero images keep the previous 506×1100 frame.
+const _heroSize = Size(506, 1100);
+
 /// Pinned demo morning so the pictures stay the same from one run to the next.
 final _demoDay = DateTime(2026, 10, 22);
 final _demoNow = DateTime(2026, 10, 22, 12);
@@ -50,6 +55,7 @@ void main() {
 
   testWidgets('write UI screenshots from synthetic demo data', (tester) async {
     final out = _outDir();
+    final heroes = _heroDir();
     await tester.runAsync(() => out.create(recursive: true));
 
     debugPrint('screenshots: seeding demo database');
@@ -128,10 +134,30 @@ void main() {
     expect(find.textContaining('build 684'), findsOneWidget);
     await shot('07-you-version.png');
 
+    // README heroes: Today with rings, Sleep, HRV. Same demo data, 506×1100.
+    await _pumpApp(tester, db, locale: const Locale('en'));
+    await _homeTop(tester);
+    expect(find.text('Strain'), findsOneWidget);
+    expect(find.text('Recovery'), findsOneWidget);
+    await _saveHero(tester, heroes, 'screen-today.png');
+
+    await tester.tap(find.text('Sleep').last);
+    await _settle(tester);
+    await _homeTop(tester);
+    expect(find.text('Last night'), findsWidgets);
+    expect(find.text('HRV'), findsWidgets);
+    await _saveHero(tester, heroes, 'screen-sleep.png');
+
+    await tester.tap(find.text('HRV').first);
+    await _settle(tester);
+    expect(find.text('HRV'), findsWidgets);
+    expect(find.textContaining('Last 21 nights'), findsOneWidget);
+    await _saveHero(tester, heroes, 'screen-hrv.png');
+
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 10));
     await tester.runAsync(db.close);
-  }, timeout: const Timeout(Duration(minutes: 8)));
+  }, timeout: const Timeout(Duration(minutes: 12)));
 }
 
 Future<void> _loadAppFonts() async {
@@ -147,19 +173,22 @@ Future<void> _loadAppFonts() async {
   }
 }
 
-Directory _outDir() {
+Directory _repoRoot() {
   final cwd = Directory.current;
-  final root = cwd.path.endsWith('/app') ? cwd.parent : cwd;
-  return Directory('${root.path}/docs/screenshots');
+  return cwd.path.endsWith('/app') ? cwd.parent : cwd;
 }
 
-/// Fourteen synthetic nights ending the demo morning, with layout-20 red/IR so
-/// the Data tab can show a relative SpO2 estimate.
+Directory _outDir() => Directory('${_repoRoot().path}/docs/screenshots');
+
+Directory _heroDir() => Directory('${_repoRoot().path}/.github/assets');
+
+/// Twenty-one synthetic nights ending the demo morning, with layout-20 red/IR
+/// so the Data tab can show a relative SpO2 estimate and HRV can show 21 nights.
 Future<AppDatabase> _demoDb(WidgetTester tester) async {
   final db = AppDatabase(NativeDatabase.memory());
   final lastNoon = DateTime(_demoDay.year, _demoDay.month, _demoDay.day - 1, 12);
     await tester.runAsync(() async {
-    for (var k = 13; k >= 0; k--) {
+    for (var k = 20; k >= 0; k--) {
       final noon = lastNoon.subtract(Duration(days: k));
       debugPrint('screenshots: saving day variant $k');
       await db.saveStrapBatch(_syntheticDay(noon.millisecondsSinceEpoch ~/ 1000, variant: k), const []);
@@ -337,4 +366,36 @@ Future<void> _savePng(WidgetTester tester, Directory out, String name) async {
     // ignore: avoid_print
     print('wrote ${file.path} (${image.width}×${image.height})');
   });
+}
+
+Future<void> _saveHero(WidgetTester tester, Directory out, String name) async {
+  final exception = tester.takeException();
+  if (exception != null) {
+    fail('$name: $exception');
+  }
+  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(_shotKey));
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: _dpr);
+    final resized = await _resize(image, _heroSize.width.toInt(), _heroSize.height.toInt());
+    image.dispose();
+    final bytes = await resized.toByteData(format: ui.ImageByteFormat.png);
+    resized.dispose();
+    if (bytes == null) fail('$name: empty PNG');
+    final file = File('${out.path}/$name');
+    await file.writeAsBytes(bytes.buffer.asUint8List());
+    // ignore: avoid_print
+    print('wrote ${file.path} (${_heroSize.width.toInt()}×${_heroSize.height.toInt()})');
+  });
+}
+
+Future<ui.Image> _resize(ui.Image src, int width, int height) async {
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  canvas.drawImageRect(
+    src,
+    Rect.fromLTWH(0, 0, src.width.toDouble(), src.height.toDouble()),
+    Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble()),
+    Paint()..filterQuality = FilterQuality.high,
+  );
+  return recorder.endRecording().toImage(width, height);
 }
