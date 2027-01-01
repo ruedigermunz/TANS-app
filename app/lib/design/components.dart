@@ -351,9 +351,9 @@ String hoursMinutesLong(double minutes) {
 /// "Saturday 17 October" / "Samstag, 17. Oktober".
 String longDate(DateTime d) => formatLongDate(d);
 
-/// The SAND orb, the brand's only image: silver sand on graphite
-/// (docs/design/brand.md). [line] draws it as a line drawing in [color]
-/// (default `textTertiary`), for empty and learning states.
+/// The TANS mark: gold lowercase t with a heartbeat crossbar on charcoal.
+/// [line] draws it as a line drawing in [color] (default `textTertiary`),
+/// for empty and learning states.
 class SandOrb extends StatelessWidget {
   const SandOrb({super.key, this.size = 20, this.line = false, this.color});
   final double size;
@@ -363,7 +363,10 @@ class SandOrb extends StatelessWidget {
   @override
   Widget build(BuildContext context) => line
       ? CustomPaint(size: Size.square(size), painter: OrbLinePainter(color ?? context.signal.textTertiary))
-      : Image.asset('assets/brand/sand-orb.png', width: size, height: size, excludeFromSemantics: true);
+      : ClipRRect(
+          borderRadius: BorderRadius.circular(size * 0.22),
+          child: Image.asset('assets/brand/tans-mark.png', width: size, height: size, excludeFromSemantics: true),
+        );
 }
 
 /// The full mark: orb, wordmark and tagline, set in type so it stays sharp
@@ -387,7 +390,7 @@ class SandMark extends StatelessWidget {
           // Trailing letter spacing would push the word off centre; pad it back.
           Padding(
             padding: EdgeInsets.only(left: size * 0.4),
-            child: Text('SAND', style: SignalType.wordmark(size).copyWith(color: c.text)),
+            child: Text('TANS', style: SignalType.wordmark(size).copyWith(color: c.text)),
           ),
           SizedBox(height: size * 0.36),
           Padding(

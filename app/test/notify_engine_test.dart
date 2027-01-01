@@ -103,7 +103,7 @@ void main() {
       p = decide(at(seen, pct: 80), mem2);
       expect(when(p, 'N4'), day.add(const Duration(hours: 14, minutes: 24)));
       expect(note(p, 'N4').title, 'Strap not seen since 08:24');
-      expect(note(p, 'N4').body, "It keeps recording while it's on your wrist. Bring your phone near it, or open SAND if it was closed.");
+      expect(note(p, 'N4').body, "It keeps recording while it's on your wrist. Bring your phone near it, or open TANS if it was closed.");
       final next = seen.add(const Duration(minutes: 5));
       p = decide(at(next, pct: 80), mem2);
       expect(when(p, 'N4'), day.add(const Duration(hours: 14, minutes: 29)));
@@ -153,7 +153,7 @@ void main() {
       expect(p.cancel, contains('N10'));
     });
 
-    test('N9 after waking, passive, never inside quiet hours or with SAND on screen; N13 replaces it', () {
+    test('N9 after waking, passive, never inside quiet hours or with TANS on screen; N13 replaces it', () {
       final m = MorningNews(wake: day.add(const Duration(hours: 7)), title: 'Reserve 72 · Usual', body: 'Slept 7 h 40 m.');
       var p = decide(at(day.add(const Duration(hours: 7, minutes: 30)), pct: 90, morning: m), NotifyMemory());
       expect(note(p, 'morning').title, 'Reserve 72 · Usual');

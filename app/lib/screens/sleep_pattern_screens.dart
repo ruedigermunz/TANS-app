@@ -4,6 +4,7 @@ import 'package:metrics/metrics.dart' show kMinFreeNights;
 import '../data/findings.dart';
 import '../data/nightly.dart';
 import '../data/tank.dart';
+import '../data/score_copy.dart';
 import '../data/tonight.dart';
 import '../design/analytics.dart';
 import '../design/charts.dart' show hhmm;
@@ -48,8 +49,8 @@ class SleepNeedScreen extends StatelessWidget {
           story: inBedBy == null
               ? sandL10n.tonightAppearsAfterYourFirstNight
               : plan.late
-              ? 'Sleep as soon as you can: ${hoursMinutesLong(plan.need / 60)} of sleep before your usual ${hhmm(wake!)} wake.'
-              : 'In bed by ${hhmm(inBedBy)} for ${hoursMinutesLong(plan.need / 60)} of sleep before your usual ${hhmm(wake!)} wake.'
+              ? 'Sleep as soon as you can: ${whoopLikeOn ? '${sleepNeedLabel()} ${formatSleepNeed(plan.need.toDouble(), longForm: hoursMinutesLong)}' : hoursMinutesLong(plan.need / 60)} of sleep before your usual ${hhmm(wake!)} wake.'
+              : 'In bed by ${hhmm(inBedBy)} for ${whoopLikeOn ? '${sleepNeedLabel()} ${formatSleepNeed(plan.need.toDouble(), longForm: hoursMinutesLong)}' : hoursMinutesLong(plan.need / 60)} of sleep before your usual ${hhmm(wake!)} wake.'
                   '${plan.learned ? '' : ' $usingDefaultNeed: it takes $kMinFreeNights free nights (weekends), ${need.fromFreeNights} so far. 8 h is the middle of the 7–9 h adults need.'}',
         ),
         if (inBedBy != null) ...[

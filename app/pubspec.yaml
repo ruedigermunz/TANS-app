@@ -1,7 +1,7 @@
 name: training_os
-description: "SAND: sleep, activity, nutrition, data. Personal training analytics, planning and logging."
+description: "TANS: today, activity, nutrition, sleep. Personal training analytics, planning and logging."
 publish_to: 'none'
-version: 0.2.3+686
+version: 0.3.0+687
 resolution: workspace
 
 environment:

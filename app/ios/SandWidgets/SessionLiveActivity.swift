@@ -56,11 +56,34 @@ private func isResting(_ s: State, at now: Date = Date()) -> Bool {
 private struct Orb: View {
   var size: CGFloat = 20
   var body: some View {
-    Circle()
-      .fill(RadialGradient(colors: [.white, Color(red: 0.75, green: 0.76, blue: 0.78),
-                                    Color(red: 0.37, green: 0.39, blue: 0.41)],
-                           center: UnitPoint(x: 0.35, y: 0.3), startRadius: 0, endRadius: size * 0.8))
-      .frame(width: size, height: size)
+    let s = size / 20
+    ZStack {
+      RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
+        .fill(Color(red: 0.11, green: 0.11, blue: 0.12))
+      Path { p in
+        p.move(to: CGPoint(x: 8.4 * s, y: 3.6 * s))
+        p.addQuadCurve(to: CGPoint(x: 11.6 * s, y: 3.6 * s), control: CGPoint(x: 10 * s, y: 2.4 * s))
+        p.addLine(to: CGPoint(x: 11.6 * s, y: 13.8 * s))
+        p.addQuadCurve(to: CGPoint(x: 15.2 * s, y: 16.6 * s), control: CGPoint(x: 11.6 * s, y: 16.6 * s))
+        p.addLine(to: CGPoint(x: 16.2 * s, y: 16.6 * s))
+        p.addQuadCurve(to: CGPoint(x: 16.2 * s, y: 18.4 * s), control: CGPoint(x: 17.2 * s, y: 17.5 * s))
+        p.addLine(to: CGPoint(x: 14.6 * s, y: 18.4 * s))
+        p.addQuadCurve(to: CGPoint(x: 8.4 * s, y: 13.8 * s), control: CGPoint(x: 8.4 * s, y: 18.4 * s))
+        p.closeSubpath()
+      }
+      .fill(Color(red: 0.88, green: 0.69, blue: 0.35))
+      Path { p in
+        p.move(to: CGPoint(x: 3.2 * s, y: 9.6 * s))
+        p.addLine(to: CGPoint(x: 6.8 * s, y: 9.6 * s))
+        p.addLine(to: CGPoint(x: 8.0 * s, y: 11.6 * s))
+        p.addLine(to: CGPoint(x: 10.0 * s, y: 6.4 * s))
+        p.addLine(to: CGPoint(x: 11.6 * s, y: 10.8 * s))
+        p.addLine(to: CGPoint(x: 12.8 * s, y: 9.6 * s))
+        p.addLine(to: CGPoint(x: 16.8 * s, y: 9.6 * s))
+      }
+      .stroke(Color(red: 0.11, green: 0.11, blue: 0.12), style: StrokeStyle(lineWidth: max(1.1, 1.5 * s), lineCap: .round, lineJoin: .round))
+    }
+    .frame(width: size, height: size)
   }
 }
 

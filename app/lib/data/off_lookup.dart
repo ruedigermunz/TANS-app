@@ -13,7 +13,7 @@ import 'package:http/http.dart' as http;
 /// Required wherever Open Food Facts numbers are shown.
 const kOffAttribution = 'Contains information from Open Food Facts, available under the Open Database License.';
 
-const _userAgent = 'SAND/0.2.0 (+https://github.com/ruedigermunz/sand-app; food barcode lookup)';
+const _userAgent = 'TANS/0.3.0 (+https://github.com/ruedigermunz/sand-app; food barcode lookup)';
 
 enum OffOutcome { ok, notFound, unreachable }
 

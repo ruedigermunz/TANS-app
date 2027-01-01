@@ -1,9 +1,9 @@
-# Contributing to SAND
+# Contributing to TANS
 
 Thank you for helping. A few rules keep the project healthy.
 
 ## The most useful help right now
-SAND is an early beta. The best contributions are reports: [bugs](https://github.com/rohit0709/sand-app/issues/new?template=bug.yml), [numbers that look wrong](https://github.com/rohit0709/sand-app/issues/new?template=accuracy.yml) and [ideas](https://github.com/rohit0709/sand-app/issues/new?template=idea.yml). Never post your database, exports, strap logs or screenshots with your real health data; issues are public.
+TANS is an early beta. The best contributions are reports: [bugs](https://github.com/ruedigermunz/sand-app/issues/new?template=bug.yml), [numbers that look wrong](https://github.com/ruedigermunz/sand-app/issues/new?template=accuracy.yml) and [ideas](https://github.com/ruedigermunz/sand-app/issues/new?template=idea.yml). Never post your database, exports, strap logs or screenshots with your real health data; issues are public.
 
 ## Code contributions and the contributor licence agreement
 Code contributions open once the contributor licence agreement (CLA) is in place. Until then, pull requests can't be merged, so please open an issue first to talk about a change.

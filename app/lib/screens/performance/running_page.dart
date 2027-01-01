@@ -7,6 +7,7 @@ import 'package:store/store.dart';
 import '../../data/clock.dart';
 import '../../data/database.dart';
 import '../../data/performance_data.dart' show runMinutes;
+import '../../data/score_copy.dart';
 import '../../data/today_data.dart';
 import '../../design/analytics.dart';
 import '../../design/components.dart' show BackLabel, BackLink, SignalPage;
@@ -359,7 +360,7 @@ class _RunningPageState extends State<RunningPage> {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: colors[i], shape: BoxShape.circle)),
                 const SizedBox(width: Gap.s4),
-                Text('${kZoneNames[i]} ${(d.zones[i] / d.zoneTotal * 100).round()} %', style: SandType.footnote.copyWith(color: c.textSecondary)),
+                Text('${zoneNames()[i]} ${(d.zones[i] / d.zoneTotal * 100).round()} %', style: SandType.footnote.copyWith(color: c.textSecondary)),
               ]),
         ]),
         const SizedBox(height: Gap.s12),

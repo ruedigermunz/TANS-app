@@ -4,6 +4,7 @@ import '../data/clock.dart';
 import '../data/database.dart';
 import '../data/days.dart';
 import '../data/history.dart';
+import '../data/whoop_like_mode.dart';
 import '../design/components.dart' show BackLink;
 import '../design/sand_ui.dart';
 import '../design/sand_icons.dart';
@@ -112,7 +113,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   final date = DateTime(_month.year, _month.month, d);
                   final has = _nights.contains(date);
                   final day = _days[date];
-                  final level = day?.morning;
+                  final level = whoopLikeScoresFor(date)?.recovery ?? day?.morning;
                   final trained = _logged.contains(date) || (day?.activities.any((a) => a['training'] == true) ?? false);
                   return SandPress(
                     onTap: has ? () => Navigator.of(context).push(SandRoute(builder: (_) => TodayScreen(day: date))) : null,

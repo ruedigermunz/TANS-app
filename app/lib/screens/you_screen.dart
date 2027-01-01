@@ -69,7 +69,7 @@ class _YouScreenState extends State<YouScreen> {
         context,
         r.recentNights > 0
             ? 'Saved $days days. Reserve starts from your last ${r.recentNights.clamp(0, kMorningBaselineNights)} nights.'
-            : 'Saved $days days. They are over $kNormalDays days old, so Reserve learns from SAND\'s nights.',
+            : 'Saved $days days. They are over $kNormalDays days old, so Reserve learns from TANS\'s nights.',
       );
     } catch (e) {
       if (mounted) SandToast.show(context, sandL10n.couldnTReadThoseFilesPickThe);
@@ -144,7 +144,7 @@ class _YouScreenState extends State<YouScreen> {
                 title: sandL10n.places,
                 value: placesValue(names),
                 valueColor: names.isEmpty ? c.sand : null,
-                subtitle: names.isEmpty ? 'They tell SAND what each activity was.' : null,
+                subtitle: names.isEmpty ? 'They tell TANS what each activity was.' : null,
                 onTap: () => openPage(context, BackLabel(sandL10n.you, child: PlacesScreen())),
               );
             },
@@ -433,7 +433,7 @@ class _AboutSheet extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(shown?.about ?? 'SAND', style: SandType.title.copyWith(color: c.text)),
+        Text(shown?.about ?? 'TANS', style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s8),
         Text(sandL10n.openSourceAGPL30, style: SandType.body.copyWith(color: c.textSecondary)),
         const SizedBox(height: Gap.s4),
@@ -444,7 +444,7 @@ class _AboutSheet extends StatelessWidget {
           kind: SandButtonKind.tinted,
           color: c.sand,
           height: 44,
-          onTap: () => showLicensePage(context: context, applicationName: 'SAND', applicationVersion: shown?.version),
+          onTap: () => showLicensePage(context: context, applicationName: 'TANS', applicationVersion: shown?.version),
         ),
         const SizedBox(height: Gap.s24),
         Text(sandL10n.selfCheck, style: SandType.headline.copyWith(color: c.text)),
@@ -460,7 +460,7 @@ class _AboutSheet extends StatelessWidget {
           summary: 'Metrics test RMSSD $rmssd ms (expected ${OpenStrapCheck.expectedRmssd}). Protocol CRC-8 $crc.',
           citation: sandL10n.referenceTestShippedWithSAND,
           confidence: check.passed ? sandL10n.passed : sandL10n.failed,
-          version: shown?.about ?? 'SAND',
+          version: shown?.about ?? 'TANS',
         )),
       ],
     );

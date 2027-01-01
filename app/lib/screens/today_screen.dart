@@ -19,6 +19,7 @@ import '../data/database.dart';
 import '../data/days.dart' show StoredDay, dayKey;
 import '../data/history.dart';
 import '../data/home_scores.dart';
+import '../data/score_copy.dart';
 import '../data/whoop_like_mode.dart';
 import '../data/live_session.dart';
 import '../data/nightly.dart';
@@ -544,7 +545,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   }) {
     final c = context.signal;
     final plan = pic == null ? null : TonightPlan.of(pic, tank: t);
-    final live = t?.reserveNow(now);
+    final overlay = t == null ? null : whoopLikeScoresFor(t.wake);
+    final live = overlay?.recovery ?? t?.reserveNow(now);
     final r = t?.reserve;
     // Today's Readings follow new data, so pull to sync on them shows the
     // sync; a past day's stay as opened.
@@ -633,8 +635,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         : (rows, note) => DayShareCard(
               scene: TideScene.at(moment: now, place: _place ?? skyPlaceFromZone(now), reserve: live, colors: c, width: DayShareCard.width),
               date: _dateTitle(shownDay),
-              value: live?.round().toString(),
-              label: live == null ? null : (past ? 'Reserve at day end' : sandL10n.reserveNow),
+              value: live == null ? null : (whoopLikeOn && overlay?.recovery != null ? formatRecovery(live) : live.round().toString()),
+              label: live == null ? null : (past ? '${recoveryLabel()} at day end' : recoveryNowLabel()),
               word: live == null ? null : todayWord(t),
               note: note,
               rows: rows,
@@ -642,7 +644,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     Widget inked(Widget w) => TideInk(scene: scene, child: w);
     final VoidCallback? openReserve = t == null
         ? null
-        : t.reserve == null
+        : (whoopLikeOn || t.reserve == null)
         ? () => _open(follow((t, _) => RecoveryScreen(tank: t)))
         : () => _open(follow((t, now) => ReserveScreen(tank: t, now: now)));
 
@@ -722,7 +724,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     valueListenable: _slide,
                     builder: (context, m, _) => ReserveGlass(
                       now: live,
-                      woke: t?.morning.score,
+                      woke: overlay?.recovery ?? t?.morning.score,
                       bed: past || lateNow ? null : r?.bedtimeValue,
                       usual: normal,
                       at: m == null || tide == null ? null : tide.reserveAt(m),
@@ -757,11 +759,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               shared: bedHero || live == null || past ? null : 'reserve-now',
               sentence: fullSentence,
               // Late, the sentence says sleep now and the number is Reserve.
-              value: bedHero ? hhmm(plan!.inBedBy!) : live?.round().toString(),
+              value: bedHero ? hhmm(plan!.inBedBy!) : (live == null ? null : (whoopLikeOn && overlay?.recovery != null ? formatRecovery(live) : live.round().toString())),
               valueColor: bedHero ? scene.sleep : null,
-              label: bedHero ? 'in bed by' : (live == null ? null : (past ? 'Reserve at day end' : sandL10n.reserveNow)),
+              label: bedHero ? 'in bed by' : (live == null ? null : (past ? '${recoveryLabel()} at day end' : recoveryNowLabel())),
               // How it moved since you last looked; the sentence says how it is.
-              word: bedHero ? '${hm(plan!.need)} of sleep' : (live == null || past ? null : _sinceLine(t!, live, now)),
+              word: bedHero ? '${formatSleepNeed(plan!.need, longForm: hoursMinutesLong)} of sleep' : (live == null || past || (whoopLikeOn && overlay?.recovery != null) ? null : _sinceLine(t!, live, now)),
               wordColor: bedHero ? scene.ink2 : scene.reserve,
               // On the window: the slim scale, so the number has its 0–100.
               below: _keyed(bedHero
@@ -785,7 +787,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           if (learning) ...[
             const SizedBox(height: Gap.s12),
             Text(
-              '${t.relearnNightsToGo != null ? 'Re-learning your normal' : 'SAND is learning your normal'} HRV, resting heart rate and sleep. Wear the strap each night.',
+              '${t.relearnNightsToGo != null ? 'Re-learning your normal' : 'TANS is learning your normal'} HRV, resting heart rate and sleep. Wear the strap each night.',
               style: SandType.footnote.copyWith(color: c.textSecondary),
             ),
           ],
@@ -793,7 +795,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           if (!learning && t != null && t.morning.score != null && t.morning.importedNights > 0) ...[
             const SizedBox(height: Gap.s12),
             Text(
-              'Reserve uses ${t.morning.importedNights} ${t.morning.importedNights == 1 ? 'night' : 'nights'} from your earlier app until SAND has measured its own.',
+              'Reserve uses ${t.morning.importedNights} ${t.morning.importedNights == 1 ? 'night' : 'nights'} from your earlier app until TANS has measured its own.',
               style: SandType.footnote.copyWith(color: c.textSecondary),
             ),
           ],
@@ -946,7 +948,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     : null,
                 restLeft: left == null || left.isNegative ? null : left,
                 onSetDone: mine ? l.logCurrentSet : null,
-                loadLine: 'Load today ${t.loadSoFar.toStringAsFixed(1)} pts',
+                loadLine: () {
+                  final strain = whoopLikeScoresFor(t.wake)?.strain;
+                  if (strain != null) return '${strainLabel()} ${formatStrain(strain)}';
+                  return 'Load today ${t.loadSoFar.toStringAsFixed(1)} pts';
+                }(),
                 onOpen: () => _open(sessionPage(sess)),
               );
             },
@@ -1147,7 +1153,14 @@ class _SoFar extends StatelessWidget {
     final room = t.loadRoom;
     final stress = t.day.stress;
     final steps = t.day.steps ?? (past ? storedSteps : null);
-    final target = room == null ? null : t.loadSoFar + math.max(room, 0);
+    final card = strainCard(
+      wake: t.wake,
+      load: t.loadSoFar,
+      room: room,
+      past: past,
+      soFar: sandL10n.soFar,
+      pastUsual: sandL10n.pastYourUsual,
+    );
     void loadReading() => open(follow((t, _) => LoadScreen(tank: t, past: past)));
     return ValueListenableBuilder<ProfileData>(
       valueListenable: profile,
@@ -1159,19 +1172,15 @@ class _SoFar extends StatelessWidget {
             SandSectionTitle(past ? 'That day' : sandL10n.soFarToday, top: Gap.s16),
             DashGrid([
               DashCard(
-                title: whoopLikeScoresFor(t.wake)?.strain != null ? sandL10n.strain : sandL10n.load,
+                title: strainLabel(),
                 color: c.strain,
-                value: (whoopLikeScoresFor(t.wake)?.strain ?? t.loadSoFar).toStringAsFixed(1),
-                unit: whoopLikeScoresFor(t.wake)?.strain != null ? '·' : 'pts',
+                value: formatStrain(card.value),
+                unit: card.unit.isEmpty ? null : card.unit,
                 shared: past ? null : 'load-today',
-                picture: BulletStrip(value: t.loadSoFar, target: target, color: c.strain),
+                picture: BulletStrip(value: card.barValue, target: card.barTarget, max: card.barMax, color: c.strain),
                 // No status word: against the whole day's allowance it would
                 // always read "Usual"; the note says the room instead.
-                note: room == null
-                    ? (past ? 'that day' : sandL10n.soFar)
-                    : room >= 0.5
-                    ? 'room for ${room.toStringAsFixed(1)}'
-                    : sandL10n.pastYourUsual,
+                note: card.note,
                 onTap: loadReading,
               ),
               // Nothing to say yet: the card waits (Load then takes the row).

@@ -89,7 +89,7 @@ class TrainingOsApp extends StatelessWidget {
           builder: (context, mode, _) => ValueListenableBuilder<LanguagePref>(
             valueListenable: languagePref,
             builder: (context, lang, _) => MaterialApp(
-              title: 'SAND',
+              title: 'TANS',
               debugShowCheckedModeBanner: false,
               locale: lang == LanguagePref.system ? null : localeForPref(lang, null),
               localeListResolutionCallback: (locales, _) => sandLocaleList(locales),
@@ -170,7 +170,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver, SingleTicker
       WidgetsBinding.instance.addObserver(this);
       HomeWidgets.listen(_openLink);
       // Not in the design preview (pinned clock, no strap).
-      if (!const bool.hasEnvironment('SAND_NOW')) LiveActivity(liveSession).start();
+      if (!const bool.hasEnvironment('TANS_NOW')) LiveActivity(liveSession).start();
     }
     pullToSync = strapSync;
   }

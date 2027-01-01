@@ -813,7 +813,7 @@ class RunSummaryScreen extends StatelessWidget {
                   final f = File('${dir.path}/${d.s.sport}-$stamp.gpx');
                   await f.writeAsString(toGpx(t.points, name: d.s.title, type: ride ? 'cycling' : 'running'));
                   if (context.mounted) {
-                    SandToast.show(context, 'Saved ${f.uri.pathSegments.last} to Files › SAND');
+                    SandToast.show(context, 'Saved ${f.uri.pathSegments.last} to Files › TANS');
                   }
                 },
               ),

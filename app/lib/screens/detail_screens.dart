@@ -2,11 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:metrics/metrics.dart'
-    show kForecastHalfWidth50, kForecastHalfWidth80, kSleepPointsPerHour, kLoadPointsPerImpulse, kZoneFloors, kZoneNames, kHrMaxSeed, kMorningMinNights;
+    show kForecastHalfWidth50, kForecastHalfWidth80, kSleepPointsPerHour, kLoadPointsPerImpulse, kHrMaxSeed, kMorningMinNights;
 
 import '../data/findings.dart';
 import '../data/gaps.dart' show kMinScoredSleepSeconds;
 import '../data/tank.dart';
+import '../data/score_copy.dart';
 import '../data/whoop_like_mode.dart';
 import '../design/analytics.dart';
 import '../design/charts.dart';
@@ -202,7 +203,7 @@ class RecoveryScreen extends StatelessWidget {
       return ReadingPage(
         children: [
           ReadingHero(
-            eyebrow: sandL10n.overnightRefill,
+            eyebrow: overnightRecoveryLabel(),
             value: Quantity.none,
             color: c.recovery,
             // A night under 3 h has no refill but is not "learning" (S2).
@@ -258,19 +259,19 @@ class RecoveryScreen extends StatelessWidget {
     final base = baselineOf(t.morningsByDay);
 
     return ReadingPage(
-      // Seeded from an earlier app's nights: an estimate until SAND has its own.
+      // Seeded from an earlier app's nights: an estimate until TANS has its own.
       estimate: m.importedNights > 0,
       children: [
         ReadingHero(
-          eyebrow: sandL10n.overnightRefill,
-          value: Quantity.of('${score.round()}${overlay?.recovery != null ? ' ·' : ''}'),
+          eyebrow: overnightRecoveryLabel(),
+          value: Quantity.of(overlay?.recovery != null ? formatRecovery(score) : '${score.round()}'),
           shared: 'overnight-refill',
           color: c.recovery,
           verdict: Verdict.compare(score, earlier, better: Better.up),
           story: 'Refilled to ${score.round()}${Verdict.usualOf(earlier) == null ? '' : ' (your usual ${Verdict.usualOf(earlier)!.round()})'}: '
               'HRV ${words(m.zHrv)}, resting heart rate ${words(m.zRestingHr, lowerIsBetter: true)}'
               '${zb != null && zb > 0.5 ? ', breathing raised' : ''}.'
-              '${m.importedNights > 0 ? ' Your normal still includes ${m.importedNights} ${m.importedNights == 1 ? 'night' : 'nights'} from your earlier app, so this is an estimate until SAND has measured its own.' : ''}',
+              '${m.importedNights > 0 ? ' Your normal still includes ${m.importedNights} ${m.importedNights == 1 ? 'night' : 'nights'} from your earlier app, so this is an estimate until TANS has measured its own.' : ''}',
         ),
         const SizedBox(height: Gap.s32),
         SandSectionTitle(sandL10n.whatMovedIt, top: 0),
@@ -358,7 +359,9 @@ class LoadScreen extends StatelessWidget {
     final hrs = [for (final m in t.day.minutes) if (m.$2 != null) m.$2!];
     final big = t.bouts.isEmpty ? null : t.bouts.reduce((a, b) => a.points >= b.points ? a : b);
 
-    final story = '${value.toStringAsFixed(1)} points since ${hhmm(t.wake)}: '
+    final story = overlay?.strain != null
+        ? '${strainLabel()} ${formatStrain(value)} since ${hhmm(t.wake)}, on WHOOP\'s 0–21 scale.'
+        : '${value.toStringAsFixed(1)} points since ${hhmm(t.wake)}: '
         '${training.toStringAsFixed(1)} from training'
         '${other >= 0.1 ? ', ${other.toStringAsFixed(1)} from commutes or raised heart rate at rest' : ''}'
         ' and ${everyday.toStringAsFixed(1)} from everyday movement. '
@@ -368,9 +371,9 @@ class LoadScreen extends StatelessWidget {
       children: [
         ReadingHero(
           eyebrow: overlay?.strain != null
-              ? sandL10n.strain
+              ? strainLabel()
               : (past ? 'Load on ${longDate(t.wake).split(' ').first}' : sandL10n.loadToday),
-          value: Quantity.of('${value.toStringAsFixed(1)}${overlay?.strain != null ? ' ·' : ''}', overlay?.strain != null ? '' : 'pts'),
+          value: Quantity.of(formatStrain(value), overlay?.strain != null ? '' : 'pts'),
           shared: past ? null : 'load-today',
           color: c.strain,
           detail: 'Since ${hhmm(t.wake)}',
@@ -399,7 +402,7 @@ class LoadScreen extends StatelessWidget {
             mark: AreaMark.highest,
             smoothing: 3,
           ),
-          ChartLabel(sandL10n.loadBuildingUp, callout: '${value.toStringAsFixed(1)} so far'),
+          ChartLabel(sandL10n.loadBuildingUp, callout: overlay?.strain != null ? '${formatStrain(t.loadSoFar)} pts so far' : '${value.toStringAsFixed(1)} so far'),
           AreaLine(
             points: [for (final m in t.day.minutes) (m.$1, m.$3)],
             color: c.strain,
@@ -422,11 +425,10 @@ class LoadScreen extends StatelessWidget {
         SandSectionTitle(sandL10n.heartRateZones),
         ZoneBars(
           seconds: t.day.zones,
-          names: kZoneNames,
+          names: zoneNames(),
           ranges: [
             for (var i = 0; i < 5; i++)
-              '${(t.restingHr + kZoneFloors[i] * (kHrMaxSeed - t.restingHr)).round()}–'
-                  '${(i == 4 ? kHrMaxSeed.toDouble() : t.restingHr + kZoneFloors[i + 1] * (kHrMaxSeed - t.restingHr)).round()} bpm',
+              zoneRangeLabel(i, rest: t.restingHr, max: kHrMaxSeed.toDouble()),
           ],
           color: c.strain,
         ),

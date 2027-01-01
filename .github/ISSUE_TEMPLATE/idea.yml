@@ -1,5 +1,5 @@
 name: Idea
-description: Something SAND should do, or do differently.
+description: Something TANS should do, or do differently.
 labels: ["idea"]
 body:
   - type: textarea

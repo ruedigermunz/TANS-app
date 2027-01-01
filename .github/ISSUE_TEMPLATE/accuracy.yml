@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        These reports are how SAND's numbers get better. **Issues are public:** describe what you saw in words and numbers, and leave out anything you'd rather keep private. Don't attach databases, exports or strap logs.
+        These reports are how TANS's numbers get better. **Issues are public:** describe what you saw in words and numbers, and leave out anything you'd rather keep private. Don't attach databases, exports or strap logs.
   - type: dropdown
     id: metric
     attributes:
