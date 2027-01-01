@@ -7725,5 +7725,395 @@
   "recalibrateWhoopLike": "Fit again",
   "whoopDeviation": "Deviation from WHOOP",
   "sleepPerformance": "Sleep performance",
-  "sleepNeed": "Sleep need"
+  "sleepNeed": "Sleep need",
+  "respiratoryRate": "Respiratory rate",
+  "whoopRespiratoryRate": "Respiratory Rate",
+  "breathsPerMin": "breaths/min",
+  "usualRangeP0P1": "usual {p0}–{p1}",
+  "@usualRangeP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "noOvernightBreathingYet": "No overnight respiratory rate yet",
+  "noSkinTemperatureYet": "No overnight skin temperature yet",
+  "steady": "steady",
+  "andJoin": " and ",
+  "minAgoP0": "{p0} min ago",
+  "@minAgoP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "hAgoP0": "{p0} h ago",
+  "@hAgoP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "syncedAgoStrapP0P1": "Synced {p0} · strap {p1} %",
+  "@syncedAgoStrapP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "strapAtP0PutTheBatteryPackOn": "Strap at {p0} %, put the battery pack on",
+  "@strapAtP0PutTheBatteryPackOn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "pctDotP0": " · {p0} %",
+  "@pctDotP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapPctDotP0": " · strap {p0} %",
+  "@strapPctDotP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "forecast": "forecast",
+  "nightWord": "night",
+  "nightsWord": "nights",
+  "dayWord": "day",
+  "daysWord": "days",
+  "reLearningYourNormal": "Re-learning your normal",
+  "tansIsLearningYourNormal": "TANS is learning your normal",
+  "worthWatching": "Worth watching",
+  "anEasierDayAndAnEarlyNightWouldHelp": " An easier day and an early night would help.",
+  "hardP0P1": "{p0} hard {p1}",
+  "@hardP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveEndedTheDayAtP0": "Reserve ended the day at {p0}.",
+  "@reserveEndedTheDayAtP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "loadTodayPtsP0": "Load today {p0} pts",
+  "@loadTodayPtsP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "youStrapStateP0P1": "You. Strap {p0}{p1}",
+  "@youStrapStateP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedLower": "connected",
+  "notConnectedLower": "not connected",
+  "batteryP0Percent": ", battery {p0} percent",
+  "@batteryP0Percent": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "theSessionCostP0": "The session cost {p0}",
+  "@theSessionCostP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "soTonightMovesP0MinEarlier": ", so tonight moves {p0} min earlier.",
+  "@soTonightMovesP0MinEarlier": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0UsedMostOfTodaysRoomTonightWouldTakeP1Past": "{p0} used most of today's room. Tonight's session would take you about {p1} past it.",
+  "@p0UsedMostOfTodaysRoomTonightWouldTakeP1Past": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "strapWasOffWristLastNight": "Your strap was off your wrist last night, so there is no night to read.",
+  "strapBackAfterP0P1": "Your strap is back after {p0} {p1}. Wear it tonight and Reserve returns in the morning.",
+  "@strapBackAfterP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "measuredUntilP0OffWrist": "Measured until {p0}, when the strap came off your wrist.",
+  "@measuredUntilP0OffWrist": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "measuredUntilP0Flat": "Measured until {p0}, when the strap ran flat.",
+  "@measuredUntilP0Flat": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "measuredUntilP0ProbablyFlat": "Measured until {p0}, when the strap probably ran flat.",
+  "@measuredUntilP0ProbablyFlat": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0TodayLower": "{p0} today",
+  "@p0TodayLower": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "itWasOffWristFromP0ToP1P2SoP3HasNoData": "It was off your wrist from {p0} to {p1}{p2}, so {p3} has no data.",
+  "@itWasOffWristFromP0ToP1P2SoP3HasNoData": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "itWasFlatFromP0ToP1P2SoP3HasNoDataNormals": "{p0} from {p1} to {p2}{p3}, so {p4} has no data. Your normals leave them out.",
+  "@itWasFlatFromP0ToP1P2SoP3HasNoDataNormals": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "andP0OffWrist": " and {p0} off your wrist",
+  "@andP0OffWrist": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "andP0Flat": " and {p0} flat",
+  "@andP0Flat": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "thoseP0Days": "those {p0} days",
+  "@thoseP0Days": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "lastNightHas": "last night",
+  "thatDayHas": "that day",
+  "aBrokenNight": "A broken night.",
+  "windDownFromP0InBedByP1ForP2": "Wind down from {p0}, in bed by {p1} for {p2} of sleep.",
+  "@windDownFromP0InBedByP1ForP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "hrvMsP0": " · HRV {p0} ms",
+  "@hrvMsP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "restingBpmP0": " · resting {p0} bpm",
+  "@restingBpmP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "moreThanTheP0WeeksBefore": "↑ {p0} more than the {p1} weeks before",
+  "@moreThanTheP0WeeksBefore": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "fewerThanTheP0WeeksBefore": "{p0} fewer than the {p1} weeks before",
+  "@fewerThanTheP0WeeksBefore": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsWord": "sessions",
+  "sessionWord": "session",
+  "nightsFromBeforeTansP0": "{p0} nights from before TANS",
+  "@nightsFromBeforeTansP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "yourFirstNightAppearsHere": "Your first night appears here after the strap syncs it.",
+  "thisWeekWord": "This week",
+  "nothingMeasuredThisWeekYet": "Nothing measured this week yet.",
+  "nothingMeasuredThatWeek": "Nothing measured that week.",
+  "openStrapFallbackNote": "This value is an OpenStrap estimate, used only because TANS has no reading of its own yet.",
+  "soLastNightHasNoData": "so last night has no data.",
+  "soThoseP0DaysHaveNoData": "so those {p0} days have no data.",
+  "@soThoseP0DaysHaveNoData": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "soThatDayHasNoDataNormals": "so that day has no data. Your normals leave them out.",
+  "soThoseP0DaysHaveNoDataNormals": "so those {p0} days have no data. Your normals leave them out.",
+  "@soThoseP0DaysHaveNoDataNormals": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "itWasOffWristFromP0ToP1P2": "It was off your wrist from {p0} to {p1}{p2}, ",
+  "@itWasOffWristFromP0ToP1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FromP1ToP2P3": "{p0} from {p1} to {p2}{p3}, ",
+  "@p0FromP1ToP2P3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AtDayEnd": "{p0} at day end",
+  "@p0AtDayEnd": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ptUnit": "pt",
+  "ptsUnit": "pts",
+  "wokeShort": "woke",
+  "usualShort": "usual",
+  "bedShort": "bed"
 }

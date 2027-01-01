@@ -59,30 +59,31 @@ class HeaderInput {
 /// Today's header line 2, rows 2–9 of §3.1 (row 1, a live session, and row
 /// 10, no strap, are the caller's). The flag is ember.
 (String, bool)? todayHeaderLine(HeaderInput i) {
-  final pct = i.pct == null ? '' : ' · ${i.pct!.round()} %';
+  final pct = i.pct == null ? '' : sandL10n.pctDotP0('${i.pct!.round()}');
   if (i.connected) {
     final at = i.lastSyncAt;
     // A backlog: the last download ended long ago. Short top-ups are not news.
     if (i.syncing && (at == null || i.now.difference(at) > const Duration(hours: 1))) {
       return (sandL10n.downloadingFromYourStrap, false);
     }
-    if (i.charging) return ('Strap charging${i.pct == null ? '' : ' · ${i.pct!.round()} %'}', false);
+    if (i.charging) return (sandL10n.strapChargingP0(pct), false);
     if ((i.offWristFor ?? Duration.zero) >= const Duration(minutes: 10)) {
-      return ('Strap off your wrist${i.pct == null ? '' : ' · ${i.pct!.round()} %'}', false);
+      return (sandL10n.strapOffYourWristP0(pct), false);
     }
-    if (i.pct != null && i.pct! < 15) return ('Strap at ${i.pct!.round()} %, put the battery pack on', true);
-    if (at == null) return ('Strap connected${i.pct == null ? '' : ' · ${i.pct!.round()} %'}', false);
-    return ('Synced ${agoWords(at, i.now)}${i.pct == null ? '' : ' · strap ${i.pct!.round()} %'}', false);
+    if (i.pct != null && i.pct! < 15) return (sandL10n.strapAtP0PutTheBatteryPackOn('${i.pct!.round()}'), true);
+    if (at == null) return (sandL10n.strapConnectedP0(pct), false);
+    if (i.pct == null) return (sandL10n.syncedP0P1(agoWords(at, i.now), ''), false);
+    return (sandL10n.syncedAgoStrapP0P1(agoWords(at, i.now), '${i.pct!.round()}'), false);
   }
   final gap = i.gap;
-  if (gap is ProbablyFlat) return ('Strap probably flat since ${gapTime(gap.last.at, now: i.now)}', true);
-  if (gap is NotSeen) return ('Strap not seen since ${gapTime(gap.since, now: i.now)}', true);
+  if (gap is ProbablyFlat) return (sandL10n.strapProbablyFlatSinceP0(gapTime(gap.last.at, now: i.now)), true);
+  if (gap is NotSeen) return (sandL10n.strapNotSeenSinceP0(gapTime(gap.since, now: i.now)), true);
   final c = i.contact;
   if (c != null) {
-    final p = c.pct == null ? '' : ' · ${c.pct!.round()} %';
-    return ('Strap last seen ${gapTime(c.at, now: i.now)}$p', false);
+    final p = c.pct == null ? '' : sandL10n.pctDotP0('${c.pct!.round()}');
+    return (sandL10n.strapLastSeenP0P1(gapTime(c.at, now: i.now), p), false);
   }
-  return ('Strap not connected$pct', false);
+  return (sandL10n.strapNotConnectedP0(pct), false);
 }
 
 /// "just now", "12 min ago", "3 h ago".
@@ -91,8 +92,8 @@ String agoWords(DateTime at, DateTime now) {
   return mins < 1
       ? sandL10n.justNow
       : mins < 60
-      ? '$mins min ago'
-      : '${mins ~/ 60} h ago';
+      ? sandL10n.minAgoP0('$mins')
+      : sandL10n.hAgoP0('${mins ~/ 60}');
 }
 
 /// Today's sentence when [gap] changes what is true (§3.2), else null and the
@@ -108,10 +109,10 @@ String? gapSentence(GapState gap, {required bool noNight}) {
           ? sandL10n.lastNightHasnTComeInYet
           : null;
     case OffWristLastNight():
-      return noNight ? 'Your strap was off your wrist last night, so there is no night to read.' : null;
+      return noNight ? sandL10n.strapWasOffWristLastNight : null;
     case DaysMissing(:final days):
       return noNight
-          ? 'Your strap is back after $days ${days == 1 ? 'day' : 'days'}. Wear it tonight and Reserve returns in the morning.'
+          ? sandL10n.strapBackAfterP0P1('$days', days == 1 ? sandL10n.dayWord : sandL10n.daysWord)
           : null;
     case NightCutShort():
     case NoGap():
@@ -124,8 +125,8 @@ String? gapSentence(GapState gap, {required bool noNight}) {
 String nightCutLine(NightCutShort cut, {required bool confirmed}) {
   final until = hhmm(cut.measuredUntil);
   return switch (cut.cause) {
-    GapCause.offWrist => 'Measured until $until, when the strap came off your wrist.',
-    _ => 'Measured until $until, when the strap ${confirmed ? 'ran flat' : 'probably ran flat'}.',
+    GapCause.offWrist => sandL10n.measuredUntilP0OffWrist(until),
+    _ => confirmed ? sandL10n.measuredUntilP0Flat(until) : sandL10n.measuredUntilP0ProbablyFlat(until),
   };
 }
 
@@ -174,14 +175,20 @@ String? backCardBody(List<StrapGap> gaps, {required GapState gap, required DateT
   final from = sameDay ? hhmm(run.start) : gapTime(run.start, now: now);
   final endDay = DateTime(run.end.year, run.end.month, run.end.day);
   final today = DateTime(now.year, now.month, now.day);
-  final to = sameDay ? hhmm(run.end) : (endDay == today ? '${hhmm(run.end)} today' : gapTime(run.end, now: now));
+  final to = sameDay ? hhmm(run.end) : (endDay == today ? sandL10n.p0TodayLower(hhmm(run.end)) : gapTime(run.end, now: now));
   final days = gap is DaysMissing ? gap.days : 1;
   // Mixed: the longest cause, then "and 2 h off your wrist".
   final other = run.by.entries.where((e) => e.key != longest.key).firstOrNull;
-  final and = other == null ? '' : ' and ${spanLength(other.value)} ${other.key == GapCause.offWrist ? 'off your wrist' : 'flat'}';
+  final and = other == null
+      ? ''
+      : other.key == GapCause.offWrist
+          ? sandL10n.andP0OffWrist(spanLength(other.value))
+          : sandL10n.andP0Flat(spanLength(other.value));
   if (longest.key == GapCause.offWrist) {
-    return 'It was off your wrist from $from to $to$and, so ${days > 1 ? 'those $days days have' : 'last night has'} no data.';
+    return sandL10n.itWasOffWristFromP0ToP1P2(from, to, and) +
+        (days > 1 ? sandL10n.soThoseP0DaysHaveNoData('$days') : sandL10n.soLastNightHasNoData);
   }
-  final was = run.confirmed ? 'It was flat' : sandL10n.itWasProbablyFlat;
-  return '$was from $from to $to$and, so ${days > 1 ? 'those $days days have' : 'that day has'} no data. Your normals leave them out.';
+  final was = run.confirmed ? sandL10n.itWasFlat : sandL10n.itWasProbablyFlat;
+  return sandL10n.p0FromP1ToP2P3(was, from, to, and) +
+      (days > 1 ? sandL10n.soThoseP0DaysHaveNoDataNormals('$days') : sandL10n.soThatDayHasNoDataNormals);
 }

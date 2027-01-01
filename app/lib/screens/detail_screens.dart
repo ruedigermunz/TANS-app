@@ -6,6 +6,7 @@ import 'package:metrics/metrics.dart'
 
 import '../data/findings.dart';
 import '../data/gaps.dart' show kMinScoredSleepSeconds;
+import '../data/home_scores.dart';
 import '../data/tank.dart';
 import '../data/score_copy.dart';
 import '../data/whoop_like_mode.dart';
@@ -196,7 +197,9 @@ class RecoveryScreen extends StatelessWidget {
     final m = t.morning;
     final n = t.night;
     final overlay = whoopLikeScoresFor(t.wake);
-    final score = overlay?.recovery ?? m.score;
+    final fallback = homeScores(tank: t).recovery;
+    final estimated = overlay?.recovery == null && (fallback?.estimated ?? false);
+    final score = overlay?.recovery ?? m.score ?? (estimated ? fallback?.pct : null);
     if (score == null) {
       final more = kMorningMinNights - m.baselineNights;
       final short = n.asleep < kMinScoredSleepSeconds;
@@ -268,7 +271,10 @@ class RecoveryScreen extends StatelessWidget {
           shared: 'overnight-refill',
           color: c.recovery,
           verdict: Verdict.compare(score, earlier, better: Better.up),
-          story: 'Refilled to ${score.round()}${Verdict.usualOf(earlier) == null ? '' : ' (your usual ${Verdict.usualOf(earlier)!.round()})'}: '
+          detail: estimated ? sandL10n.openStrapFallbackNote : null,
+          story: estimated
+              ? sandL10n.openStrapFallbackNote
+              : 'Refilled to ${score.round()}${Verdict.usualOf(earlier) == null ? '' : ' (your usual ${Verdict.usualOf(earlier)!.round()})'}: '
               'HRV ${words(m.zHrv)}, resting heart rate ${words(m.zRestingHr, lowerIsBetter: true)}'
               '${zb != null && zb > 0.5 ? ', breathing raised' : ''}.'
               '${m.importedNights > 0 ? ' Your normal still includes ${m.importedNights} ${m.importedNights == 1 ? 'night' : 'nights'} from your earlier app, so this is an estimate until TANS has measured its own.' : ''}',
@@ -376,7 +382,7 @@ class LoadScreen extends StatelessWidget {
           value: Quantity.of(formatStrain(value), overlay?.strain != null ? '' : 'pts'),
           shared: past ? null : 'load-today',
           color: c.strain,
-          detail: 'Since ${hhmm(t.wake)}',
+          detail: homeScores(tank: t).strain?.estimated == true ? sandL10n.openStrapFallbackNote : 'Since ${hhmm(t.wake)}',
           story: story,
         ),
         const SizedBox(height: Gap.s32),

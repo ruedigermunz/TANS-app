@@ -6,6 +6,7 @@ import 'package:metrics/metrics.dart' show Stage;
 
 import '../data/database.dart';
 import '../data/findings.dart';
+import '../data/home_scores.dart';
 import '../data/night_detail.dart';
 import '../data/nightly.dart';
 import '../data/whoop_like_mode.dart';
@@ -71,7 +72,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
           value: Quantity.duration((n.asleep / 60).round() * 60),
           color: c.sleep,
           verdict: Verdict.compare(n.asleep / 3600.0, earlier.map((e) => e.asleep / 3600.0), format: hm),
-          detail: '${longDate(wakeDate)}, ${_clock(n.onset)} to ${_clock(n.wake)}${n.provisional ? ', still updating' : ''}',
+          detail: '${longDate(wakeDate)}, ${_clock(n.onset)} to ${_clock(n.wake)}${n.provisional ? ', still updating' : ''}${homeScores(picture: pic).sleep?.estimated == true ? ' · ${sandL10n.openStrapFallbackNote}' : ''}',
           story: _story(n, d, earlier),
         ),
         const SizedBox(height: Gap.s32),

@@ -124,13 +124,13 @@ class NextCard extends StatelessWidget {
 
   static String _costLine(double cost, double? room) {
     final n = cost.round();
-    final pts = n == 1 ? 'pt' : 'pts';
-    if (room == null) return 'Usually about $n $pts.';
+    final pts = n == 1 ? sandL10n.ptUnit : sandL10n.ptsUnit;
+    if (room == null) return sandL10n.usuallyAboutP0P1('$n', pts);
     final r = room.round();
-    if (r <= 0) return 'Usually about $n $pts. Today\'s room is used up.';
+    if (r <= 0) return sandL10n.usuallyAboutP0P1TodaySRoom('$n', pts);
     return room >= cost
-        ? 'Usually about $n $pts, inside today\'s room of about $r.'
-        : 'Usually about $n $pts. About $r of today\'s room is left.';
+        ? sandL10n.usuallyAboutP0P1InsideTodayS('$n', pts, '$r')
+        : sandL10n.usuallyAboutP0P1AboutP2Of('$n', pts, '$r');
   }
 }
 

@@ -161,7 +161,7 @@ class _ActivityTabState extends State<ActivityTab> {
                 tone: Tone.activity,
                 header: PullSyncHeader(builder: (sync) => PeriodHeader(
  syncLine: sync,
-                  title: past ? 'Week of ${_short(shownMonday)}' : sandL10n.thisWeek,
+                  title: past ? sandL10n.weekOfP0(_short(shownMonday)) : sandL10n.thisWeek,
                   line: [_range(shownMonday), ?w?.programLine].join(' · '),
                   actions: [
                     SandButton(
@@ -181,7 +181,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       children: [
                         for (var k = 0; k < 8; k++)
                           _WeekChip(
-                            k == 0 ? 'This week' : _short(DateTime(thisMonday.year, thisMonday.month, thisMonday.day - 7 * k)),
+                            k == 0 ? sandL10n.thisWeekWord : _short(DateTime(thisMonday.year, thisMonday.month, thisMonday.day - 7 * k)),
                             selected: k == _back,
                             onTap: () {
                               setState(() => _back = k);
@@ -246,7 +246,7 @@ class _ActivityTabState extends State<ActivityTab> {
     // Nothing measured is not a quiet week: never a zero for a gap (§3).
     final nothing = total < 0.05 && _coverage.isNotEmpty && !_coverage.take(past ? 7 : wp.todayIndex + 1).contains(DayCoverage.measured);
     return VerdictBlock(
-      sentence: nothing ? 'Nothing measured ${past ? 'that' : 'this'} week${past ? '' : ' yet'}.' : sentence,
+      sentence: nothing ? (past ? sandL10n.nothingMeasuredThatWeek : sandL10n.nothingMeasuredThisWeekYet) : sentence,
       value: nothing ? '–' : fmt,
       label: [
         if (!nothing)
@@ -318,7 +318,7 @@ class _ActivityTabState extends State<ActivityTab> {
         line = record;
         lineColor = c.positive;
       } else {
-        line = plannedN > 0 && done.length >= plannedN ? 'Done for the week' : '${done.length} this week';
+        line = plannedN > 0 && done.length >= plannedN ? sandL10n.doneForTheWeek : sandL10n.p0ThisWeek('${done.length}');
       }
       cards.add(
         SportCard(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:metrics/metrics.dart' show LiftStatus, formatDuration, formatPace, spo2Series;
+import 'package:metrics/metrics.dart' show LiftStatus, formatDuration, formatPace, skinTempSeries, spo2Series;
 import 'package:store/store.dart';
 
 import '../data/clock.dart';
@@ -26,7 +26,7 @@ import 'imported_history_screen.dart';
 import 'night_metric_screen.dart';
 import 'profile_screen.dart';
 import 'gap_cards.dart' show GapSpans;
-import 'reading_data.dart' show normalOf;
+import 'reading_data.dart' show baselineOf, normalOf;
 import 'spo2_screen.dart';
 import 'strap_entry.dart' show strapSync;
 import 'tab_common.dart';
@@ -98,7 +98,7 @@ class _DataTabState extends State<DataTab> {
                   header: PullSyncHeader(builder: (sync) => PeriodHeader(
  syncLine: sync,
                     title: _ranges.firstWhere((r) => r.$1 == _weeks).$2,
-                    line: p == null ? null : '${_date(from)} – ${_date(today)} · ${p.sessions} ${p.sessions == 1 ? 'session' : 'sessions'}',
+                    line: p == null ? null : '${_date(from)} – ${_date(today)} · ${p.sessions} ${p.sessions == 1 ? sandL10n.sessionWord : sandL10n.sessionsWord}',
                     dropDown: _RangeChips(weeks: _weeks, onPick: (w) {
                       setState(() => _weeks = w);
                       PeriodHeader.closeOf(context);
@@ -144,9 +144,9 @@ class _DataTabState extends State<DataTab> {
         word: p.sessions < 4
             ? null
             : diff > 0
-            ? '↑ $diff more than the $_weeks weeks before'
+            ? sandL10n.moreThanTheP0WeeksBefore('$diff', '$_weeks')
             : diff < 0
-                ? '${-diff} fewer than the $_weeks weeks before'
+                ? sandL10n.fewerThanTheP0WeeksBefore('${-diff}', '$_weeks')
                 : sandL10n.sameAsBefore,
         wordColor: diff > 0 ? c.positive : c.textSecondary,
       ),
@@ -167,7 +167,7 @@ class _DataTabState extends State<DataTab> {
         if (_imported.isNotEmpty)
           SandRow(
             title: sandL10n.fromYourEarlierApp,
-            subtitle: '${_imported.length} nights from before TANS',
+            subtitle: sandL10n.nightsFromBeforeTansP0('${_imported.length}'),
             onTap: () => openPage(context, ImportedHistoryScreen(before: _sandFirst(days))),
           ),
         SandRow(title: sandL10n.howAccurateSANDIs, onTap: () => openPage(context, AccuracyScreen())),
@@ -191,7 +191,7 @@ class _DataTabState extends State<DataTab> {
       if ((p.runFasterSec ?? 0) >= 5) sandL10n.yourEasyRunsAreFasterAtThe,
       if ((p.swimFasterSec ?? 0) >= 2) sandL10n.yourSwimsAreGettingFaster,
     ];
-    return parts.isEmpty ? 'A steady stretch across your sports.' : parts.take(2).join(' ');
+    return parts.isEmpty ? sandL10n.aSteadyStretchAcrossYourSports : parts.take(2).join(' ');
   }
 
   // --- Sport cards ----------------------------------------------------------
@@ -398,7 +398,7 @@ class _DataTabState extends State<DataTab> {
       final k = early.where((d) => pick(d) != null).length;
       if (k == 0) return null;
       final app = early.every((d) => d.fromWhoop) ? 'WHOOP' : early.every((d) => !d.fromWhoop) ? 'NOOP' : sandL10n.whoopNOOP;
-      return sandFirst == null ? 'All $k from $app' : '$k nights from $app';
+      return sandFirst == null ? sandL10n.allP0FromP1('$k', app) : sandL10n.p0NightsFromP1('$k', app);
     }
     // One value per day from the first imported day to TANS's last: the
     // export's before TANS's first night, TANS's from then on.
@@ -474,7 +474,7 @@ class _DataTabState extends State<DataTab> {
           color: c.sand,
           value: weight == null ? '—' : weight.toStringAsFixed(1),
           unit: weight == null ? null : 'kg',
-          note: weight == null ? 'Add it in your body' : null,
+          note: weight == null ? sandL10n.addItInYourBody : null,
           onTap: weight == null ? () => openPage(context, const ProfileScreen()) : null,
         ),
         if (lastHrv != null)
@@ -495,9 +495,115 @@ class _DataTabState extends State<DataTab> {
           picture: asleep.length >= 2 ? trendOn(asleepAll, asleepDates, c.sleep, normalOf(asleepAll)) : null,
           note: asleepNote,
         ),
+        _breathingCard(context, nights, pic, joined, earlyNote),
+        _skinTempCard(context, nights, pic),
         _spo2Card(context, nights),
       ]),
     ];
+  }
+
+  /// Last night's respiratory rate, personal normal, and a 30-night trend.
+  /// [nights] are already limited to the Data tab period.
+  Widget _breathingCard(
+    BuildContext context,
+    List<StoredNight> nights,
+    SleepPicture? pic,
+    List<double?> Function(List<double?>, double? Function(ImportedDay)) joined,
+    String? Function(double? Function(ImportedDay)) earlyNote,
+  ) {
+    final c = context.signal;
+    final own = pic == null ? <double?>[] : pic.byDay((n) => n.breathing);
+    final all = joined(own, (d) => d.breathing);
+    final lastOwn = nights.isEmpty ? null : nights.last.breathing;
+    final lastJoined = all.lastWhere((v) => v != null, orElse: () => null);
+    final last = lastOwn ?? (nights.isEmpty ? lastJoined : null);
+    final recent = nights.length > 30 ? nights.sublist(nights.length - 30) : nights;
+    final fromNights = [for (final n in recent) n.breathing];
+    final trend = fromNights.whereType<double>().length >= 2
+        ? fromNights
+        : (all.length > 30 ? all.sublist(all.length - 30) : all);
+    final base = baselineOf(all.isEmpty ? fromNights : all);
+    final normal = base.normal;
+    final have = (all.isEmpty ? fromNights : all).whereType<double>().length;
+    final note = last == null
+        ? sandL10n.noOvernightBreathingYet
+        : normal == null
+            ? earlyNote((d) => d.breathing)
+            : sandL10n.usualRangeP0P1(formatRespiratoryRate(normal.$1), formatRespiratoryRate(normal.$2));
+    return DashCard(
+      title: respiratoryRateLabel(),
+      color: c.sleep,
+      value: last == null ? '—' : formatRespiratoryRate(last),
+      unit: last == null ? null : respiratoryRateUnit(),
+      picture: trend.whereType<double>().length >= 2 ? TrendPicture(values: trend, color: c.sleep, normal: normal) : null,
+      status: last == null ? null : DashStatus.of(last, normal, have: have, step: 0.1),
+      note: note,
+      onTap: nights.isEmpty
+          ? null
+          : () => openPage(
+                context,
+                LiveReading((d) => NightMetricScreen(metric: NightMetric.breathing, nights: d.picture?.recent ?? nights)),
+              ),
+    );
+  }
+
+  /// Last night's skin temperature as a deviation from the personal baseline.
+  Widget _skinTempCard(BuildContext context, List<StoredNight> nights, SleepPicture? pic) {
+    final c = context.signal;
+    final window = pic?.window ?? nights;
+    String day(int epoch) {
+      final d = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
+      return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    }
+
+    final series = skinTempSeries([for (final n in window) day(n.wake)], [for (final n in window) n.skinTemp]);
+    final lastNight = nights.isEmpty ? null : nights.last;
+    final lastTemp = lastNight?.skinTemp;
+    final recent = nights.length > 30 ? nights.sublist(nights.length - 30) : nights;
+    final own = pic == null ? <double?>[] : pic.byDay((n) => n.skinTemp);
+    final base = baselineOf(own.isEmpty ? [for (final n in recent) n.skinTemp] : own);
+    final normal = base.normal;
+    final have = own.whereType<double>().length;
+    final mid = base.usual;
+    final String value;
+    final String? unit;
+    if (lastTemp != null && mid != null) {
+      value = formatSkinTempDeviation(lastTemp - mid);
+      unit = '°C';
+    } else if (lastTemp != null) {
+      value = formatDecimal(lastTemp, digits: 2);
+      unit = '°C';
+    } else {
+      value = '—';
+      unit = null;
+    }
+    final trendTemps = [for (final n in recent) n.skinTemp];
+    final byWake = {for (var i = 0; i < window.length; i++) window[i].wake: series[i]?.deviation};
+    final trendDev = [for (final n in recent) byWake[n.wake]];
+    final useDevTrend = trendDev.whereType<double>().length >= 2;
+    final pictureValues = useDevTrend ? trendDev : trendTemps;
+    final note = lastTemp == null
+        ? sandL10n.noSkinTemperatureYet
+        : normal == null
+            ? null
+            : sandL10n.usualRangeP0P1(formatDecimal(normal.$1, digits: 1), formatDecimal(normal.$2, digits: 1));
+    return DashCard(
+      title: skinTemperatureLabel(),
+      color: c.heart,
+      value: value,
+      unit: unit,
+      picture: pictureValues.whereType<double>().length >= 2
+          ? TrendPicture(values: pictureValues, color: c.heart, normal: useDevTrend ? null : normal)
+          : null,
+      status: lastTemp == null ? null : DashStatus.of(lastTemp, normal, have: have, step: 0.1),
+      note: note,
+      onTap: nights.isEmpty
+          ? null
+          : () => openPage(
+                context,
+                LiveReading((d) => NightMetricScreen(metric: NightMetric.skinTemp, nights: d.picture?.recent ?? nights)),
+              ),
+    );
   }
 
   Widget _spo2Card(BuildContext context, List<StoredNight> nights) {
