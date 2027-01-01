@@ -15,6 +15,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:strap/strap.dart';
 
+import '../data/live_hr.dart' show motionIsMoving;
 import 'battery_life.dart';
 import 'link_journal.dart';
 import 'strap_contact.dart';
@@ -117,6 +118,12 @@ class Whoop4Link extends ChangeNotifier {
 
   /// Most recent R-R intervals (ms), newest last.
   final List<int> rr = [];
+
+  /// Whether the latest motion-stream second looked like movement. Null until
+  /// a motion frame arrives. The live heart-rate card shows this only while
+  /// [motionAt] is fresh.
+  bool? strapMoving;
+  DateTime? motionAt;
 
   // ── Battery ──
   /// Strap battery, 0–100 %, from GET_BATTERY_LEVEL or a fresh BATTERY_LEVEL event.
@@ -389,6 +396,11 @@ class Whoop4Link extends ChangeNotifier {
     if (m == null) return; // R11 and other non-motion packets
     motionFrames++;
     if (motionFrames == 1) _log('motion stream: first frame, ${f.inner.length} B, ${m.x.length} samples');
+    final moving = motionIsMoving(m.x, m.y, m.z);
+    final changed = strapMoving != moving;
+    strapMoving = moving;
+    motionAt = DateTime.now();
+    if (changed) notifyListeners();
     onMotion?.call(m);
   }
 
@@ -1293,6 +1305,8 @@ class Whoop4Link extends ChangeNotifier {
     // Live frames arrive every second; log one per minute.
     if (framesOk % 60 == 0) {
       _log('$role REALTIME_DATA CRC ok  hr ${l.hr}  rr ${l.rrMs}  wearing ${wearing ?? "?"}  raw ${_hex(f.inner)}');
+    } else {
+      notifyListeners();
     }
   }
 
