@@ -1,10 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:metrics/metrics.dart' show NutritionGoal, kMorningBaselineNights;
 import 'package:path_provider/path_provider.dart';
 import 'package:store/store.dart';
 
-import '../app.dart' show appearance;
+import '../app.dart' show appearance, reloadSandApp;
 import '../data/clock.dart';
 import '../data/database.dart';
 import '../data/lift_units.dart';
@@ -13,6 +15,8 @@ import '../data/profile.dart';
 import '../data/tank.dart' show kNormalDays;
 import '../data/today_data.dart';
 import '../data/tonight.dart';
+import '../data/export.dart' show ExportNoSpace;
+import '../data/restore.dart';
 import '../data/whoop_import.dart';
 import '../design/analytics.dart' show MethodDisclosure;
 import '../design/charts.dart' show hhmm;
@@ -35,6 +39,7 @@ import 'tab_common.dart' show openPage;
 import 'training/common.dart' show showSandSheet;
 import 'training/lift_units_sheet.dart';
 import 'you_export_sheet.dart';
+import 'you_restore_sheet.dart';
 
 /// The version shown in About; keep in step with pubspec.yaml (`0.1.0+1`).
 const kSandVersion = '0.1.0';
@@ -50,6 +55,7 @@ class YouScreen extends StatefulWidget {
 
 class _YouScreenState extends State<YouScreen> {
   bool _importing = false;
+  bool _restoring = false;
 
   Future<void> _importWhoop() async {
     final db = AppScope.dbOf(context);
@@ -68,6 +74,39 @@ class _YouScreenState extends State<YouScreen> {
       if (mounted) SandToast.show(context, 'Couldn\'t read those files. Pick the WHOOP CSVs or NOOP\'s export zip.');
     } finally {
       if (mounted) setState(() => _importing = false);
+    }
+  }
+
+  Future<void> _restore() async {
+    final db = AppScope.dbOf(context);
+    setState(() => _restoring = true);
+    File? picked;
+    RestorePreview? preview;
+    try {
+      picked = await pickSandExport();
+      if (picked == null || !mounted) return;
+      preview = await inspectSandExport(picked, currentSchema: db.schemaVersion);
+      if (!mounted) return;
+      final ok = await showRestoreSheet(context, preview);
+      if (!ok || !mounted) return;
+      await restoreSandExport(db, preview);
+      if (!mounted) return;
+      reloadSandApp();
+    } on RestoreNewer {
+      if (mounted) SandToast.show(context, 'This export is from a newer SAND. Update the app, then restore.');
+    } on RestoreInvalid catch (e) {
+      if (mounted) SandToast.show(context, e.message);
+    } on ExportNoSpace {
+      if (mounted) SandToast.show(context, 'Not enough free space to save the current data first.');
+    } catch (_) {
+      if (mounted) SandToast.show(context, 'Couldn\'t restore that export.');
+    } finally {
+      await preview?.dispose();
+      if (picked != null) {
+        final dir = picked.parent;
+        if (dir.path.contains('sand-pick') && await dir.exists()) await dir.delete(recursive: true);
+      }
+      if (mounted) setState(() => _restoring = false);
     }
   }
 
@@ -133,6 +172,12 @@ class _YouScreenState extends State<YouScreen> {
         SandGroup(divided: false, children: [
           if (!kIsWeb) const _StorageRow(),
           const _ExportRow(),
+          SandRow(
+            title: 'Restore from SAND export',
+            subtitle: 'Replaces the data on this phone. Current data is saved first.',
+            value: _restoring ? 'Reading…' : null,
+            onTap: _restoring ? null : _restore,
+          ),
           StreamBuilder<ImportCounts>(
             stream: db.watchCounts(),
             builder: (context, snap) {

@@ -139,6 +139,7 @@ It opens the Notifications page (§6).
 |---|---|---|---|
 | **On this phone** | "140 MB" | "Nothing leaves it unless you export it." Or, when days were lost: "9 days never reached your Mac." in ember | the Storage sheet (exists; restyled) |
 | **Export everything** | "Last 19 Oct" once done | — | the Export sheet (§7) |
+| **Restore from SAND export** | — | "Replaces the data on this phone. Current data is saved first." | the file picker, then a confirmation sheet with nights, sessions, days and the export date |
 | **Your WHOOP export** | "Add" or "Update" (sand text button); "21 days" when added | "For checking SAND's numbers. Never shown as yours." | the file picker (exists) |
 
 **Removed:** "Sync with your cloud" (placeholder) and "On this device" (now the line under "On this phone").
