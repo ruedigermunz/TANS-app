@@ -15,6 +15,9 @@ workflows:
           source: true
       cancel_previous_builds: true
     environment:
+      # Address stays in the Codemagic UI: group notify, variable NOTIFY_EMAIL.
+      groups:
+        - notify
       flutter: 3.47.7
       xcode: latest
       cocoapods: default
@@ -59,3 +62,10 @@ workflows:
           ls -lh build/ios/ipa
     artifacts:
       - build/ios/ipa/*.ipa
+    publishing:
+      email:
+        recipients:
+          - $NOTIFY_EMAIL
+        notify:
+          success: true
+          failure: true

@@ -76,8 +76,14 @@ Wenn GitHub Actions keinen Mac zuweist, kann Codemagic dieselbe unsignierte IPA 
 1. Auf [codemagic.io](https://codemagic.io) mit GitHub anmelden.
 2. **Add application**, das Repository `ruedigermunz/sand-app` wählen und als Konfiguration `codemagic.yaml` nehmen.
 3. Unter Webhooks **Create webhook** klicken, damit Pushes auf `main` den Build starten. Ohne Webhook geht nur der manuelle Start.
-4. **Start new build**, Workflow **SAND unsigned iOS IPA**, Branch `main`, dann starten.
-5. Nach dem Lauf die `.ipa` unter Artifacts herunterladen und wie oben mit SideStore oder einem Signing-Dienst installieren.
+4. E-Mail für die IPA-Links setzen, die Adresse bleibt außerhalb des öffentlichen Repos:
+   1. App-Einstellungen öffnen, Tab **Environment variables**.
+   2. **Variable name:** `NOTIFY_EMAIL`
+   3. **Variable value:** deine E-Mail-Adresse
+   4. **Group:** `notify` (Gruppe anlegen, falls sie noch fehlt)
+   5. Optional **Secret** anhaken, dann **Add**.
+5. **Start new build**, Workflow **SAND unsigned iOS IPA**, Branch `main`, dann starten.
+6. Bei Erfolg kommt eine E-Mail mit Download-Links zu den Artifacts (standardmäßig 24 Stunden gültig). Beim ersten Mal kann Codemagic eine Bestätigungsmail schicken; den Link darin öffnen. Die `.ipa` geht danach wie oben an SideStore oder einen Signing-Dienst.
 
 ### Keeping your data when you update
 - **Update over the installed app. Never delete it first:** deleting SAND deletes everything it has stored.
