@@ -33,6 +33,7 @@ class Spo2Second {
     this.irDc,
     this.redAc,
     this.irAc,
+    this.spo2Raw,
   });
 
   final int ts;
@@ -40,6 +41,97 @@ class Spo2Second {
   final int? irDc;
   final int? redAc;
   final int? irAc;
+
+  /// WHOOP 5.0 layout-18 byte at inner[74]. 70–100 is SpO₂ percent; other
+  /// values are status or invalid.
+  final int? spo2Raw;
+}
+
+/// Lowest and highest layout-18 bytes treated as SpO₂ percent.
+const int kStrapSpo2MinPct = 70;
+const int kStrapSpo2MaxPct = 100;
+
+/// Valid seconds closer than this belong to one measurement window.
+/// The strap samples in short windows of about 30 s.
+const int kStrapSpo2WindowGapSec = 60;
+
+/// A window needs at least this many valid seconds before its median counts.
+const int kStrapSpo2MinWindowSeconds = 5;
+
+/// Layout-18 byte as SpO₂ percent, or null when it is a status code.
+int? strapSpo2Percent(int? raw) {
+  if (raw == null) return null;
+  if (raw < kStrapSpo2MinPct || raw > kStrapSpo2MaxPct) return null;
+  return raw;
+}
+
+/// Nightly strap SpO₂ from layout-18 percent bytes inside the sleep window.
+class StrapSpo2Night {
+  const StrapSpo2Night({
+    required this.pct,
+    required this.minPct,
+    required this.windows,
+  });
+
+  /// Mean of window medians.
+  final double pct;
+
+  /// Lowest window median.
+  final double minPct;
+
+  /// Valid measurement windows.
+  final int windows;
+
+  Map<String, Object?> toJson() => {
+        'pct': pct,
+        'minPct': minPct,
+        'windows': windows,
+      };
+
+  static StrapSpo2Night? fromJson(Map<String, dynamic>? p) {
+    if (p == null) return null;
+    final pct = (p['pct'] as num?)?.toDouble();
+    final minPct = (p['minPct'] as num?)?.toDouble();
+    final windows = p['windows'] as int?;
+    if (pct == null || minPct == null || windows == null) return null;
+    return StrapSpo2Night(pct: pct, minPct: minPct, windows: windows);
+  }
+}
+
+/// Groups valid strap SpO₂ seconds in [onset, wake) into windows, takes each
+/// window's median, and returns the mean, min and window count. Null when no
+/// window has enough valid seconds.
+StrapSpo2Night? nightlyStrapSpo2(List<Spo2Second> night, int onset, int wake) {
+  final valid = <(int, int)>[
+    for (final s in night)
+      if (s.ts >= onset && s.ts < wake)
+        if (strapSpo2Percent(s.spo2Raw) case final pct?) (s.ts, pct),
+  ]..sort((a, b) => a.$1.compareTo(b.$1));
+  if (valid.isEmpty) return null;
+
+  final windows = <List<int>>[];
+  var current = <int>[valid.first.$2];
+  var prevTs = valid.first.$1;
+  for (var i = 1; i < valid.length; i++) {
+    if (valid[i].$1 - prevTs > kStrapSpo2WindowGapSec) {
+      windows.add(current);
+      current = <int>[];
+    }
+    current.add(valid[i].$2);
+    prevTs = valid[i].$1;
+  }
+  windows.add(current);
+
+  final medians = <double>[
+    for (final w in windows)
+      if (w.length >= kStrapSpo2MinWindowSeconds) median([for (final v in w) v.toDouble()]),
+  ];
+  if (medians.isEmpty) return null;
+  var minPct = medians.first;
+  for (final m in medians) {
+    if (m < minPct) minPct = m;
+  }
+  return StrapSpo2Night(pct: mean(medians), minPct: minPct, windows: medians.length);
 }
 
 /// Nightly relative oxygen estimate. No field is an absolute percentage.

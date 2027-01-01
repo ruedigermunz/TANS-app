@@ -12561,6 +12561,42 @@ abstract class AppLocalizations {
   /// **'Relative index, last night'**
   String get relativeIndexLastNight;
 
+  /// No description provided for @strapSpo2LastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap SpO₂, last night'**
+  String get strapSpo2LastNight;
+
+  /// No description provided for @noStrapSpo2Windows.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid strap SpO₂ windows last night'**
+  String get noStrapSpo2Windows;
+
+  /// No description provided for @strapSpo2Windows.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} valid windows · low {min} %'**
+  String strapSpo2Windows(int n, String min);
+
+  /// No description provided for @strapSpo2WindowsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} strap windows'**
+  String strapSpo2WindowsShort(int n);
+
+  /// No description provided for @strapVsWhoopSpo2.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap minus WHOOP export: {delta} points.'**
+  String strapVsWhoopSpo2(String delta);
+
+  /// No description provided for @spo2MethodStrap.
+  ///
+  /// In en, this message translates to:
+  /// **'WHOOP 5.0 layout 18 stores a byte at inner[74]. Values 70–100 are treated as SpO₂ percent from the strap; other values are status codes. SAND groups valid seconds into measurement windows, takes each window’s median when it has at least 5 valid seconds, and reports the mean of those medians inside the sleep window, with the lowest window and the window count. This encoding is not yet verified on firmware 50.38.1.0.'**
+  String get spo2MethodStrap;
+
   /// No description provided for @spo2NightLine.
   ///
   /// In en, this message translates to:
@@ -12630,7 +12666,7 @@ abstract class AppLocalizations {
   /// No description provided for @spo2MethodByte.
   ///
   /// In en, this message translates to:
-  /// **'The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.'**
+  /// **'Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.'**
   String get spo2MethodByte;
 
   /// No description provided for @indexUnit.

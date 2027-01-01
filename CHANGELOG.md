@@ -15,6 +15,7 @@ App version in `app/pubspec.yaml`: `0.2.2+685`.
 - Daily steps from the WHOOP 5 strap counter, with iPhone steps only where strap data is missing. Strap and iPhone counts are shown side by side because the counter is unverified on firmware 50.38.1.0.
 - WHOOP 5 strap sleep/wake state as a confirming signal for sleep onset and wake. Heart rate, HRV and motion stay authoritative.
 - Padel, Spinning and Tischtennis (table tennis). Spinning is indoor cycling: cardio, no GPS track.
+- Strap SpO₂ percent from WHOOP 5 layout-18 bytes 70–100, shown as the primary overnight value with valid-window count. The relative optical index stays below it. Compared with imported WHOOP export SpO₂ when that is present. Encoding unverified on firmware 50.38.1.0.
 
 ## [0.2.1] - 2027-01-01
 

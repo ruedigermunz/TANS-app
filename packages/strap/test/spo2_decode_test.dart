@@ -29,7 +29,7 @@ void main() {
     expect(s.opticalRaw, 4000);
   });
 
-  test('WHOOP 5.0 layout 18 stores the candidate SpO2 byte, not a percentage', () {
+  test('WHOOP 5.0 layout 18 stores the SpO2 byte at inner[74]', () {
     final inner = record(112, (v) {
       v.setUint8(0, Packet.history);
       v.setUint8(1, 18);
@@ -44,6 +44,9 @@ void main() {
     final s = readHistory(StrapGen.whoop5, inner)!.second!;
     expect(s.spo2Raw, 97);
     expect(s.spo2Red, isNull);
+    // Offset check: inner[74] is frame byte 82. 97 is stored raw here;
+    // metrics treat 70–100 as percent.
+    expect(inner[74], 97);
   });
 
   test('WHOOP 5.0 layout 20 reduces red and IR windows to DC and AC', () {

@@ -7789,6 +7789,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get relativeIndexLastNight => 'Relativer Index, letzte Nacht';
 
   @override
+  String get strapSpo2LastNight => 'SpO₂ vom Band, letzte Nacht';
+
+  @override
+  String get noStrapSpo2Windows =>
+      'Keine gültigen SpO₂-Fenster vom Band letzte Nacht';
+
+  @override
+  String strapSpo2Windows(int n, String min) {
+    return '$n gültige Fenster · Tief $min %';
+  }
+
+  @override
+  String strapSpo2WindowsShort(int n) {
+    return '$n Fenster vom Band';
+  }
+
+  @override
+  String strapVsWhoopSpo2(String delta) {
+    return 'Band minus WHOOP-Export: $delta Punkte.';
+  }
+
+  @override
+  String get spo2MethodStrap =>
+      'Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. SAND fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+
+  @override
   String spo2NightLine(String low, String dips, String delta) {
     return 'Tief $low  ·  $dips Abfälle/h$delta';
   }
@@ -7834,7 +7860,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spo2MethodByte =>
-      'Das Band speichert außerdem ein mögliches SpO₂-Byte, dessen Kodierung nicht feststeht. SAND behält es und zeigt es nicht als Prozentwert. Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.';
+      'Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.';
 
   @override
   String get indexUnit => 'Index';
