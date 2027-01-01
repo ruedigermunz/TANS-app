@@ -1,33 +1,33 @@
 {
-  "name": "SAND",
-  "identifier": "io.github.rohit0709.sand",
+  "name": "TANS",
+  "identifier": "io.github.ruedigermunz.tans",
   "subtitle": "Open, on-device health engine for a WHOOP strap.",
-  "website": "https://github.com/rohit0709/sand-app",
-  "sourceURL": "https://raw.githubusercontent.com/rohit0709/sand-app/main/apps.json",
-  "iconURL": "https://raw.githubusercontent.com/rohit0709/sand-app/main/.github/assets/icon.png",
+  "website": "https://github.com/ruedigermunz/sand-app",
+  "sourceURL": "https://raw.githubusercontent.com/ruedigermunz/sand-app/main/apps.json",
+  "iconURL": "https://raw.githubusercontent.com/ruedigermunz/sand-app/main/.github/assets/icon.png",
   "tintColor": "#8A8F98",
   "apps": [
     {
-      "name": "SAND",
+      "name": "TANS",
       "bundleIdentifier": "dev.trainingos.trainingOs",
       "developerName": "rohit0709",
-      "subtitle": "Sleep · Activity · Nutrition · Data",
+      "subtitle": "Today · Activity · Nutrition · Sleep",
       "localizedDescription": "Reads a WHOOP 4.0 or 5.0 strap over Bluetooth and works everything out on your phone. Early beta. Update over the installed app to keep your data; deleting the app deletes it.",
-      "iconURL": "https://raw.githubusercontent.com/rohit0709/sand-app/main/.github/assets/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/ruedigermunz/sand-app/main/.github/assets/icon.png",
       "tintColor": "#8A8F98",
       "category": "health",
       "screenshots": [
-        "https://raw.githubusercontent.com/rohit0709/sand-app/main/.github/assets/screen-today.png",
-        "https://raw.githubusercontent.com/rohit0709/sand-app/main/.github/assets/screen-sleep.png",
-        "https://raw.githubusercontent.com/rohit0709/sand-app/main/.github/assets/screen-hrv.png"
+        "https://raw.githubusercontent.com/ruedigermunz/sand-app/main/.github/assets/screen-today.png",
+        "https://raw.githubusercontent.com/ruedigermunz/sand-app/main/.github/assets/screen-sleep.png",
+        "https://raw.githubusercontent.com/ruedigermunz/sand-app/main/.github/assets/screen-hrv.png"
       ],
       "versions": [
         {
-          "version": "0.2.0",
-          "buildVersion": "684",
-          "date": "2026-12-01",
-          "localizedDescription": "Weights in kg or lb with your gym's steps; bring your history from WHOOP or NOOP; install and update with SideStore.",
-          "downloadURL": "https://github.com/rohit0709/sand-app/releases/download/v0.2.0/SAND-0.2.0.ipa",
+          "version": "0.3.0",
+          "buildVersion": "687",
+          "date": "2027-01-01",
+          "localizedDescription": "This fork is now TANS. Same bundle identifier, so an update keeps your data. Restore still accepts SAND exports.",
+          "downloadURL": "https://github.com/ruedigermunz/sand-app/releases/download/v0.3.0/TANS-0.3.0.ipa",
           "size": 15273137,
           "minOSVersion": "17.0"
         }
@@ -37,10 +37,10 @@
           "com.apple.security.application-groups"
         ],
         "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "SAND connects to your heart-rate strap over Bluetooth to read live heart rate.",
-          "NSLocationWhenInUseUsageDescription": "SAND uses the places you spend time at, like your gym, academy or pool, to recognise what each activity was, and your rough location to draw the real sun and moon on Today. It stays on your phone.",
-          "NSLocationAlwaysAndWhenInUseUsageDescription": "SAND notes the places you visit in the background, using iOS's low-power visit detection, so a workout at your gym or academy is recognised without asking. Places stay on your phone.",
-          "NSMotionUsageDescription": "SAND counts your steps and recognises walking, running, cycling and travel by vehicle, so commutes are not counted as training."
+          "NSBluetoothAlwaysUsageDescription": "TANS connects to your heart-rate strap over Bluetooth to read live heart rate.",
+          "NSLocationWhenInUseUsageDescription": "TANS uses the places you spend time at, like your gym, academy or pool, to recognise what each activity was, and your rough location to draw the real sun and moon on Today. It stays on your phone.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "TANS notes the places you visit in the background, using iOS's low-power visit detection, so a workout at your gym or academy is recognised without asking. Places stay on your phone.",
+          "NSMotionUsageDescription": "TANS counts your steps and recognises walking, running, cycling and travel by vehicle, so commutes are not counted as training."
         }
       }
     }

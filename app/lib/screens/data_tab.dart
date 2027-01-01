@@ -10,7 +10,9 @@ import '../data/database.dart';
 import '../data/nightly.dart';
 import '../data/performance_data.dart';
 import '../data/profile.dart';
+import '../data/score_copy.dart';
 import '../data/today_data.dart';
+import '../data/whoop_like_mode.dart';
 import '../design/components.dart' show BackLink;
 import '../design/sand_dashboard.dart';
 import '../design/sand_icons.dart';
@@ -165,7 +167,7 @@ class _DataTabState extends State<DataTab> {
         if (_imported.isNotEmpty)
           SandRow(
             title: sandL10n.fromYourEarlierApp,
-            subtitle: '${_imported.length} nights from before SAND',
+            subtitle: '${_imported.length} nights from before TANS',
             onTap: () => openPage(context, ImportedHistoryScreen(before: _sandFirst(days))),
           ),
         SandRow(title: sandL10n.howAccurateSANDIs, onTap: () => openPage(context, AccuracyScreen())),
@@ -353,12 +355,15 @@ class _DataTabState extends State<DataTab> {
         if (!DateTime.fromMillisecondsSinceEpoch(n.wake * 1000).isBefore(p.from)) n,
     ];
     final inRange = [for (final d in days) if (!d.date.isBefore(p.from) && !d.date.isAfter(p.to)) d];
-    final mornings = [for (final d in inRange) d.morning];
-    // Load per week, oldest first.
+    final mornings = [
+      for (final d in inRange) whoopLikeScoresFor(d.date)?.recovery ?? d.morning,
+    ];
+    // Load per week, oldest first. WHOOP-like mode plots daily Strain instead.
     DateTime monday(DateTime t) => DateTime(t.year, t.month, t.day).subtract(Duration(days: t.weekday - 1));
     final weekly = <DateTime, double>{};
     for (final d in days) {
-      weekly[monday(d.date)] = (weekly[monday(d.date)] ?? 0) + d.load;
+      final strain = whoopLikeScoresFor(d.date)?.strain;
+      weekly[monday(d.date)] = (weekly[monday(d.date)] ?? 0) + (strain ?? d.load);
     }
     final weekKeys = [for (var w = monday(p.from); !w.isAfter(p.to); w = w.add(const Duration(days: 7))) w];
     final loads = [for (final w in weekKeys) weekly[w] ?? 0.0];
@@ -374,10 +379,10 @@ class _DataTabState extends State<DataTab> {
     final nightDates = dayEnd == null
         ? const <DateTime>[]
         : [for (var i = 0; i < hrv.length; i++) DateTime(dayEnd.year, dayEnd.month, dayEnd.day - (hrv.length - 1 - i))];
-    // Days from an earlier app's export, before SAND's first, fill the
+    // Days from an earlier app's export, before TANS's first, fill the
     // start of the trend so it isn't empty on day one; the note says where
     // they came from (docs/features/switching-from-whoop-noop.md).
-    // SAND's first measured night (the 60-day window starts with empty days).
+    // TANS's first measured night (the 60-day window starts with empty days).
     DateTime? firstMeasured() {
       for (var i = 0; i < nightDates.length; i++) {
         if (hrv[i] != null || asleepDay[i] != null) return nightDates[i];
@@ -395,8 +400,8 @@ class _DataTabState extends State<DataTab> {
       final app = early.every((d) => d.fromWhoop) ? 'WHOOP' : early.every((d) => !d.fromWhoop) ? 'NOOP' : sandL10n.whoopNOOP;
       return sandFirst == null ? 'All $k from $app' : '$k nights from $app';
     }
-    // One value per day from the first imported day to SAND's last: the
-    // export's before SAND's first night, SAND's from then on.
+    // One value per day from the first imported day to TANS's last: the
+    // export's before TANS's first night, TANS's from then on.
     final DateTime? joinFrom = early.isEmpty ? null : early.first.date;
     final DateTime? joinTo = nightDates.isEmpty ? (early.isEmpty ? null : early.last.date) : nightDates.last;
     final joinDates = joinFrom == null || joinTo == null
@@ -424,7 +429,7 @@ class _DataTabState extends State<DataTab> {
             min: const Duration(hours: 24),
             builder: (gaps) => TrendPicture(values: v, color: color, normal: normal, dates: nightDates, gaps: gaps),
           );
-    // With imported days the dates run past SAND's, and their gaps are the
+    // With imported days the dates run past TANS's, and their gaps are the
     // export's own: no strap gap hatching there.
     Widget trendOn(List<double?> v, List<DateTime> dates, Color color, (double, double)? normal) =>
         identical(dates, nightDates) ? trend(v, color, normal) : TrendPicture(values: v, color: color, normal: normal, dates: dates);
@@ -435,9 +440,13 @@ class _DataTabState extends State<DataTab> {
         if (mornings.whereType<double>().length >= 2)
         DashWide(DashCard(
           wide: true,
-          title: sandL10n.reserveOnWakingAgainstLoadPerWeek,
+          title: whoopLikeOn ? '${recoveryLabel()} · ${strainLabel()}' : sandL10n.reserveOnWakingAgainstLoadPerWeek,
           color: c.recovery,
-          value: mornings.lastWhere((v) => v != null, orElse: () => null)?.round().toString() ?? '—',
+          value: () {
+            final last = mornings.lastWhere((v) => v != null, orElse: () => null);
+            if (last == null) return '—';
+            return whoopLikeOn ? formatRecovery(last) : last.round().toString();
+          }(),
           pictureHeight: 0,
           picture: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SizedBox(height: 72, child: TrendPicture(values: mornings, color: c.recovery, normal: normalOf(mornings))),
@@ -552,7 +561,7 @@ class _DataTabState extends State<DataTab> {
     );
   }
 
-  /// SAND's first stored day, or null before it has one.
+  /// TANS's first stored day, or null before it has one.
   DateTime? _sandFirst(List<StoredDay> days) =>
       days.isEmpty ? null : days.map((d) => d.date).reduce((a, b) => a.isBefore(b) ? a : b);
 

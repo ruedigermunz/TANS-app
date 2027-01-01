@@ -11,6 +11,7 @@ import '../data/database.dart';
 import '../data/findings.dart' show hm;
 import '../data/nightly.dart';
 import '../data/tank.dart';
+import '../data/score_copy.dart';
 import '../data/whoop_like_mode.dart';
 import '../data/tonight.dart';
 import '../data/verdict.dart' show sleepSentence;
@@ -287,20 +288,33 @@ class _SleepCards {
 
   /// The sentence, asleep against need, and a bar of the two.
   Widget verdict(String sentence) {
-    final need = pic.need.baselineNeedSeconds;
+    final overlay = whoopLikeScoresFor(DateTime.fromMillisecondsSinceEpoch(n.wake * 1000));
+    final need = overlay?.sleepNeedMin != null ? overlay!.sleepNeedMin! * 60 : pic.need.baselineNeedSeconds;
     final h = n.asleep ~/ 3600;
     final m = ((n.asleep % 3600) / 60).round();
-    final share = need == null ? null : n.asleep / need;
+    final share = overlay?.sleepPerformance != null
+        ? overlay!.sleepPerformance! / 100
+        : (need == null ? null : n.asleep / need);
     return VerdictBlock(
       sentence: sentence,
       value: '$h',
       unit: 'h ${m.toString().padLeft(2, '0')} m',
       label: 'asleep',
-      word: need == null ? 'your need is still being learned' : 'of ${hm(need)} needed',
+      word: need == null
+          ? 'your need is still being learned'
+          : whoopLikeOn
+              ? '${sleepNeedLabel()} ${formatSleepNeed(need.toDouble(), longForm: hoursMinutesLong)}'
+              : 'of ${hm(need)} needed',
       wordColor: c.sleep,
       below: share == null
           ? null
-          : _NeedBar(share: share, fill: c.sleep, track: c.surfaceRaised, tick: c.text, label: '${(share * 100).round()} % of need'),
+          : _NeedBar(
+              share: share,
+              fill: c.sleep,
+              track: c.surfaceRaised,
+              tick: c.text,
+              label: whoopLikeOn ? '${sleepPerformanceLabel()} ${formatSleepPerformance(share)}' : '${(share * 100).round()} % of need',
+            ),
     );
   }
 
@@ -335,7 +349,9 @@ class _SleepCards {
           ? 'Cut short: shares are of the ${hm(cut.until.difference(DateTime.fromMillisecondsSinceEpoch(n.onset * 1000)).inSeconds)} measured'
           : perf == null
           ? (n.stages == null ? null : sandL10n.stagesAreAnEstimate)
-          : '${(perf * 100).round()} % of the ${hoursMinutesLong((need ?? n.asleep) / 60)} you needed'
+          : whoopLikeOn
+              ? '${sleepPerformanceLabel()} ${formatSleepPerformance(perf)} · ${sleepNeedLabel()} ${formatSleepNeed((need ?? n.asleep).toDouble(), longForm: hoursMinutesLong)}'
+              : '${(perf * 100).round()} % of the ${hoursMinutesLong((need ?? n.asleep) / 60)} you needed'
               '${n.stages == null ? '' : ', stages estimated'}'),
       onTap: () => _open((p) => MeasuredSleepScreen(picture: p)),
     );
@@ -353,9 +369,9 @@ class _SleepCards {
     // compare with: say it's an estimate, not "learning".
     final seeded = score != null && normalOf(earlier) == null && t.morning.importedNights > 0;
     return DashCard(
-      title: sandL10n.overnightRefill,
+      title: overnightRecoveryLabel(),
       color: c.recovery,
-      value: score == null ? '—' : '${score.round()}${overlay?.recovery != null ? ' ·' : ''}',
+      value: score == null ? '—' : (overlay?.recovery != null ? formatRecovery(score) : '${score.round()}'),
       shared: score == null ? null : 'overnight-refill',
       picture: TrendPicture(values: t.mornings, color: c.recovery, normal: normalOf(earlier)),
       // The band is of earlier refills, so it counts those (not Reserve's baseline nights,

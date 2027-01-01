@@ -76,7 +76,7 @@
     }
   },
   "nonDipperAndANightAboveThe": "\"non-dipper\", and a night above the day is a \"reverse dipper\".",
-  "sandWasClosedIsAlwaysOnWhile": "\"SAND was closed\" is always on while a strap is paired, because without it the strap stops syncing silently.",
+  "sandWasClosedIsAlwaysOnWhile": "\"TANS was closed\" is always on while a strap is paired, because without it the strap stops syncing silently.",
   "morton201822GPerKg": "(Morton 2018), 2.2 g per kg while losing fat (Helms 2014). Fat: a quarter of calories, at least ",
   "gotCaught": "+ Got caught",
   "iGotOne": "+ I got one",
@@ -283,7 +283,7 @@
   "aProgramIsAGoalWithIts": "A program is a goal with its sessions on a schedule: a strength block, a mobility routine, your BJJ ",
   "aQuietWeekSoFar": "A quiet week so far.",
   "aRecordIfYouGetIt": "a record if you get it",
-  "aSANDProgramFileEGMade": "A SAND program file, e.g. made from your spreadsheet",
+  "aSANDProgramFileEGMade": "A TANS program file, e.g. made from your spreadsheet",
   "aSeventhOfThisWeekSDebt": "A seventh of this week's debt",
   "aShortNight": "A short night.",
   "aSteadyStretchAcrossYourSports": "A steady stretch across your sports.",
@@ -407,7 +407,7 @@
   "activitiesAndHeartRateIsUnder30": "activities, and heart rate is under 30 % of reserve, because movement makes wrist heart-rate variability ",
   "activity": "Activity",
   "activityDetected": "Activity detected",
-  "activityEachAnswerIsComparedWithWhat": "Activity: each answer is compared with what SAND had guessed at the time. Forecast: each day's ",
+  "activityEachAnswerIsComparedWithWhat": "Activity: each answer is compared with what TANS had guessed at the time. Forecast: each day's ",
   "add": "Add",
   "add30Seconds": "Add 30 seconds",
   "addASession": "Add a session",
@@ -530,7 +530,7 @@
   "arealineOvernight": "AreaLine, overnight",
   "armbar": "Armbar",
   "arms": "Arms",
-  "asMeasuredByTheOtherAppNot": "As measured by the other app; not checked against SAND",
+  "asMeasuredByTheOtherAppNot": "As measured by the other app; not checked against TANS",
   "asSoonAsYouCan": "as soon as you can",
   "asleep": "Asleep",
   "asleepP0P1ThanUsualAtP2": "Asleep {p0} {p1} than usual, at {p2}.",
@@ -764,7 +764,7 @@
   "breathingRate": "Breathing rate",
   "breathingRateIsThePeakOfThat": "breathing rate is the peak of that rhythm in a Lomb–Scargle spectrum of the beat series, from ",
   "bringYourHistory": "Bring your history",
-  "bringYourPhoneNearItIfSAND": "Bring your phone near it. If SAND was closed, it reconnects now that it is open.",
+  "bringYourPhoneNearItIfSAND": "Bring your phone near it. If TANS was closed, it reconnects now that it is open.",
   "brown": "Brown",
   "bulletstrip": "BulletStrip",
   "burned": "Burned",
@@ -813,7 +813,7 @@
   "checkedFromTheSecondDayWithA": "Checked from the second day with a forecast and a following morning.",
   "chest": "Chest",
   "chooseAGPXFile": "Choose a GPX file",
-  "chooseASANDProgramFile": "Choose a SAND program file",
+  "chooseASANDProgramFile": "Choose a TANS program file",
   "classesOrMatchesYouAttendPlannedAround": "Classes or matches you attend: planned around, counted in Load",
   "classesYouLogHereBuildYourMat": "Classes you log here build your mat hours, rounds, tags and hardest sessions.",
   "classesSeveralCanRunAtOnceAnd": "classes. Several can run at once, and they share one week.",
@@ -902,7 +902,7 @@
   "daycolumnsAWeek": "DayColumns, a week",
   "daymark": "DayMark",
   "days": "Days",
-  "daysFromSANDSFirstNightOn": "Days from SAND's first night on are left out, so a day never has two apps' values. Each card is ",
+  "daysFromSANDSFirstNightOn": "Days from TANS's first night on are left out, so a day never has two apps' values. Each card is ",
   "dayswitcherAndTheCalendar": "DaySwitcher and the calendar",
   "debtNetOfTheLast7Nights": "Debt, net of the last 7 nights",
   "dec": "Dec",
@@ -1375,7 +1375,7 @@
   },
   "home": "Home",
   "hourByHour": "Hour by hour",
-  "howAccurateSANDIs": "How accurate SAND is",
+  "howAccurateSANDIs": "How accurate TANS is",
   "howFarYourAverageHeartRateAsleep": "How far your average heart rate asleep sits below your average awake, as a percentage of the ",
   "howHard": "How hard",
   "howHardWasIt": "How hard was it?",
@@ -1509,7 +1509,7 @@
       }
     }
   },
-  "itKeepsRecordingWhileItSOn": "It keeps recording while it's on your wrist. Bring your phone near it, or open SAND if it was closed.",
+  "itKeepsRecordingWhileItSOn": "It keeps recording while it's on your wrist. Bring your phone near it, or open TANS if it was closed.",
   "itKeepsRecordingWhileItSOn2": "It keeps recording while it's on your wrist. Bring your phone near it.",
   "itNeedsP0MoreP1BeforeThe": "It needs {p0} more {p1} before the first reading.",
   "@itNeedsP0MoreP1BeforeThe": {
@@ -1625,7 +1625,7 @@
   "lastKnownBattery": "Last known battery",
   "lastNight": "last night",
   "lastNight2": "Last night",
-  "lastNightHasnTComeInYet": "Last night hasn't come in yet. If you wore your strap, the night is on it; open SAND near it to download.",
+  "lastNightHasnTComeInYet": "Last night hasn't come in yet. If you wore your strap, the night is on it; open TANS near it to download.",
   "lastNightHasnTComeInYet2": "Last night hasn't come in yet. Keep the strap near your phone and it arrives in about a minute.",
   "lastNightAtBedtime": "Last night, at bedtime",
   "lastNightWindowByWindow": "Last night, window by window",
@@ -1864,8 +1864,8 @@
   "loadTheCostOfRaisedHeartRate": "Load: the cost of raised heart rate over the seconds the strap recorded, from your usual wake, and ",
   "loading": "Loading",
   "locationIsNotAvailableHere": "Location is not available here.",
-  "locationIsOffForSANDInSettings": "Location is off for SAND in Settings.",
-  "locationIsOffForSANDSoThe": "Location is off for SAND, so the route cannot be mapped.",
+  "locationIsOffForSANDInSettings": "Location is off for TANS in Settings.",
+  "locationIsOffForSANDSoThe": "Location is off for TANS, so the route cannot be mapped.",
   "locationServicesAreOffForThePhone": "Location services are off for the phone.",
   "log": "Log",
   "logALiftingSessionAndYourProgress": "Log a lifting session and your progress builds here: main lifts, hard sets, records.",
@@ -1938,7 +1938,7 @@
   "meanLast7": "Mean, last 7",
   "measured": "Measured",
   "measuredByTheStrap": "measured by the strap",
-  "measuredByP0WithP1OwnMethods": "Measured by {p0} with {p1} own methods, before SAND. ",
+  "measuredByP0WithP1OwnMethods": "Measured by {p0} with {p1} own methods, before TANS. ",
   "@measuredByP0WithP1OwnMethods": {
     "placeholders": {
       "p0": {
@@ -2028,7 +2028,7 @@
   "monday": "Monday",
   "more": "More",
   "morning": "Morning",
-  "morningAgainstTheForecastAndYourNights": "morning against the forecast, and your nights against your history. It fills in as you use SAND.",
+  "morningAgainstTheForecastAndYourNights": "morning against the forecast, and your nights against your history. It fills in as you use TANS.",
   "morningLevelLastNightSHRVResting": "Morning level: last night's HRV, resting heart rate and breathing compared with your previous ",
   "morningLevels": "Morning levels",
   "morningReserve": "Morning Reserve",
@@ -2566,7 +2566,7 @@
   },
   "offPutItOn": "Off, put it on",
   "office": "Office",
-  "onSleepSCardsUntilSANDHas": "on Sleep's cards, until SAND has 30 nights of its own. The Data cards show them before ",
+  "onSleepSCardsUntilSANDHas": "on Sleep's cards, until TANS has 30 nights of its own. The Data cards show them before ",
   "onStrap": "on strap",
   "onTheMat": "on the mat",
   "onThisPhone": "On this phone",
@@ -2585,7 +2585,7 @@
   "onNotCharging": "On, not charging",
   "one": "One",
   "oneBarPerNightDashedLinesAre": "One bar per night; dashed lines are your usual times",
-  "oneFileWithAllYourNightsDays": "One file with all your nights, days, sessions and settings. Open it on your Mac with SAND's tools, or keep it as a backup.",
+  "oneFileWithAllYourNightsDays": "One file with all your nights, days, sessions and settings. Open it on your Mac with TANS's tools, or keep it as a backup.",
   "oneNightPerDayTheOneYou": "One night per day, the one you woke from. Where both exports have a day, WHOOP's row is kept. ",
   "oneTarget": "One target",
   "oneWakeUp": "One wake-up",
@@ -2612,7 +2612,7 @@
       }
     }
   },
-  "openSANDToDownloadYourStrap": "Open SAND to download your strap",
+  "openSANDToDownloadYourStrap": "Open TANS to download your strap",
   "openSession": "Open session",
   "openSourceAGPL30": "Open source, AGPL-3.0",
   "openStrap": "Open Strap",
@@ -2678,7 +2678,7 @@
   "pairYourStrapThenWearItTonight": "Pair your strap, then wear it tonight.",
   "pass": "Pass",
   "passed": "Passed",
-  "passedSANDSNumbersMatchTheReference": "Passed. SAND's numbers match the reference test.",
+  "passedSANDSNumbersMatchTheReference": "Passed. TANS's numbers match the reference test.",
   "passing": "Passing",
   "pastYourUsual": "past your usual",
   "pause": "Pause",
@@ -2819,7 +2819,7 @@
   "records": "Records",
   "recordsYouSetShowHereDated": "Records you set show here, dated.",
   "recovery": "Recovery",
-  "referenceTestShippedWithSAND": "Reference test shipped with SAND",
+  "referenceTestShippedWithSAND": "Reference test shipped with TANS",
   "refilledTo": "Refilled to",
   "refilledToP0ThisMorningAboutP1": "Refilled to {p0} this morning; about {p1} by {p2}",
   "@refilledToP0ThisMorningAboutP1": {
@@ -2947,7 +2947,7 @@
       }
     }
   },
-  "reserveUsesP0P1FromYourEarlier": "Reserve uses {p0} {p1} from your earlier app until SAND has measured its own.",
+  "reserveUsesP0P1FromYourEarlier": "Reserve uses {p0} {p1} from your earlier app until TANS has measured its own.",
   "@reserveUsesP0P1FromYourEarlier": {
     "placeholders": {
       "p0": {
@@ -3006,7 +3006,7 @@
       }
     }
   },
-  "restoreFromSANDExport": "Restore from SAND export",
+  "restoreFromSANDExport": "Restore from SAND/TANS export",
   "restoring": "Restoring…",
   "resume": "Resume",
   "returnLabel": "Return",
@@ -3075,12 +3075,12 @@
   "sameAsBefore": "same as before",
   "sameMovementSameMainMuscles": "Same movement, same main muscles",
   "sameWeightAsLastTime": "Same weight as last time",
-  "sand01OpenSource": "SAND 0.1 · open source",
-  "sandAsksAfterYourFirstMeasuredNight": "SAND asks after your first measured night.",
-  "sandIsStillLearningYourNormal": "SAND is still learning your normal.",
-  "sandReadsAWHOOP40Or": "SAND reads a WHOOP 4.0 or 5.0 directly.",
-  "sandWillKeepTryingIfItStays": "SAND will keep trying. If it stays stuck, open the Strap page.",
-  "sandP0": "SAND {p0}",
+  "sand01OpenSource": "TANS 0.1 · open source",
+  "sandAsksAfterYourFirstMeasuredNight": "TANS asks after your first measured night.",
+  "sandIsStillLearningYourNormal": "TANS is still learning your normal.",
+  "sandReadsAWHOOP40Or": "TANS reads a WHOOP 4.0 or 5.0 directly.",
+  "sandWillKeepTryingIfItStays": "TANS will keep trying. If it stays stuck, open the Strap page.",
+  "sandP0": "TANS {p0}",
   "@sandP0": {
     "placeholders": {
       "p0": {
@@ -3088,7 +3088,7 @@
       }
     }
   },
-  "sandP0BuildP1": "SAND {p0} (build {p1})",
+  "sandP0BuildP1": "TANS {p0} (build {p1})",
   "@sandP0BuildP1": {
     "placeholders": {
       "p0": {
@@ -3099,10 +3099,10 @@
       }
     }
   },
-  "sandSFirstNight": "SAND's first night.",
-  "sandSOwnMeasurementsAreNotChecked": "SAND's own measurements are not checked against a reference yet. Tomorrow: ±16 for half of that person's days",
-  "sandMean": "SAND, mean",
-  "sandSleepActivityNutritionData": "SAND, sleep activity nutrition data",
+  "sandSFirstNight": "TANS's first night.",
+  "sandSOwnMeasurementsAreNotChecked": "TANS's own measurements are not checked against a reference yet. Tomorrow: ±16 for half of that person's days",
+  "sandMean": "TANS, mean",
+  "sandSleepActivityNutritionData": "TANS, today activity nutrition sleep",
   "sandgroupNotDivided": "SandGroup, not divided",
   "sandnoteP0P1P2": "SandNote({p0}: {p1} / {p2})",
   "@sandnoteP0P1P2": {
@@ -3136,7 +3136,7 @@
   },
   "saveDatedToday": "Save, dated today",
   "saved": "Saved",
-  "savedToFilesSANDReadyForStrava": "Saved to Files › SAND, ready for Strava or any app",
+  "savedToFilesSANDReadyForStrava": "Saved to Files › TANS, ready for Strava or any app",
   "savedP0DaysReserveStartsFromYour": "Saved {p0} days. Reserve starts from your last {p1} nights.",
   "@savedP0DaysReserveStartsFromYour": {
     "placeholders": {
@@ -3148,7 +3148,7 @@
       }
     }
   },
-  "savedP0DaysTheyAreOverP1": "Saved {p0} days. They are over {p1} days old, so Reserve learns from SAND's nights.",
+  "savedP0DaysTheyAreOverP1": "Saved {p0} days. They are over {p1} days old, so Reserve learns from TANS's nights.",
   "@savedP0DaysTheyAreOverP1": {
     "placeholders": {
       "p0": {
@@ -3167,7 +3167,7 @@
       }
     }
   },
-  "savedP0ToFilesSAND": "Saved {p0} to Files › SAND",
+  "savedP0ToFilesSAND": "Saved {p0} to Files › TANS",
   "@savedP0ToFilesSAND": {
     "placeholders": {
       "p0": {
@@ -3209,7 +3209,7 @@
   "secondHalf": "second half",
   "secondsEach": "Seconds each",
   "seeTheGap": "See the gap",
-  "selectASANDExport": "Select a SAND export",
+  "selectASANDExport": "Select a SAND/TANS export",
   "selectYourWHOOPExportCSVsOrNOOP": "Select your WHOOP export CSVs or NOOP's export zip",
   "selfCheck": "Self-check",
   "sep": "Sep",
@@ -3238,7 +3238,7 @@
   "sessionsWithAStrapOnShowHow": "Sessions with a strap on show how hard they were.",
   "setLabel": "Set",
   "setDone": "Set done",
-  "setItOnceSANDKeepsItFor": "Set it once. SAND keeps it for this machine{p0}; ",
+  "setItOnceSANDKeepsItFor": "Set it once. TANS keeps it for this machine{p0}; ",
   "@setItOnceSANDKeepsItFor": {
     "placeholders": {
       "p0": {
@@ -3440,7 +3440,7 @@
   "sleepStages": "Sleep stages",
   "sleepWindow": "Sleep window",
   "sleepWindowWristStillnessVanHees2018": "Sleep window: wrist stillness (van Hees 2018) trimmed by heart rate (Perez-Pozuelo 2022); asleep = ",
-  "sleepACTIVITYNUTRITIONDATA": "SLEEP, ACTIVITY, NUTRITION, DATA",
+  "sleepACTIVITYNUTRITIONDATA": "TODAY, ACTIVITY, NUTRITION, SLEEP",
   "sleptShort": "Slept short",
   "sleptP0P1OfTimeInBed": "Slept {p0} · {p1} % of time in bed",
   "@sleptP0P1OfTimeInBed": {
@@ -3824,7 +3824,7 @@
   },
   "thatDay": "That day",
   "thatDay2": "that day",
-  "thatFileIsNotASANDProgram": "That file is not a SAND program.",
+  "thatFileIsNotASANDProgram": "That file is not a TANS program.",
   "theChanceYouAreInTheSame": "The chance you are in the same state, asleep or awake, at the same time on consecutive days: 100 is ",
   "theDefaultP0": "The default {p0}",
   "@theDefaultP0": {
@@ -3834,7 +3834,7 @@
       }
     }
   },
-  "theECGThePublishedBandsComeFrom": "the ECG the published bands come from. SAND learns your range from 5-minute stretches when you sit ",
+  "theECGThePublishedBandsComeFrom": "the ECG the published bands come from. TANS learns your range from 5-minute stretches when you sit ",
   "theGapBetweenOnePairAndThe": "The gap between one pair and the next.",
   "theHighEndOf": "the high end of",
   "theLast14DaysAtMost50": "The last 14 days, at most 50 MB",
@@ -3898,13 +3898,13 @@
     }
   },
   "theirScoresAreNeverShown": "Their scores are never shown.",
-  "theyFillYourCardsUntilSANDHas": "They fill your cards until SAND has nights of its own, always marked as from your earlier app. ",
-  "theyTellSANDWhatEachActivityWas": "They tell SAND what each activity was.",
-  "thisExportIsFromANewerSAND": "This export is from a newer SAND. Update the app, then restore.",
-  "thisFileIsNotASANDDatabase": "This file is not a SAND database.",
+  "theyFillYourCardsUntilSANDHas": "They fill your cards until TANS has nights of its own, always marked as from your earlier app. ",
+  "theyTellSANDWhatEachActivityWas": "They tell TANS what each activity was.",
+  "thisExportIsFromANewerSAND": "This export is from a newer SAND or TANS. Update the app, then restore.",
+  "thisFileIsNotASANDDatabase": "This file is not a SAND or TANS database.",
   "thisMachine": "This machine",
   "thisPhoneHasNoStepCounter": "this phone has no step counter",
-  "thisReplacesEverythingOnThisPhoneWith": "This replaces everything on this phone with the export. SAND saves your current data first, so you can restore that file if you need it back.",
+  "thisReplacesEverythingOnThisPhoneWith": "This replaces everything on this phone with the export. TANS saves your current data first, so you can restore that file if you need it back.",
   "thisSessionDidNotStartGoBack": "This session did not start. Go back and try again.",
   "thisWeek": "This week",
   "thisWeek2": "this week",
@@ -4060,7 +4060,7 @@
   "usedByBeingAwake": "Used by being awake",
   "usedByLoad": "Used by Load",
   "usedOnlyForCaloriesRestingEnergyMifflin": "Used only for calories: resting energy (Mifflin–St Jeor) and energy from heart rate (Keytel). ",
-  "using8HUntilSANDLearnsYour": "Using 8 h until SAND learns your need",
+  "using8HUntilSANDLearnsYour": "Using 8 h until TANS learns your need",
   "usual": "Usual",
   "usualMedian30Mornings": "Usual (median, 30 mornings)",
   "usualBedtimeP0": "usual bedtime {p0}",
@@ -4260,7 +4260,7 @@
   "wellBelowYourNormal": "well below your normal",
   "whatHappened": "What happened",
   "whatMovedIt": "What moved it",
-  "whatSANDDoesWithThem": "What SAND does with them",
+  "whatSANDDoesWithThem": "What TANS does with them",
   "whatStandsOut": "What stands out",
   "whatToDo": "What to do",
   "whatWasIt": "what was it?",
@@ -4270,7 +4270,7 @@
   "when": "When",
   "whenADetectedActivityEndsAndNeeds": "When a detected activity ends and needs confirming",
   "whenADownloadFromTheStrapGets": "When a download from the strap gets stuck",
-  "whenSANDSeesYouStartALift": "When SAND sees you start a lift or BJJ",
+  "whenSANDSeesYouStartALift": "When TANS sees you start a lift or BJJ",
   "whenTheBatteryWillNotLastThe": "When the battery will not last the night",
   "whenTheReferenceSitsInsideTheMiddle": "when the reference sits inside the middle 80 % of its heart rates. Easy time is zones 1–2; about 80 % easy is the ",
   "whenTheStrapHasNotBeenHeard": "When the strap has not been heard for 6 h",
@@ -4294,7 +4294,7 @@
   "whereYouAreIsTheStrongestClue": "Where you are is the strongest clue to what an activity was. Places stay on this phone.",
   "whereYouSpentIt": "Where you spent it",
   "whileTheSensorWarmsWhatMattersIs": "while the sensor warms. What matters is the change against your own normal (the median of up to 30 ",
-  "whileYourHeartRateSaysYouAre": "While your heart rate says you are active, so SAND learns what each activity looks like. ",
+  "whileYourHeartRateSaysYouAre": "While your heart rate says you are active, so TANS learns what each activity looks like. ",
   "whileYourStrapWasFlat": "While your strap was flat",
   "whileYourStrapWasOffYourWrist": "While your strap was off your wrist",
   "whileYourStrapWasnTRecording": "While your strap wasn't recording",
@@ -4303,7 +4303,7 @@
   "whoop40RMSSDVsECGCCC": "WHOOP 4.0 RMSSD vs ECG: CCC 0.94 (Dial 2025)",
   "whoopAndNOOP": "WHOOP and NOOP",
   "whoopNOOP": "WHOOP, NOOP",
-  "whySANDThinksSo": "Why SAND thinks so",
+  "whySANDThinksSo": "Why TANS thinks so",
   "whyThisGuess": "Why this guess",
   "windDown": "wind down",
   "windDown2": "Wind down",
@@ -5323,7 +5323,7 @@
       }
     }
   },
-  "p0LastNightSANDLearnsYourNormal": "{p0} last night. SAND learns your normal over your first 7 nights.",
+  "p0LastNightSANDLearnsYourNormal": "{p0} last night. TANS learns your normal over your first 7 nights.",
   "@p0LastNightSANDLearnsYourNormal": {
     "placeholders": {
       "p0": {
@@ -5513,7 +5513,7 @@
       }
     }
   },
-  "p0NightsFromBeforeSAND": "{p0} nights from before SAND",
+  "p0NightsFromBeforeSAND": "{p0} nights from before TANS",
   "@p0NightsFromBeforeSAND": {
     "placeholders": {
       "p0": {
@@ -7477,7 +7477,7 @@
   "pulseUsualEst": "usual (est.)",
   "pulseLowerEst": "lower than usual (est.)",
   "pulseHigherEst": "higher than usual (est.)",
-  "sandVersionRow": "SAND {version} (build {build}){sha} · open source",
+  "sandVersionRow": "TANS {version} (build {build}){sha} · open source",
   "@sandVersionRow": {
     "placeholders": {
       "version": {
@@ -7491,7 +7491,7 @@
       }
     }
   },
-  "sandVersionAbout": "SAND {version} (build {build})",
+  "sandVersionAbout": "TANS {version} (build {build})",
   "@sandVersionAbout": {
     "placeholders": {
       "version": {
@@ -7502,7 +7502,7 @@
       }
     }
   },
-  "sandOpenSource": "SAND · open source",
+  "sandOpenSource": "TANS · open source",
   "bloodOxygen": "Blood oxygen",
   "estimateNotMedical": "Estimate, not medical",
   "relativeIndexLastNight": "Relative index, last night",
@@ -7511,23 +7511,31 @@
   "strapSpo2Windows": "{n} valid windows · low {min} %",
   "@strapSpo2Windows": {
     "placeholders": {
-      "n": { "type": "int" },
-      "min": { "type": "String" }
+      "n": {
+        "type": "int"
+      },
+      "min": {
+        "type": "String"
+      }
     }
   },
   "strapSpo2WindowsShort": "{n} strap windows",
   "@strapSpo2WindowsShort": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "strapVsWhoopSpo2": "Strap minus WHOOP export: {delta} points.",
   "@strapVsWhoopSpo2": {
     "placeholders": {
-      "delta": { "type": "String" }
+      "delta": {
+        "type": "String"
+      }
     }
   },
-  "spo2MethodStrap": "WHOOP 5.0 layout 18 stores a byte at inner[74]. Values 70–100 are treated as SpO₂ percent from the strap; other values are status codes. SAND groups valid seconds into measurement windows, takes each window’s median when it has at least 5 valid seconds, and reports the mean of those medians inside the sleep window, with the lowest window and the window count. This encoding is not yet verified on firmware 50.38.1.0.",
+  "spo2MethodStrap": "WHOOP 5.0 layout 18 stores a byte at inner[74]. Values 70–100 are treated as SpO₂ percent from the strap; other values are status codes. TANS groups valid seconds into measurement windows, takes each window’s median when it has at least 5 valid seconds, and reports the mean of those medians inside the sleep window, with the lowest window and the window count. This encoding is not yet verified on firmware 50.38.1.0.",
   "spo2NightLine": "Low {low}  ·  {dips} dips/h{delta}",
   "@spo2NightLine": {
     "placeholders": {
@@ -7552,7 +7560,7 @@
   },
   "fromWhoopExportLastNight": "From your WHOOP export, last night",
   "noOvernightOxygenYet": "No overnight oxygen yet",
-  "noOvernightOxygenDetail": "No overnight oxygen yet. SAND needs a night of WHOOP 5.0 red and infrared optical windows, or a WHOOP export with Blood oxygen %.",
+  "noOvernightOxygenDetail": "No overnight oxygen yet. TANS needs a night of WHOOP 5.0 red and infrared optical windows, or a WHOOP export with Blood oxygen %.",
   "last30Nights": "Last 30 nights",
   "trendAppearsSecondNight": "The trend appears with the second night.",
   "whoopExportReference": "WHOOP export for this night: {pct} %. That is WHOOP's own figure, used as a reference.",
@@ -7564,9 +7572,9 @@
     }
   },
   "howThisIsWorkedOut": "How this is worked out",
-  "spo2MethodRatio": "Pulse oximetry compares how much red and infrared light the blood absorbs. SAND reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.",
-  "spo2MethodNight": "Each night SAND reports the mean index, the night's high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.",
-  "spo2MethodByte": "Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.",
+  "spo2MethodRatio": "Pulse oximetry compares how much red and infrared light the blood absorbs. TANS reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.",
+  "spo2MethodNight": "Each night TANS reports the mean index, the night's high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.",
+  "spo2MethodByte": "Imported WHOOP Blood oxygen % values are history and a reference, not a TANS measurement. Estimate, not medical.",
   "indexUnit": "index",
   "whoopExportEstimate": "WHOOP export · Estimate, not medical",
   "plusFood": "+ Food",
@@ -7705,11 +7713,13 @@
   "whoopHeldOutDays": "{n} held-out days",
   "@whoopHeldOutDays": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "meanAbsoluteError": "Mean absolute error",
-  "sandStandard": "SAND standard",
+  "sandStandard": "TANS standard",
   "publishedWhoopFormulas": "Published whoop-formulas",
   "personallyCalibrated": "Personally calibrated",
   "recalibrateWhoopLike": "Fit again",

@@ -1,5 +1,5 @@
-"NSBluetoothAlwaysUsageDescription" = "SAND connects to your heart-rate strap over Bluetooth to read live heart rate.";
-"NSLocationWhenInUseUsageDescription" = "SAND uses the places you spend time at, like your gym, academy or pool, to recognise what each activity was, and your rough location to draw the real sun and moon on Today. It stays on your phone.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "SAND notes the places you visit in the background, using iOS's low-power visit detection, so a workout at your gym or academy is recognised without asking. Places stay on your phone.";
-"NSMotionUsageDescription" = "SAND counts your steps and recognises walking, running, cycling and travel by vehicle, so commutes are not counted as training.";
-"NSCameraUsageDescription" = "SAND uses the camera to scan a food barcode so it can look up the packet on Open Food Facts.";
+"NSBluetoothAlwaysUsageDescription" = "TANS connects to your heart-rate strap over Bluetooth to read live heart rate.";
+"NSLocationWhenInUseUsageDescription" = "TANS uses the places you spend time at, like your gym, academy or pool, to recognise what each activity was, and your rough location to draw the real sun and moon on Today. It stays on your phone.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "TANS notes the places you visit in the background, using iOS's low-power visit detection, so a workout at your gym or academy is recognised without asking. Places stay on your phone.";
+"NSMotionUsageDescription" = "TANS counts your steps and recognises walking, running, cycling and travel by vehicle, so commutes are not counted as training.";
+"NSCameraUsageDescription" = "TANS uses the camera to scan a food barcode so it can look up the packet on Open Food Facts.";

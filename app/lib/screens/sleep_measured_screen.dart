@@ -8,6 +8,7 @@ import '../data/database.dart';
 import '../data/findings.dart';
 import '../data/night_detail.dart';
 import '../data/nightly.dart';
+import '../data/whoop_like_mode.dart';
 import '../data/gaps.dart' show kNightGapMin;
 import 'gap_cards.dart' show GapSpans;
 import '../design/charts.dart';
@@ -128,7 +129,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
             FindingCard(f, color: c.sleep),
           ],
 
-        if (need.lastNightPerformance != null && need.lastNightPerformance! < 0.9)
+        if ((whoopLikeScoresFor(wakeDate)?.sleepPerformance ?? ((need.lastNightPerformance ?? 1) * 100)) < 90)
           ActionLine(sandL10n.tonightSBedtimeMakesItUp,
               onTap: () => Navigator.of(context).push(SandRoute(builder: (_) => SleepNeedScreen(picture: pic)))),
 

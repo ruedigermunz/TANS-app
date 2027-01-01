@@ -297,7 +297,7 @@ final class SandNotes: NSObject, UNUserNotificationCenterDelegate {
   func terminating() {
     guard UserDefaults.standard.bool(forKey: armedKey) else { return }
     let content = UNMutableNotificationContent()
-    content.title = "SAND was closed"
+    content.title = "TANS was closed"
     content.body = "Your strap stops syncing until you open it again. Tap to reopen."
     content.sound = .default
     content.threadIdentifier = "strap"

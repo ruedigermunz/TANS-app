@@ -13,13 +13,13 @@ class SandVersion {
   final String build;
   final String sha;
 
-  /// "SAND 0.2.1 (build 14) · 2df5f12 · open source"
+  /// "TANS 0.2.1 (build 14) · 2df5f12 · open source"
   String get row {
     final shaBit = sha.isEmpty ? '' : ' · $sha';
     return sandL10n.sandVersionRow(version, build, shaBit);
   }
 
-  /// "SAND 0.2.1 (build 14)"
+  /// "TANS 0.2.1 (build 14)"
   String get about => sandL10n.sandVersionAbout(version, build);
 
   static Future<SandVersion> load() async {

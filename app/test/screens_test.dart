@@ -57,9 +57,9 @@ void main() {
         // You opens from Today's header.
         await tester.tap(find.byIcon(SandIcons.you));
         await settleWithDb(tester);
-        await tester.scrollUntilVisible(find.text('Restore from SAND export'), 200);
+        await tester.scrollUntilVisible(find.text('Restore from SAND/TANS export'), 200);
         expect(find.text('Export everything'), findsOneWidget);
-        expect(find.text('Restore from SAND export'), findsOneWidget);
+        expect(find.text('Restore from SAND/TANS export'), findsOneWidget);
         expect(find.text('Bring your history'), findsOneWidget);
         await openAndBack(tester, find.text('Body'), 'Measurements');
         await unmount(tester, db);
@@ -132,8 +132,8 @@ void main() {
       expect(find.text('Your sports history is building.'), findsOneWidget);
       await tester.ensureVisible(find.text('Weight'));
       await openAndBack(tester, find.text('Weight'), 'Body');
-      await tester.ensureVisible(find.text('How accurate SAND is'));
-      await openAndBack(tester, find.text('How accurate SAND is'), 'Recognising activities');
+      await tester.ensureVisible(find.text('How accurate TANS is'));
+      await openAndBack(tester, find.text('How accurate TANS is'), 'Recognising activities');
       // Explore opens from the header's Compare, its one entry.
       await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
       await tester.pumpAndSettle();

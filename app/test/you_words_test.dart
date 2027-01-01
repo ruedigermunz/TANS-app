@@ -33,7 +33,7 @@ void main() {
   test('not paired', () {
     final w = strapCardWords(input(paired: false), now: now);
     expect(w.line1, 'No strap yet');
-    expect(w.line2, 'SAND reads a WHOOP 4.0 or 5.0 directly.');
+    expect(w.line2, 'TANS reads a WHOOP 4.0 or 5.0 directly.');
     expect(w.action, 'Pair your strap');
     expect(w.rim, StrapRim.sand);
     expect(w.dashed, true);

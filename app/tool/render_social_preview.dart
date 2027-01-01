@@ -9,7 +9,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:training_os/design/sand_orb_art.dart';
 
 // Brand image, not a screen: fixed graphite and silver, independent of the theme.
 const _ground = Color(0xFF08090B);
@@ -38,6 +37,7 @@ void main() {
     final font = FontLoader('Geist')..addFont(rootBundle.load('assets/fonts/Geist.ttf'));
     await font.load();
     final shot = await _loadImage('../tools/public/.github/assets/screen-today.png');
+    final mark = await _loadImage('assets/brand/tans-mark.png');
 
     final rec = ui.PictureRecorder();
     final canvas = Canvas(rec);
@@ -65,11 +65,11 @@ void main() {
         Paint()..filterQuality = FilterQuality.high);
     canvas.restore();
 
-    // Words on the left: a lockup (orb beside the name), the tagline, two short lines.
+    // Words on the left: a lockup (mark beside the name), the tagline, two short lines.
     // Every line starts at the margin; the block is centred vertically.
     const orb = 88.0, orbGap = 26.0;
-    final name = _line('SAND', 92, _ink, spacing: 18, weight: FontWeight.w300);
-    final tag = _line('SLEEP  ·  ACTIVITY  ·  NUTRITION  ·  DATA', 17, _muted, spacing: 2.8);
+    final name = _line('TANS', 92, _ink, spacing: 18, weight: FontWeight.w300);
+    final tag = _line('TODAY  ·  ACTIVITY  ·  NUTRITION  ·  SLEEP', 17, _muted, spacing: 2.8);
     final say = _line('Your WHOOP strap, read on your iPhone.\nOpen source. Your data stays on your phone.', 25, _soft,
         height: 1.45);
     final lockup = orb > name.height ? orb : name.height;
@@ -77,10 +77,12 @@ void main() {
     final total = lockup + gapTag + tag.height + gapSay + say.height;
     var y = (_h - total) / 2;
 
-    canvas.save();
-    canvas.translate(_margin, y + (lockup - orb) / 2);
-    const OrbArtPainter(OrbArt.orb).paint(canvas, const Size(orb, orb));
-    canvas.restore();
+    canvas.drawImageRect(
+      mark,
+      Rect.fromLTWH(0, 0, mark.width.toDouble(), mark.height.toDouble()),
+      Rect.fromLTWH(_margin, y + (lockup - orb) / 2, orb, orb),
+      Paint()..filterQuality = FilterQuality.high,
+    );
     name.paint(canvas, Offset(_margin + orb + orbGap, y + (lockup - name.height) / 2));
     y += lockup + gapTag;
     tag.paint(canvas, Offset(_margin + 2, y));

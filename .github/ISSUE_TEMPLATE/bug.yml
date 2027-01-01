@@ -35,7 +35,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: SAND version or commit
+      label: TANS version or commit
       description: The commit you built from (git log -1 --oneline), if you know it.
   - type: dropdown
     id: often

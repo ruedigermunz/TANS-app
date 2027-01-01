@@ -346,7 +346,7 @@ class NightMetricScreen extends StatelessWidget {
       return lead;
     }
     if (normal == null) {
-      return '${fmt(value)} last night. SAND learns your normal over your first 7 nights.';
+      return '${fmt(value)} last night. TANS learns your normal over your first 7 nights.';
     }
     final range = '${fmt(normal.$1)} to ${fmt(normal.$2)}';
     // The same rule as the card's status word (DashStatus.of).

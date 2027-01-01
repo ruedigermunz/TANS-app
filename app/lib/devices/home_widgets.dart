@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:metrics/metrics.dart' show SleepStages, Stage, reserveAtWithNaps;
 
 import '../data/nightly.dart' show SleepPicture;
+import '../data/score_copy.dart';
 import '../data/tank.dart';
 import '../data/training.dart';
+import '../data/whoop_like_mode.dart';
 import '../design/components.dart' show hoursMinutesLong;
 
 /// Home Screen and Lock Screen widgets (docs/design/widgets.md), drawn
@@ -53,14 +55,20 @@ abstract final class HomeWidgets {
 /// widgets' small charts.
 Map<String, Object?> widgetSnapshot(TankToday? t, List<DueSession> due, DateTime now, {SleepPicture? sleep}) {
   int s(DateTime d) => d.millisecondsSinceEpoch ~/ 1000;
-  final level = t?.morning.score;
+  final overlay = t == null ? null : whoopLikeScoresFor(t.wake);
+  final level = overlay?.recovery ?? t?.morning.score;
   final reserve = <List<num>>[];
   if (t != null && level != null) {
-    final start = DateTime(now.year, now.month, now.day, now.hour, now.minute - now.minute % 15);
-    reserve.add([s(now), _at(t, level, now)]);
-    for (var i = 1; i <= 80; i++) {
-      final at = start.add(Duration(minutes: 15 * i));
-      reserve.add([s(at), _at(t, level, at)]);
+    if (overlay?.recovery != null) {
+      // WHOOP Recovery stays at the morning value; it does not drain like Reserve.
+      reserve.add([s(now), (level * 10).round() / 10]);
+    } else {
+      final start = DateTime(now.year, now.month, now.day, now.hour, now.minute - now.minute % 15);
+      reserve.add([s(now), _at(t, level, now)]);
+      for (var i = 1; i <= 80; i++) {
+        final at = start.add(Duration(minutes: 15 * i));
+        reserve.add([s(at), _at(t, level, at)]);
+      }
     }
   }
   final r = t?.reserve;
@@ -76,14 +84,19 @@ Map<String, Object?> widgetSnapshot(TankToday? t, List<DueSession> due, DateTime
   Map<String, Object?>? night;
   if (sleep != null) {
     final n = sleep.last;
-    final perf = sleep.need.lastNightPerformance;
-    final need = sleep.need.tonightNeedSeconds == null ? null : sleep.need.baselineNeedSeconds;
+    final sleepOverlay = whoopLikeScoresFor(DateTime.fromMillisecondsSinceEpoch(n.wake * 1000));
+    final perf = sleepOverlay?.sleepPerformance != null ? sleepOverlay!.sleepPerformance! / 100 : sleep.need.lastNightPerformance;
+    final need = sleepOverlay?.sleepNeedMin != null
+        ? sleepOverlay!.sleepNeedMin! * 60
+        : (sleep.need.tonightNeedSeconds == null ? null : sleep.need.baselineNeedSeconds);
     night = {
       'asleep': hoursMinutesLong(n.asleep / 60),
       'share': perf,
       'note': perf == null
           ? '${(n.efficiency * 100).round()} % efficient'
-          : '${(perf * 100).round()} % of the ${hoursMinutesLong((need ?? n.asleep) / 60)} you needed',
+          : whoopLikeOn
+              ? '${sleepPerformanceLabel()} ${formatSleepPerformance(perf)} · ${sleepNeedLabel()} ${formatSleepNeed((need ?? n.asleep).toDouble(), longForm: hoursMinutesLong)}'
+              : '${(perf * 100).round()} % of the ${hoursMinutesLong((need ?? n.asleep) / 60)} you needed',
       if (n.stages case final st?) ...{'stages': widgetStages(st), 'start': st.start},
     };
   }
@@ -96,11 +109,16 @@ Map<String, Object?> widgetSnapshot(TankToday? t, List<DueSession> due, DateTime
     'bedtimeValue': r == null ? null : (r.bedtimeValue * 10).round() / 10,
     'extraSleepMin': t == null ? 0 : (t.extraSleepHours * 60).round(),
     'sleep': night,
+    'whoopLike': whoopLikeOn,
+    'recoveryLabel': recoveryLabel(),
+    'strainLabel': strainLabel(),
+    'strainUnit': strainUnit(),
     'load': t == null
         ? null
         : {
-            'soFar': (t.loadSoFar * 10).round() / 10,
-            'room': room == null ? null : (room * 10).round() / 10,
+            'soFar': overlay?.strain ?? ((t.loadSoFar * 10).round() / 10),
+            'room': overlay?.strain != null ? null : (room == null ? null : (room * 10).round() / 10),
+            'max': overlay?.strain != null ? 21 : null,
           },
     'sessions': [
       for (final d in due)

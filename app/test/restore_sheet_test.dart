@@ -23,7 +23,7 @@ void main() {
       theme: signalTheme(SignalColors.light),
       home: Scaffold(body: RestoreSheet(preview: preview)),
     ));
-    expect(find.text('Restore from SAND export'), findsOneWidget);
+    expect(find.text('Restore from SAND/TANS export'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('20'), findsOneWidget);

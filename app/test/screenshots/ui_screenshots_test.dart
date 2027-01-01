@@ -126,12 +126,12 @@ void main() {
     await _pumpApp(tester, db, locale: const Locale('en'));
     await _homeTop(tester);
     await _openYou(tester);
-    await tester.scrollUntilVisible(find.textContaining('SAND 0.2.1'), 240, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.textContaining('TANS 0.3.0'), 240, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     // Drop the clipped row above Appearance so the version line sits cleanly.
     _nudgeVertical(tester, 80);
     await tester.pumpAndSettle();
-    expect(find.textContaining('build 684'), findsOneWidget);
+    expect(find.textContaining('build 687'), findsOneWidget);
     await shot('07-you-version.png');
 
     // README heroes: Today with rings, Sleep, HRV. Same demo data, 506×1100.
@@ -294,10 +294,10 @@ Future<void> _pumpApp(WidgetTester tester, AppDatabase db, {required Locale loca
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   appearance.value = ThemeMode.dark;
   PackageInfo.setMockInitialValues(
-    appName: 'SAND',
+    appName: 'TANS',
     packageName: 'dev.trainingos.trainingOs',
-    version: '0.2.1',
-    buildNumber: '684',
+    version: '0.3.0',
+    buildNumber: '687',
     buildSignature: '',
   );
   tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);

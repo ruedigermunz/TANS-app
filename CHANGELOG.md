@@ -6,6 +6,18 @@ All notable changes in this fork are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
+App version in `app/pubspec.yaml`: `0.3.0+687`.
+
+### Changed
+
+- This fork is now **TANS** (Today, Activity, Nutrition, Sleep). The iPhone display name, in-app copy in English and German, widgets, Live Activities, notifications, IPA file names and the app icon all use TANS.
+- The upstream SAND orb logo and SAND app icon are gone. The new icon is a gold lowercase t with a heartbeat crossbar on dark charcoal.
+- Bundle identifier, app group, database and keychain names, and the export file format are unchanged, so an update keeps existing data. Restore still accepts SAND exports as well as TANS exports.
+- TANS is based on [SAND by rohit0709](https://github.com/rohit0709/sand-app) under AGPL-3.0. "SAND" and its logo remain the upstream author's marks and are not used by this fork.
+- WHOOP-like mode now uses WHOOP's names and formats everywhere it is on: Recovery as %, Strain on 0–21 with one decimal and no unit, Sleep performance as %, Sleep need as h:mm, and Zone 1–5 as % of heart-rate reserve. The Today "So far today" card, rings, detail screens, sleep tab, widgets, history charts and the comparison page follow that switch. With the mode off, TANS names and values stay as before.
+
 ## [0.2.3] - 2027-01-01
 
 App version in `app/pubspec.yaml`: `0.2.3+686`.

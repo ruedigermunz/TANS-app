@@ -14,13 +14,13 @@ import '../sand_l10n.dart';
 final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 String _date(DateTime t) => '${t.day} ${_months[t.month - 1]}';
 
-/// The nights a WHOOP or NOOP export brought, listed apart from SAND's own
+/// The nights a WHOOP or NOOP export brought, listed apart from TANS's own
 /// (docs/features/switching-from-whoop-noop.md, "Imported history"). Only
-/// measured values, labelled by the app that measured them; never SAND's.
+/// measured values, labelled by the app that measured them; never TANS's.
 class ImportedHistoryScreen extends StatelessWidget {
   const ImportedHistoryScreen({super.key, this.before});
 
-  /// SAND's first own day: imported days from then on are left out.
+  /// TANS's first own day: imported days from then on are left out.
   final DateTime? before;
 
   @override
@@ -71,7 +71,7 @@ class ImportedHistoryScreen extends StatelessWidget {
         value: Quantity.of('${days.length}', days.length == 1 ? 'night' : 'nights'),
         color: c.sand,
         detail: '${_date(days.first.date)} – ${_date(days.last.date)} · $from',
-        story: 'Measured by $app with ${whoop > 0 && noop > 0 ? 'their' : 'its'} own methods, before SAND. ${sandL10n.theyFillYourCardsUntilSANDHas}${sandL10n.theirScoresAreNeverShown}',
+        story: 'Measured by $app with ${whoop > 0 && noop > 0 ? 'their' : 'its'} own methods, before TANS. ${sandL10n.theyFillYourCardsUntilSANDHas}${sandL10n.theirScoresAreNeverShown}',
       ),
       const SizedBox(height: Gap.s16),
       DashGrid([

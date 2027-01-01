@@ -33,10 +33,10 @@ class WhoopCompareScreen extends StatelessWidget {
                 style: SandType.footnote.copyWith(color: c.textSecondary),
               ),
               const SizedBox(height: Gap.s16),
-              _block(context, sandL10n.recovery, fit.sand.recovery, fit.published.recovery, fit.personal.recovery, digits: 1),
-              _block(context, sandL10n.sleepPerformance, fit.sand.sleepPerformance, fit.published.sleepPerformance, fit.personal.sleepPerformance, digits: 1),
+              _block(context, sandL10n.recovery, fit.sand.recovery, fit.published.recovery, fit.personal.recovery, digits: 1, unit: '%'),
+              _block(context, sandL10n.sleepPerformance, fit.sand.sleepPerformance, fit.published.sleepPerformance, fit.personal.sleepPerformance, digits: 1, unit: '%'),
               _block(context, sandL10n.sleepNeed, fit.sand.sleepNeed, fit.published.sleepNeed, fit.personal.sleepNeed, digits: 0, unit: 'min'),
-              _block(context, sandL10n.strain, fit.sand.strain, fit.published.strain, fit.personal.strain, digits: 2),
+              _block(context, sandL10n.strain, fit.sand.strain, fit.published.strain, fit.personal.strain, digits: 1),
               const SizedBox(height: Gap.s24),
               SandButton(
                 sandL10n.recalibrateWhoopLike,

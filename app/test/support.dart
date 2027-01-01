@@ -66,7 +66,7 @@ Future<void> pumpApp(WidgetTester tester, AppDatabase db, Size size, ThemeMode m
   addTearDown(tester.view.reset);
   appearance.value = mode;
   PackageInfo.setMockInitialValues(
-    appName: 'SAND',
+    appName: 'TANS',
     packageName: 'dev.trainingos.trainingOs',
     version: '0.2.1',
     buildNumber: '1',

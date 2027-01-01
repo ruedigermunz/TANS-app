@@ -7,7 +7,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:metrics/metrics.dart' show Stage, SleepStages, kZoneFloors, kZoneNames;
+import 'package:metrics/metrics.dart' show Stage, SleepStages;
+
+import '../data/score_copy.dart';
 
 import 'chart_kit.dart';
 import 'charts.dart' show hhmm;
@@ -907,11 +909,7 @@ class ZoneMinutes extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.signal;
     final top = math.max(1, minutes.reduce(math.max));
-    String range(int i) {
-      final lo = rest + kZoneFloors[i] * (max - rest);
-      final hi = i == 4 ? max : rest + kZoneFloors[i + 1] * (max - rest);
-      return '${lo.round()}–${hi.round()}';
-    }
+    String range(int i) => zoneRangeLabel(i, rest: rest, max: max, unit: false);
 
     return Column(children: [
       for (var i = 4; i >= 0; i--)
@@ -920,7 +918,7 @@ class ZoneMinutes extends StatelessWidget {
           child: Row(children: [
             SizedBox(
               width: 92,
-              child: Text(kZoneNames[i], style: SandType.footnote.copyWith(color: c.textSecondary)),
+              child: Text(zoneNames()[i], style: SandType.footnote.copyWith(color: c.textSecondary)),
             ),
             Expanded(
               child: LayoutBuilder(
@@ -951,7 +949,9 @@ class ZoneMinutes extends StatelessWidget {
         ),
       Align(
         alignment: Alignment.centerLeft,
-        child: Text('Zones from your resting ${rest.round()} and max ${max.round()} bpm, e.g. Near max ${range(4)}',
+        child: Text(whoopLikeOn
+            ? 'Zone 1–5, % of heart-rate reserve, e.g. Zone 5 ${range(4)}'
+            : 'Zones from your resting ${rest.round()} and max ${max.round()} bpm, e.g. Near max ${range(4)}',
             style: SandType.footnote.copyWith(color: c.textTertiary)),
       ),
     ]);

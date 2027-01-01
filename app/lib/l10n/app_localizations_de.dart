@@ -59,7 +59,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sandWasClosedIsAlwaysOnWhile =>
-      '„SAND war geschlossen“ ist immer an, solange ein Band gekoppelt ist, weil das Band sonst unbemerkt aufhört zu synchronisieren.';
+      '„TANS war geschlossen“ ist immer an, solange ein Band gekoppelt ist, weil das Band sonst unbemerkt aufhört zu synchronisieren.';
 
   @override
   String get morton201822GPerKg =>
@@ -391,7 +391,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aSANDProgramFileEGMade =>
-      'Eine SAND-Programmdatei, z. B. aus deiner Tabelle';
+      'Eine TANS-Programmdatei, z. B. aus deiner Tabelle';
 
   @override
   String get aSeventhOfThisWeekSDebt => 'Ein Siebtel der Schuld dieser Woche';
@@ -533,7 +533,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get activityEachAnswerIsComparedWithWhat =>
-      'Aktivität: Jede Antwort wird mit dem verglichen, was SAND zu dem Zeitpunkt geschätzt hatte. Prognose: Die Vorhersage jedes Tages ';
+      'Aktivität: Jede Antwort wird mit dem verglichen, was TANS zu dem Zeitpunkt geschätzt hatte. Prognose: Die Vorhersage jedes Tages ';
 
   @override
   String get add => 'Hinzufügen';
@@ -733,7 +733,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get asMeasuredByTheOtherAppNot =>
-      'Wie von der anderen App gemessen; nicht gegen SAND geprüft';
+      'Wie von der anderen App gemessen; nicht gegen TANS geprüft';
 
   @override
   String get asSoonAsYouCan => 'sobald du kannst';
@@ -1046,7 +1046,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bringYourPhoneNearItIfSAND =>
-      'Bring dein Handy in die Nähe. War SAND zu, verbindet es sich jetzt, da es offen ist.';
+      'Bring dein Handy in die Nähe. War TANS zu, verbindet es sich jetzt, da es offen ist.';
 
   @override
   String get brown => 'Braun';
@@ -1151,7 +1151,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chooseAGPXFile => 'GPX-Datei wählen';
 
   @override
-  String get chooseASANDProgramFile => 'SAND-Programmdatei wählen';
+  String get chooseASANDProgramFile => 'TANS-Programmdatei wählen';
 
   @override
   String get classesOrMatchesYouAttendPlannedAround =>
@@ -1328,7 +1328,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get daysFromSANDSFirstNightOn =>
-      'Tage ab SANDs erster Nacht bleiben außen vor, damit ein Tag nie Werte aus zwei Apps hat. Jede Karte ist ';
+      'Tage ab der ersten Nacht von TANS bleiben außen vor, damit ein Tag nie Werte aus zwei Apps hat. Jede Karte ist ';
 
   @override
   String get dayswitcherAndTheCalendar => 'DaySwitcher und der Kalender';
@@ -2122,7 +2122,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hourByHour => 'Stunde für Stunde';
 
   @override
-  String get howAccurateSANDIs => 'Wie genau SAND ist';
+  String get howAccurateSANDIs => 'Wie genau TANS ist';
 
   @override
   String get howFarYourAverageHeartRateAsleep =>
@@ -2311,7 +2311,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itKeepsRecordingWhileItSOn =>
-      'Es zeichnet weiter auf, solange es an deinem Handgelenk ist. Bring dein Handy in die Nähe, oder öffne SAND, falls es geschlossen war.';
+      'Es zeichnet weiter auf, solange es an deinem Handgelenk ist. Bring dein Handy in die Nähe, oder öffne TANS, falls es geschlossen war.';
 
   @override
   String get itKeepsRecordingWhileItSOn2 =>
@@ -2459,7 +2459,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lastNightHasnTComeInYet =>
-      'Die letzte Nacht ist noch nicht da. Wenn du dein Band getragen hast, liegt die Nacht darauf; öffne SAND in der Nähe, um sie zu laden.';
+      'Die letzte Nacht ist noch nicht da. Wenn du dein Band getragen hast, liegt die Nacht darauf; öffne TANS in der Nähe, um sie zu laden.';
 
   @override
   String get lastNightHasnTComeInYet2 =>
@@ -2712,11 +2712,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get locationIsOffForSANDInSettings =>
-      'Standort ist für SAND in den Einstellungen aus.';
+      'Standort ist für TANS in den Einstellungen aus.';
 
   @override
   String get locationIsOffForSANDSoThe =>
-      'Standort ist für SAND aus, deshalb kann die Route nicht kartiert werden.';
+      'Standort ist für TANS aus, deshalb kann die Route nicht kartiert werden.';
 
   @override
   String get locationServicesAreOffForThePhone =>
@@ -2861,7 +2861,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String measuredByP0WithP1OwnMethods(String p0, String p1) {
-    return 'Gemessen von $p0 mit $p1 eigenen Methoden, vor SAND. ';
+    return 'Gemessen von $p0 mit $p1 eigenen Methoden, vor TANS. ';
   }
 
   @override
@@ -2954,7 +2954,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get morningAgainstTheForecastAndYourNights =>
-      'Morgen gegen die Prognose und deine Nächte gegen deine Historie. Es füllt sich, während du SAND nutzt.';
+      'Morgen gegen die Prognose und deine Nächte gegen deine Historie. Es füllt sich, während du TANS nutzt.';
 
   @override
   String get morningLevelLastNightSHRVResting =>
@@ -3621,7 +3621,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onSleepSCardsUntilSANDHas =>
-      'auf den Karten von Schlaf, bis SAND 30 eigene Nächte hat. Die Daten-Karten zeigen sie vor ';
+      'auf den Karten von Schlaf, bis TANS 30 eigene Nächte hat. Die Daten-Karten zeigen sie vor ';
 
   @override
   String get onStrap => 'am Band';
@@ -3662,7 +3662,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get oneFileWithAllYourNightsDays =>
-      'Eine Datei mit all deinen Nächten, Tagen, Einheiten und Einstellungen. Öffne sie auf deinem Mac mit den SAND-Tools, oder behalte sie als Backup.';
+      'Eine Datei mit all deinen Nächten, Tagen, Einheiten und Einstellungen. Öffne sie auf deinem Mac mit den TANS-Tools, oder behalte sie als Backup.';
 
   @override
   String get oneNightPerDayTheOneYou =>
@@ -3698,7 +3698,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get openSANDToDownloadYourStrap =>
-      'Öffne SAND, um dein Band herunterzuladen';
+      'Öffne TANS, um dein Band herunterzuladen';
 
   @override
   String get openSession => 'Einheit öffnen';
@@ -3795,7 +3795,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get passedSANDSNumbersMatchTheReference =>
-      'Bestanden. SANDs Zahlen stimmen mit dem Referenztest überein.';
+      'Bestanden. Die Zahlen von TANS stimmen mit dem Referenztest überein.';
 
   @override
   String get passing => 'Passing';
@@ -4063,7 +4063,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recovery => 'Erholung';
 
   @override
-  String get referenceTestShippedWithSAND => 'Referenztest, der mit SAND kommt';
+  String get referenceTestShippedWithSAND => 'Referenztest, der mit TANS kommt';
 
   @override
   String get refilledTo => 'Aufgefüllt auf';
@@ -4183,7 +4183,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String reserveUsesP0P1FromYourEarlier(String p0, String p1) {
-    return 'Reserve nutzt $p0 $p1 aus deiner früheren App, bis SAND eigene gemessen hat.';
+    return 'Reserve nutzt $p0 $p1 aus deiner früheren App, bis TANS eigene gemessen hat.';
   }
 
   @override
@@ -4238,7 +4238,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get restoreFromSANDExport => 'Aus SAND-Export wiederherstellen';
+  String get restoreFromSANDExport => 'Aus SAND-/TANS-Export wiederherstellen';
 
   @override
   String get restoring => 'Wiederherstellen…';
@@ -4347,46 +4347,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sameWeightAsLastTime => 'Gleiches Gewicht wie beim letzten Mal';
 
   @override
-  String get sand01OpenSource => 'SAND 0.1 · Open Source';
+  String get sand01OpenSource => 'TANS 0.1 · Open Source';
 
   @override
   String get sandAsksAfterYourFirstMeasuredNight =>
-      'SAND fragt nach deiner ersten gemessenen Nacht.';
+      'TANS fragt nach deiner ersten gemessenen Nacht.';
 
   @override
   String get sandIsStillLearningYourNormal =>
-      'SAND lernt noch deinen Normalwert.';
+      'TANS lernt noch deinen Normalwert.';
 
   @override
-  String get sandReadsAWHOOP40Or => 'SAND liest ein WHOOP 4.0 oder 5.0 direkt.';
+  String get sandReadsAWHOOP40Or => 'TANS liest ein WHOOP 4.0 oder 5.0 direkt.';
 
   @override
   String get sandWillKeepTryingIfItStays =>
-      'SAND versucht es weiter. Wenn es hängen bleibt, öffne die Band-Seite.';
+      'TANS versucht es weiter. Wenn es hängen bleibt, öffne die Band-Seite.';
 
   @override
   String sandP0(String p0) {
-    return 'SAND $p0';
+    return 'TANS $p0';
   }
 
   @override
   String sandP0BuildP1(String p0, String p1) {
-    return 'SAND $p0 (Build $p1)';
+    return 'TANS $p0 (Build $p1)';
   }
 
   @override
-  String get sandSFirstNight => 'SANDs erste Nacht.';
+  String get sandSFirstNight => 'Die erste Nacht von TANS.';
 
   @override
   String get sandSOwnMeasurementsAreNotChecked =>
-      'SANDs eigene Messungen sind noch nicht gegen eine Referenz geprüft. Morgen: ±16 für die Hälfte der Tage dieser Person';
+      'Die eigenen Messungen von TANS sind noch nicht gegen eine Referenz geprüft. Morgen: ±16 für die Hälfte der Tage dieser Person';
 
   @override
-  String get sandMean => 'SAND, Mittelwert';
+  String get sandMean => 'TANS, Mittelwert';
 
   @override
   String get sandSleepActivityNutritionData =>
-      'SAND, Schlaf Aktivität Ernährung Daten';
+      'TANS, Heute Aktivität Ernährung Schlaf';
 
   @override
   String get sandgroupNotDivided => 'SandGroup, nicht geteilt';
@@ -4433,7 +4433,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get savedToFilesSANDReadyForStrava =>
-      'Gespeichert unter Dateien › SAND, bereit für Strava oder jede App';
+      'Gespeichert unter Dateien › TANS, bereit für Strava oder jede App';
 
   @override
   String savedP0DaysReserveStartsFromYour(String p0, String p1) {
@@ -4442,7 +4442,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String savedP0DaysTheyAreOverP1(String p0, String p1) {
-    return '$p0 Tage gespeichert. Sie sind älter als $p1 Tage, deshalb lernt Reserve aus SANDs Nächten.';
+    return '$p0 Tage gespeichert. Sie sind älter als $p1 Tage, deshalb lernt Reserve aus den Nächten von TANS.';
   }
 
   @override
@@ -4452,7 +4452,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String savedP0ToFilesSAND(String p0) {
-    return '$p0 unter Dateien › SAND gespeichert';
+    return '$p0 unter Dateien › TANS gespeichert';
   }
 
   @override
@@ -4502,7 +4502,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get seeTheGap => 'Lücke ansehen';
 
   @override
-  String get selectASANDExport => 'SAND-Export wählen';
+  String get selectASANDExport => 'SAND-/TANS-Export wählen';
 
   @override
   String get selectYourWHOOPExportCSVsOrNOOP =>
@@ -4554,7 +4554,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String setItOnceSANDKeepsItFor(String p0) {
-    return 'Einmal festlegen. SAND merkt es sich für dieses Gerät$p0; ';
+    return 'Einmal festlegen. TANS merkt es sich für dieses Gerät$p0; ';
   }
 
   @override
@@ -4768,7 +4768,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sleepACTIVITYNUTRITIONDATA =>
-      'SCHLAF, AKTIVITÄT, ERNÄHRUNG, DATEN';
+      'HEUTE, AKTIVITÄT, ERNÄHRUNG, SCHLAF';
 
   @override
   String get sleptShort => 'Zu kurz geschlafen';
@@ -5281,7 +5281,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get thatDay2 => 'an dem Tag';
 
   @override
-  String get thatFileIsNotASANDProgram => 'Diese Datei ist kein SAND-Programm.';
+  String get thatFileIsNotASANDProgram => 'Diese Datei ist kein TANS-Programm.';
 
   @override
   String get theChanceYouAreInTheSame =>
@@ -5294,7 +5294,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get theECGThePublishedBandsComeFrom =>
-      'EKG, aus dem die veröffentlichten Bereiche stammen. SAND lernt deinen Bereich aus 5-Minuten-Abschnitten, wenn du ';
+      'EKG, aus dem die veröffentlichten Bereiche stammen. TANS lernt deinen Bereich aus 5-Minuten-Abschnitten, wenn du ';
 
   @override
   String get theGapBetweenOnePairAndThe =>
@@ -5411,19 +5411,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get theyFillYourCardsUntilSANDHas =>
-      'Sie füllen deine Karten, bis SAND eigene Nächte hat, immer gekennzeichnet als aus deiner früheren App. ';
+      'Sie füllen deine Karten, bis TANS eigene Nächte hat, immer gekennzeichnet als aus deiner früheren App. ';
 
   @override
   String get theyTellSANDWhatEachActivityWas =>
-      'Sie sagen SAND, was jede Aktivität war.';
+      'Sie sagen TANS, was jede Aktivität war.';
 
   @override
   String get thisExportIsFromANewerSAND =>
-      'Dieser Export stammt von einem neueren SAND. Aktualisiere die App und stelle dann wieder her.';
+      'Dieser Export stammt von einem neueren SAND oder TANS. Aktualisiere die App und stelle dann wieder her.';
 
   @override
   String get thisFileIsNotASANDDatabase =>
-      'Diese Datei ist keine SAND-Datenbank.';
+      'Diese Datei ist keine SAND- oder TANS-Datenbank.';
 
   @override
   String get thisMachine => 'Dieses Gerät';
@@ -5434,7 +5434,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get thisReplacesEverythingOnThisPhoneWith =>
-      'Das ersetzt alles auf diesem Handy durch den Export. SAND sichert zuerst deine aktuellen Daten, damit du diese Datei wiederherstellen kannst, falls du sie brauchst.';
+      'Das ersetzt alles auf diesem Handy durch den Export. TANS sichert zuerst deine aktuellen Daten, damit du diese Datei wiederherstellen kannst, falls du sie brauchst.';
 
   @override
   String get thisSessionDidNotStartGoBack =>
@@ -5711,7 +5711,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get using8HUntilSANDLearnsYour =>
-      'Nimmt 8 h, bis SAND deinen Bedarf kennt';
+      'Nimmt 8 h, bis TANS deinen Bedarf kennt';
 
   @override
   String get usual => 'Üblich';
@@ -5914,7 +5914,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whatMovedIt => 'Was es bewegt hat';
 
   @override
-  String get whatSANDDoesWithThem => 'Was SAND damit macht';
+  String get whatSANDDoesWithThem => 'Was TANS damit macht';
 
   @override
   String get whatStandsOut => 'Was auffällt';
@@ -5947,7 +5947,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whenSANDSeesYouStartALift =>
-      'Wenn SAND sieht, dass du mit Kraft oder BJJ anfängst';
+      'Wenn TANS sieht, dass du mit Kraft oder BJJ anfängst';
 
   @override
   String get whenTheBatteryWillNotLastThe =>
@@ -6010,7 +6010,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whileYourHeartRateSaysYouAre =>
-      'Solange deine Herzfrequenz zeigt, dass du aktiv bist, damit SAND lernt, wie jede Aktivität aussieht. ';
+      'Solange deine Herzfrequenz zeigt, dass du aktiv bist, damit TANS lernt, wie jede Aktivität aussieht. ';
 
   @override
   String get whileYourStrapWasFlat => 'Während dein Band leer war';
@@ -6040,7 +6040,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whoopNOOP => 'WHOOP, NOOP';
 
   @override
-  String get whySANDThinksSo => 'Warum SAND das denkt';
+  String get whySANDThinksSo => 'Warum TANS das denkt';
 
   @override
   String get whyThisGuess => 'Warum diese Vermutung';
@@ -6730,7 +6730,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String p0LastNightSANDLearnsYourNormal(String p0) {
-    return '$p0 letzte Nacht. SAND lernt deinen Normalwert über deine ersten 7 Nächte.';
+    return '$p0 letzte Nacht. TANS lernt deinen Normalwert über deine ersten 7 Nächte.';
   }
 
   @override
@@ -6836,7 +6836,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String p0NightsFromBeforeSAND(String p0) {
-    return '$p0 Nächte von vor SAND';
+    return '$p0 Nächte von vor TANS';
   }
 
   @override
@@ -7768,16 +7768,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String sandVersionRow(String version, String build, String sha) {
-    return 'SAND $version (Build $build)$sha · Open Source';
+    return 'TANS $version (Build $build)$sha · Open Source';
   }
 
   @override
   String sandVersionAbout(String version, String build) {
-    return 'SAND $version (Build $build)';
+    return 'TANS $version (Build $build)';
   }
 
   @override
-  String get sandOpenSource => 'SAND · Open Source';
+  String get sandOpenSource => 'TANS · Open Source';
 
   @override
   String get bloodOxygen => 'Sauerstoffsättigung';
@@ -7812,7 +7812,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spo2MethodStrap =>
-      'Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. SAND fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+      'Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. TANS fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.';
 
   @override
   String spo2NightLine(String low, String dips, String delta) {
@@ -7833,7 +7833,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noOvernightOxygenDetail =>
-      'Noch kein Sauerstoff über Nacht. SAND braucht eine Nacht mit den roten und infraroten Fenstern der WHOOP 5.0 oder einen WHOOP-Export mit Blutsauerstoff %.';
+      'Noch kein Sauerstoff über Nacht. TANS braucht eine Nacht mit den roten und infraroten Fenstern der WHOOP 5.0 oder einen WHOOP-Export mit Blutsauerstoff %.';
 
   @override
   String get last30Nights => 'Letzte 30 Nächte';
@@ -7852,15 +7852,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spo2MethodRatio =>
-      'Die Pulsoxymetrie vergleicht, wie viel rotes und infrarotes Licht das Blut aufnimmt. SAND liest diese beiden Kanäle aus den optischen Fenstern der WHOOP 5.0 und bildet ein relatives Verhältnis. Ein höherer Index steht für eine niedrigere Sauerstoffsättigung. Es gibt keinen Abgleich mit Blutproben, deshalb erscheint die Zahl nie als Prozentwert.';
+      'Die Pulsoxymetrie vergleicht, wie viel rotes und infrarotes Licht das Blut aufnimmt. TANS liest diese beiden Kanäle aus den optischen Fenstern der WHOOP 5.0 und bildet ein relatives Verhältnis. Ein höherer Index steht für eine niedrigere Sauerstoffsättigung. Es gibt keinen Abgleich mit Blutproben, deshalb erscheint die Zahl nie als Prozentwert.';
 
   @override
   String get spo2MethodNight =>
-      'Jede Nacht nennt SAND den mittleren Index, den Höchstwert der Nacht (das Ende mit wenig Sauerstoff), einen Entsättigungsindex für Abfälle von mindestens 3 % über einer Basis von 120 Sekunden und die Veränderung gegenüber deinen früheren Nächten. Die WHOOP 4.0 speichert nur einen roten und einen infraroten Wert pro Sekunde, und diese beiden Bytes driften gemeinsam. Deshalb gibt es für die WHOOP 4.0 keine Schätzung.';
+      'Jede Nacht nennt TANS den mittleren Index, den Höchstwert der Nacht (das Ende mit wenig Sauerstoff), einen Entsättigungsindex für Abfälle von mindestens 3 % über einer Basis von 120 Sekunden und die Veränderung gegenüber deinen früheren Nächten. Die WHOOP 4.0 speichert nur einen roten und einen infraroten Wert pro Sekunde, und diese beiden Bytes driften gemeinsam. Deshalb gibt es für die WHOOP 4.0 keine Schätzung.';
 
   @override
   String get spo2MethodByte =>
-      'Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.';
+      'Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von TANS. Schätzung, nicht medizinisch.';
 
   @override
   String get indexUnit => 'Index';
@@ -7925,7 +7925,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanNeedsCamera =>
-      'Zum Scannen braucht SAND die Kamera. Du kannst die Zahlen auch eintippen.';
+      'Zum Scannen braucht TANS die Kamera. Du kannst die Zahlen auch eintippen.';
 
   @override
   String get cameraDidNotStart =>
@@ -8041,7 +8041,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meanAbsoluteError => 'Mittlerer absoluter Fehler';
 
   @override
-  String get sandStandard => 'SAND Standard';
+  String get sandStandard => 'TANS Standard';
 
   @override
   String get publishedWhoopFormulas => 'Veröffentlichte whoop-formulas';

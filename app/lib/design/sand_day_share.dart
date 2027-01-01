@@ -147,7 +147,7 @@ class DayShareCard extends StatelessWidget {
                       const SandOrb(size: 14),
                       const SizedBox(width: Gap.s8),
                       Text(
-                        'SAND',
+                        'TANS',
                         style: SignalType.wordmark(
                           12,
                         ).copyWith(color: c.textSecondary),
@@ -198,7 +198,7 @@ class _DayShareSheetState extends State<_DayShareSheet> {
             XFile.fromData(
               png.buffer.asUint8List(),
               mimeType: 'image/png',
-              name: 'sand-day.png',
+              name: 'tans-day.png',
             ),
           ],
           sharePositionOrigin: origin == null

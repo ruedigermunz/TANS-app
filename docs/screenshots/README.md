@@ -10,7 +10,7 @@ These pictures are the current fork UI, rendered on Linux with a Flutter widget 
 | [04-nutrition-food-log.png](04-nutrition-food-log.png) | Nutrition: food log and + Food |
 | [05-nutrition-scan-barcode.png](05-nutrition-scan-barcode.png) | Add food: Scan barcode entry (not the camera) |
 | [06-data-spo2.png](06-data-spo2.png) | Data: overnight SpO2 estimate |
-| [07-you-version.png](07-you-version.png) | You: `SAND 0.2.1 (build 684)` |
+| [07-you-version.png](07-you-version.png) | You: TANS version and build |
 | [../../.github/assets/screen-today.png](../../.github/assets/screen-today.png) | README hero: Today with the beach card and score rings |
 | [../../.github/assets/screen-sleep.png](../../.github/assets/screen-sleep.png) | README hero: Sleep, last night, stages, HRV and resting heart rate |
 | [../../.github/assets/screen-hrv.png](../../.github/assets/screen-hrv.png) | README hero: HRV, last night against your normal, 21 nights |

@@ -99,7 +99,7 @@ Future<void> showMachineStack(BuildContext context, {required MachineAt at, requ
             children: [
               Text(name, style: SandType.title.copyWith(color: c.text)),
               const SizedBox(height: Gap.s4),
-              Text('Set it once. SAND keeps it for this machine${at.place == null ? '' : ' at this gym'}; ${sandL10n.theWeightYouHaveNowStays}',
+              Text('Set it once. TANS keeps it for this machine${at.place == null ? '' : ' at this gym'}; ${sandL10n.theWeightYouHaveNowStays}',
                   style: SandType.footnote.copyWith(color: c.textSecondary)),
               const SizedBox(height: Gap.s24),
               Text(sandL10n.eachPlateOnTheStack, style: SandType.headline.copyWith(color: c.text)),

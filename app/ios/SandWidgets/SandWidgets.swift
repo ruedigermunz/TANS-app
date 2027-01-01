@@ -31,6 +31,11 @@ struct Snapshot: Codable {
   /// Today's Reserve since waking, [seconds, value] every 15 minutes (the
   /// solid half of the widgets' curve). Missing in an older snapshot.
   var reserveDay: [[Double]]? = nil
+  /// WHOOP-like mode: Recovery / Strain labels and formats from the app.
+  var whoopLike: Bool? = nil
+  var recoveryLabel: String? = nil
+  var strainLabel: String? = nil
+  var strainUnit: String? = nil
 
   struct Night: Codable {
     let asleep: String
@@ -45,6 +50,7 @@ struct Snapshot: Codable {
   struct Load: Codable {
     let soFar: Double
     let room: Double?
+    var max: Double? = nil
   }
 
   struct Session: Codable {
@@ -313,20 +319,31 @@ struct Asleep: View {
   }
 }
 
-/// SAND's orb as a line, for empty states (SandOrb(line: true)).
+/// TANS mark as a line, for empty states (SandOrb(line: true)).
 struct LineOrb: View {
   var size: CGFloat = 28
   var color: Color = Palette.tertiary
   var body: some View {
+    let s = size / 28
     ZStack {
-      Circle().stroke(color, lineWidth: 1.25)
       Path { p in
-        let s = size / 28
-        p.move(to: CGPoint(x: 1.8 * s, y: 16.2 * s))
-        p.addCurve(to: CGPoint(x: 17.2 * s, y: 13.6 * s), control1: CGPoint(x: 7 * s, y: 9.5 * s), control2: CGPoint(x: 12 * s, y: 19.5 * s))
-        p.addCurve(to: CGPoint(x: 26.3 * s, y: 12.2 * s), control1: CGPoint(x: 20.3 * s, y: 10 * s), control2: CGPoint(x: 23.6 * s, y: 10.6 * s))
+        p.move(to: CGPoint(x: 11.8 * s, y: 5.2 * s))
+        p.addQuadCurve(to: CGPoint(x: 16.2 * s, y: 5.2 * s), control: CGPoint(x: 14 * s, y: 3.6 * s))
+        p.addLine(to: CGPoint(x: 16.2 * s, y: 19.4 * s))
+        p.addQuadCurve(to: CGPoint(x: 21.4 * s, y: 23.2 * s), control: CGPoint(x: 16.2 * s, y: 23.2 * s))
+        p.addLine(to: CGPoint(x: 22.6 * s, y: 23.2 * s))
       }
-      .stroke(color, style: StrokeStyle(lineWidth: 1.25, lineCap: .round))
+      .stroke(color, style: StrokeStyle(lineWidth: 1.35, lineCap: .round, lineJoin: .round))
+      Path { p in
+        p.move(to: CGPoint(x: 4.4 * s, y: 13.4 * s))
+        p.addLine(to: CGPoint(x: 9.6 * s, y: 13.4 * s))
+        p.addLine(to: CGPoint(x: 11.2 * s, y: 16.2 * s))
+        p.addLine(to: CGPoint(x: 14.0 * s, y: 9.0 * s))
+        p.addLine(to: CGPoint(x: 16.2 * s, y: 15.0 * s))
+        p.addLine(to: CGPoint(x: 17.8 * s, y: 13.4 * s))
+        p.addLine(to: CGPoint(x: 23.6 * s, y: 13.4 * s))
+      }
+      .stroke(color, style: StrokeStyle(lineWidth: 1.35, lineCap: .round, lineJoin: .round))
     }
     .frame(width: size, height: size)
   }
@@ -531,6 +548,9 @@ extension SandEntry {
   /// Load against your usual: the bar ends a little past it, ticked there.
   var loadBar: (fill: Double, tick: Double?, usual: Double?)? {
     guard let l = load else { return nil }
+    if let cap = l.max {
+      return (l.soFar / cap, 1, cap)
+    }
     let usual = l.room.map { l.soFar + max($0, 0) }
     let scale = max(usual ?? l.soFar, l.soFar, 1) * 1.3
     return (l.soFar / scale, usual.map { $0 / scale }, usual)
@@ -538,6 +558,7 @@ extension SandEntry {
 
   var loadNote: String {
     guard let l = load else { return "" }
+    if snapshot?.whoopLike == true { return "0–21" }
     return l.room.map { $0 >= 0.5 ? "room for \(String(format: "%.1f", $0))" : "past your usual" } ?? "so far"
   }
 
@@ -554,7 +575,7 @@ struct ReserveSmall: View {
   var body: some View {
     if let v = entry.reserve, let d = entry.day {
       VStack(alignment: .leading, spacing: 0) {
-        Label13(text: "Reserve")
+        Label13(text: entry.snapshot?.recoveryLabel ?? "Reserve")
         Spacer(minLength: 2)
         Hero(text: "\(Int(v.rounded()))", size: 46, color: Palette.reserve(v))
         Spacer(minLength: 6)
@@ -564,7 +585,7 @@ struct ReserveSmall: View {
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     } else {
-      OpenSand(line: entry.learning ? "Learning your nights. Reserve starts soon." : "Open SAND to sync your strap.")
+      OpenSand(line: entry.learning ? "Learning your nights. Reserve starts soon." : "Open TANS to sync your strap.")
     }
   }
 }
@@ -574,7 +595,7 @@ struct ReserveCircular: View {
   var body: some View {
     if let v = entry.reserve {
       Gauge(value: min(max(v, 0), 100), in: 0...100) {
-        Text("Reserve")
+        Text(entry.snapshot?.recoveryLabel ?? "Reserve")
       } currentValueLabel: {
         Text("\(Int(v.rounded()))").font(geist(20, 500))
       }
@@ -595,7 +616,7 @@ struct ReserveRectangular: View {
       HStack(spacing: 10) {
         Text("\(Int(v.rounded()))").font(geist(34, 500)).tracking(-1).widgetAccentable()
         VStack(alignment: .leading, spacing: 3) {
-          Text("Reserve").font(geist(13, 600))
+          Text(entry.snapshot?.recoveryLabel ?? "Reserve").font(geist(13, 600))
           ReserveCurve(day: d, color: .primary, dot: 2.75, area: false, ring: nil).frame(height: 16)
           if let b = entry.bedtime, let bv = entry.snapshot?.bedtimeValue, b > entry.date {
             Text("\(Int(bv.rounded())) by \(hhmm(b))").font(geist(12)).foregroundStyle(.secondary)
@@ -605,8 +626,8 @@ struct ReserveRectangular: View {
       .frame(maxWidth: .infinity, alignment: .leading)
     } else {
       VStack(alignment: .leading, spacing: 2) {
-        Text("Reserve").font(geist(15, 500))
-        Text(entry.learning ? "Learning your nights" : "Open SAND to sync").font(geist(13)).foregroundStyle(.secondary)
+        Text(entry.snapshot?.recoveryLabel ?? "Reserve").font(geist(15, 500))
+        Text(entry.learning ? "Learning your nights" : "Open TANS to sync").font(geist(13)).foregroundStyle(.secondary)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -624,12 +645,12 @@ struct ReserveWidgetView: View {
       case .accessoryInline:
         if let v = entry.reserve {
           if let b = entry.bedtime, b > entry.date {
-            Text("Reserve \(Int(v.rounded())) · bed \(hhmm(b))")
+            Text("\(entry.snapshot?.recoveryLabel ?? "Reserve") \(Int(v.rounded()))\(entry.snapshot?.whoopLike == true ? " %" : "") · bed \(hhmm(b))")
           } else {
-            Text("Reserve \(Int(v.rounded()))")
+            Text("\(entry.snapshot?.recoveryLabel ?? "Reserve") \(Int(v.rounded()))\(entry.snapshot?.whoopLike == true ? " %" : "")")
           }
         } else {
-          Text("Reserve: open SAND")
+          Text("\(entry.snapshot?.recoveryLabel ?? "Reserve"): open TANS")
         }
       default: ReserveSmall(entry: entry)
       }
@@ -666,12 +687,12 @@ struct BedtimeSmall: View {
         if s.extraSleepMin >= 15 {
           Caption(text: "Sleep \(s.extraSleepMin) min more", color: Palette.sleep)
         } else if let bv = s.bedtimeValue {
-          Caption(text: "about \(Int(bv.rounded())) Reserve left")
+          Caption(text: "about \(Int(bv.rounded())) \(entry.snapshot?.recoveryLabel ?? "Reserve") left")
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     } else {
-      OpenSand(line: entry.learning ? "Bedtime comes once Reserve is learned." : "Open SAND to sync your strap.")
+      OpenSand(line: entry.learning ? "Bedtime comes once Reserve is learned." : "Open TANS to sync your strap.")
     }
   }
 }
@@ -698,15 +719,15 @@ struct BedtimeWidgetView: View {
             if let s = entry.snapshot, s.extraSleepMin >= 15 {
               Text("Sleep \(s.extraSleepMin) min more").font(geist(13)).foregroundStyle(.secondary)
             } else if let bv = entry.snapshot?.bedtimeValue {
-              Text("about \(Int(bv.rounded())) Reserve left").font(geist(13)).foregroundStyle(.secondary)
+              Text("about \(Int(bv.rounded())) \(entry.snapshot?.recoveryLabel ?? "Reserve") left").font(geist(13)).foregroundStyle(.secondary)
             }
           } else {
-            Text(entry.learning ? "Learning your nights" : "Open SAND to sync").font(geist(13)).foregroundStyle(.secondary)
+            Text(entry.learning ? "Learning your nights" : "Open TANS to sync").font(geist(13)).foregroundStyle(.secondary)
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
       case .accessoryInline:
-        Text(entry.bedtime.map { "Bed by \(hhmm($0))" } ?? "Bedtime: open SAND")
+        Text(entry.bedtime.map { "Bed by \(hhmm($0))" } ?? "Bedtime: open TANS")
       default: BedtimeSmall(entry: entry)
       }
     }
@@ -745,7 +766,7 @@ struct SleepSmall: View {
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     } else {
-      OpenSand(line: entry.stale ? "Open SAND to sync your strap." : "No night yet. Wear the strap to sleep.")
+      OpenSand(line: entry.stale ? "Open TANS to sync your strap." : "No night yet. Wear the strap to sleep.")
     }
   }
 }
@@ -770,9 +791,9 @@ struct LoadSmall: View {
   var body: some View {
     if let l = entry.load, let b = entry.loadBar {
       VStack(alignment: .leading, spacing: 0) {
-        Label13(text: "Load")
+        Label13(text: entry.snapshot?.strainLabel ?? "Load")
         Spacer(minLength: 2)
-        Hero(text: String(format: "%.1f", l.soFar), size: 46, color: Palette.strain, unit: "pts")
+        Hero(text: String(format: "%.1f", l.soFar), size: 46, color: Palette.strain, unit: (entry.snapshot?.strainUnit?.isEmpty ?? false) ? nil : (entry.snapshot?.strainUnit ?? "pts"))
         Spacer(minLength: 6)
         Bar(fill: b.fill, color: Palette.strain, track: Palette.strainSoft, tick: b.tick)
         if let u = b.usual, let t = b.tick {
@@ -787,7 +808,7 @@ struct LoadSmall: View {
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     } else {
-      OpenSand(line: "Open SAND to sync your strap.")
+      OpenSand(line: "Open TANS to sync your strap.")
     }
   }
 }
@@ -812,7 +833,7 @@ struct NextSessionView: View {
   let entry: SandEntry
   var body: some View {
     if entry.snapshot == nil || entry.stale {
-      OpenSand(line: "Open SAND to sync your strap.")
+      OpenSand(line: "Open TANS to sync your strap.")
     } else if family == .accessoryRectangular {
       VStack(alignment: .leading, spacing: 1) {
         if let n = entry.next {
@@ -822,7 +843,7 @@ struct NextSessionView: View {
           Text("Next").font(geist(13)).foregroundStyle(.secondary)
           Text("Nothing else today").font(geist(15, 500)).lineLimit(1)
         }
-        if let v = entry.reserve { Text("Reserve \(Int(v.rounded())) now").font(geist(13)).foregroundStyle(.secondary) }
+        if let v = entry.reserve { Text("\(entry.snapshot?.recoveryLabel ?? "Reserve") \(Int(v.rounded()))\(entry.snapshot?.whoopLike == true ? " %" : "") now").font(geist(13)).foregroundStyle(.secondary) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     } else {
@@ -856,7 +877,7 @@ struct NextSessionView: View {
 
   @ViewBuilder var reserve: some View {
     VStack(alignment: .leading, spacing: 0) {
-      Label13(text: "Reserve")
+      Label13(text: entry.snapshot?.recoveryLabel ?? "Reserve")
       Spacer(minLength: 0)
       if let v = entry.reserve, let d = entry.day {
         Hero(text: "\(Int(v.rounded()))", size: 34, color: Palette.reserve(v))
@@ -894,7 +915,7 @@ struct AllView: View {
 
   var body: some View {
     if entry.snapshot == nil || entry.stale {
-      OpenSand(line: "Open SAND to sync your strap.")
+      OpenSand(line: "Open TANS to sync your strap.")
     } else if family == .systemLarge {
       large
     } else {
@@ -905,7 +926,7 @@ struct AllView: View {
   var medium: some View {
     HStack(spacing: 14) {
       VStack(alignment: .leading, spacing: 0) {
-        Label13(text: "Reserve")
+        Label13(text: entry.snapshot?.recoveryLabel ?? "Reserve")
         Spacer(minLength: 2)
         if let v = entry.reserve, let d = entry.day {
           Hero(text: "\(Int(v.rounded()))", size: 46, color: Palette.reserve(v))
@@ -933,9 +954,9 @@ struct AllView: View {
         }
         Spacer(minLength: 6)
         VStack(alignment: .leading, spacing: 4) {
-          Label13(text: "Load")
+          Label13(text: entry.snapshot?.strainLabel ?? "Load")
           if let l = entry.load, let b = entry.loadBar {
-            Hero(text: String(format: "%.1f", l.soFar), size: 20, color: Palette.strain, unit: "pts")
+            Hero(text: String(format: "%.1f", l.soFar), size: 20, color: Palette.strain, unit: (entry.snapshot?.strainUnit?.isEmpty ?? false) ? nil : (entry.snapshot?.strainUnit ?? "pts"))
             Bar(fill: b.fill, color: Palette.strain, track: Palette.strainSoft, tick: b.tick)
           } else {
             Text("—").font(geist(15, 500)).foregroundStyle(Palette.secondary)
@@ -949,7 +970,7 @@ struct AllView: View {
   var large: some View {
     VStack(alignment: .leading, spacing: 0) {
       HStack {
-        Label13(text: "Reserve")
+        Label13(text: entry.snapshot?.recoveryLabel ?? "Reserve")
         Spacer()
         if let b = entry.bedtime { Label13(text: "Bed by \(hhmm(b))", moon: true) }
       }
@@ -983,9 +1004,9 @@ struct AllView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         Rectangle().fill(Palette.hairline).frame(width: 1)
         VStack(alignment: .leading, spacing: 5) {
-          Label13(text: "Load")
+          Label13(text: entry.snapshot?.strainLabel ?? "Load")
           if let l = entry.load, let b = entry.loadBar {
-            Hero(text: String(format: "%.1f", l.soFar), size: 22, color: Palette.strain, unit: "pts")
+            Hero(text: String(format: "%.1f", l.soFar), size: 22, color: Palette.strain, unit: (entry.snapshot?.strainUnit?.isEmpty ?? false) ? nil : (entry.snapshot?.strainUnit ?? "pts"))
             Bar(fill: b.fill, color: Palette.strain, track: Palette.strainSoft, tick: b.tick).frame(height: 24)
             Caption(text: entry.loadNote)
           } else {
