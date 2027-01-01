@@ -1,0 +1,61 @@
+# Unsigned iOS IPA for SideStore or a signing service.
+# Manual builds: Codemagic UI → Start new build.
+# Automatic builds: push to main, after the Codemagic webhook is created.
+workflows:
+  ios-unsigned-ipa:
+    name: SAND unsigned iOS IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: true
+    environment:
+      flutter: 3.47.7
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Show toolchain
+        script: |
+          flutter --version
+          xcodebuild -version
+          pod --version
+      - name: Get packages
+        script: |
+          flutter pub get
+          cd app && flutter pub get
+      - name: Install CocoaPods
+        script: |
+          cd app
+          flutter build ios --config-only --release --no-codesign
+          if [ -f ios/Podfile ]; then
+            echo "Podfile found; installing CocoaPods dependencies."
+            cd ios && pod install
+          else
+            echo "No Podfile; Flutter is using Swift Package Manager for iOS plugins."
+          fi
+      - name: Build unsigned iPhone app
+        script: |
+          cd app
+          flutter build ios --release --no-pub --no-codesign
+      - name: Package IPA
+        script: |
+          set -e
+          APP="app/build/ios/iphoneos/Runner.app"
+          if [ ! -d "$APP" ]; then
+            echo "Runner.app was not produced at ${APP}" >&2
+            exit 1
+          fi
+          VERSION="$(awk '/^version:/{print $2; exit}' app/pubspec.yaml)"
+          VERSION="${VERSION%%+*}"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          mkdir -p Payload build/ios/ipa
+          cp -R "$APP" Payload/
+          zip -qry "build/ios/ipa/SAND-${VERSION}-${SHORT_SHA}-unsigned.ipa" Payload
+          ls -lh build/ios/ipa
+    artifacts:
+      - build/ios/ipa/*.ipa
