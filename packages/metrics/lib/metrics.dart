@@ -19,6 +19,7 @@ export 'src/outings.dart';
 export 'src/nutrition.dart';
 export 'src/stages.dart';
 export 'src/skin_temp.dart';
+export 'src/spo2.dart';
 export 'src/stress.dart';
 export 'src/daytime.dart';
 export 'src/scores.dart';

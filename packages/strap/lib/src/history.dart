@@ -1,5 +1,6 @@
 // History records, packet type 0x2F (docs/devices/whoop-protocol.md §6).
 
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'frames.dart';
@@ -17,6 +18,9 @@ class StrapSecond {
     this.opticalRaw,
     this.ambientRaw,
     this.skinTempC,
+    this.spo2Red,
+    this.spo2Ir,
+    this.spo2Raw,
   });
 
   final int unix;
@@ -38,11 +42,47 @@ class StrapSecond {
 
   /// WHOOP 5.0 skin temperature; null for the strap's −50 °C "unavailable".
   final double? skinTempC;
+
+  /// WHOOP 4.0 red-channel ADC at inner[64] (OpenStrap `spo2RedRaw`). Same
+  /// bytes as [opticalRaw]. Relative counts, not a percentage.
+  final int? spo2Red;
+
+  /// WHOOP 4.0 IR-channel ADC at inner[66] (OpenStrap `spo2IrRaw`). Relative
+  /// counts. OpenStrap reports these two WHOOP 4 bytes move as one signal.
+  final int? spo2Ir;
+
+  /// WHOOP 5.0 SpO2 estimate/status byte at inner[74]. Encoding is not pinned
+  /// (OpenStrap); stored raw, never published as a percentage.
+  final int? spo2Raw;
+}
+
+/// One second of WHOOP 5.0 optical-buffer samples, reduced to DC (mean) and
+/// AC (population stddev) of the red and infrared blocks. Relative ADC only.
+class OpticalSecond {
+  const OpticalSecond({
+    required this.unix,
+    required this.sampleRateHz,
+    this.redDc,
+    this.irDc,
+    this.redAc,
+    this.irAc,
+    this.irFallback = false,
+  });
+
+  final int unix;
+  final int sampleRateHz;
+  final int? redDc;
+  final int? irDc;
+  final int? redAc;
+  final int? irAc;
+
+  /// v20 flags bit 0: block 3 is not the IR emitter.
+  final bool irFallback;
 }
 
 /// A history record SAND recognises.
 class HistoryRecord {
-  const HistoryRecord(this.layout, this.unix, [this.second]);
+  const HistoryRecord(this.layout, this.unix, [this.second, this.optical]);
 
   final int layout;
   final int unix;
@@ -50,6 +90,9 @@ class HistoryRecord {
   /// The per-second sample, for the layouts that are one (24, 12, 18).
   /// Null for waveform and buffer layouts, which are kept raw.
   final StrapSecond? second;
+
+  /// WHOOP 5.0 layout 20 optical buffer, reduced to one red/IR second.
+  final OpticalSecond? optical;
 }
 
 ByteData _view(Uint8List b) => ByteData.sublistView(b);
@@ -119,6 +162,8 @@ HistoryRecord? _whoop4(Uint8List inner) {
       ppgGreen: v.getUint16(29, Endian.little),
       opticalRaw: v.getUint16(64, Endian.little),
       ambientRaw: v.getUint16(70, Endian.little),
+      spo2Red: v.getUint16(64, Endian.little),
+      spo2Ir: v.getUint16(66, Endian.little),
     ),
   );
 }
@@ -160,14 +205,76 @@ HistoryRecord? _whoop5(Uint8List inner) {
           rrMs: _beats(inner, v, 15),
           gravity: gOk ? g : null,
           skinTempC: t == -5000 ? null : t / 100,
+          spo2Raw: inner.length > 74 ? inner[74] : null,
         ),
       );
     case 26:
       return inner.length == 76 ? HistoryRecord(26, unix) : null;
     case 20:
-      return inner.length == 2128 ? HistoryRecord(20, unix) : null;
+      final optical = readWhoop5Optical(inner);
+      return optical == null ? null : HistoryRecord(20, unix, null, optical);
     case 22:
       return inner.length == 176 ? HistoryRecord(22, unix) : null;
   }
   return null;
+}
+
+const _v20Len = 2128;
+const _v20Body = 18;
+const _v20Block = 422;
+
+int _signExtend20(int raw20) {
+  final masked = raw20 & 0xFFFFF;
+  return (masked & 0x80000) != 0 ? masked - 0x100000 : masked;
+}
+
+/// Mean and population stddev of one v20 detector path, or null when empty.
+(int, int)? _blockAcDc(Uint8List inner, ByteData v, int block) {
+  final start = _v20Body + block * _v20Block;
+  final n = inner[start];
+  if (n < 1 || n > 50) return null;
+  final samples = <int>[];
+  // Channel 0 (TIA 1) at block+21; both paths see the same LED.
+  for (var i = 0; i < n; i++) {
+    final off = start + 21 + 4 * i;
+    if (off + 4 > inner.length) break;
+    samples.add(_signExtend20(v.getUint32(off, Endian.little)));
+  }
+  if (samples.isEmpty) return null;
+  var sum = 0;
+  for (final s in samples) {
+    sum += s;
+  }
+  final mean = sum / samples.length;
+  var ss = 0.0;
+  for (final s in samples) {
+    final d = s - mean;
+    ss += d * d;
+  }
+  final ac = samples.length < 2 ? 0 : math.sqrt(ss / samples.length).round();
+  return (mean.round(), ac);
+}
+
+/// WHOOP 5.0 layout 20: red is block 1, IR is block 3 (OpenStrap protocol).
+/// Null when the record is not a v20 buffer.
+OpticalSecond? readWhoop5Optical(Uint8List inner) {
+  if (inner.length != _v20Len || inner[0] != Packet.history || inner[1] != 20) return null;
+  final v = _view(inner);
+  final unix = v.getUint32(7, Endian.little);
+  final rate = v.getUint16(15, Endian.little);
+  final fallback = (inner[2] & 0x01) != 0;
+  final red = _blockAcDc(inner, v, 1);
+  final ir = fallback ? null : _blockAcDc(inner, v, 3);
+  if (red == null && ir == null) {
+    return OpticalSecond(unix: unix, sampleRateHz: rate, irFallback: fallback);
+  }
+  return OpticalSecond(
+    unix: unix,
+    sampleRateHz: rate > 0 ? rate : 25,
+    redDc: red?.$1,
+    redAc: red?.$2,
+    irDc: ir?.$1,
+    irAc: ir?.$2,
+    irFallback: fallback,
+  );
 }

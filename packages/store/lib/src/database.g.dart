@@ -3099,6 +3099,59 @@ class $StrapSamplesTable extends StrapSamples
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _spo2RedMeta = const VerificationMeta(
+    'spo2Red',
+  );
+  @override
+  late final GeneratedColumn<int> spo2Red = GeneratedColumn<int>(
+    'spo2_red',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _spo2IrMeta = const VerificationMeta('spo2Ir');
+  @override
+  late final GeneratedColumn<int> spo2Ir = GeneratedColumn<int>(
+    'spo2_ir',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _spo2RedAcMeta = const VerificationMeta(
+    'spo2RedAc',
+  );
+  @override
+  late final GeneratedColumn<int> spo2RedAc = GeneratedColumn<int>(
+    'spo2_red_ac',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _spo2IrAcMeta = const VerificationMeta(
+    'spo2IrAc',
+  );
+  @override
+  late final GeneratedColumn<int> spo2IrAc = GeneratedColumn<int>(
+    'spo2_ir_ac',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _spo2RawMeta = const VerificationMeta(
+    'spo2Raw',
+  );
+  @override
+  late final GeneratedColumn<int> spo2Raw = GeneratedColumn<int>(
+    'spo2_raw',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _layoutVersionMeta = const VerificationMeta(
     'layoutVersion',
   );
@@ -3123,6 +3176,11 @@ class $StrapSamplesTable extends StrapSamples
     opticalRaw,
     ambientRaw,
     skinTempC,
+    spo2Red,
+    spo2Ir,
+    spo2RedAc,
+    spo2IrAc,
+    spo2Raw,
     layoutVersion,
   ];
   @override
@@ -3204,6 +3262,36 @@ class $StrapSamplesTable extends StrapSamples
         skinTempC.isAcceptableOrUnknown(data['skin_temp_c']!, _skinTempCMeta),
       );
     }
+    if (data.containsKey('spo2_red')) {
+      context.handle(
+        _spo2RedMeta,
+        spo2Red.isAcceptableOrUnknown(data['spo2_red']!, _spo2RedMeta),
+      );
+    }
+    if (data.containsKey('spo2_ir')) {
+      context.handle(
+        _spo2IrMeta,
+        spo2Ir.isAcceptableOrUnknown(data['spo2_ir']!, _spo2IrMeta),
+      );
+    }
+    if (data.containsKey('spo2_red_ac')) {
+      context.handle(
+        _spo2RedAcMeta,
+        spo2RedAc.isAcceptableOrUnknown(data['spo2_red_ac']!, _spo2RedAcMeta),
+      );
+    }
+    if (data.containsKey('spo2_ir_ac')) {
+      context.handle(
+        _spo2IrAcMeta,
+        spo2IrAc.isAcceptableOrUnknown(data['spo2_ir_ac']!, _spo2IrAcMeta),
+      );
+    }
+    if (data.containsKey('spo2_raw')) {
+      context.handle(
+        _spo2RawMeta,
+        spo2Raw.isAcceptableOrUnknown(data['spo2_raw']!, _spo2RawMeta),
+      );
+    }
     if (data.containsKey('layout_version')) {
       context.handle(
         _layoutVersionMeta,
@@ -3268,6 +3356,26 @@ class $StrapSamplesTable extends StrapSamples
         DriftSqlType.double,
         data['${effectivePrefix}skin_temp_c'],
       ),
+      spo2Red: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spo2_red'],
+      ),
+      spo2Ir: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spo2_ir'],
+      ),
+      spo2RedAc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spo2_red_ac'],
+      ),
+      spo2IrAc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spo2_ir_ac'],
+      ),
+      spo2Raw: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spo2_raw'],
+      ),
       layoutVersion: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}layout_version'],
@@ -3297,6 +3405,17 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
 
   /// °C, on straps that measure it (WHOOP 5.0).
   final double? skinTempC;
+
+  /// Relative red / IR ADC (WHOOP 4.0 1 Hz bytes, WHOOP 5.0 layout-20 means).
+  final int? spo2Red;
+  final int? spo2Ir;
+
+  /// WHOOP 5.0 per-second AC of the red / IR optical windows.
+  final int? spo2RedAc;
+  final int? spo2IrAc;
+
+  /// WHOOP 5.0 SpO2 candidate byte; encoding not pinned.
+  final int? spo2Raw;
   final int layoutVersion;
   const StrapSampleRow({
     required this.deviceId,
@@ -3310,6 +3429,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     this.opticalRaw,
     this.ambientRaw,
     this.skinTempC,
+    this.spo2Red,
+    this.spo2Ir,
+    this.spo2RedAc,
+    this.spo2IrAc,
+    this.spo2Raw,
     required this.layoutVersion,
   });
   @override
@@ -3342,6 +3466,21 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     if (!nullToAbsent || skinTempC != null) {
       map['skin_temp_c'] = Variable<double>(skinTempC);
     }
+    if (!nullToAbsent || spo2Red != null) {
+      map['spo2_red'] = Variable<int>(spo2Red);
+    }
+    if (!nullToAbsent || spo2Ir != null) {
+      map['spo2_ir'] = Variable<int>(spo2Ir);
+    }
+    if (!nullToAbsent || spo2RedAc != null) {
+      map['spo2_red_ac'] = Variable<int>(spo2RedAc);
+    }
+    if (!nullToAbsent || spo2IrAc != null) {
+      map['spo2_ir_ac'] = Variable<int>(spo2IrAc);
+    }
+    if (!nullToAbsent || spo2Raw != null) {
+      map['spo2_raw'] = Variable<int>(spo2Raw);
+    }
     map['layout_version'] = Variable<int>(layoutVersion);
     return map;
   }
@@ -3373,6 +3512,21 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       skinTempC: skinTempC == null && nullToAbsent
           ? const Value.absent()
           : Value(skinTempC),
+      spo2Red: spo2Red == null && nullToAbsent
+          ? const Value.absent()
+          : Value(spo2Red),
+      spo2Ir: spo2Ir == null && nullToAbsent
+          ? const Value.absent()
+          : Value(spo2Ir),
+      spo2RedAc: spo2RedAc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(spo2RedAc),
+      spo2IrAc: spo2IrAc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(spo2IrAc),
+      spo2Raw: spo2Raw == null && nullToAbsent
+          ? const Value.absent()
+          : Value(spo2Raw),
       layoutVersion: Value(layoutVersion),
     );
   }
@@ -3394,6 +3548,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       opticalRaw: serializer.fromJson<int?>(json['opticalRaw']),
       ambientRaw: serializer.fromJson<int?>(json['ambientRaw']),
       skinTempC: serializer.fromJson<double?>(json['skinTempC']),
+      spo2Red: serializer.fromJson<int?>(json['spo2Red']),
+      spo2Ir: serializer.fromJson<int?>(json['spo2Ir']),
+      spo2RedAc: serializer.fromJson<int?>(json['spo2RedAc']),
+      spo2IrAc: serializer.fromJson<int?>(json['spo2IrAc']),
+      spo2Raw: serializer.fromJson<int?>(json['spo2Raw']),
       layoutVersion: serializer.fromJson<int>(json['layoutVersion']),
     );
   }
@@ -3412,6 +3571,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
       'opticalRaw': serializer.toJson<int?>(opticalRaw),
       'ambientRaw': serializer.toJson<int?>(ambientRaw),
       'skinTempC': serializer.toJson<double?>(skinTempC),
+      'spo2Red': serializer.toJson<int?>(spo2Red),
+      'spo2Ir': serializer.toJson<int?>(spo2Ir),
+      'spo2RedAc': serializer.toJson<int?>(spo2RedAc),
+      'spo2IrAc': serializer.toJson<int?>(spo2IrAc),
+      'spo2Raw': serializer.toJson<int?>(spo2Raw),
       'layoutVersion': serializer.toJson<int>(layoutVersion),
     };
   }
@@ -3428,6 +3592,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     Value<int?> opticalRaw = const Value.absent(),
     Value<int?> ambientRaw = const Value.absent(),
     Value<double?> skinTempC = const Value.absent(),
+    Value<int?> spo2Red = const Value.absent(),
+    Value<int?> spo2Ir = const Value.absent(),
+    Value<int?> spo2RedAc = const Value.absent(),
+    Value<int?> spo2IrAc = const Value.absent(),
+    Value<int?> spo2Raw = const Value.absent(),
     int? layoutVersion,
   }) => StrapSampleRow(
     deviceId: deviceId ?? this.deviceId,
@@ -3441,6 +3610,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     opticalRaw: opticalRaw.present ? opticalRaw.value : this.opticalRaw,
     ambientRaw: ambientRaw.present ? ambientRaw.value : this.ambientRaw,
     skinTempC: skinTempC.present ? skinTempC.value : this.skinTempC,
+    spo2Red: spo2Red.present ? spo2Red.value : this.spo2Red,
+    spo2Ir: spo2Ir.present ? spo2Ir.value : this.spo2Ir,
+    spo2RedAc: spo2RedAc.present ? spo2RedAc.value : this.spo2RedAc,
+    spo2IrAc: spo2IrAc.present ? spo2IrAc.value : this.spo2IrAc,
+    spo2Raw: spo2Raw.present ? spo2Raw.value : this.spo2Raw,
     layoutVersion: layoutVersion ?? this.layoutVersion,
   );
   StrapSampleRow copyWithCompanion(StrapSamplesCompanion data) {
@@ -3460,6 +3634,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
           ? data.ambientRaw.value
           : this.ambientRaw,
       skinTempC: data.skinTempC.present ? data.skinTempC.value : this.skinTempC,
+      spo2Red: data.spo2Red.present ? data.spo2Red.value : this.spo2Red,
+      spo2Ir: data.spo2Ir.present ? data.spo2Ir.value : this.spo2Ir,
+      spo2RedAc: data.spo2RedAc.present ? data.spo2RedAc.value : this.spo2RedAc,
+      spo2IrAc: data.spo2IrAc.present ? data.spo2IrAc.value : this.spo2IrAc,
+      spo2Raw: data.spo2Raw.present ? data.spo2Raw.value : this.spo2Raw,
       layoutVersion: data.layoutVersion.present
           ? data.layoutVersion.value
           : this.layoutVersion,
@@ -3480,6 +3659,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
           ..write('opticalRaw: $opticalRaw, ')
           ..write('ambientRaw: $ambientRaw, ')
           ..write('skinTempC: $skinTempC, ')
+          ..write('spo2Red: $spo2Red, ')
+          ..write('spo2Ir: $spo2Ir, ')
+          ..write('spo2RedAc: $spo2RedAc, ')
+          ..write('spo2IrAc: $spo2IrAc, ')
+          ..write('spo2Raw: $spo2Raw, ')
           ..write('layoutVersion: $layoutVersion')
           ..write(')'))
         .toString();
@@ -3498,6 +3682,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
     opticalRaw,
     ambientRaw,
     skinTempC,
+    spo2Red,
+    spo2Ir,
+    spo2RedAc,
+    spo2IrAc,
+    spo2Raw,
     layoutVersion,
   );
   @override
@@ -3515,6 +3704,11 @@ class StrapSampleRow extends DataClass implements Insertable<StrapSampleRow> {
           other.opticalRaw == this.opticalRaw &&
           other.ambientRaw == this.ambientRaw &&
           other.skinTempC == this.skinTempC &&
+          other.spo2Red == this.spo2Red &&
+          other.spo2Ir == this.spo2Ir &&
+          other.spo2RedAc == this.spo2RedAc &&
+          other.spo2IrAc == this.spo2IrAc &&
+          other.spo2Raw == this.spo2Raw &&
           other.layoutVersion == this.layoutVersion);
 }
 
@@ -3530,6 +3724,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
   final Value<int?> opticalRaw;
   final Value<int?> ambientRaw;
   final Value<double?> skinTempC;
+  final Value<int?> spo2Red;
+  final Value<int?> spo2Ir;
+  final Value<int?> spo2RedAc;
+  final Value<int?> spo2IrAc;
+  final Value<int?> spo2Raw;
   final Value<int> layoutVersion;
   final Value<int> rowid;
   const StrapSamplesCompanion({
@@ -3544,6 +3743,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     this.opticalRaw = const Value.absent(),
     this.ambientRaw = const Value.absent(),
     this.skinTempC = const Value.absent(),
+    this.spo2Red = const Value.absent(),
+    this.spo2Ir = const Value.absent(),
+    this.spo2RedAc = const Value.absent(),
+    this.spo2IrAc = const Value.absent(),
+    this.spo2Raw = const Value.absent(),
     this.layoutVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -3559,6 +3763,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     this.opticalRaw = const Value.absent(),
     this.ambientRaw = const Value.absent(),
     this.skinTempC = const Value.absent(),
+    this.spo2Red = const Value.absent(),
+    this.spo2Ir = const Value.absent(),
+    this.spo2RedAc = const Value.absent(),
+    this.spo2IrAc = const Value.absent(),
+    this.spo2Raw = const Value.absent(),
     required int layoutVersion,
     this.rowid = const Value.absent(),
   }) : deviceId = Value(deviceId),
@@ -3576,6 +3785,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     Expression<int>? opticalRaw,
     Expression<int>? ambientRaw,
     Expression<double>? skinTempC,
+    Expression<int>? spo2Red,
+    Expression<int>? spo2Ir,
+    Expression<int>? spo2RedAc,
+    Expression<int>? spo2IrAc,
+    Expression<int>? spo2Raw,
     Expression<int>? layoutVersion,
     Expression<int>? rowid,
   }) {
@@ -3591,6 +3805,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
       if (opticalRaw != null) 'optical_raw': opticalRaw,
       if (ambientRaw != null) 'ambient_raw': ambientRaw,
       if (skinTempC != null) 'skin_temp_c': skinTempC,
+      if (spo2Red != null) 'spo2_red': spo2Red,
+      if (spo2Ir != null) 'spo2_ir': spo2Ir,
+      if (spo2RedAc != null) 'spo2_red_ac': spo2RedAc,
+      if (spo2IrAc != null) 'spo2_ir_ac': spo2IrAc,
+      if (spo2Raw != null) 'spo2_raw': spo2Raw,
       if (layoutVersion != null) 'layout_version': layoutVersion,
       if (rowid != null) 'rowid': rowid,
     });
@@ -3608,6 +3827,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     Value<int?>? opticalRaw,
     Value<int?>? ambientRaw,
     Value<double?>? skinTempC,
+    Value<int?>? spo2Red,
+    Value<int?>? spo2Ir,
+    Value<int?>? spo2RedAc,
+    Value<int?>? spo2IrAc,
+    Value<int?>? spo2Raw,
     Value<int>? layoutVersion,
     Value<int>? rowid,
   }) {
@@ -3623,6 +3847,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
       opticalRaw: opticalRaw ?? this.opticalRaw,
       ambientRaw: ambientRaw ?? this.ambientRaw,
       skinTempC: skinTempC ?? this.skinTempC,
+      spo2Red: spo2Red ?? this.spo2Red,
+      spo2Ir: spo2Ir ?? this.spo2Ir,
+      spo2RedAc: spo2RedAc ?? this.spo2RedAc,
+      spo2IrAc: spo2IrAc ?? this.spo2IrAc,
+      spo2Raw: spo2Raw ?? this.spo2Raw,
       layoutVersion: layoutVersion ?? this.layoutVersion,
       rowid: rowid ?? this.rowid,
     );
@@ -3664,6 +3893,21 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
     if (skinTempC.present) {
       map['skin_temp_c'] = Variable<double>(skinTempC.value);
     }
+    if (spo2Red.present) {
+      map['spo2_red'] = Variable<int>(spo2Red.value);
+    }
+    if (spo2Ir.present) {
+      map['spo2_ir'] = Variable<int>(spo2Ir.value);
+    }
+    if (spo2RedAc.present) {
+      map['spo2_red_ac'] = Variable<int>(spo2RedAc.value);
+    }
+    if (spo2IrAc.present) {
+      map['spo2_ir_ac'] = Variable<int>(spo2IrAc.value);
+    }
+    if (spo2Raw.present) {
+      map['spo2_raw'] = Variable<int>(spo2Raw.value);
+    }
     if (layoutVersion.present) {
       map['layout_version'] = Variable<int>(layoutVersion.value);
     }
@@ -3687,6 +3931,11 @@ class StrapSamplesCompanion extends UpdateCompanion<StrapSampleRow> {
           ..write('opticalRaw: $opticalRaw, ')
           ..write('ambientRaw: $ambientRaw, ')
           ..write('skinTempC: $skinTempC, ')
+          ..write('spo2Red: $spo2Red, ')
+          ..write('spo2Ir: $spo2Ir, ')
+          ..write('spo2RedAc: $spo2RedAc, ')
+          ..write('spo2IrAc: $spo2IrAc, ')
+          ..write('spo2Raw: $spo2Raw, ')
           ..write('layoutVersion: $layoutVersion, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -15455,6 +15704,11 @@ typedef $$StrapSamplesTableCreateCompanionBuilder =
       Value<int?> opticalRaw,
       Value<int?> ambientRaw,
       Value<double?> skinTempC,
+      Value<int?> spo2Red,
+      Value<int?> spo2Ir,
+      Value<int?> spo2RedAc,
+      Value<int?> spo2IrAc,
+      Value<int?> spo2Raw,
       required int layoutVersion,
       Value<int> rowid,
     });
@@ -15471,6 +15725,11 @@ typedef $$StrapSamplesTableUpdateCompanionBuilder =
       Value<int?> opticalRaw,
       Value<int?> ambientRaw,
       Value<double?> skinTempC,
+      Value<int?> spo2Red,
+      Value<int?> spo2Ir,
+      Value<int?> spo2RedAc,
+      Value<int?> spo2IrAc,
+      Value<int?> spo2Raw,
       Value<int> layoutVersion,
       Value<int> rowid,
     });
@@ -15536,6 +15795,31 @@ class $$StrapSamplesTableFilterComposer
 
   ColumnFilters<double> get skinTempC => $composableBuilder(
     column: $table.skinTempC,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spo2Red => $composableBuilder(
+    column: $table.spo2Red,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spo2Ir => $composableBuilder(
+    column: $table.spo2Ir,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spo2RedAc => $composableBuilder(
+    column: $table.spo2RedAc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spo2IrAc => $composableBuilder(
+    column: $table.spo2IrAc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spo2Raw => $composableBuilder(
+    column: $table.spo2Raw,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15609,6 +15893,31 @@ class $$StrapSamplesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get spo2Red => $composableBuilder(
+    column: $table.spo2Red,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get spo2Ir => $composableBuilder(
+    column: $table.spo2Ir,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get spo2RedAc => $composableBuilder(
+    column: $table.spo2RedAc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get spo2IrAc => $composableBuilder(
+    column: $table.spo2IrAc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get spo2Raw => $composableBuilder(
+    column: $table.spo2Raw,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get layoutVersion => $composableBuilder(
     column: $table.layoutVersion,
     builder: (column) => ColumnOrderings(column),
@@ -15661,6 +15970,21 @@ class $$StrapSamplesTableAnnotationComposer
   GeneratedColumn<double> get skinTempC =>
       $composableBuilder(column: $table.skinTempC, builder: (column) => column);
 
+  GeneratedColumn<int> get spo2Red =>
+      $composableBuilder(column: $table.spo2Red, builder: (column) => column);
+
+  GeneratedColumn<int> get spo2Ir =>
+      $composableBuilder(column: $table.spo2Ir, builder: (column) => column);
+
+  GeneratedColumn<int> get spo2RedAc =>
+      $composableBuilder(column: $table.spo2RedAc, builder: (column) => column);
+
+  GeneratedColumn<int> get spo2IrAc =>
+      $composableBuilder(column: $table.spo2IrAc, builder: (column) => column);
+
+  GeneratedColumn<int> get spo2Raw =>
+      $composableBuilder(column: $table.spo2Raw, builder: (column) => column);
+
   GeneratedColumn<int> get layoutVersion => $composableBuilder(
     column: $table.layoutVersion,
     builder: (column) => column,
@@ -15709,6 +16033,11 @@ class $$StrapSamplesTableTableManager
                 Value<int?> opticalRaw = const Value.absent(),
                 Value<int?> ambientRaw = const Value.absent(),
                 Value<double?> skinTempC = const Value.absent(),
+                Value<int?> spo2Red = const Value.absent(),
+                Value<int?> spo2Ir = const Value.absent(),
+                Value<int?> spo2RedAc = const Value.absent(),
+                Value<int?> spo2IrAc = const Value.absent(),
+                Value<int?> spo2Raw = const Value.absent(),
                 Value<int> layoutVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => StrapSamplesCompanion(
@@ -15723,6 +16052,11 @@ class $$StrapSamplesTableTableManager
                 opticalRaw: opticalRaw,
                 ambientRaw: ambientRaw,
                 skinTempC: skinTempC,
+                spo2Red: spo2Red,
+                spo2Ir: spo2Ir,
+                spo2RedAc: spo2RedAc,
+                spo2IrAc: spo2IrAc,
+                spo2Raw: spo2Raw,
                 layoutVersion: layoutVersion,
                 rowid: rowid,
               ),
@@ -15739,6 +16073,11 @@ class $$StrapSamplesTableTableManager
                 Value<int?> opticalRaw = const Value.absent(),
                 Value<int?> ambientRaw = const Value.absent(),
                 Value<double?> skinTempC = const Value.absent(),
+                Value<int?> spo2Red = const Value.absent(),
+                Value<int?> spo2Ir = const Value.absent(),
+                Value<int?> spo2RedAc = const Value.absent(),
+                Value<int?> spo2IrAc = const Value.absent(),
+                Value<int?> spo2Raw = const Value.absent(),
                 required int layoutVersion,
                 Value<int> rowid = const Value.absent(),
               }) => StrapSamplesCompanion.insert(
@@ -15753,6 +16092,11 @@ class $$StrapSamplesTableTableManager
                 opticalRaw: opticalRaw,
                 ambientRaw: ambientRaw,
                 skinTempC: skinTempC,
+                spo2Red: spo2Red,
+                spo2Ir: spo2Ir,
+                spo2RedAc: spo2RedAc,
+                spo2IrAc: spo2IrAc,
+                spo2Raw: spo2Raw,
                 layoutVersion: layoutVersion,
                 rowid: rowid,
               ),

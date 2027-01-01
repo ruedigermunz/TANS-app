@@ -118,6 +118,17 @@ class StrapSamples extends Table {
 
   /// °C, on straps that measure it (WHOOP 5.0).
   RealColumn get skinTempC => real().nullable()();
+
+  /// Relative red / IR ADC (WHOOP 4.0 1 Hz bytes, WHOOP 5.0 layout-20 means).
+  IntColumn get spo2Red => integer().nullable()();
+  IntColumn get spo2Ir => integer().nullable()();
+
+  /// WHOOP 5.0 per-second AC of the red / IR optical windows.
+  IntColumn get spo2RedAc => integer().nullable()();
+  IntColumn get spo2IrAc => integer().nullable()();
+
+  /// WHOOP 5.0 SpO2 candidate byte; encoding not pinned.
+  IntColumn get spo2Raw => integer().nullable()();
   IntColumn get layoutVersion => integer()();
 
   @override

@@ -114,11 +114,11 @@ DayFile? repairLayout25DayFile(DayFile d, Layout25Count count) {
   var changed = false;
   final parts = <DayPart>[
     for (final p in d.parts)
-      if (p.kind != 'seconds' || p.format != kSecondsFormat)
+      if (p.kind != 'seconds' || (p.format != kSecondsFormat && p.format != kSecondsFormatV1))
         p
       else
         () {
-          final rows = unpackSeconds(p.bytes, deviceId: d.device, hourStart: p.hour);
+          final rows = unpackSeconds(p.bytes, deviceId: d.device, hourStart: p.hour, format: p.format);
           final r = raw[p.hour];
           final fixed = repairLayout25(rows, r == null ? null : unpackRaw(r.bytes, deviceId: d.device, hourStart: r.hour), count);
           if (fixed == null) return p;
@@ -156,7 +156,7 @@ extension Layout25Repair on AppDatabase {
     // unpacking, so look one at a time without keeping them.
     final keys = await (selectOnly(strapHours)
           ..addColumns([strapHours.device, strapHours.hour])
-          ..where(strapHours.format.equals(kSecondsFormat))
+          ..where(strapHours.format.isIn([kSecondsFormat, kSecondsFormatV1]))
           ..orderBy([OrderingTerm.asc(strapHours.hour)]))
         .map((r) => (r.read(strapHours.device)!, r.read(strapHours.hour)!))
         .get();
@@ -164,13 +164,14 @@ extension Layout25Repair on AppDatabase {
       final uuid = devices[id]!;
       await transaction(() async {
         final h = await (select(strapHours)..where((t) => t.device.equals(id) & t.hour.equals(hour))).getSingle();
-        if (h.format != kSecondsFormat) return; // thinned meanwhile
-        final rows = unpackSeconds(h.seconds, deviceId: uuid, hourStart: hour);
+        if (h.format != kSecondsFormat && h.format != kSecondsFormatV1) return; // thinned meanwhile
+        final rows = unpackSeconds(h.seconds, deviceId: uuid, hourStart: hour, format: h.format);
         if (!rows.any(isLayout25Second)) return;
         final count = Layout25Count();
         final fixed = repairLayout25(rows, await _rawOfHour(id, uuid, hour, extraRaw), count);
         if (fixed != null) {
           await (update(strapHours)..where((t) => t.device.equals(id) & t.hour.equals(hour))).write(StrapHoursCompanion(
+            format: const Value(kSecondsFormat),
             count: Value(fixed.length),
             firstTs: Value(fixed.first.tsEpoch),
             lastTs: Value(fixed.last.tsEpoch),

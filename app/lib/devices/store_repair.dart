@@ -13,8 +13,9 @@ import 'strap_gaps.dart';
 ///     wrong after the battery ran flat (2026-10-31).
 ///  3. Minutes with data (schema 14) filled in from the stored seconds of the
 ///     last 60 days, and the gaps record worked out again from them.
+///  4. SpO2 columns (schema 16) filled from archived raw packets.
 const repairsDoneKey = 'store.repairsDone';
-const kStoreRepairs = 3;
+const kStoreRepairs = 4;
 
 /// Runs the repairs this phone has not finished. [archive] is the folder of
 /// day files waiting for the Mac (devices/day_archive.dart). Returns a line
@@ -34,11 +35,16 @@ Future<String?> runStoreRepairs(AppDatabase db, Directory archive) async {
     await prefs.setInt(repairsDoneKey, 2);
     lines.add('repair future stamps: $unstamped raw packets refiled under their arrival');
   }
-  final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
-  final hours = await db.updateStrapMinutes(now - 60 * 86400, now + 3600);
-  await prefs.remove(gapsDoneKey);
-  await prefs.setInt(repairsDoneKey, 3);
-  lines.add('minutes with data: $hours hours filled in');
+  if (done < 3) {
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final hours = await db.updateStrapMinutes(now - 60 * 86400, now + 3600);
+    await prefs.remove(gapsDoneKey);
+    await prefs.setInt(repairsDoneKey, 3);
+    lines.add('minutes with data: $hours hours filled in');
+  }
+  final spo2Hours = await db.repairSpo2Seconds();
+  await prefs.setInt(repairsDoneKey, 4);
+  lines.add('spo2 channels: $spo2Hours hours filled from raw packets');
   return lines.join('; ');
 }
 

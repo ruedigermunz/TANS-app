@@ -68,7 +68,7 @@ void main() {
     await db.saveDayNote('2026-10-31', NoteFor.night, {'Alcohol'}, '');
     final v = await db.customSelect('PRAGMA user_version').getSingle();
     expect(v.data.values.first, db.schemaVersion);
-    expect(db.schemaVersion, 15);
+    expect(db.schemaVersion, 16);
   });
 
   group('weight log', () {

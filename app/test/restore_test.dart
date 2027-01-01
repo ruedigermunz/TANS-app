@@ -122,15 +122,18 @@ void main() {
     final sql = sqlite3.open(raw.path);
     sql.execute('DROP TABLE weight_entries');
     sql.execute('DROP TABLE day_notes');
+    for (final c in ['spo2_red', 'spo2_ir', 'spo2_red_ac', 'spo2_ir_ac', 'spo2_raw']) {
+      sql.execute('ALTER TABLE strap_samples DROP COLUMN $c');
+    }
     sql.execute('PRAGMA user_version = 14');
     sql.close();
 
-    final preview = await inspectSandExport(raw, currentSchema: 15);
+    final preview = await inspectSandExport(raw, currentSchema: 16);
     addTearDown(preview.dispose);
     expect(preview.nights, 2);
-    expect(preview.schemaVersion, 15);
+    expect(preview.schemaVersion, 16);
     final migrated = sqlite3.open(preview.prepared.path);
-    expect(migrated.select('PRAGMA user_version').first.values.first, 15);
+    expect(migrated.select('PRAGMA user_version').first.values.first, 16);
     expect(
       migrated.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'weight_entries'"),
       isNotEmpty,
@@ -146,7 +149,7 @@ void main() {
     final sql = sqlite3.open(raw.path);
     sql.execute('PRAGMA user_version = 99');
     sql.close();
-    await expectLater(inspectSandExport(raw, currentSchema: 15), throwsA(isA<RestoreNewer>()));
+    await expectLater(inspectSandExport(raw, currentSchema: 16), throwsA(isA<RestoreNewer>()));
   });
 
   test('a file that is not a SAND database is refused', () async {
@@ -156,7 +159,7 @@ void main() {
     final other = File('${docs.path}/other.sqlite');
     final sql = sqlite3.open(other.path);
     sql.execute('CREATE TABLE stuff (id INTEGER)');
-    sql.execute('PRAGMA user_version = 15');
+    sql.execute('PRAGMA user_version = 16');
     sql.close();
     await expectLater(inspectSandExport(other), throwsA(isA<RestoreInvalid>()));
   });

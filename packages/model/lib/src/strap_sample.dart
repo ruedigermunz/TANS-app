@@ -15,6 +15,11 @@ class StrapSample {
     this.opticalRaw,
     this.ambientRaw,
     this.skinTempC,
+    this.spo2Red,
+    this.spo2Ir,
+    this.spo2RedAc,
+    this.spo2IrAc,
+    this.spo2Raw,
     required this.layoutVersion,
   });
 
@@ -44,6 +49,22 @@ class StrapSample {
   /// Skin temperature in °C, from straps that measure it (WHOOP 5.0). The
   /// WHOOP 4.0 has no decoded temperature channel.
   final double? skinTempC;
+
+  /// Red-channel ADC, relative counts. WHOOP 4.0: the 1 Hz byte at inner[64].
+  /// WHOOP 5.0: mean of that second's layout-20 red block, when present.
+  final int? spo2Red;
+
+  /// Infrared-channel ADC, relative counts. WHOOP 4.0: inner[66]. WHOOP 5.0:
+  /// mean of the layout-20 IR block, unless the IR fallback flag is set.
+  final int? spo2Ir;
+
+  /// Population stddev of the WHOOP 5.0 red / IR samples in this second.
+  /// Null on WHOOP 4.0, which only stores one count per second.
+  final int? spo2RedAc;
+  final int? spo2IrAc;
+
+  /// WHOOP 5.0 SpO2 estimate/status byte. Encoding is not pinned; not a %.
+  final int? spo2Raw;
 
   /// Historical record layout version reported by the strap.
   final int layoutVersion;

@@ -38,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -119,6 +119,20 @@ class AppDatabase extends _$AppDatabase {
         // weight lives outside the database: followWeightLog copies it in.
         await m.createTable(weightEntries);
         await m.createTable(dayNotes);
+      }
+      if (from < 16) {
+        // v16: SpO2 channels (WHOOP 4.0 red/IR bytes, WHOOP 5.0 candidate
+        // byte and layout-20 optical means). Filled from archived raw packets
+        // by the app's store repair 4. Skip a column that is already there
+        // (a test database created at the current schema, then rewound).
+        final cols = {
+          for (final r in await customSelect('PRAGMA table_info(strap_samples)').get()) r.read<String>('name'),
+        };
+        if (!cols.contains('spo2_red')) await m.addColumn(strapSamples, strapSamples.spo2Red);
+        if (!cols.contains('spo2_ir')) await m.addColumn(strapSamples, strapSamples.spo2Ir);
+        if (!cols.contains('spo2_red_ac')) await m.addColumn(strapSamples, strapSamples.spo2RedAc);
+        if (!cols.contains('spo2_ir_ac')) await m.addColumn(strapSamples, strapSamples.spo2IrAc);
+        if (!cols.contains('spo2_raw')) await m.addColumn(strapSamples, strapSamples.spo2Raw);
       }
     },
   );
@@ -835,13 +849,13 @@ class AppDatabase extends _$AppDatabase {
   /// Returns how many were thinned.
   Future<int> thinStrapHours({required int before, int limit = 48}) async {
     final old = await (select(strapHours)
-          ..where((t) => t.format.equals(kSecondsFormat) & t.hour.isSmallerThanValue(before))
+          ..where((t) => t.format.isIn([kSecondsFormat, kSecondsFormatV1]) & t.hour.isSmallerThanValue(before))
           ..orderBy([(t) => OrderingTerm.asc(t.hour)])
           ..limit(limit))
         .get();
     final devices = await _devices();
     for (final h in old) {
-      final rows = unpackSeconds(h.seconds, deviceId: devices[h.device]!, hourStart: h.hour);
+      final rows = unpackHour(h.format, h.seconds, deviceId: devices[h.device]!, hourStart: h.hour);
       await (update(strapHours)..where((t) => t.device.equals(h.device) & t.hour.equals(h.hour)))
           .write(StrapHoursCompanion(format: const Value(kThinFormat), seconds: Value(packThin(rows, hourStart: h.hour))));
       await Future<void>.delayed(Duration.zero);
@@ -958,6 +972,11 @@ class AppDatabase extends _$AppDatabase {
     opticalRaw: Value(s.opticalRaw),
     ambientRaw: Value(s.ambientRaw),
     skinTempC: Value(s.skinTempC),
+    spo2Red: Value(s.spo2Red),
+    spo2Ir: Value(s.spo2Ir),
+    spo2RedAc: Value(s.spo2RedAc),
+    spo2IrAc: Value(s.spo2IrAc),
+    spo2Raw: Value(s.spo2Raw),
     layoutVersion: s.layoutVersion,
   );
 

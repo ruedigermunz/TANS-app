@@ -129,6 +129,9 @@ void main() {
     for (final t in ['strap_devices', 'strap_hours', 'raw_hours']) {
       await old.customStatement('DROP TABLE $t');
     }
+    for (final c in ['spo2_red', 'spo2_ir', 'spo2_red_ac', 'spo2_ir_ac', 'spo2_raw']) {
+      await old.customStatement('ALTER TABLE strap_samples DROP COLUMN $c');
+    }
     await old.customStatement('PRAGMA user_version = 10');
     await old.close();
 

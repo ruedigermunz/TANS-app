@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:metrics/metrics.dart' show LiftStatus, formatDuration, formatPace;
+import 'package:metrics/metrics.dart' show LiftStatus, formatDuration, formatPace, spo2Series;
 import 'package:store/store.dart';
 
 import '../data/clock.dart';
@@ -25,6 +25,7 @@ import 'night_metric_screen.dart';
 import 'profile_screen.dart';
 import 'gap_cards.dart' show GapSpans;
 import 'reading_data.dart' show normalOf;
+import 'spo2_screen.dart';
 import 'strap_entry.dart' show strapSync;
 import 'tab_common.dart';
 import 'performance/bjj_page.dart';
@@ -484,8 +485,63 @@ class _DataTabState extends State<DataTab> {
           picture: asleep.length >= 2 ? trendOn(asleepAll, asleepDates, c.sleep, normalOf(asleepAll)) : null,
           note: asleepNote,
         ),
+        _spo2Card(context, nights),
       ]),
     ];
+  }
+
+  Widget _spo2Card(BuildContext context, List<StoredNight> nights) {
+    final c = context.signal;
+    final recent = nights.length > 30 ? nights.sublist(nights.length - 30) : nights;
+    final series = spo2Series([for (final n in recent) n.spo2]);
+    final last = series.isEmpty ? null : series.last;
+    ImportedDay? importedLast;
+    if (recent.isNotEmpty) {
+      final d = DateTime.fromMillisecondsSinceEpoch(recent.last.wake * 1000);
+      final day = DateTime(d.year, d.month, d.day);
+      for (final i in _imported) {
+        if (i.date == day && i.spo2Pct != null) importedLast = i;
+      }
+    }
+    importedLast ??= () {
+      for (final i in _imported.reversed) {
+        if (i.spo2Pct != null) return i;
+      }
+      return null;
+    }();
+    final trend = [for (final s in series) s?.meanRelR];
+    final importTrend = [for (final d in _imported) d.spo2Pct];
+    final hasTrend = trend.whereType<double>().length >= 2;
+    final hasImportTrend = importTrend.whereType<double>().length >= 2;
+    final String value;
+    final String? unit;
+    final String note;
+    if (last != null) {
+      value = last.meanRelR.toStringAsFixed(2);
+      unit = 'index';
+      note = 'Estimate, not medical';
+    } else if (importedLast?.spo2Pct != null) {
+      value = importedLast!.spo2Pct!.toStringAsFixed(0);
+      unit = '%';
+      note = 'WHOOP export · Estimate, not medical';
+    } else {
+      value = '—';
+      unit = null;
+      note = 'No overnight oxygen yet';
+    }
+    return DashCard(
+      title: 'Blood oxygen',
+      color: c.recovery,
+      value: value,
+      unit: unit,
+      note: note,
+      picture: hasTrend
+          ? TrendPicture(values: trend, color: c.recovery)
+          : hasImportTrend
+              ? TrendPicture(values: importTrend, color: c.recovery)
+              : null,
+      onTap: () => openPage(context, Spo2Screen(nights: recent, imported: _imported)),
+    );
   }
 
   /// SAND's first stored day, or null before it has one.

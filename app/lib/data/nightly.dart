@@ -7,7 +7,7 @@ import 'package:store/store.dart';
 
 /// Version of the methods that produced a stored night. Bump when a metric
 /// changes so stored nights are recomputed.
-const kNightAlgorithm = 'sleep-v4+hrv-v1+stages-v2+breath-v3'; // breath-v3: the peak refined between the 0.3 /min grid steps; sleep-v4: heart rate trims the motion window only when it covers 60 % of it
+const kNightAlgorithm = 'sleep-v4+hrv-v1+stages-v2+breath-v3+spo2-v1'; // spo2-v1: relative red/IR estimate, never an absolute %
 
 Second _toSecond(StrapSampleRow r) => Second(
   ts: r.tsEpoch,
@@ -17,6 +17,14 @@ Second _toSecond(StrapSampleRow r) => Second(
   ay: r.accelY,
   az: r.accelZ,
   skinTempC: r.skinTempC,
+);
+
+Spo2Second _toSpo2(StrapSampleRow r) => Spo2Second(
+  ts: r.tsEpoch,
+  redDc: r.spo2Red ?? (r.layoutVersion == 24 || r.layoutVersion == 12 ? r.opticalRaw : null),
+  irDc: r.spo2Ir,
+  redAc: r.spo2RedAc,
+  irAc: r.spo2IrAc,
 );
 
 /// Local noon that starts the analysis day containing [t]'s most recent
@@ -50,7 +58,8 @@ Future<void> updateNights(AppDatabase db) async {
       final rows = await db.strapSamplesBetween(day, day + 86400);
       if (rows.length < 3600) continue;
       final seconds = [for (final r in rows) _toSecond(r)];
-      final payload = await Isolate.run(() => _analyse(seconds, day));
+      final spo2 = [for (final r in rows) _toSpo2(r)];
+      final payload = await Isolate.run(() => _analyse(seconds, day, spo2));
       if (payload == null) continue;
       await db.saveNight(SleepNightsCompanion.insert(
         dayStart: Value(day),
@@ -73,7 +82,7 @@ int _nextNoon(int noonEpoch) {
   return DateTime(d.year, d.month, d.day + 1, 12).millisecondsSinceEpoch ~/ 1000;
 }
 
-Map<String, Object?>? _analyse(List<Second> seconds, int dayStart) {
+Map<String, Object?>? _analyse(List<Second> seconds, int dayStart, List<Spo2Second> spo2) {
   final n0 = detectSleep(seconds, dayStart);
   if (n0 == null || n0.windowSeconds < 3 * 3600) return null;
   // Back to sleep within 45 min of waking is still the night (sleep-v3).
@@ -120,6 +129,9 @@ Map<String, Object?>? _analyse(List<Second> seconds, int dayStart) {
     'rhr5': r.lowest5,
     'sleepHrMean': r.sleepMean,
     'skinTemp': nightlySkinTemp(night, n.onset, n.wake),
+    // WHOOP 4.0 1 Hz red/IR are one drifting signal: estimate only when a
+    // WHOOP 5.0 optical window stored a per-second AC.
+    'spo2': spo2.any((s) => s.redAc != null && s.irAc != null) ? nightlySpo2(spo2, n.onset, n.wake)?.toJson() : null,
     'stages': st?.encode(),
     'stagesStart': st?.start,
     'stagesEpoch': st?.epochSec,
@@ -169,6 +181,9 @@ class StoredNight {
 
   /// Settled skin temperature (°C), on straps that measure it.
   double? get skinTemp => _d('skinTemp');
+
+  /// Relative overnight oxygen estimate, or null. Never an absolute %.
+  Spo2Night? get spo2 => Spo2Night.fromJson(p['spo2'] as Map<String, dynamic>?);
 
   /// Sleep stages (an estimate; docs/metrics/22-sleep-stages.md), or null.
   SleepStages? get stages {

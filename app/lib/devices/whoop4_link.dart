@@ -38,9 +38,33 @@ StrapSample strapSampleOf(StrapSecond s, String deviceId) {
     opticalRaw: s.opticalRaw,
     ambientRaw: s.ambientRaw,
     skinTempC: s.skinTempC,
+    spo2Red: s.spo2Red,
+    spo2Ir: s.spo2Ir,
+    spo2Raw: s.spo2Raw,
     layoutVersion: s.layout,
   );
 }
+
+/// Puts layout-20 red/IR means onto the matching per-second sample.
+StrapSample mergeOptical(StrapSample s, OpticalSecond o) => StrapSample(
+      deviceId: s.deviceId,
+      tsEpoch: s.tsEpoch,
+      hr: s.hr,
+      rrMs: s.rrMs,
+      accelX: s.accelX,
+      accelY: s.accelY,
+      accelZ: s.accelZ,
+      ppgGreen: s.ppgGreen,
+      opticalRaw: s.opticalRaw ?? o.redDc,
+      ambientRaw: s.ambientRaw,
+      skinTempC: s.skinTempC,
+      spo2Red: o.redDc ?? s.spo2Red,
+      spo2Ir: o.irDc ?? s.spo2Ir,
+      spo2RedAc: o.redAc,
+      spo2IrAc: o.irAc,
+      spo2Raw: s.spo2Raw,
+      layoutVersion: s.layoutVersion,
+    );
 
 /// `waiting`: a standing connection request is armed with the OS; the link
 /// comes up by itself as soon as the remembered strap is in range.
@@ -243,6 +267,7 @@ class Whoop4Link extends ChangeNotifier {
   int _downloadSeconds = 0;
   final List<StrapSample> _pendingSamples = [];
   final List<RawStrapRecord> _pendingRaws = [];
+  final Map<int, OpticalSecond> _pendingOptical = {};
   Future<void> _ackChain = Future.value();
   bool _batchHadBadFrame = false;
   Timer? _syncTimer;
@@ -1152,13 +1177,22 @@ class Whoop4Link extends ChangeNotifier {
     final second = rec?.second;
     // `decoded` keeps its stored meaning: on WHOOP 4.0 a recognised record
     // (layout 25's timestamp included), on WHOOP 5.0 a per-second sample.
-    _keepRaw(f, decoded: family == StrapGen.whoop4 ? rec != null : second != null, tsEpoch: rec?.unix);
+    // WHOOP 5.0 layout 20 is decoded into a red/IR second; other buffers stay raw.
+    final optical = rec?.optical;
+    _keepRaw(
+      f,
+      decoded: family == StrapGen.whoop4 ? rec != null : second != null || optical != null,
+      tsEpoch: rec?.unix,
+    );
     // Waveform and buffer layouts (WHOOP 4.0 layout 25, WHOOP 5.0 20/21/22/26)
     // share their second with a real sample, so they make none.
     // A second dated ahead of the phone (wrong clock after a flat battery)
     // would be filed under a day still to come; its packet is kept above.
     if (second != null && second.unix <= DateTime.now().millisecondsSinceEpoch ~/ 1000 + 120) {
       _pendingSamples.add(strapSampleOf(second, _deviceId));
+    }
+    if (optical != null && optical.unix <= DateTime.now().millisecondsSinceEpoch ~/ 1000 + 120) {
+      _pendingOptical[optical.unix] = optical;
     }
   }
 
@@ -1177,10 +1211,14 @@ class Whoop4Link extends ChangeNotifier {
         _batchHadBadFrame = false;
         // Hand this batch over and start a fresh buffer straight away; saves and
         // confirmations run strictly in order.
-        final samples = List<StrapSample>.of(_pendingSamples);
+        final samples = [
+          for (final s in _pendingSamples)
+            if (_pendingOptical[s.tsEpoch] case final o?) mergeOptical(s, o) else s,
+        ];
         final raws = List<RawStrapRecord>.of(_pendingRaws);
         _pendingSamples.clear();
         _pendingRaws.clear();
+        _pendingOptical.clear();
         _ackChain = _ackChain.then((_) => _commitAndAck(samples, raws, token));
       case MarkerKind.historyComplete:
         // Finished: nothing to confirm.
@@ -1402,6 +1440,7 @@ class Whoop4Link extends ChangeNotifier {
     _syncWatchdog?.cancel();
     _pendingSamples.clear();
     _pendingRaws.clear();
+    _pendingOptical.clear();
     if (syncing) {
       syncing = false;
       syncError = 'connection lost; the rest stays on the strap';
