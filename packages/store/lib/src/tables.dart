@@ -590,3 +590,40 @@ class DayNotes extends Table {
   @override
   Set<Column> get primaryKey => {day, forWhat};
 }
+
+/// One logged food. Macros are optional: a name and kcal is a complete entry.
+@DataClassName('FoodEntryRow')
+class FoodEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// When it was eaten (unix seconds).
+  IntColumn get atUtc => integer()();
+
+  /// Local calendar day of [atUtc], 'YYYY-MM-DD'.
+  TextColumn get day => text()();
+  TextColumn get name => text()();
+  RealColumn get kcal => real()();
+  RealColumn get proteinG => real().nullable()();
+  RealColumn get carbsG => real().nullable()();
+  RealColumn get fatG => real().nullable()();
+
+  /// Portion in grams, when the entry came from a barcode (per-100 g figures).
+  RealColumn get grams => real().nullable()();
+  TextColumn get barcode => text().nullable()();
+}
+
+/// A starred food, for one-tap re-logging. Keyed by name.
+@DataClassName('FoodFavouriteRow')
+class FoodFavourites extends Table {
+  TextColumn get name => text()();
+  RealColumn get kcal => real()();
+  RealColumn get proteinG => real().nullable()();
+  RealColumn get carbsG => real().nullable()();
+  RealColumn get fatG => real().nullable()();
+  RealColumn get grams => real().nullable()();
+  TextColumn get barcode => text().nullable()();
+  IntColumn get updatedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {name};
+}

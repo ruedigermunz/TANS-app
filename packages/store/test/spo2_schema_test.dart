@@ -24,7 +24,7 @@ void main() {
 
     final db = AppDatabase(NativeDatabase(file));
     addTearDown(db.close);
-    expect(db.schemaVersion, 16);
+    expect(db.schemaVersion, 17);
     final before = await db.strapSamplesBetween(100, 101);
     expect(before.single.hr, 60);
     expect(before.single.spo2Raw, isNull);
@@ -54,6 +54,6 @@ void main() {
     expect(packed.single.spo2IrAc, 8);
 
     final v = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(v.data.values.first, 16);
+    expect(v.data.values.first, 17);
   });
 }

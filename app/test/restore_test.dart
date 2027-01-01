@@ -125,17 +125,47 @@ void main() {
     for (final c in ['spo2_red', 'spo2_ir', 'spo2_red_ac', 'spo2_ir_ac', 'spo2_raw']) {
       sql.execute('ALTER TABLE strap_samples DROP COLUMN $c');
     }
+    sql.execute('DROP TABLE food_entries');
+    sql.execute('DROP TABLE food_favourites');
     sql.execute('PRAGMA user_version = 14');
     sql.close();
 
-    final preview = await inspectSandExport(raw, currentSchema: 16);
+    final preview = await inspectSandExport(raw, currentSchema: 17);
     addTearDown(preview.dispose);
     expect(preview.nights, 2);
-    expect(preview.schemaVersion, 16);
+    expect(preview.schemaVersion, 17);
     final migrated = sqlite3.open(preview.prepared.path);
-    expect(migrated.select('PRAGMA user_version').first.values.first, 16);
+    expect(migrated.select('PRAGMA user_version').first.values.first, 17);
     expect(
       migrated.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'weight_entries'"),
+      isNotEmpty,
+    );
+    expect(
+      migrated.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'food_entries'"),
+      isNotEmpty,
+    );
+    migrated.close();
+  });
+
+  test('a version 16 export gains the food log on restore', () async {
+    final src = await filled(nights: 1, sessions: 0, days: 1);
+    addTearDown(src.close);
+    await src.saveFood(at: DateTime(2026, 10, 31, 8), name: 'Oats', kcal: 320);
+    final raw = File('${docs.path}/v16.sqlite');
+    await src.customStatement('VACUUM INTO ?', [raw.path]);
+    final sql = sqlite3.open(raw.path);
+    sql.execute('DROP TABLE food_entries');
+    sql.execute('DROP TABLE food_favourites');
+    sql.execute('PRAGMA user_version = 16');
+    sql.close();
+
+    final preview = await inspectSandExport(raw);
+    addTearDown(preview.dispose);
+    expect(preview.schemaVersion, 17);
+    final migrated = sqlite3.open(preview.prepared.path);
+    expect(migrated.select('PRAGMA user_version').first.values.first, 17);
+    expect(
+      migrated.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'food_entries'"),
       isNotEmpty,
     );
     migrated.close();
@@ -149,7 +179,7 @@ void main() {
     final sql = sqlite3.open(raw.path);
     sql.execute('PRAGMA user_version = 99');
     sql.close();
-    await expectLater(inspectSandExport(raw, currentSchema: 16), throwsA(isA<RestoreNewer>()));
+    await expectLater(inspectSandExport(raw, currentSchema: 17), throwsA(isA<RestoreNewer>()));
   });
 
   test('a file that is not a SAND database is refused', () async {
@@ -159,7 +189,7 @@ void main() {
     final other = File('${docs.path}/other.sqlite');
     final sql = sqlite3.open(other.path);
     sql.execute('CREATE TABLE stuff (id INTEGER)');
-    sql.execute('PRAGMA user_version = 16');
+    sql.execute('PRAGMA user_version = 17');
     sql.close();
     await expectLater(inspectSandExport(other), throwsA(isA<RestoreInvalid>()));
   });

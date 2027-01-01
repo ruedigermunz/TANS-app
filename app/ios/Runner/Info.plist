@@ -43,6 +43,8 @@
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>SAND connects to your heart-rate strap over Bluetooth to read live heart rate.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>SAND uses the camera to scan a food barcode so it can look up the packet on Open Food Facts.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

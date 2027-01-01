@@ -8,6 +8,9 @@ Status: built 2026-10-18 (`packages/metrics/lib/src/nutrition.dart`, shown on th
 - So the target starts near your resting burn in the morning and **rises as you move**. A training day earns more food than a rest day, and nothing is guessed in advance.
 - **Validation planned:** once food and weight are logged for 2–3 weeks, the change in weight against intake gives the true burn (energy balance, about 7,700 kcal per kg; Hall 2008). That checks the strap's figure.
 
+## Food log
+The Nutrition tab logs what you ate: name, kcal, optional protein, carbs and fat, meal time. Recents and starred foods re-log in one tap. A barcode looks up Open Food Facts (per 100 g, scaled by a grams field); offline or not found, you type the numbers. Entries live in the local database and travel with the SAND export.
+
 ## Targets by goal
 | Goal | Calories | Protein | Source |
 |---|---|---|---|

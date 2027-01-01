@@ -40,5 +40,7 @@ SAND is not a medical device and does not give medical advice. Its numbers are e
 | OpenStrap protocol WHOOP 5 HELLO firmware offsets | `packages/strap/lib/src/control.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap protocol SpO2 channel offsets (WHOOP 4 red/IR, WHOOP 5 candidate byte and layout-20 red/IR blocks) | `packages/strap/lib/src/history.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap analytics relative oxygen-desaturation method | `packages/metrics/lib/src/spo2.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
+| OpenStrap Edge food log, barcode reader and Open Food Facts lookup, ported and adapted | `app/lib/screens/log_food.dart`, `app/lib/data/off_lookup.dart`, `app/lib/scan/barcode_reader.dart` | AGPL-3.0 (github.com/OpenStrap/edge) |
+| Open Food Facts product data (looked up when you scan a barcode) | fetched at scan time from world.openfoodfacts.org | Open Database License (ODbL) |
 
 Dart and Flutter packages are fetched by `flutter pub get` and keep their own licences; `pubspec.lock` lists them. The app shows map tiles from OpenStreetMap (© OpenStreetMap contributors, ODbL) on route screens.
