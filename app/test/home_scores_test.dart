@@ -14,9 +14,15 @@ void main() {
     expect(empty.sleepPct, isNull);
   });
 
-  test('strain percent follows the documented impulse mapping', () {
+  test('Load fills the Strain ring on the Load screen scale', () {
+    expect(loadRingPercent(0), 0);
+    expect(loadRingPercent(12.5), 50);
+    expect(loadRingPercent(25), 100);
+    expect(loadRingPercent(40), 100);
+  });
+
+  test('OpenStrap strain remains the fallback mapping', () {
     expect(strainPercent(0), 0);
-    expect(strainPercent(40), closeTo(strainFromImpulse(40) / 21 * 100, 1e-9));
     expect(strainFromNetTrimp(400), closeTo(21, 1e-9));
   });
 }

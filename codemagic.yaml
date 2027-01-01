@@ -41,7 +41,9 @@ workflows:
       - name: Build unsigned iPhone app
         script: |
           cd app
-          flutter build ios --release --no-pub --no-codesign
+          BUILD="$(git rev-list --count HEAD)"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          flutter build ios --release --no-pub --no-codesign --build-number "$BUILD" --dart-define=GIT_SHA="$SHORT_SHA"
       - name: Package IPA
         script: |
           set -e
@@ -52,10 +54,11 @@ workflows:
           fi
           VERSION="$(awk '/^version:/{print $2; exit}' app/pubspec.yaml)"
           VERSION="${VERSION%%+*}"
+          BUILD="$(git rev-list --count HEAD)"
           SHORT_SHA="$(git rev-parse --short=7 HEAD)"
           mkdir -p Payload build/ios/ipa
           cp -R "$APP" Payload/
-          zip -qry "build/ios/ipa/SAND-${VERSION}-${SHORT_SHA}-unsigned.ipa" Payload
+          zip -qry "build/ios/ipa/SAND-${VERSION}-${BUILD}-${SHORT_SHA}-unsigned.ipa" Payload
           ls -lh build/ios/ipa
     artifacts:
       - build/ios/ipa/*.ipa

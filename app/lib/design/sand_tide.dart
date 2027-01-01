@@ -420,13 +420,14 @@ class _TideBeachState extends State<TideBeach> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     return RepaintBoundary(
       child: CustomPaint(
-        size: const Size(double.infinity, TideBeach.height),
+        // Fill the parent: the hero card can be taller than [height].
         painter: _TidePainter(
           scene: widget.scene,
           shader: _shader,
           clock: _clock,
           dpr: MediaQuery.devicePixelRatioOf(context),
         ),
+        child: const SizedBox.expand(),
       ),
     );
   }
@@ -448,14 +449,15 @@ class _TidePainter extends CustomPainter {
       // Until the shader is ready: the sky's gradient into the page.
       Color c(List<double> v) => Color.fromARGB(255, (v[0] * s.exposure).round(), (v[1] * s.exposure).round(), (v[2] * s.exposure).round());
       final h = size.height;
+      final end = s.sandTo == null ? s.page : c(s.sand);
       canvas.drawRect(
         rect,
         Paint()
-          ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [c(s.top), c(s.hor), c(s.sea), s.page], [
+          ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [c(s.top), c(s.hor), c(s.sea), end], [
             0,
-            (Tide.above + s.horizon) / h,
-            (Tide.above + s.shore) / h,
-            (Tide.above + Tide.below) / h,
+            ((Tide.above + s.horizon) / h).clamp(0.0, 1.0),
+            ((Tide.above + s.shore) / h).clamp(0.0, 1.0),
+            1,
           ]),
       );
       return;

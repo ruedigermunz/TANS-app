@@ -75,7 +75,7 @@ Your data
 ╰─────────────────────────────────────╯
 
 ╭─────────────────────────────────────╮
-│ SAND 0.1 · open source             › │
+│ SAND 0.2.1 (build N) · sha · open source › │
 ╰─────────────────────────────────────╯
 
               ( orb )
@@ -145,8 +145,8 @@ It opens the Notifications page (§6).
 **Removed:** "Sync with your cloud" (placeholder) and "On this device" (now the line under "On this phone").
 
 ### About
-One row: **"SAND 0.1 · open source"**, opening the About sheet:
-- "SAND 0.1.0 (build 214)";
+One row: **"SAND 0.2.1 (build N) · sha · open source"**, from the installed version, the CI build number and the short git SHA. It opens the About sheet:
+- "SAND 0.2.1 (build N)";
 - "Open source, AGPL-3.0" with **Licences** (Flutter's licence page);
 - "Not a medical device.";
 - **Self-check:** "Passed. SAND's numbers match the reference test." On failure, in warning: "Failed. Export your data and send it to the developer." The RMSSD and CRC values move into a "Details" disclosure (`MethodDisclosure`).

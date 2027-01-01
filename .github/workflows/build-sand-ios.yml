@@ -26,6 +26,9 @@ jobs:
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
+        with:
+          # Full history so the build number is the commit count.
+          fetch-depth: 0
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -47,11 +50,13 @@ jobs:
         run: |
           version="$(awk '/^version:/{print $2; exit}' app/pubspec.yaml)"
           version="${version%%+*}"
+          build="$(git rev-list --count HEAD)"
           short_sha="$(git rev-parse --short=7 HEAD)"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "build=${build}" >> "$GITHUB_OUTPUT"
           echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
-          echo "artifact=SAND-${version}-${short_sha}-unsigned" >> "$GITHUB_OUTPUT"
-          echo "ipa=SAND-${version}-${short_sha}-unsigned.ipa" >> "$GITHUB_OUTPUT"
+          echo "artifact=SAND-${version}-${build}-${short_sha}-unsigned" >> "$GITHUB_OUTPUT"
+          echo "ipa=SAND-${version}-${build}-${short_sha}-unsigned.ipa" >> "$GITHUB_OUTPUT"
 
       - name: Get packages
         shell: bash
@@ -82,7 +87,7 @@ jobs:
           CODE_SIGNING_REQUIRED: "NO"
           CODE_SIGN_IDENTITY: ""
         run: |
-          flutter build ios --release --no-pub --no-codesign
+          flutter build ios --release --no-pub --no-codesign --build-number "${{ steps.meta.outputs.build }}" --dart-define=GIT_SHA="${{ steps.meta.outputs.short_sha }}"
 
       - name: Package IPA
         id: package
@@ -114,6 +119,7 @@ jobs:
             echo "| | |"
             echo "|---|---|"
             echo "| App version | \`${{ steps.meta.outputs.version }}\` |"
+            echo "| Build | \`${{ steps.meta.outputs.build }}\` |"
             echo "| Commit | \`${{ github.sha }}\` |"
             echo "| Short SHA | \`${{ steps.meta.outputs.short_sha }}\` |"
             echo "| Bundle ID | \`dev.trainingos.trainingOs\` (unsigned; signing tools re-sign it) |"

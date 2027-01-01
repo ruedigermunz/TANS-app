@@ -52,6 +52,7 @@ import 'gap_cards.dart';
 import 'gap_words.dart';
 import 'no_night_cards.dart';
 import 'reading_data.dart' show baselineOf;
+import 'sleep_measured_screen.dart';
 import 'strap_entry.dart';
 import 'stress_screen.dart';
 import 'tab_common.dart' show openPage, LiveReading, PullSyncHeader;
@@ -695,9 +696,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _WindowCard(
             window: window,
             rings: ScoreRings(
-              strainPct: scores.strainPct,
-              recoveryPct: scores.recoveryPct,
-              sleepPct: scores.sleepPct,
+              strain: scores.strain,
+              recovery: scores.recovery,
+              sleep: scores.sleep,
               scene: scene,
             ),
             child: _VerdictSkeleton(color: scene.inkLine),
@@ -707,10 +708,13 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _WindowCard(
             window: window,
             rings: ScoreRings(
-              strainPct: scores.strainPct,
-              recoveryPct: scores.recoveryPct,
-              sleepPct: scores.sleepPct,
+              strain: scores.strain,
+              recovery: scores.recovery,
+              sleep: scores.sleep,
               scene: scene,
+              onStrain: t == null ? null : () => _open(follow((t, _) => LoadScreen(tank: t, past: past))),
+              onRecovery: t == null ? null : () => _open(follow((t, _) => RecoveryScreen(tank: t))),
+              onSleep: pic == null ? null : () => _open(MeasuredSleepScreen(picture: pic)),
             ),
             // The scale on glass at the card's foot, following the slide.
             foot: bedHero || learning || live == null
@@ -1429,8 +1433,11 @@ class _WindowCard extends StatelessWidget {
   /// The card ends just under the slide's ruler on the sand.
   static const height = Tide.windowBottom - top;
 
-  /// The sand stays solid past the card's bottom edge.
-  static const sandTo = Tide.windowBottom + footRoom + 88;
+  /// The sand stays solid past the card's bottom edge. The card grows with
+  /// the rings, a long verdict, the learning bar or the reserve glass, so
+  /// this sits well below any phone card and the beach is stretched to the
+  /// card's bottom.
+  static const sandTo = 2400.0;
 
   @override
   Widget build(BuildContext context) {
@@ -1442,7 +1449,7 @@ class _WindowCard extends StatelessWidget {
         clipper: ShapeBorderClipper(shape: shape),
         child: Stack(
           children: [
-            Positioned(top: -(Tide.above + top), left: 0, right: 0, height: TideBeach.height, child: window),
+            Positioned(top: -(Tide.above + top), left: 0, right: 0, bottom: 0, child: window),
             ConstrainedBox(
               constraints: BoxConstraints(minHeight: height + (foot == null ? 0 : footRoom) + (rings == null ? 0 : 188)),
               child: Padding(
