@@ -5,7 +5,7 @@ import 'package:training_os/design/sand_scores.dart';
 import 'package:training_os/design/signal.dart';
 
 void main() {
-  testWidgets('rings show percents, a dash, and est. on a fallback', (tester) async {
+  testWidgets('gauges show percents, a dash, and est. on a fallback', (tester) async {
     var tapped = '';
     await tester.pumpWidget(MaterialApp(
       theme: signalTheme(SignalColors.dark),
@@ -30,5 +30,22 @@ void main() {
     expect(tapped, 'strain');
     await tester.tap(find.text('Recovery · est.'));
     expect(tapped, 'recovery');
+  });
+
+  testWidgets('WHOOP-like Strain shows 0–21 with no percent sign', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: signalTheme(SignalColors.dark),
+      home: const Scaffold(
+        body: ScoreRings(
+          strain: HomeScore(50, whoopLike: true, raw: 10.5),
+          recovery: HomeScore(67, whoopLike: true, raw: 67),
+          sleep: HomeScore(94, whoopLike: true, raw: 94),
+        ),
+      ),
+    ));
+    expect(find.text('10.5'), findsOneWidget);
+    expect(find.text('67 %'), findsOneWidget);
+    expect(find.text('94 %'), findsOneWidget);
+    expect(find.text('50 %'), findsNothing);
   });
 }
