@@ -33,12 +33,12 @@ class ImportCounts {
 ///
 /// The platform-specific connection (native file, browser storage, in-memory
 /// for tests) is passed in, so this class runs unchanged on every platform.
-@DriftDatabase(tables: [DailyCycles, Sleeps, Workouts, JournalAnswers, StrapSamples, RawStrapRecords, SleepNights, Places, Visits, ActivityLabels, DailySummaries, CustomExercises, Programs, PlannedSessions, PlannedItems, TrainingSessions, SetLogs, Routes, MotionSeconds, MotionCaptures, StrapDevices, StrapHours, RawHours, PlanChanges, SpeedSamples, StrapMinutes, StrapGaps, StrapWrist, WeightEntries, DayNotes])
+@DriftDatabase(tables: [DailyCycles, Sleeps, Workouts, JournalAnswers, StrapSamples, RawStrapRecords, SleepNights, Places, Visits, ActivityLabels, DailySummaries, CustomExercises, Programs, PlannedSessions, PlannedItems, TrainingSessions, SetLogs, Routes, MotionSeconds, MotionCaptures, StrapDevices, StrapHours, RawHours, PlanChanges, SpeedSamples, StrapMinutes, StrapGaps, StrapWrist, WeightEntries, DayNotes, FoodEntries, FoodFavourites])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -134,8 +134,121 @@ class AppDatabase extends _$AppDatabase {
         if (!cols.contains('spo2_ir_ac')) await m.addColumn(strapSamples, strapSamples.spo2IrAc);
         if (!cols.contains('spo2_raw')) await m.addColumn(strapSamples, strapSamples.spo2Raw);
       }
+      if (from < 17) {
+        // v17: food log and starred foods.
+        await m.createTable(foodEntries);
+        await m.createTable(foodFavourites);
+      }
     },
   );
+
+  // ---- food log -------------------------------------------------------------
+
+  Future<int> saveFood({
+    required DateTime at,
+    required String name,
+    required double kcal,
+    double? proteinG,
+    double? carbsG,
+    double? fatG,
+    double? grams,
+    String? barcode,
+  }) =>
+      into(foodEntries).insert(FoodEntriesCompanion.insert(
+        atUtc: _secs(at),
+        day: dayKey(at),
+        name: name.trim(),
+        kcal: kcal,
+        proteinG: Value(proteinG),
+        carbsG: Value(carbsG),
+        fatG: Value(fatG),
+        grams: Value(grams),
+        barcode: Value(barcode),
+      ));
+
+  Future<void> updateFood({
+    required int id,
+    required DateTime at,
+    required String name,
+    required double kcal,
+    double? proteinG,
+    double? carbsG,
+    double? fatG,
+    double? grams,
+    String? barcode,
+  }) =>
+      (update(foodEntries)..where((t) => t.id.equals(id))).write(FoodEntriesCompanion(
+        atUtc: Value(_secs(at)),
+        day: Value(dayKey(at)),
+        name: Value(name.trim()),
+        kcal: Value(kcal),
+        proteinG: Value(proteinG),
+        carbsG: Value(carbsG),
+        fatG: Value(fatG),
+        grams: Value(grams),
+        barcode: Value(barcode),
+      ));
+
+  Future<void> deleteFood(int id) => (delete(foodEntries)..where((t) => t.id.equals(id))).go();
+
+  Future<FoodEntryRow?> foodById(int id) => (select(foodEntries)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  /// Entries on [day] ('YYYY-MM-DD'), oldest first.
+  Future<List<FoodEntryRow>> foodOnDay(String day) => (select(foodEntries)
+        ..where((t) => t.day.equals(day))
+        ..orderBy([(t) => OrderingTerm.asc(t.atUtc), (t) => OrderingTerm.asc(t.id)]))
+      .get();
+
+  Stream<List<FoodEntryRow>> watchFoodOnDay(String day) => (select(foodEntries)
+        ..where((t) => t.day.equals(day))
+        ..orderBy([(t) => OrderingTerm.asc(t.atUtc), (t) => OrderingTerm.asc(t.id)]))
+      .watch();
+
+  /// The last distinct foods eaten, newest first, for one-tap re-logging.
+  Future<List<FoodEntryRow>> recentFoods({int limit = 12}) async {
+    final rows = await (select(foodEntries)..orderBy([(t) => OrderingTerm.desc(t.id)])).get();
+    final seen = <String>{};
+    final out = <FoodEntryRow>[];
+    for (final r in rows) {
+      if (!seen.add(r.name)) continue;
+      out.add(r);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  Future<List<FoodFavouriteRow>> favouriteFoods() =>
+      (select(foodFavourites)..orderBy([(t) => OrderingTerm.asc(t.name)])).get();
+
+  Stream<List<FoodFavouriteRow>> watchFavouriteFoods() =>
+      (select(foodFavourites)..orderBy([(t) => OrderingTerm.asc(t.name)])).watch();
+
+  Future<bool> isFavouriteFood(String name) async =>
+      (await (select(foodFavourites)..where((t) => t.name.equals(name.trim()))).getSingleOrNull()) != null;
+
+  /// Stars [name] with the figures to re-log. Replaces an earlier star of the same name.
+  Future<void> saveFavouriteFood({
+    required String name,
+    required double kcal,
+    double? proteinG,
+    double? carbsG,
+    double? fatG,
+    double? grams,
+    String? barcode,
+  }) =>
+      into(foodFavourites).insertOnConflictUpdate(FoodFavouritesCompanion.insert(
+        name: name.trim(),
+        kcal: kcal,
+        proteinG: Value(proteinG),
+        carbsG: Value(carbsG),
+        fatG: Value(fatG),
+        grams: Value(grams),
+        barcode: Value(barcode),
+        updatedAtUtc: _nowUtc(),
+      ));
+
+  Future<void> deleteFavouriteFood(String name) =>
+      (delete(foodFavourites)..where((t) => t.name.equals(name.trim()))).go();
 
   // ---- weight log -----------------------------------------------------------
 

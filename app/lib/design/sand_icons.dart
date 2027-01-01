@@ -63,6 +63,9 @@ abstract final class SandIcons {
   static const sleep = IconData(0xe330, fontFamily: 'SandIconsLight'); // moon
   static const bedtime = IconData(0xe0cc, fontFamily: 'SandIconsLight'); // bed
   static const meal = IconData(0xeaa4, fontFamily: 'SandIconsLight'); // bowlFood
+  static const star = IconData(0xe46a, fontFamily: 'SandIconsLight'); // star
+  static const starFill = IconData(0xe46a, fontFamily: 'SandIconsFill'); // star
+  static const barcode = IconData(0xe0b8, fontFamily: 'SandIconsLight'); // barcode
   static const commute = IconData(0xe112, fontFamily: 'SandIconsLight'); // car
   static const play = IconData(0xe436, fontFamily: 'SandIconsLight'); // smiley
   static const chores = IconData(0xec54, fontFamily: 'SandIconsLight'); // broom
@@ -146,6 +149,9 @@ abstract final class SandIcons {
     sleep: 'moon.stars.fill',
     bedtime: 'bed.double.fill',
     meal: 'fork.knife',
+    star: 'star',
+    starFill: 'star.fill',
+    barcode: 'barcode.viewfinder',
     commute: 'car.fill',
     play: 'face.smiling',
     chores: 'bubbles.and.sparkles',

@@ -47,6 +47,8 @@ void main() {
     await old.updateGaps(h0, h0 + 7200);
     await old.customStatement('DROP TABLE weight_entries');
     await old.customStatement('DROP TABLE day_notes');
+    await old.customStatement('DROP TABLE food_entries');
+    await old.customStatement('DROP TABLE food_favourites');
     await old.customStatement('PRAGMA user_version = 14');
     final before = await dump(old);
     expect(before.keys, isNot(contains('weight_entries')));
@@ -58,7 +60,7 @@ void main() {
     addTearDown(db.close);
     expect(await db.latestWeight(), isNull, reason: 'opening runs the upgrade');
     final after = await dump(db);
-    expect(after.keys.toSet().difference(before.keys.toSet()), {'weight_entries', 'day_notes'});
+    expect(after.keys.toSet().difference(before.keys.toSet()), {'weight_entries', 'day_notes', 'food_entries', 'food_favourites'});
     for (final name in before.keys) {
       expect(after[name], before[name], reason: name);
     }
@@ -68,7 +70,7 @@ void main() {
     await db.saveDayNote('2026-10-31', NoteFor.night, {'Alcohol'}, '');
     final v = await db.customSelect('PRAGMA user_version').getSingle();
     expect(v.data.values.first, db.schemaVersion);
-    expect(db.schemaVersion, 16);
+    expect(db.schemaVersion, 17);
   });
 
   group('weight log', () {

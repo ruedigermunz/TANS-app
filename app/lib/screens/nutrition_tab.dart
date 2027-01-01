@@ -3,10 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:metrics/metrics.dart';
 
+import 'package:store/store.dart';
+
 import '../data/clock.dart';
 import '../data/database.dart';
 import '../data/days.dart' show StoredDay;
 import '../data/eating.dart';
+import '../data/food_log.dart';
 import '../data/history.dart' show dateOnly;
 import '../data/profile.dart';
 import '../data/today_data.dart';
@@ -16,14 +19,14 @@ import '../design/sand_icons.dart';
 import '../design/sand_parts.dart';
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import 'log_food.dart';
 import 'profile_screen.dart';
 import 'day_marks.dart';
 import 'tab_common.dart';
 import 'strap_entry.dart' show strapSync;
 
-/// Nutrition: energy out from the strap, and what to eat for your goal
-/// (docs/metrics/60-nutrition-targets.md). Food logging and supplements are
-/// next (docs/design/app-structure.md).
+/// Nutrition: energy out from the strap, what to eat for your goal
+/// (docs/metrics/60-nutrition-targets.md), and the day's food log.
 class NutritionTab extends StatefulWidget {
   const NutritionTab({super.key});
 
@@ -84,7 +87,11 @@ class _NutritionTabState extends State<NutritionTab> {
         final dateLine = '${_weekdays[shown.weekday - 1]} ${shown.day}';
         final dark = c.brightness == Brightness.dark;
 
-        return SandPage(
+        return StreamBuilder<List<FoodEntryRow>>(
+          stream: AppScope.dbOf(context).watchFoodOnDay(dayKey(shown)),
+          builder: (context, snap) {
+            final eaten = eatenOf(snap.data ?? const []);
+            return SandPage(
           title: '',
           onRefresh: strapSync,
           tone: Tone.nutrition,
@@ -141,6 +148,35 @@ class _NutritionTabState extends State<NutritionTab> {
               const SizedBox(height: Gap.s32),
               _MacroBars(targets: targets),
             ],
+            const SizedBox(height: Gap.s24),
+            _EatenBlock(eaten: eaten, targetKcal: targets?.kcal, proteinTarget: targets?.proteinG, carbTarget: targets?.carbG, fatTarget: targets?.fatG),
+            const SizedBox(height: Gap.s16),
+            SandButton('+ Food', color: c.recovery, icon: SandIcons.add, onTap: () => showLogFood(context, day: shown)),
+            if (eaten.entries.isNotEmpty) ...[
+              SandSectionTitle(past ? 'Eaten that day' : 'Eaten today', top: Gap.s32),
+              SandGroup(children: [
+                for (final e in eaten.entries)
+                  Dismissible(
+                    key: ValueKey(e.id),
+                    background: _SwipeHint(align: Alignment.centerLeft, color: c.recovery, label: 'Edit'),
+                    secondaryBackground: _SwipeHint(align: Alignment.centerRight, color: c.warning, label: 'Delete'),
+                    confirmDismiss: (dir) async {
+                      if (dir == DismissDirection.startToEnd) {
+                        await showLogFood(context, day: shown, entry: e);
+                        return false;
+                      }
+                      await AppScope.dbOf(context).deleteFood(e.id);
+                      return true;
+                    },
+                    child: SandRow(
+                      title: e.name,
+                      subtitle: _hhmm(DateTime.fromMillisecondsSinceEpoch(e.atUtc * 1000)),
+                      value: '${thousands(e.kcal.round())} kcal',
+                      onTap: () => showLogFood(context, day: shown, entry: e),
+                    ),
+                  ),
+              ]),
+            ],
             const SandSectionTitle('Your goal'),
             Segmented(
               expand: true,
@@ -169,8 +205,63 @@ class _NutritionTabState extends State<NutritionTab> {
               style: SandType.footnote.copyWith(color: c.textTertiary),
             ),
           ],
+            );
+          },
         );
       },
+    );
+  }
+}
+
+String _hhmm(DateTime t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+class _EatenBlock extends StatelessWidget {
+  const _EatenBlock({
+    required this.eaten,
+    required this.targetKcal,
+    required this.proteinTarget,
+    required this.carbTarget,
+    required this.fatTarget,
+  });
+  final DayEaten eaten;
+  final double? targetKcal, proteinTarget, carbTarget, fatTarget;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.signal;
+    final macros = <String>[
+      if (eaten.proteinG != null) 'Protein ${eaten.proteinG!.round()}${proteinTarget == null ? '' : ' of ${proteinTarget!.round()}'} g',
+      if (eaten.carbsG != null) 'Carbs ${eaten.carbsG!.round()}${carbTarget == null ? '' : ' of ${carbTarget!.round()}'} g',
+      if (eaten.fatG != null) 'Fat ${eaten.fatG!.round()}${fatTarget == null ? '' : ' of ${fatTarget!.round()}'} g',
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(eatenOfTarget(eaten.kcal, targetKcal, thousands), style: SandType.headline.copyWith(color: c.text)),
+      if (macros.isNotEmpty) ...[
+        const SizedBox(height: Gap.s4),
+        Text(macros.join(' · '), style: SandType.footnote.copyWith(color: c.textSecondary)),
+      ],
+    ]);
+  }
+}
+
+class _SwipeHint extends StatelessWidget {
+  const _SwipeHint({required this.align, required this.color, required this.label});
+  final Alignment align;
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: color.withValues(alpha: 0.18),
+      child: Align(
+        alignment: align,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.s16),
+          child: Text(label, style: SandType.subhead.copyWith(color: color)),
+        ),
+      ),
     );
   }
 }
