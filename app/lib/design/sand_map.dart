@@ -12,6 +12,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// A line on the map.
 @immutable
@@ -313,7 +314,7 @@ class _SandMapState extends State<SandMap> {
       Positioned(
         left: 8,
         bottom: 4,
-        child: Text('© OpenStreetMap contributors', style: TextStyle(color: c.textTertiary, fontSize: 10)),
+        child: Text(sandL10n.openstreetmapContributors, style: TextStyle(color: c.textTertiary, fontSize: 10)),
       ),
     ]);
   }

@@ -16,6 +16,7 @@ import '../design/statistics.dart';
 import '../design/sleep_windows_chart.dart';
 import '../today/today_model.dart' show MethodNote;
 import 'gap_cards.dart' show usingDefaultNeed;
+import '../sand_l10n.dart';
 
 String _hm(double seconds) => hoursMinutesLong(seconds / 60);
 
@@ -41,11 +42,11 @@ class SleepNeedScreen extends StatelessWidget {
       estimate: true,
       children: [
         ReadingHero(
-          eyebrow: 'Tonight',
+          eyebrow: sandL10n.tonight,
           value: inBedBy == null || plan.late ? Quantity.none : Quantity.of(hhmm(inBedBy)),
           color: c.sleep,
           story: inBedBy == null
-              ? 'Tonight appears after your first night.'
+              ? sandL10n.tonightAppearsAfterYourFirstNight
               : plan.late
               ? 'Sleep as soon as you can: ${hoursMinutesLong(plan.need / 60)} of sleep before your usual ${hhmm(wake!)} wake.'
               : 'In bed by ${hhmm(inBedBy)} for ${hoursMinutesLong(plan.need / 60)} of sleep before your usual ${hhmm(wake!)} wake.'
@@ -53,7 +54,7 @@ class SleepNeedScreen extends StatelessWidget {
         ),
         if (inBedBy != null) ...[
           const SizedBox(height: Gap.s32),
-          const ChartLabel('Your evening', top: 0),
+          ChartLabel(sandL10n.yourEvening, top: 0),
           TonightLine(windDown: plan.windDown!, inBed: inBedBy, asleep: plan.asleepBy!, wake: wake!),
           const SizedBox(height: Gap.s8),
           Text(
@@ -80,19 +81,19 @@ class SleepNeedScreen extends StatelessWidget {
         if (inBedBy != null && plan.tomorrow != null)
           ActionLine('In bed by ${hhmm(inBedBy)}, tomorrow should start near ${plan.tomorrow!.round()} Reserve.'),
         DetailLink(
-          title: 'Every night and how it\'s worked out',
+          title: sandL10n.everyNightAndHowItSWorked,
           children: () => [
-            const SandSectionTitle('Sleep need: every night', top: 0),
+            SandSectionTitle(sandL10n.sleepNeedEveryNight, top: 0),
             if (base != null) ...[
-              const SandSectionTitle('The last 7 nights'),
+              SandSectionTitle(sandL10n.theLast7Nights),
               DataTableView(
-                columns: const [('Night to', false), ('Asleep', true), ('Against need', true)],
+                columns: [(sandL10n.nightTo, false), (sandL10n.asleep, true), (sandL10n.againstNeed, true)],
                 rows: [
                   for (final n in last7.reversed)
                     [
                       () {
                         final d = DateTime.fromMillisecondsSinceEpoch(n.wake * 1000);
-                        const w = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                        final w = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
                         return '${w[d.weekday - 1]} ${d.day}/${d.month}${n.free ? ', free' : ''}';
                       }(),
                       _hm(n.asleep.toDouble()),
@@ -106,17 +107,17 @@ class SleepNeedScreen extends StatelessWidget {
               ),
               const SizedBox(height: Gap.s8),
               KeyValueTable([
-                ('Usual need', _hm(base)),
-                ('Learned from', '${need.fromFreeNights} free nights'),
-                ('Debt, net of the last 7 nights', _hm(need.debtSeconds!)),
+                (sandL10n.usualNeed, _hm(base)),
+                (sandL10n.learnedFrom, '${need.fromFreeNights} free nights'),
+                (sandL10n.debtNetOfTheLast7Nights, _hm(need.debtSeconds!)),
               ]),
             ],
-            const MethodDisclosure(MethodNote(
-              summary: 'Your need is the 75th percentile of time asleep on free nights (no alarm; weekends for now). Debt '
-                  'is the net shortfall over the last 7 nights, since restriction accumulates; tonight adds back a seventh '
-                  'of it, so it is repaid over about a week.',
-              citation: 'Van Dongen et al. 2003; docs/metrics/21-sleep-details.md',
-              confidence: 'An estimate; improves as free nights accumulate',
+            MethodDisclosure(MethodNote(
+              summary: sandL10n.yourNeedIsThe75thPercentileOf +
+                  sandL10n.isTheNetShortfallOverTheLast +
+                  sandL10n.ofItSoItIsRepaidOver,
+              citation: sandL10n.vanDongenEtAl2003DocsMetrics,
+              confidence: sandL10n.anEstimateImprovesAsFreeNightsAccumulate,
               version: kNightAlgorithm,
             )),
           ],
@@ -141,22 +142,20 @@ class ConsistencyScreen extends StatelessWidget {
     return ReadingPage(
       children: [
         ReadingHero(
-          eyebrow: 'Sleep consistency',
+          eyebrow: sandL10n.sleepConsistency,
           value: sri == null ? Quantity.none : Quantity.of('${sri.round()}', 'SRI'),
           color: c.sleep,
           story: sri == null
-              ? 'The Sleep Regularity Index needs 7 nights in a row. Meanwhile: bedtime varies by '
-                  '${reg.onsetSdMin == null ? '–' : '± ${reg.onsetSdMin!.round()} min'}, waking by '
-                  '${reg.wakeSdMin == null ? '–' : '± ${reg.wakeSdMin!.round()} min'}.'
-              : 'The chance you are in the same state, asleep or awake, at the same time on consecutive days: 100 is '
-                  'perfectly regular. Regular sleepers in large cohorts score around 80; below 70 has been linked to '
-                  'worse health outcomes.',
+              ? '${sandL10n.theSleepRegularityIndexNeeds7Nights}${reg.onsetSdMin == null ? '–' : '± ${reg.onsetSdMin!.round()} min'}, waking by ${reg.wakeSdMin == null ? '–' : '± ${reg.wakeSdMin!.round()} min'}.'
+              : sandL10n.theChanceYouAreInTheSame +
+                  sandL10n.perfectlyRegularRegularSleepersInLargeCohorts +
+                  sandL10n.worseHealthOutcomes,
         ),
         const SizedBox(height: Gap.s32),
         if (picture.recent.length >= 2)
           ChartFrame(
-            title: 'When you sleep',
-            hint: 'One bar per night; dashed lines are your usual times',
+            title: sandL10n.whenYouSleep,
+            hint: sandL10n.oneBarPerNightDashedLinesAre,
             builder: (_) => SleepWindowsChart(nights: picture.recent),
           ),
         Findings([loose, bedtimeDrift(windows)], color: c.sleep),
@@ -164,18 +163,18 @@ class ConsistencyScreen extends StatelessWidget {
           ActionLine('A bedtime within 30 min of ${_clock(median([for (final w in windows) w.$1])!.round())} is the biggest gain.'),
         DetailLink(
           children: () => [
-            const SandSectionTitle('Consistency: every number', top: 0),
+            SandSectionTitle(sandL10n.consistencyEveryNumber, top: 0),
             KeyValueTable([
-              ('Sleep Regularity Index', sri == null ? 'needs 7 nights in a row' : sri.round().toString()),
-              ('Bedtime spread (SD)', reg.onsetSdMin == null ? '–' : '± ${reg.onsetSdMin!.round()} min'),
-              ('Wake time spread (SD)', reg.wakeSdMin == null ? '–' : '± ${reg.wakeSdMin!.round()} min'),
-              ('Nights', '${reg.nights}'),
+              (sandL10n.sleepRegularityIndex, sri == null ? 'needs 7 nights in a row' : sri.round().toString()),
+              (sandL10n.bedtimeSpreadSD, reg.onsetSdMin == null ? '–' : '± ${reg.onsetSdMin!.round()} min'),
+              (sandL10n.wakeTimeSpreadSD, reg.wakeSdMin == null ? '–' : '± ${reg.wakeSdMin!.round()} min'),
+              (sandL10n.nights, '${reg.nights}'),
             ]),
-            const MethodDisclosure(MethodNote(
-              summary: 'Sleep Regularity Index over the last 7 days, minute by minute, from the detected sleep and wake '
-                  'bouts; spreads are standard deviations of bedtime and wake time.',
-              citation: 'Phillips et al. 2017; Windred et al. 2024; docs/metrics/21-sleep-details.md',
-              confidence: 'Measured from your strap',
+            MethodDisclosure(MethodNote(
+              summary: sandL10n.sleepRegularityIndexOverTheLast7 +
+                  sandL10n.boutsSpreadsAreStandardDeviationsOfBedtime,
+              citation: sandL10n.phillipsEtAl2017WindredEtAl,
+              confidence: sandL10n.measuredFromYourStrap,
               version: kNightAlgorithm,
             )),
           ],

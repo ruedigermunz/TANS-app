@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../sand_l10n.dart';
 import '../today/today_model.dart';
 import 'analytics.dart' show ReadingHero;
 import 'sand_icons.dart';
@@ -139,7 +140,7 @@ class BackLabel extends InheritedWidget {
   const BackLabel(this.label, {super.key, required super.child});
   final String label;
 
-  static String of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<BackLabel>()?.label ?? 'Today';
+  static String of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<BackLabel>()?.label ?? sandL10n.today;
 
   @override
   bool updateShouldNotify(BackLabel old) => label != old.label;
@@ -296,12 +297,12 @@ class MethodFooter extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!compact) const SectionLabel('How it\'s calculated', top: 0),
+          if (!compact) SectionLabel(sandL10n.howItSCalculated, top: 0),
           Text(method.summary, style: SignalType.label.copyWith(color: c.text, height: 1.5)),
           const SizedBox(height: Space.md),
-          _kv('Based on', method.citation, small, c),
-          _kv('Confidence', method.confidence, small, c),
-          _kv('Method', method.version, small, c),
+          _kv(sandL10n.basedOn, method.citation, small, c),
+          _kv(sandL10n.confidence, method.confidence, small, c),
+          _kv(sandL10n.method, method.version, small, c),
         ],
       ),
     );
@@ -341,27 +342,14 @@ String hoursMinutesLong(double minutes) {
   final total = minutes.round();
   final h = total ~/ 60;
   final m = total % 60;
+  if (sandLocale().languageCode == 'de') {
+    return h == 0 ? '$m Min.' : '$h Std. ${m.toString().padLeft(2, '0')} Min.';
+  }
   return h == 0 ? '$m min' : '$h h ${m.toString().padLeft(2, '0')} m';
 }
 
-const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const _months = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-/// "Saturday 17 October".
-String longDate(DateTime d) => '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
+/// "Saturday 17 October" / "Samstag, 17. Oktober".
+String longDate(DateTime d) => formatLongDate(d);
 
 /// The SAND orb, the brand's only image: silver sand on graphite
 /// (docs/design/brand.md). [line] draws it as a line drawing in [color]
@@ -389,7 +377,7 @@ class SandMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.signal;
     return Semantics(
-      label: 'SAND, sleep activity nutrition data',
+      label: sandL10n.sandSleepActivityNutritionData,
       excludeSemantics: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -405,7 +393,7 @@ class SandMark extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(left: size * 0.3 * 0.18),
             child: Text(
-              'SLEEP, ACTIVITY, NUTRITION, DATA',
+              sandL10n.sleepACTIVITYNUTRITIONDATA,
               style: SignalType.tagline(size * 0.3).copyWith(color: c.textSecondary),
             ),
           ),
@@ -422,7 +410,7 @@ class MeasuredTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.signal;
-    return Text('Measured', style: SignalType.overline.copyWith(color: c.positive));
+    return Text(sandL10n.measured, style: SignalType.overline.copyWith(color: c.positive));
   }
 }
 
@@ -433,7 +421,7 @@ class EstimateTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.signal;
-    return Text('Estimate', style: SignalType.overline.copyWith(color: c.textSecondary));
+    return Text(sandL10n.estimate, style: SignalType.overline.copyWith(color: c.textSecondary));
   }
 }
 

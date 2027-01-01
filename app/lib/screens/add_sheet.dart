@@ -27,6 +27,7 @@ import 'training/library_screen.dart';
 import 'training/programs_screen.dart';
 import 'training/start_flow.dart';
 import 'training/training_section.dart' show sessionPage, startPlanned;
+import '../sand_l10n.dart';
 
 /// The + (docs/design/add-sheet.md): one sheet above the tab bar, opened from
 /// any tab. [context] is the current tab's Navigator, so everything it
@@ -160,15 +161,15 @@ class _AddSheetState extends State<_AddSheet> {
 
   /// Note done: the sheet closes and a toast on the tab offers the undo.
   void _noted(String words, Future<void> Function() undo) => _close((tab) {
-        SandToast.show(tab, words, actions: [('Undo', undo)]);
+        SandToast.show(tab, words, actions: [(sandL10n.undo, undo)]);
       });
 
   /// Added earlier: the sheet closes and a toast offers Undo, and for a lift
   /// or a BJJ session its sets or rounds.
   void _added(AppDatabase db, EarlierAdded a) => _close((tab) {
-        final more = switch (a.sport) { 'lift' => 'Add sets', 'bjj' => 'Add rounds', _ => null };
+        final more = switch (a.sport) { 'lift' => sandL10n.addSets, 'bjj' => sandL10n.addRounds, _ => null };
         SandToast.show(tab, a.words, actions: [
-          ('Undo', a.undo),
+          (sandL10n.undo, a.undo),
           if (more != null)
             (
               more,
@@ -182,7 +183,7 @@ class _AddSheetState extends State<_AddSheet> {
 
   /// Weight saved: the sheet closes and a toast on the tab offers the undo.
   void _weighed(AppDatabase db, int id, double kg) => _close((tab) {
-        SandToast.show(tab, 'Saved ${kg.toStringAsFixed(1)} kg', actions: [('Undo', () => db.deleteWeight(id))]);
+        SandToast.show(tab, 'Saved ${kg.toStringAsFixed(1)} kg', actions: [(sandL10n.undo, () => db.deleteWeight(id))]);
       });
 
   @override
@@ -231,7 +232,7 @@ class _AddSheetState extends State<_AddSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Add', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.add, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s16),
         if (s != null) ...[
           SuggestionCard(
@@ -255,7 +256,7 @@ class _AddSheetState extends State<_AddSheet> {
               child: AddTile(
                 icon: SandIcons.start,
                 hue: c.strain,
-                title: 'Session',
+                title: sandL10n.session,
                 line: planned == null ? 'Any sport' : '${planned.session.name} planned',
                 onTap: () => _step(_Page.session),
               ),
@@ -265,7 +266,7 @@ class _AddSheetState extends State<_AddSheet> {
               child: AddTile(
                 icon: SandIcons.bodyWeight,
                 hue: c.recovery,
-                title: 'Weight',
+                title: sandL10n.weight,
                 line: d == null ? ' ' : (w == null ? 'Not yet' : weightLine(w)),
                 onTap: () => _step(_Page.weight),
               ),
@@ -279,8 +280,8 @@ class _AddSheetState extends State<_AddSheet> {
               child: AddTile(
                 icon: SandIcons.edit,
                 hue: c.sand,
-                title: 'Note',
-                line: d == null ? ' ' : (noteLine(d.dayNote?.tags ?? const {}, d.dayNote?.note ?? '') ?? 'How today went'),
+                title: sandL10n.note,
+                line: d == null ? ' ' : (noteLine(d.dayNote?.tags ?? {}, d.dayNote?.note ?? '') ?? sandL10n.howTodayWent),
                 onTap: () => _step(_Page.note),
               ),
             ),
@@ -289,8 +290,8 @@ class _AddSheetState extends State<_AddSheet> {
               child: AddTile(
                 icon: SandIcons.earlier,
                 hue: c.strain,
-                title: 'Done earlier',
-                line: d == null ? ' ' : (d.gapLine ?? 'Strap off?'),
+                title: sandL10n.doneEarlier,
+                line: d == null ? ' ' : (d.gapLine ?? sandL10n.strapOff2),
                 onTap: () {
                   _earlierGap = null;
                   _step(_Page.earlier);
@@ -300,18 +301,18 @@ class _AddSheetState extends State<_AddSheet> {
           ],
         ),
         const SizedBox(height: Gap.s24),
-        Text('Set up', style: SandType.footnote.copyWith(color: c.textSecondary)),
+        Text(sandL10n.setUp, style: SandType.footnote.copyWith(color: c.textSecondary)),
         const SizedBox(height: Gap.s8),
         Wrap(
           spacing: Gap.s16,
           runSpacing: Gap.s8,
           children: [
-            _link(c, 'Programs', const ProgramsScreen()),
-            _link(c, 'Places', const PlacesScreen()),
-            _link(c, 'Library', const LibraryScreen()),
+            _link(c, sandL10n.programs, ProgramsScreen()),
+            _link(c, sandL10n.places, PlacesScreen()),
+            _link(c, sandL10n.libraryLabel, LibraryScreen()),
             ValueListenableBuilder<ProfileData>(
               valueListenable: profile,
-              builder: (context, p, _) => p.complete ? const SizedBox.shrink() : _link(c, 'Your body', const ProfileScreen()),
+              builder: (context, p, _) => p.complete ? SizedBox.shrink() : _link(c, sandL10n.yourBody, ProfileScreen()),
             ),
           ],
         ),
@@ -338,18 +339,18 @@ class _AddSheetState extends State<_AddSheet> {
           children: [
             Semantics(
               button: true,
-              label: 'Back',
+              label: sandL10n.back,
               child: SandPress(
                 onTap: () => _step(_Page.home),
                 child: SizedBox(width: 44, height: 44, child: SandIcon(SandIcons.back, size: 22, color: c.textSecondary)),
               ),
             ),
-            Text('Session', style: SandType.title.copyWith(color: c.text)),
+            Text(sandL10n.session, style: SandType.title.copyWith(color: c.text)),
           ],
         ),
         if (due.isNotEmpty) ...[
           const SizedBox(height: Gap.s8),
-          Text('Planned today', style: SandType.footnote.copyWith(color: c.textSecondary)),
+          Text(sandL10n.plannedToday, style: SandType.footnote.copyWith(color: c.textSecondary)),
           const SizedBox(height: Gap.s8),
           for (final x in due) ...[
             CompactRow(
@@ -368,7 +369,7 @@ class _AddSheetState extends State<_AddSheet> {
           ],
         ],
         const SizedBox(height: Gap.s8),
-        Text('Any sport', style: SandType.footnote.copyWith(color: c.textSecondary)),
+        Text(sandL10n.anySport, style: SandType.footnote.copyWith(color: c.textSecondary)),
         const SizedBox(height: Gap.s8),
         SportGrid(onPick: (sport) => _close((tab) => startSport(tab, sport))),
       ],

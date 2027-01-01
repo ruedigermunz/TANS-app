@@ -26,14 +26,15 @@ import '../strap_entry.dart';
 import 'common.dart';
 import 'session_heart.dart';
 import '../../design/sand_motion_nav.dart' show SandRoute;
+import '../../sand_l10n.dart';
 
 // BJJ (docs/design/bjj-session.md, docs/features/bjj-live-session.md): a class
 // on SAND's own round timer. The recap, drilled moves and tweaks are B05.
 
-const kBjjPhases = ['Warm-up', 'Drilling', 'Sparring', 'Open mat'];
-const kBjjOutcomes = ['Submitted them', 'Got submitted', 'Sweep', 'Pass', 'Back take', 'Takedown', 'Escape', 'Mostly defending'];
-const kBjjTags = ['Guard', 'Passing', 'Back', 'Mount', 'Side control', 'Leg locks', 'Takedowns', 'Escapes', 'Submissions'];
-const kBelts = ['White', 'Blue', 'Purple', 'Brown', 'Black'];
+final kBjjPhases = [sandL10n.warmUp, sandL10n.drilling, sandL10n.sparring, sandL10n.openMat];
+final kBjjOutcomes = [sandL10n.submittedThem, sandL10n.gotSubmitted, sandL10n.sweep, sandL10n.pass, sandL10n.backTake, sandL10n.takedown, sandL10n.escape, sandL10n.mostlyDefending];
+final kBjjTags = [sandL10n.guard, sandL10n.passing, sandL10n.back, sandL10n.mount, sandL10n.sideControl, sandL10n.legLocks, sandL10n.takedowns, sandL10n.escapes, sandL10n.submissions];
+final kBelts = [sandL10n.white, sandL10n.blue, sandL10n.purple, sandL10n.brown, sandL10n.black];
 
 Map<String, Object?> _extra(TrainingSessionRow s) {
   try {
@@ -147,12 +148,12 @@ class _BjjScreenState extends State<BjjScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('How hard was the class?', style: SandType.title.copyWith(color: c.text)),
+            Text(sandL10n.howHardWasTheClass, style: SandType.title.copyWith(color: c.text)),
             if (rolled.isNotEmpty) Text('From your rounds: $fromRounds', style: SandType.footnote.copyWith(color: c.textSecondary)),
             const SizedBox(height: Gap.s16),
             EffortRow(from: 0, value: rpe.round(), onPick: (v) => set(() => rpe = v.toDouble())),
             const SizedBox(height: Gap.s16),
-            SandButton('Save', color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
+            SandButton(sandL10n.save, color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
           ],
         ),
       ),
@@ -242,7 +243,7 @@ class _TopLine extends StatelessWidget {
           TextSpan(text: ' $hr bpm'),
         ],
       ])),
-      trailing: SandButton('Finish', color: c.sand, kind: SandButtonKind.text, height: 44, expand: false, onTap: onFinish),
+      trailing: SandButton(sandL10n.finish, color: c.sand, kind: SandButtonKind.text, height: 44, expand: false, onTap: onFinish),
     );
   }
 }
@@ -337,7 +338,7 @@ class _Round extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        _Button('End round early', onTap: live.endRoundEarly),
+        _Button(sandL10n.endRoundEarly, onTap: live.endRoundEarly),
         const SizedBox(height: 12),
         _ClockRow(live: live),
       ],
@@ -376,7 +377,7 @@ class _Rest extends StatelessWidget {
         SandCard(
           child: Row(
             children: [
-              PhaseRing(secondsLeft: live.secondsLeft, secondsTotal: live.phaseTotal, rest: true, caption: 'rest left'),
+              PhaseRing(secondsLeft: live.secondsLeft, secondsTotal: live.phaseTotal, rest: true, caption: sandL10n.restLeft),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -423,16 +424,16 @@ class _Rest extends StatelessWidget {
           Row(
             children: [
               if (live.hasNext)
-                Expanded(child: _Button(live.sitOutNext ? 'Sitting out' : 'Sit out next', on: live.sitOutNext, onTap: live.toggleSitOut)),
+                Expanded(child: _Button(live.sitOutNext ? 'Sitting out' : sandL10n.sitOutNext, on: live.sitOutNext, onTap: live.toggleSitOut)),
               if (live.hasNext && live.plan.count != null) const SizedBox(width: Gap.s8),
-              if (live.plan.count != null) Expanded(child: _Button('+1 round', onTap: live.plusRound)),
+              if (live.plan.count != null) Expanded(child: _Button(sandL10n.n1Round, onTap: live.plusRound)),
             ],
           ),
           const SizedBox(height: Gap.s8),
         ],
         live.hasNext
-            ? SandButton('Start now', color: c.strain, feel: Feel.choose, onTap: live.startNow)
-            : SandButton('End rounds', color: c.strain, feel: Feel.choose, onTap: onEndRounds),
+            ? SandButton(sandL10n.startNow, color: c.strain, feel: Feel.choose, onTap: live.startNow)
+            : SandButton(sandL10n.endRounds, color: c.strain, feel: Feel.choose, onTap: onEndRounds),
         const SizedBox(height: Gap.s8),
         _ClockRow(live: live, endRounds: live.hasNext ? onEndRounds : null, logged: logged),
       ],
@@ -462,9 +463,9 @@ class _ClockRow extends StatelessWidget {
     );
     return Row(
       children: [
-        quiet('Clock −5 s', () => live.shift(-5)),
-        quiet('Clock +5 s', () => live.shift(5)),
-        if (endRounds != null) quiet('End rounds', endRounds),
+        quiet(sandL10n.clock5S2, () => live.shift(-5)),
+        quiet(sandL10n.clock5S, () => live.shift(5)),
+        if (endRounds != null) quiet(sandL10n.endRounds, endRounds),
       ],
     );
   }
@@ -507,7 +508,7 @@ class _Ended extends StatelessWidget {
     return _Frame(
       top: _TopLine(live: live, onFinish: onFinish),
       bottom: SandButton(
-        done ? 'Open summary' : 'Finish class',
+        done ? 'Open summary' : sandL10n.finishClass,
         color: c.sand,
         onTap: done
             ? () => Navigator.of(context).pushReplacement(SandRoute(fullscreenDialog: true, builder: (_) => BjjSummaryScreen(sessionId: sessionId)))
@@ -517,7 +518,7 @@ class _Ended extends StatelessWidget {
         if (live.rounds.isNotEmpty)
           RoundSegments(planned: live.rounds.length, done: live.doneCount, satOut: live.satOutParts),
         const SizedBox(height: Gap.s24),
-        Text('Rounds ended', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.roundsEnded, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s4),
         Text('${live.rolledCount} rolled${live.satOutParts.isEmpty ? '' : ' · ${live.satOutParts.length} sat out'}',
             style: SandType.subhead.copyWith(color: c.textSecondary)),
@@ -565,23 +566,23 @@ class BjjSummaryScreen extends StatelessWidget {
           children: [
             ReadingHero(
               eyebrow: s.title,
-              value: Quantity.of('${mins.round()}', 'min on the mat'),
+              value: Quantity.of('${mins.round()}', sandL10n.minOnTheMat),
               color: c.strain,
               story: '${rounds.length} rounds${s.rpe == null ? '' : ', effort ${s.rpe!.round()} of 10'}'
-                  '${count('Submitted them') + count('Got submitted') == 0 ? '' : ', ${count('Submitted them')} submissions for, ${count('Got submitted')} against'}.',
+                  '${count(sandL10n.submittedThem) + count(sandL10n.gotSubmitted) == 0 ? '' : ', ${count(sandL10n.submittedThem)} submissions for, ${count(sandL10n.gotSubmitted)} against'}.',
             ),
             const SizedBox(height: Gap.s16),
             StatGrid([
-              if (s.rpe != null) Stat('Session load', Quantity.of('${(s.rpe! * mins).round()}', 'AU'), c.strain, note: 'effort × minutes'),
-              Stat('Rounds', Quantity.of('${rounds.length}'), c.strain),
-              Stat('Submissions', Quantity.of('${count('Submitted them')}–${count('Got submitted')}'), c.sand, note: 'for–against'),
-              Stat('Sweeps and passes', Quantity.of('${count('Sweep') + count('Pass')}'), c.sand),
+              if (s.rpe != null) Stat(sandL10n.sessionLoad, Quantity.of('${(s.rpe! * mins).round()}', 'AU'), c.strain, note: sandL10n.effortMinutes),
+              Stat(sandL10n.rounds, Quantity.of('${rounds.length}'), c.strain),
+              Stat(sandL10n.submissions, Quantity.of('${count(sandL10n.submittedThem)}–${count(sandL10n.gotSubmitted)}'), c.sand, note: 'for–against'),
+              Stat(sandL10n.sweepsAndPasses, Quantity.of('${count(sandL10n.sweep) + count(sandL10n.pass)}'), c.sand),
             ]),
             if (s.endUtc != null) SessionHeart(start: s.startUtc, end: s.endUtc!, what: 'class'),
             if (rounds.isNotEmpty) ...[
-              const SandSectionTitle('Rounds', top: Gap.s32),
+              SandSectionTitle(sandL10n.rounds, top: Gap.s32),
               DataTableView(
-                columns: [('Round', false), ('What happened', false), if (hr.isNotEmpty) ('Heart rate', true)],
+                columns: [(sandL10n.round, false), (sandL10n.whatHappened, false), if (hr.isNotEmpty) (sandL10n.heartRate, true)],
                 rows: [
                   for (final r in rounds)
                     [
@@ -593,7 +594,7 @@ class BjjSummaryScreen extends StatelessWidget {
               ),
             ],
             if (techniques.isNotEmpty) ...[
-              const SandSectionTitle('Techniques', top: Gap.s32),
+              SandSectionTitle(sandL10n.techniques, top: Gap.s32),
               SandGroup(children: [
                 for (final t in techniques)
                   SandRow(

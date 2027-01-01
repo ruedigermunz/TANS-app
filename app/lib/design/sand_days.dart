@@ -12,12 +12,13 @@ import 'sand_icons.dart';
 import 'sand_motion_nav.dart' show showSandSheetRoute;
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
-const _months = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+final _months = [
+  sandL10n.january, sandL10n.february, sandL10n.march, sandL10n.april, sandL10n.may, sandL10n.june,
+  sandL10n.july, sandL10n.august, sandL10n.september, sandL10n.october, sandL10n.november, sandL10n.december,
 ];
-const _letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+final _letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 DateTime _date(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -155,7 +156,7 @@ class _DaySwitcherState extends State<DaySwitcher> {
       days: widget.days,
       today: widget.today,
       tone: widget.tone,
-      title: widget.calendarTitle,
+      title: widget.calendarTitle == 'Pick a day' ? sandL10n.pickADay : widget.calendarTitle,
       marks: widget.marks,
     );
     if (d != null) _pick(d);
@@ -212,7 +213,7 @@ class _DaySwitcherState extends State<DaySwitcher> {
             Row(
               children: [
                 Expanded(
-                  child: Text('Swipe for earlier weeks', style: SandType.footnote.copyWith(color: c.textSecondary)),
+                  child: Text(sandL10n.swipeForEarlierWeeks, style: SandType.footnote.copyWith(color: c.textSecondary)),
                 ),
                 SandPress(
                   onTap: _calendar,
@@ -263,7 +264,7 @@ class _DaySwitcherState extends State<DaySwitcher> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: Gap.s12, vertical: Gap.s4),
                       decoration: BoxDecoration(color: hue.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(14)),
-                      child: Text('Latest', style: SandType.footnote.copyWith(color: hue, fontWeight: FontWeight.w500)),
+                      child: Text(sandL10n.latest, style: SandType.footnote.copyWith(color: hue, fontWeight: FontWeight.w500)),
                     ),
                   ),
                 ),
@@ -333,10 +334,10 @@ class _DaySwitcherState extends State<DaySwitcher> {
 /// What a screen reader adds after a day's date.
 String _saying(DayMarkKind? mark, bool open) => switch (mark) {
       DayMarkKind.full => '',
-      DayMarkKind.half => ', partly measured',
-      DayMarkKind.empty => ', not downloaded yet',
-      DayMarkKind.none => ', not measured',
-      null => open ? '' : ', nothing recorded',
+      DayMarkKind.half => sandL10n.partlyMeasured,
+      DayMarkKind.empty => sandL10n.notDownloadedYet,
+      DayMarkKind.none => sandL10n.notMeasured,
+      null => open ? '' : sandL10n.nothingRecorded,
     };
 
 /// The filled circle behind the selected day, laid out like a day cell so
@@ -462,7 +463,7 @@ class _CalendarState extends State<_Calendar> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Gap.margin, Gap.s16, Gap.margin, Gap.s12),
-          child: Text(widget.title, style: SandType.headline.copyWith(color: c.text)),
+          child: Text(widget.title == 'Pick a day' ? sandL10n.pickADay : widget.title, style: SandType.headline.copyWith(color: c.text)),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Gap.margin),

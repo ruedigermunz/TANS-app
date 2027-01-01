@@ -19,12 +19,13 @@ import '../design/statistics.dart';
 import '../design/trend_chart.dart';
 import '../today/today_model.dart';
 import 'reading_data.dart';
+import '../sand_l10n.dart';
 
 // Readings for Reserve, the overnight refill and Load, in the shared
 // analytics language (docs/design/analytics-language.md).
 
 String _date(DateTime d) {
-  const w = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  final w = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
   return '${w[d.weekday - 1]} ${d.day}/${d.month}';
 }
 
@@ -75,7 +76,7 @@ class ReserveScreen extends StatelessWidget {
     return ReadingPage(
       children: [
         ReadingHero(
-          eyebrow: 'Reserve now',
+          eyebrow: sandL10n.reserveNow,
           value: Quantity.of('${r.nowValue.round()}'),
           shared: 'reserve-now',
           color: color,
@@ -84,28 +85,28 @@ class ReserveScreen extends StatelessWidget {
         ),
         const SizedBox(height: Gap.s32),
         ChartFrame(
-          title: 'Today',
-          legend: [LegendItem('Reserve', color), LegendItem('Projected', color, LegendMark.dashed)],
+          title: sandL10n.today,
+          legend: [LegendItem(sandL10n.reserve, color), LegendItem(sandL10n.projected, color, LegendMark.dashed)],
           builder: (onReadout) => DayLineChart(reserve: r, height: 170, onReadout: onReadout),
         ),
 
-        const SandSectionTitle('In numbers'),
+        SandSectionTitle(sandL10n.inNumbers),
         StatGrid([
-          Stat('Refilled to', Quantity.of('${r.wakeValue.round()}'), c.recovery,
+          Stat(sandL10n.refilledTo, Quantity.of('${r.wakeValue.round()}'), c.recovery,
               verdict: Verdict.compare(r.wakeValue, _earlierMornings(t), better: Better.up)),
-          Stat('By bedtime', Quantity.of('${r.bedtimeValue.round()}'), c.reserve(r.bedtimeValue), note: 'at ${hhmm(r.bedtime)}, if the rest stays easy'),
-          Stat('Used by being awake', Quantity.of('${awakeUsed.round()}'), c.sleep, note: 'sleep pressure since ${hhmm(r.wake)}'),
-          Stat('Used by Load', Quantity.of(loadUsed.toStringAsFixed(1)), c.strain, note: '${t.bouts.length} activities'),
-          Stat('Tomorrow', Quantity([('${f.low.round()}–${f.high.round()}', null)]), c.reserveMid, note: 'expected ${f.expected.round()}'),
-          Stat('Extra sleep tonight', Quantity.of('${(r.extraSleepHours * 60).round()}', 'min'), c.sleep,
-              note: r.extraSleepHours < 0.25 ? 'none needed' : 'to be back to your usual'),
+          Stat(sandL10n.byBedtime, Quantity.of('${r.bedtimeValue.round()}'), c.reserve(r.bedtimeValue), note: 'at ${hhmm(r.bedtime)}, if the rest stays easy'),
+          Stat(sandL10n.usedByBeingAwake, Quantity.of('${awakeUsed.round()}'), c.sleep, note: 'sleep pressure since ${hhmm(r.wake)}'),
+          Stat(sandL10n.usedByLoad, Quantity.of(loadUsed.toStringAsFixed(1)), c.strain, note: '${t.bouts.length} activities'),
+          Stat(sandL10n.tomorrow, Quantity([('${f.low.round()}–${f.high.round()}', null)]), c.reserveMid, note: 'expected ${f.expected.round()}'),
+          Stat(sandL10n.extraSleepTonight, Quantity.of('${(r.extraSleepHours * 60).round()}', 'min'), c.sleep,
+              note: r.extraSleepHours < 0.25 ? 'none needed' : sandL10n.toBeBackToYourUsual),
         ]),
 
-        const SandSectionTitle('Where it went'),
+        SandSectionTitle(sandL10n.whereItWent),
         LedgerChart(reserve: r),
         const SizedBox(height: Gap.s16),
         SandGroup(children: [
-          _ledgerRow(c.textTertiary, 'Last night, at bedtime', 'where yesterday ended', '${r.yesterdayEnd.round()}'),
+          _ledgerRow(c.textTertiary, sandL10n.lastNightAtBedtime, sandL10n.whereYesterdayEnded, '${r.yesterdayEnd.round()}'),
           for (final e in r.ledger)
             _ledgerRow(
               e.amount >= 0 ? c.sleep : (e.label == 'Being awake' ? c.sleep : c.strain),
@@ -114,33 +115,33 @@ class ReserveScreen extends StatelessWidget {
               signed(e.amount),
               amountColor: e.amount >= 0 ? c.recovery : c.textSecondary,
             ),
-          _ledgerRow(color, 'Now', hhmm(now), '${r.nowValue.round()}'),
+          _ledgerRow(color, sandL10n.now, hhmm(now), '${r.nowValue.round()}'),
         ]),
 
-        const SandSectionTitle('Forecast statistics'),
+        SandSectionTitle(sandL10n.forecastStatistics),
         KeyValueTable([
-          ('Expected', '${f.expected.round()}'),
-          ('50 % range', '± ${kForecastHalfWidth50.toStringAsFixed(1)}'),
-          ('80 % range', '± ${kForecastHalfWidth80.toStringAsFixed(1)}'),
-          ('Back-test error (MAE)', '17.5 vs 20.4 naive'),
-          ('Sleep effect', '+${kSleepPointsPerHour.toStringAsFixed(1)} / h, to +1 h'),
-          ('Load cost', '${kLoadPointsPerImpulse.toStringAsFixed(3)} / impulse'),
-          ('Your usual', Verdict.usualOf(_earlierMornings(t))?.round().toString() ?? 'learning'),
-          ('Fitted on', '753 day pairs'),
+          (sandL10n.expected, '${f.expected.round()}'),
+          (sandL10n.n50Range, '± ${kForecastHalfWidth50.toStringAsFixed(1)}'),
+          (sandL10n.n80Range, '± ${kForecastHalfWidth80.toStringAsFixed(1)}'),
+          (sandL10n.backTestErrorMAE, sandL10n.n175Vs204Naive),
+          (sandL10n.sleepEffect, '+${kSleepPointsPerHour.toStringAsFixed(1)} / h, to +1 h'),
+          (sandL10n.loadCost, '${kLoadPointsPerImpulse.toStringAsFixed(3)} / impulse'),
+          (sandL10n.yourUsual2, Verdict.usualOf(_earlierMornings(t))?.round().toString() ?? 'learning'),
+          (sandL10n.fittedOn, sandL10n.n753DayPairs),
         ]),
 
         if (mornings.where((p) => p.value != null).length >= 2) ...[
-          const SandSectionTitle('History'),
+          SandSectionTitle(sandL10n.history),
           ChartFrame(
-            title: 'Morning levels',
-            legend: [LegendItem('Refilled to', c.recovery), if (normal != null) LegendItem('Your normal', c.recovery, LegendMark.band)],
+            title: sandL10n.morningLevels,
+            legend: [LegendItem(sandL10n.refilledTo, c.recovery), if (normal != null) LegendItem(sandL10n.yourNormal, c.recovery, LegendMark.band)],
             builder: (onReadout) => TrendChart(points: mornings, color: c.recovery, normal: normal, onReadout: onReadout),
           ),
         ],
 
-        const SandSectionTitle('Hour by hour'),
+        SandSectionTitle(sandL10n.hourByHour),
         DataTableView(
-          columns: const [('Time', false), ('Reserve', true), ('Load so far', true)],
+          columns: [(sandL10n.time, false), (sandL10n.reserve, true), (sandL10n.loadSoFar, true)],
           rows: [
             for (final (ts, _, load) in t.day.minutes.where((m) => DateTime.fromMillisecondsSinceEpoch(m.$1 * 1000).minute == 0))
               () {
@@ -173,12 +174,12 @@ SandRow _ledgerRow(Color color, String label, String detail, String amount, {Col
 // Overnight refill.
 // ---------------------------------------------------------------------------
 
-const _reserveMethod = MethodDisclosure(MethodNote(
-  summary: 'Composite = 0.6 × z(ln RMSSD) − 0.3 × z(resting HR) − 0.1 × max(0, z(breathing)), each against '
-      'your previous 30 nights (mean and sample SD; at least 7), then placed on your own historical 0–100 '
-      'scale. Breathing never raises it. Sleep length is not added directly.',
-  citation: 'Plews 2013; Buchheit 2014; docs/metrics/30-sleep-load-reserve.md',
-  confidence: 'Rank 0.84 vs WHOOP recovery, 826 nights',
+final _reserveMethod = MethodDisclosure(MethodNote(
+  summary: sandL10n.composite06ZLnRMSSD0 +
+      sandL10n.yourPrevious30NightsMeanAndSample +
+      sandL10n.scaleBreathingNeverRaisesItSleepLength,
+  citation: sandL10n.plews2013Buchheit2014DocsMetrics30,
+  confidence: sandL10n.rank084VsWHOOPRecovery826,
   version: 'morning-v1',
 ));
 
@@ -199,22 +200,21 @@ class RecoveryScreen extends StatelessWidget {
       return ReadingPage(
         children: [
           ReadingHero(
-            eyebrow: 'Overnight refill',
+            eyebrow: sandL10n.overnightRefill,
             value: Quantity.none,
             color: c.recovery,
             // A night under 3 h has no refill but is not "learning" (S2).
             detail: short ? 'Under 3 h asleep' : '${t.relearnNightsToGo != null ? 'Re-learning' : 'Learning'} your normal, ${m.baselineNights} of $kMorningMinNights nights',
             story: short
-                ? 'A night under 3 h asleep gives no refill: there is too little sleep to compare with your normal.'
-                : 'Reserve compares each morning\'s HRV, resting heart rate and breathing with your own normal. '
-                    'It needs $more more ${more == 1 ? 'night' : 'nights'} before the first reading.',
+                ? sandL10n.aNightUnder3HAsleepGives
+                : '${sandL10n.reserveComparesEachMorningSHRVResting}It needs $more more ${more == 1 ? 'night' : 'nights'} before the first reading.',
           ),
           const SizedBox(height: Gap.s32),
-          const SandSectionTitle('Last night'),
+          SandSectionTitle(sandL10n.lastNight2),
           KeyValueTable([
             ('HRV', n.hrv == null ? '–' : '${n.hrv!.round()} ms'),
-            ('Resting heart rate', n.rhr == null ? '–' : '${n.rhr!.round()} bpm'),
-            ('Breathing', n.breathing == null ? '–' : '${n.breathing!.toStringAsFixed(1)} /min'),
+            (sandL10n.restingHeartRate, n.rhr == null ? '–' : '${n.rhr!.round()} bpm'),
+            (sandL10n.breathing, n.breathing == null ? '–' : '${n.breathing!.toStringAsFixed(1)} /min'),
           ]),
           _reserveMethod,
         ],
@@ -222,13 +222,13 @@ class RecoveryScreen extends StatelessWidget {
     }
     String sd(double? z) => z == null ? '–' : '${z >= 0 ? '+' : '−'}${z.abs().toStringAsFixed(2)}';
     String words(double? z, {bool lowerIsBetter = false}) {
-      if (z == null) return 'not measured';
+      if (z == null) return sandL10n.notMeasured3;
       final g = lowerIsBetter ? -z : z;
-      if (g >= 1.5) return 'well above your normal';
-      if (g >= 0.5) return 'above your normal';
-      if (g > -0.5) return 'close to your normal';
-      if (g > -1.5) return 'below your normal';
-      return 'well below your normal';
+      if (g >= 1.5) return sandL10n.wellAboveYourNormal;
+      if (g >= 0.5) return sandL10n.aboveYourNormal;
+      if (g > -0.5) return sandL10n.closeToYourNormal;
+      if (g > -1.5) return sandL10n.belowYourNormal;
+      return sandL10n.wellBelowYourNormal;
     }
 
     Contributor part(String name, String reading, double? z, double weight, {bool lowerIsBetter = false, bool onlyLowers = false}) {
@@ -247,8 +247,8 @@ class RecoveryScreen extends StatelessWidget {
     final zb = m.zBreathing == null ? null : math.max(0.0, m.zBreathing!);
     final parts = [
       part('HRV', n.hrv == null ? '–' : '${n.hrv!.round()} ms', m.zHrv, 0.6),
-      part('Resting heart rate', n.rhr == null ? '–' : '${n.rhr!.round()} bpm', m.zRestingHr, 0.3, lowerIsBetter: true),
-      part('Breathing rate', n.breathing == null ? '–' : '${n.breathing!.toStringAsFixed(1)} /min', zb, 0.1, lowerIsBetter: true, onlyLowers: true),
+      part(sandL10n.restingHeartRate, n.rhr == null ? '–' : '${n.rhr!.round()} bpm', m.zRestingHr, 0.3, lowerIsBetter: true),
+      part(sandL10n.breathingRate, n.breathing == null ? '–' : '${n.breathing!.toStringAsFixed(1)} /min', zb, 0.1, lowerIsBetter: true, onlyLowers: true),
     ];
     final maxW = parts.map((e) => e.weight).reduce(math.max);
     final series = _morningSeries(t);
@@ -260,7 +260,7 @@ class RecoveryScreen extends StatelessWidget {
       estimate: m.importedNights > 0,
       children: [
         ReadingHero(
-          eyebrow: 'Overnight refill',
+          eyebrow: sandL10n.overnightRefill,
           value: Quantity.of('${score.round()}'),
           shared: 'overnight-refill',
           color: c.recovery,
@@ -271,48 +271,48 @@ class RecoveryScreen extends StatelessWidget {
               '${m.importedNights > 0 ? ' Your normal still includes ${m.importedNights} ${m.importedNights == 1 ? 'night' : 'nights'} from your earlier app, so this is an estimate until SAND has measured its own.' : ''}',
         ),
         const SizedBox(height: Gap.s32),
-        const SandSectionTitle('What moved it', top: 0),
+        SandSectionTitle(sandL10n.whatMovedIt, top: 0),
         for (final (i, k) in parts.indexed) DriverRow(driver: k, maxWeight: maxW, first: i == 0),
         Findings([
           extremeIn(t.mornings, what: 'refill'),
           streakOutside(t.mornings, base.normal, noun: 'mornings', low: 'low', high: 'high'),
         ], color: c.recovery),
-        const SandSectionTitle('Compared with your normal'),
+        SandSectionTitle(sandL10n.comparedWithYourNormal),
         if (series.where((p) => p.value != null).length >= 2)
           ChartFrame(
-            title: 'Morning levels',
-            legend: [LegendItem('Refilled to', c.recovery), if (base.normal != null) LegendItem('Your normal', c.recovery, LegendMark.band)],
+            title: sandL10n.morningLevels,
+            legend: [LegendItem(sandL10n.refilledTo, c.recovery), if (base.normal != null) LegendItem(sandL10n.yourNormal, c.recovery, LegendMark.band)],
             builder: (onReadout) => TrendChart(points: series, color: c.recovery, normal: base.normal, onReadout: onReadout),
           ),
         if (Verdict.compare(score, earlier, better: Better.up).tone == VerdictTone.notable)
-          const ActionLine('An easier day suits: lighter training, an earlier night.'),
+          ActionLine(sandL10n.anEasierDaySuitsLighterTrainingAn),
         DetailLink(
-          title: 'Every morning and how it\'s worked out',
+          title: sandL10n.everyMorningAndHowItSWorked,
           children: () => [
-            const SandSectionTitle('Overnight refill: every number', top: 0),
-            const SandSectionTitle('How the score is built'),
+            SandSectionTitle(sandL10n.overnightRefillEveryNumber, top: 0),
+            SandSectionTitle(sandL10n.howTheScoreIsBuilt),
             DataTableView(
-              columns: const [('Input', false), ('Tonight', true), ('z', true), ('Weight', true), ('Adds', true)],
+              columns: [(sandL10n.input, false), (sandL10n.tonight, true), ('z', true), (sandL10n.weight, true), (sandL10n.adds, true)],
               rows: [
-                ['ln RMSSD', n.lnHrv?.toStringAsFixed(2) ?? '–', sd(m.zHrv), '0.6', sd(m.zHrv == null ? null : 0.6 * m.zHrv!)],
-                ['Resting HR', n.rhr?.toStringAsFixed(1) ?? '–', sd(m.zRestingHr), '−0.3', sd(m.zRestingHr == null ? null : -0.3 * m.zRestingHr!)],
-                ['Breathing', n.breathing?.toStringAsFixed(1) ?? '–', sd(m.zBreathing), '−0.1', sd(zb == null ? null : -0.1 * zb)],
-                ['Composite', '', '', '', sd(m.composite)],
+                [sandL10n.lnRMSSD, n.lnHrv?.toStringAsFixed(2) ?? '–', sd(m.zHrv), '0.6', sd(m.zHrv == null ? null : 0.6 * m.zHrv!)],
+                [sandL10n.restingHR, n.rhr?.toStringAsFixed(1) ?? '–', sd(m.zRestingHr), '−0.3', sd(m.zRestingHr == null ? null : -0.3 * m.zRestingHr!)],
+                [sandL10n.breathing, n.breathing?.toStringAsFixed(1) ?? '–', sd(m.zBreathing), '−0.1', sd(zb == null ? null : -0.1 * zb)],
+                [sandL10n.composite, '', '', '', sd(m.composite)],
               ],
             ),
             const SizedBox(height: Gap.s8),
             KeyValueTable([
-              ('Baseline nights', '${m.baselineNights} (of 30)'),
-              if (m.importedNights > 0) ('From your earlier app', '${m.importedNights} of ${m.baselineNights}'),
-              ('Scale', 'your historical 0–100'),
-              ('Composite', '${sd(m.composite)} SD'),
-              ('Morning score', score.toStringAsFixed(1)),
-              ('Usual (median, 30 mornings)', Verdict.usualOf(earlier)?.toStringAsFixed(1) ?? 'learning'),
+              (sandL10n.baselineNights, '${m.baselineNights} (of 30)'),
+              if (m.importedNights > 0) (sandL10n.fromYourEarlierApp, '${m.importedNights} of ${m.baselineNights}'),
+              (sandL10n.scale, sandL10n.yourHistorical0100),
+              (sandL10n.composite, '${sd(m.composite)} SD'),
+              (sandL10n.morningScore, score.toStringAsFixed(1)),
+              (sandL10n.usualMedian30Mornings, Verdict.usualOf(earlier)?.toStringAsFixed(1) ?? 'learning'),
             ]),
 
-            const SandSectionTitle('Every morning'),
+            SandSectionTitle(sandL10n.everyMorning),
             DataTableView(
-              columns: const [('Morning', false), ('Level', true), ('HRV', true), ('RHR', true), ('Breathing', true)],
+              columns: [(sandL10n.morning, false), (sandL10n.level, true), ('HRV', true), ('RHR', true), (sandL10n.breathing, true)],
               rows: [
                 for (var i = t.morningNights.length - 1; i >= 0; i--)
                   [
@@ -359,13 +359,12 @@ class LoadScreen extends StatelessWidget {
         '${training.toStringAsFixed(1)} from training'
         '${other >= 0.1 ? ', ${other.toStringAsFixed(1)} from commutes or raised heart rate at rest' : ''}'
         ' and ${everyday.toStringAsFixed(1)} from everyday movement. '
-        '${big != null ? 'The biggest was the ${big.label.toLowerCase()} at ${hhmm(big.start)} (${big.points.toStringAsFixed(1)}). ' : ''}'
-        'For scale: an easy day costs 1–3, a hard training day 10–25.';
+        '${big != null ? 'The biggest was the ${big.label.toLowerCase()} at ${hhmm(big.start)} (${big.points.toStringAsFixed(1)}). ' : ''}${sandL10n.forScaleAnEasyDayCosts1}';
 
     return ReadingPage(
       children: [
         ReadingHero(
-          eyebrow: past ? 'Load on ${longDate(t.wake).split(' ').first}' : 'Load today',
+          eyebrow: past ? 'Load on ${longDate(t.wake).split(' ').first}' : sandL10n.loadToday,
           value: Quantity.of(value.toStringAsFixed(1), 'pts'),
           shared: past ? null : 'load-today',
           color: c.strain,
@@ -374,7 +373,7 @@ class LoadScreen extends StatelessWidget {
         ),
         const SizedBox(height: Gap.s32),
         if (t.day.minutes.length >= 3) ...[
-          ChartLabel('Activities', callout: '${t.bouts.where((b) => b.isTraining).length} training, ${t.bouts.where((b) => !b.isTraining).length} other', top: 0),
+          ChartLabel(sandL10n.activities, callout: '${t.bouts.where((b) => b.isTraining).length} training, ${t.bouts.where((b) => !b.isTraining).length} other', top: 0),
           TimeStrip(
             from: t.day.minutes.first.$1,
             to: t.day.minutes.last.$1,
@@ -387,7 +386,7 @@ class LoadScreen extends StatelessWidget {
                 ),
             ],
           ),
-          const ChartLabel('Heart rate through the day'),
+          ChartLabel(sandL10n.heartRateThroughTheDay),
           AreaLine(
             points: [for (final m in t.day.minutes) (m.$1, m.$2)],
             color: c.heart,
@@ -395,27 +394,27 @@ class LoadScreen extends StatelessWidget {
             mark: AreaMark.highest,
             smoothing: 3,
           ),
-          ChartLabel('Load building up', callout: '${value.toStringAsFixed(1)} so far'),
+          ChartLabel(sandL10n.loadBuildingUp, callout: '${value.toStringAsFixed(1)} so far'),
           AreaLine(
             points: [for (final m in t.day.minutes) (m.$1, m.$3)],
             color: c.strain,
             unit: 'pts',
             decimals: 1,
             mark: AreaMark.latest,
-            hint: 'Steep stretches are where the day cost most',
+            hint: sandL10n.steepStretchesAreWhereTheDayCost,
           ),
         ],
 
-        const SandSectionTitle('In numbers'),
+        SandSectionTitle(sandL10n.inNumbers),
         StatGrid([
-          Stat('Training', Quantity.of(training.toStringAsFixed(1), 'pts'), c.strain, note: '${t.bouts.where((b) => b.isTraining).length} activities'),
-          Stat('Everyday + other', Quantity.of((everyday + other).toStringAsFixed(1), 'pts'), c.load, note: 'movement, commutes'),
-          Stat('Active minutes', Quantity.of('${t.day.whoMinutes}'), c.strain, note: 'moderate-equivalent, WHO 150–300/wk'),
-          Stat('Peak heart rate', hrs.isEmpty ? Quantity.none : Quantity.of('${hrs.reduce(math.max).round()}', 'bpm'), c.heart,
+          Stat(sandL10n.training, Quantity.of(training.toStringAsFixed(1), 'pts'), c.strain, note: '${t.bouts.where((b) => b.isTraining).length} activities'),
+          Stat(sandL10n.everydayOther, Quantity.of((everyday + other).toStringAsFixed(1), 'pts'), c.load, note: sandL10n.movementCommutes),
+          Stat(sandL10n.activeMinutes, Quantity.of('${t.day.whoMinutes}'), c.strain, note: sandL10n.moderateEquivalentWHO150300Wk),
+          Stat(sandL10n.peakHeartRate, hrs.isEmpty ? Quantity.none : Quantity.of('${hrs.reduce(math.max).round()}', 'bpm'), c.heart,
               note: '${hrs.isEmpty ? 0 : (hrs.reduce(math.max) / kHrMaxSeed * 100).round()} % of max $kHrMaxSeed'),
         ]),
 
-        const SandSectionTitle('Heart-rate zones'),
+        SandSectionTitle(sandL10n.heartRateZones),
         ZoneBars(
           seconds: t.day.zones,
           names: kZoneNames,
@@ -427,12 +426,12 @@ class LoadScreen extends StatelessWidget {
           color: c.strain,
         ),
 
-        const SandSectionTitle('Every activity'),
+        SandSectionTitle(sandL10n.everyActivity),
         if (t.bouts.isEmpty)
-          Text('Nothing of 10 minutes or more above a brisk walk yet today.', style: SandType.subhead.copyWith(color: c.textSecondary))
+          Text(sandL10n.nothingOf10MinutesOrMoreAbove, style: SandType.subhead.copyWith(color: c.textSecondary))
         else
           DataTableView(
-            columns: const [('Activity', false), ('From', false), ('Min', true), ('Mean HR', true), ('Peak', true), ('Points', true), ('Labelled by', false)],
+            columns: [(sandL10n.activity, false), (sandL10n.from, false), (sandL10n.min, true), (sandL10n.meanHR, true), (sandL10n.peak, true), (sandL10n.points, true), (sandL10n.labelledBy, false)],
             rows: [
               for (final b in t.bouts)
                 [
@@ -442,18 +441,18 @@ class LoadScreen extends StatelessWidget {
                   '${b.a.meanHr.round()}',
                   '${b.a.peakHr}',
                   b.points.toStringAsFixed(1),
-                  b.a.labelledByPhone ? 'phone' : 'heart rate',
+                  b.a.labelledByPhone ? 'phone' : sandL10n.heartRate2,
                 ],
             ],
           ),
-        const MethodDisclosure(MethodNote(
-          summary: 'Heart-rate impulse (Banister): each second weighted by how far heart rate is into your reserve, '
-              'rising steeply with intensity, so hard minutes count far more than easy ones; 0.048 points per unit, '
-              'fitted on 753 days of your history. Activities: 10+ minutes above 30 % of reserve or moving by the '
-              'phone, merged across 6-minute pauses; labelled by the phone where confident. Zones: ACSM bands of '
-              'heart-rate reserve.',
-          citation: 'Banister 1991; Foster 2001; ACSM 11th ed.; docs/metrics/30, 41',
-          confidence: 'Impulse vs WHOOP workout strain R² 0.78 (706 workouts)',
+        MethodDisclosure(MethodNote(
+          summary: sandL10n.heartRateImpulseBanisterEachSecondWeighted +
+              sandL10n.risingSteeplyWithIntensitySoHardMinutes +
+              sandL10n.fittedOn753DaysOfYourHistory +
+              sandL10n.phoneMergedAcross6MinutePausesLabelled +
+              sandL10n.heartRateReserve,
+          citation: sandL10n.banister1991Foster2001ACSM11thEd,
+          confidence: sandL10n.impulseVsWHOOPWorkoutStrainR0,
           version: 'load-v1',
         )),
       ],

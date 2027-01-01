@@ -20,6 +20,7 @@ import 'reading_data.dart';
 import 'sleep_measured_screen.dart';
 import '../data/database.dart';
 import '../design/sand_motion_nav.dart' show SandRoute;
+import '../sand_l10n.dart';
 
 enum NightMetric { hrv, restingHr, breathing, skinTemp, hrDip }
 
@@ -51,10 +52,10 @@ class NightMetricScreen extends StatelessWidget {
     final c = context.signal;
     final (title, unit, decimals, color, better) = switch (metric) {
       NightMetric.hrv => ('HRV', 'ms', 0, c.recovery, Better.up),
-      NightMetric.restingHr => ('Resting heart rate', 'bpm', 0, c.heart, Better.down),
-      NightMetric.breathing => ('Breathing rate', '/min', 1, c.sleep, Better.neither),
-      NightMetric.skinTemp => ('Skin temperature', '°C', 2, c.heart, Better.neither),
-      NightMetric.hrDip => ('Night vs day heart rate', '%', 0, c.heart, Better.up),
+      NightMetric.restingHr => (sandL10n.restingHeartRate, 'bpm', 0, c.heart, Better.down),
+      NightMetric.breathing => (sandL10n.breathingRate, '/min', 1, c.sleep, Better.neither),
+      NightMetric.skinTemp => (sandL10n.skinTemperature, '°C', 2, c.heart, Better.neither),
+      NightMetric.hrDip => (sandL10n.nightVsDayHeartRate, '%', 0, c.heart, Better.up),
     };
     String fmt(double v) => '${v.toStringAsFixed(decimals)} $unit';
     final last = nights.last;
@@ -83,7 +84,7 @@ class NightMetricScreen extends StatelessWidget {
         if (series.where((p) => p.value != null).length >= 2)
           ChartFrame(
             title: 'Last ${series.length} nights',
-            legend: [LegendItem(title, color), if (normal != null) LegendItem('Your normal', color, LegendMark.band)],
+            legend: [LegendItem(title, color), if (normal != null) LegendItem(sandL10n.yourNormal, color, LegendMark.band)],
             builder: (onReadout) => TrendChart(
               points: series,
               color: color,
@@ -94,14 +95,14 @@ class NightMetricScreen extends StatelessWidget {
             ),
           )
         else
-          Text('The trend appears with the second night.', style: SandType.subhead.copyWith(color: c.textSecondary)),
+          Text(sandL10n.theTrendAppearsWithTheSecondNight, style: SandType.subhead.copyWith(color: c.textSecondary)),
 
         if (metric == NightMetric.hrv)
           _WithNightHalves(night: last, builder: (halves) => Findings([..._findings(normal), halves], color: color))
         else
           Findings(_findings(normal), color: color),
         if (normal != null && _weekMean != null)
-          CompareDots(now: _weekMean!, normal: normal, color: color, format: fmt, nowLabel: 'Last 7 nights'),
+          CompareDots(now: _weekMean!, normal: normal, color: color, format: fmt, nowLabel: sandL10n.last7Nights),
         if (_action(normal) case final a?) ActionLine(a),
 
         DetailLink(children: () => [
@@ -116,7 +117,7 @@ class NightMetricScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (d.windows.where((w) => w.rmssd != null).length >= 3) ...[
-                    const SandSectionTitle('Last night, window by window'),
+                    SandSectionTitle(sandL10n.lastNightWindowByWindow),
                     AreaLine(
                       points: [for (final w in d.windows) (w.start, w.rmssd)],
                       color: c.recovery,
@@ -126,9 +127,9 @@ class NightMetricScreen extends StatelessWidget {
                     ),
                   ],
                   if (d.windows.isNotEmpty) ...[
-                    const SandSectionTitle('Every HRV window'),
+                    SandSectionTitle(sandL10n.everyHRVWindow),
                     DataTableView(
-                      columns: const [('Start', false), ('RMSSD', true), ('Mean HR', true), ('Coverage', true), ('Used', true)],
+                      columns: [(sandL10n.start, false), ('RMSSD', true), (sandL10n.meanHR, true), (sandL10n.coverage, true), (sandL10n.used, true)],
                       rows: [
                         for (final w in d.windows)
                           [
@@ -146,25 +147,25 @@ class NightMetricScreen extends StatelessWidget {
             },
           ),
         if (stats != null) ...[
-          const SandSectionTitle('Statistics'),
+          SandSectionTitle(sandL10n.statistics),
           StatsTable(stats, format: fmt, show: switch (metric) {
             NightMetric.hrv => const [StatKey.n, StatKey.latest, StatKey.mean7, StatKey.mean, StatKey.sd, StatKey.z, StatKey.trend],
             NightMetric.restingHr => const [StatKey.n, StatKey.latest, StatKey.mean7, StatKey.mean, StatKey.latestVsMean, StatKey.sd, StatKey.trend],
             NightMetric.breathing => const [StatKey.n, StatKey.latest, StatKey.mean, StatKey.latestVsMean, StatKey.sd, StatKey.minMax],
             NightMetric.skinTemp => const [StatKey.n, StatKey.latest, StatKey.median, StatKey.latestVsMean, StatKey.sd, StatKey.minMax],
             NightMetric.hrDip => const [StatKey.n, StatKey.latest, StatKey.mean, StatKey.latestVsMean, StatKey.sd, StatKey.minMax],
-          }, labels: const {StatKey.mean7: '7-night rolling mean', StatKey.mean: 'Mean, all nights'}),
+          }, labels: {StatKey.mean7: sandL10n.n7NightRollingMean, StatKey.mean: sandL10n.meanAllNights}),
           if (metric == NightMetric.hrv) ..._hrvExtras(c, measured),
         ],
 
-        const SandSectionTitle('Every night'),
+        SandSectionTitle(sandL10n.everyNight),
         DataTableView(
           columns: switch (metric) {
-            NightMetric.hrv => const [('Night to', false), ('RMSSD', true), ('ln', true), ('Windows', true), ('Beats kept', true)],
-            NightMetric.restingHr => const [('Night to', false), ('Lowest 30 min', true), ('Lowest 5 min', true), ('Sleep mean', true)],
-            NightMetric.breathing => const [('Night to', false), ('Rate', true), ('Confidence', true)],
-            NightMetric.skinTemp => const [('Night to', false), ('°C', true), ('Against your normal', true)],
-            NightMetric.hrDip => const [('Night to', false), ('Dip', true), ('Band', true)],
+            NightMetric.hrv => [(sandL10n.nightTo, false), ('RMSSD', true), ('ln', true), (sandL10n.windows, true), (sandL10n.beatsKept, true)],
+            NightMetric.restingHr => [(sandL10n.nightTo, false), (sandL10n.lowest30Min, true), (sandL10n.lowest5Min, true), (sandL10n.sleepMean, true)],
+            NightMetric.breathing => [(sandL10n.nightTo, false), (sandL10n.rate, true), (sandL10n.confidence, true)],
+            NightMetric.skinTemp => [(sandL10n.nightTo, false), ('°C', true), (sandL10n.againstYourNormal, true)],
+            NightMetric.hrDip => [(sandL10n.nightTo, false), (sandL10n.dip, true), (sandL10n.band, true)],
           },
           rows: [
             for (final n in nights.reversed)
@@ -211,44 +212,44 @@ class NightMetricScreen extends StatelessWidget {
         ),
 
         MethodDisclosure(switch (metric) {
-          NightMetric.hrv => const MethodNote(
-              summary: 'RMSSD over clean beat intervals in each 5-minute window of sleep (artefacts removed: outside '
-                  '300–2000 ms or more than max(200 ms, 20 %) from the local median); the night is the median of '
-                  'windows with enough clean beats. The 7-night rolling mean and the CV of ln RMSSD are the two '
-                  'numbers sports science tracks for adaptation and fatigue.',
-              citation: 'Task Force 1996; Miller 2021; Plews et al. 2012, 2013; Buchheit 2014',
-              confidence: 'WHOOP 4.0 RMSSD vs ECG: CCC 0.94 (Dial 2025)',
+          NightMetric.hrv => MethodNote(
+              summary: sandL10n.rmssdOverCleanBeatIntervalsInEach +
+                  sandL10n.n3002000MsOrMoreThanMax +
+                  sandL10n.windowsWithEnoughCleanBeatsThe7 +
+                  sandL10n.numbersSportsScienceTracksForAdaptationAnd,
+              citation: sandL10n.taskForce1996Miller2021PlewsEt,
+              confidence: sandL10n.whoop40RMSSDVsECGCCC,
               version: 'hrv-v1',
             ),
-          NightMetric.restingHr => const MethodNote(
-              summary: 'The lowest 30-minute average heart rate during sleep (windows need 80 % valid seconds). The '
-                  'lowest 5 minutes and the sleep mean are shown for reference.',
+          NightMetric.restingHr => MethodNote(
+              summary: sandL10n.theLowest30MinuteAverageHeartRate +
+                  sandL10n.lowest5MinutesAndTheSleepMean,
               citation: 'docs/metrics/10-beats-hrv-rhr.md',
-              confidence: 'Measured from your strap',
+              confidence: sandL10n.measuredFromYourStrap,
               version: 'hrv-v1',
             ),
-          NightMetric.skinTemp => const MethodNote(
-              summary: 'The median of settled skin-temperature readings during sleep, after the first 30 minutes '
-                  'while the sensor warms. What matters is the change against your own normal (the median of up to 30 '
-                  'earlier nights); two warm nights in a row beyond your normal are flagged as a possible sign of illness.',
-              citation: 'Smarr et al. 2020; docs/metrics/23-skin-temperature.md',
-              confidence: 'Straps that measure it (WHOOP 5.0); not a fever thermometer',
+          NightMetric.skinTemp => MethodNote(
+              summary: sandL10n.theMedianOfSettledSkinTemperatureReadings +
+                  sandL10n.whileTheSensorWarmsWhatMattersIs +
+                  sandL10n.earlierNightsTwoWarmNightsInA,
+              citation: sandL10n.smarrEtAl2020DocsMetrics23,
+              confidence: sandL10n.strapsThatMeasureItWHOOP50,
               version: kNightAlgorithm,
             ),
-          NightMetric.hrDip => const MethodNote(
-              summary: 'How far your average heart rate asleep sits below your average awake, as a percentage of the '
-                  'awake value. A dip of 10 % or more is the usual healthy pattern ("dipper"); under 10 % is a '
-                  '"non-dipper", and a night above the day is a "reverse dipper".',
-              citation: 'Ben-Dov et al. 2007, Arch Intern Med 167:2116 (blunted night heart-rate dip); docs/metrics/21-sleep-details.md',
-              confidence: 'Solid when the strap was worn all day and all night',
+          NightMetric.hrDip => MethodNote(
+              summary: sandL10n.howFarYourAverageHeartRateAsleep +
+                  sandL10n.awakeValueADipOf10Or +
+                  sandL10n.nonDipperAndANightAboveThe,
+              citation: sandL10n.benDovEtAl2007ArchIntern,
+              confidence: sandL10n.solidWhenTheStrapWasWornAll,
               version: 'hr-dip-v1',
             ),
-          NightMetric.breathing => const MethodNote(
-              summary: 'Breathing modulates the interval between heartbeats (respiratory sinus arrhythmia). The '
-                  'breathing rate is the peak of that rhythm in a Lomb–Scargle spectrum of the beat series, from '
-                  '5-minute sub-windows that must agree.',
-              citation: 'Charlton et al. 2016; Lomb 1976; docs/metrics/21-sleep-details.md',
-              confidence: 'Confidence per night in the table',
+          NightMetric.breathing => MethodNote(
+              summary: sandL10n.breathingModulatesTheIntervalBetweenHeartbeatsRe +
+                  sandL10n.breathingRateIsThePeakOfThat +
+                  sandL10n.n5MinuteSubWindowsThatMustAgree,
+              citation: sandL10n.charltonEtAl2016Lomb1976Docs,
+              confidence: sandL10n.confidencePerNightInTheTable,
               version: 'sleep-v2',
             ),
         }),
@@ -284,13 +285,13 @@ class NightMetricScreen extends StatelessWidget {
         ];
       case NightMetric.restingHr:
         return [
-          risenFor(v, by: 3, text: 'Up 3 bpm or more for 3 nights: a common early sign of illness or too little recovery.'),
-          averageAgainstNormal(v, normal, what: 'resting heart rate', lowIsBad: false),
-          extremeIn(v, what: 'resting heart rate', lowest: false, lowIsBad: false),
+          risenFor(v, by: 3, text: sandL10n.up3BpmOrMoreFor3),
+          averageAgainstNormal(v, normal, what: sandL10n.restingHeartRate2, lowIsBad: false),
+          extremeIn(v, what: sandL10n.restingHeartRate2, lowest: false, lowIsBad: false),
         ];
       case NightMetric.breathing:
         return [
-          risenFor(v, by: 1, k: 2, text: 'Breathing 1 /min or more above usual for 2 nights: worth watching for illness.'),
+          risenFor(v, by: 1, k: 2, text: sandL10n.breathing1MinOrMoreAboveUsual),
         ];
       case NightMetric.skinTemp:
         final dev = [for (final n in nights) _skinDeviation[n]];
@@ -298,7 +299,7 @@ class NightMetricScreen extends StatelessWidget {
         final raised = series.isNotEmpty && (series.last?.elevated ?? false);
         return [
           if (raised)
-            Finding('Raised two nights running: a possible early sign of illness.', FindingTone.attention,
+            Finding(sandL10n.raisedTwoNightsRunningAPossibleEarly, FindingTone.attention,
                 SeriesProof(dev.length > 21 ? dev.sublist(dev.length - 21) : dev, highlight: 2, threshold: 0)),
         ];
       case NightMetric.hrDip:
@@ -313,7 +314,7 @@ class NightMetricScreen extends StatelessWidget {
       case NightMetric.hrv:
         final f = averageAgainstNormal(v, normal, what: 'HRV');
         return f != null && f.tone == FindingTone.attention
-            ? 'Two easier days usually bring your average back into your normal.'
+            ? sandL10n.twoEasierDaysUsuallyBringYourAverage
             : null;
       case NightMetric.restingHr:
         return risenFor(v, by: 3, text: '') != null ? 'If you feel run down, make today an easy one.' : null;
@@ -331,14 +332,14 @@ class NightMetricScreen extends StatelessWidget {
     return [
       const SizedBox(height: Gap.s8),
       KeyValueTable([
-        if (ln.isNotEmpty) ('ln RMSSD, latest', ln.last.toStringAsFixed(2)),
+        if (ln.isNotEmpty) (sandL10n.lnRMSSDLatest, ln.last.toStringAsFixed(2)),
         if (cv != null) ('CV of ln RMSSD, ${last7!.length} nights', '${cv.toStringAsFixed(1)} %'),
       ]),
     ];
   }
 
   String? _story(double? value, SeriesStats? s, (double, double)? normal, String Function(double) fmt) {
-    if (value == null) return 'Not enough clean heartbeats last night to measure this.';
+    if (value == null) return sandL10n.notEnoughCleanHeartbeatsLastNightTo;
     if (metric == NightMetric.hrDip) {
       final band = nights.last.hrDipBand?.replaceAll('_', '-');
       final lead = '${fmt(value)} lower asleep than awake last night${band == null ? '' : ', a $band pattern'}.';
@@ -363,7 +364,7 @@ class NightMetricScreen extends StatelessWidget {
         break;
     }
     final third = (normal.$2 - normal.$1) / 3;
-    final where = value < normal.$1 + third ? 'the low end of' : (value > normal.$2 - third ? 'the high end of' : 'the middle of');
+    final where = value < normal.$1 + third ? 'the low end of' : (value > normal.$2 - third ? 'the high end of' : sandL10n.theMiddleOf);
     return 'In $where your normal of $range.';
   }
 
@@ -374,7 +375,7 @@ class NightMetricScreen extends StatelessWidget {
 
   static String _date(int epoch) {
     final d = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
-    const w = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final w = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
     return '${w[d.weekday - 1]} ${d.day}/${d.month}  ${hhmm(d)}';
   }
 }

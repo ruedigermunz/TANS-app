@@ -1,6 +1,7 @@
 import '../data/gaps.dart';
 import '../design/charts.dart' show hhmm;
 import '../design/sand_gaps.dart';
+import '../sand_l10n.dart';
 
 // The words for a strap that went quiet, copied from
 // docs/design/data-gaps-and-notifications.md §2.2, §3.1–§3.7. Pure: screens
@@ -9,9 +10,9 @@ import '../design/sand_gaps.dart';
 /// "probably flat" or "strap flat" (§2.2): a flat gap the strap did not
 /// confirm is hedged; off wrist never is.
 String gapLabel(StrapGap g) => switch (g.cause) {
-      GapCause.flat => g.confirmed ? 'strap flat' : 'probably flat',
-      GapCause.offWrist => 'off wrist',
-      GapCause.notSynced => 'not downloaded yet',
+      GapCause.flat => g.confirmed ? 'strap flat' : sandL10n.probablyFlat,
+      GapCause.offWrist => sandL10n.offWrist,
+      GapCause.notSynced => sandL10n.notDownloadedYet2,
     };
 
 /// The gaps charts draw: long enough to matter ([min]: 30 min on a daytime
@@ -63,7 +64,7 @@ class HeaderInput {
     final at = i.lastSyncAt;
     // A backlog: the last download ended long ago. Short top-ups are not news.
     if (i.syncing && (at == null || i.now.difference(at) > const Duration(hours: 1))) {
-      return ('Downloading from your strap', false);
+      return (sandL10n.downloadingFromYourStrap, false);
     }
     if (i.charging) return ('Strap charging${i.pct == null ? '' : ' · ${i.pct!.round()} %'}', false);
     if ((i.offWristFor ?? Duration.zero) >= const Duration(minutes: 10)) {
@@ -88,7 +89,7 @@ class HeaderInput {
 String agoWords(DateTime at, DateTime now) {
   final mins = now.difference(at).inMinutes;
   return mins < 1
-      ? 'just now'
+      ? sandL10n.justNow
       : mins < 60
       ? '$mins min ago'
       : '${mins ~/ 60} h ago';
@@ -100,11 +101,11 @@ String? gapSentence(GapState gap, {required bool noNight}) {
   switch (gap) {
     case ProbablyFlat():
       return noNight
-          ? 'Your strap probably ran flat before last night, so there is no night to read. Charge it and wear it tonight.'
+          ? sandL10n.yourStrapProbablyRanFlatBeforeLast
           : null;
     case NotSeen():
       return noNight
-          ? 'Last night hasn\'t come in yet. If you wore your strap, the night is on it; open SAND near it to download.'
+          ? sandL10n.lastNightHasnTComeInYet
           : null;
     case OffWristLastNight():
       return noNight ? 'Your strap was off your wrist last night, so there is no night to read.' : null;
@@ -181,6 +182,6 @@ String? backCardBody(List<StrapGap> gaps, {required GapState gap, required DateT
   if (longest.key == GapCause.offWrist) {
     return 'It was off your wrist from $from to $to$and, so ${days > 1 ? 'those $days days have' : 'last night has'} no data.';
   }
-  final was = run.confirmed ? 'It was flat' : 'It was probably flat';
+  final was = run.confirmed ? 'It was flat' : sandL10n.itWasProbablyFlat;
   return '$was from $from to $to$and, so ${days > 1 ? 'those $days days have' : 'that day has'} no data. Your normals leave them out.';
 }

@@ -8,6 +8,7 @@ import 'sand_icons.dart';
 import 'sand_motion_nav.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 // The "Readings" analytics language: docs/design/analytics-language.md.
 // Every measurement screen is built from these parts, in the same order:
@@ -31,7 +32,7 @@ class Quantity {
     return h == 0 ? Quantity([('$m', 'm')]) : Quantity([('$h', 'h'), (m.toString().padLeft(2, '0'), 'm')]);
   }
 
-  static const none = Quantity([('–', null)]);
+  static final none = Quantity([('–', null)]);
 
   final List<(String, String?)> parts;
 
@@ -85,7 +86,7 @@ class Verdict {
     final amount = format != null ? format(diff.abs()) : '${diff.abs().toStringAsFixed(decimals)}$unit';
     // Inside your normal, or a difference too small to show at this precision.
     final zero = format != null ? format(0) : '${0.toStringAsFixed(decimals)}$unit';
-    if (inside || amount == zero) return const Verdict('Usual', VerdictTone.usual);
+    if (inside || amount == zero) return Verdict(sandL10n.usual, VerdictTone.usual);
     final up = diff > 0;
     final good = (up && better == Better.up) || (!up && better == Better.down);
     return Verdict('$amount ${up ? 'above' : 'below'} usual', good ? VerdictTone.good : VerdictTone.notable);
@@ -392,7 +393,7 @@ class DriverRow extends StatelessWidget {
     final sign = switch (k.effect) {
       Effect.raises => 'raises',
       Effect.lowers => 'lowers',
-      Effect.neutral => 'no effect',
+      Effect.neutral => sandL10n.noEffect,
     };
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
@@ -466,7 +467,7 @@ class _MethodDisclosureState extends State<MethodDisclosure> {
               children: [
                 Flexible(
                   flex: 2,
-                  child: Text('How it\'s calculated',
+                  child: Text(sandL10n.howItSCalculated,
                       maxLines: 1, overflow: TextOverflow.ellipsis, style: SignalType.bodyStrong.copyWith(color: c.textSecondary)),
                 ),
                 const SizedBox(width: Space.md),

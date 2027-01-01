@@ -10,6 +10,7 @@ import 'sand_parts.dart' show CompactRow;
 import 'sand_ui.dart';
 import 'signal.dart';
 import 'sand_icons.dart';
+import '../sand_l10n.dart';
 
 /// The glass circle beside the tab bar, 56 pt, 48 when [compact]: a sand +
 /// that turns 45° to × while the sheet is [open], on the page spring.
@@ -53,7 +54,7 @@ class _AddButtonState extends State<AddButton> with SingleTickerProviderStateMix
     final glyph = SandIcon(SandIcons.add, size: 24, color: c.sand);
     return Semantics(
       button: true,
-      label: widget.open ? 'Close' : 'Add',
+      label: widget.open ? 'Close' : sandL10n.add,
       excludeSemantics: true,
       child: SandPress(
         onTap: widget.onTap,
@@ -184,7 +185,7 @@ class WeightRuler extends StatefulWidget {
   final double max;
 
   /// Points between two ticks.
-  static const tickGap = 10.0;
+  static final tickGap = 10.0;
 
   @override
   State<WeightRuler> createState() => _WeightRulerState();
@@ -258,7 +259,7 @@ class _WeightRulerState extends State<WeightRuler> with SingleTickerProviderStat
     String say(int t) => '${(t / 10).toStringAsFixed(1)} kg';
     return Semantics(
       slider: true,
-      label: 'Weight',
+      label: sandL10n.weight,
       value: say(_shown),
       increasedValue: say(_shown + 1),
       decreasedValue: say(_shown - 1),

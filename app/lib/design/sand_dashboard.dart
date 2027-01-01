@@ -14,6 +14,7 @@ import 'sand_motion.dart';
 import 'sand_motion_nav.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Status against your normal.
@@ -49,17 +50,17 @@ class DashStatus {
   /// than half of it is invisible, so it counts as usual.
   factory DashStatus.of(double? value, (double, double)? normal,
       {int have = 0, int need = 7, DashBetter better = DashBetter.neither, double step = 0}) {
-    if (value == null) return const DashStatus(DashLevel.none, 'Not measured');
+    if (value == null) return DashStatus(DashLevel.none, sandL10n.notMeasured2);
     if (normal == null) return DashStatus(DashLevel.learning, 'Learning, ${math.min(have, need)} of $need');
-    if (value >= normal.$1 - step / 2 && value <= normal.$2 + step / 2) return const DashStatus(DashLevel.usual, 'Usual');
+    if (value >= normal.$1 - step / 2 && value <= normal.$2 + step / 2) return DashStatus(DashLevel.usual, sandL10n.usual);
     // Just outside the band is ordinary night-to-night noise; only beyond
     // one band width more counts as off (and gets colour).
     final w = normal.$2 - normal.$1;
-    if (value > normal.$2 + w) return DashStatus(DashLevel.above, '↑ Above usual', better: better);
-    if (value < normal.$1 - w) return DashStatus(DashLevel.below, '↓ Below usual', better: better);
-    if (value > normal.$2) return const DashStatus(DashLevel.littleAbove, 'A little high');
-    if (value < normal.$1) return const DashStatus(DashLevel.littleBelow, 'A little low');
-    return const DashStatus(DashLevel.usual, 'Usual');
+    if (value > normal.$2 + w) return DashStatus(DashLevel.above, sandL10n.aboveUsual, better: better);
+    if (value < normal.$1 - w) return DashStatus(DashLevel.below, sandL10n.belowUsual, better: better);
+    if (value > normal.$2) return DashStatus(DashLevel.littleAbove, sandL10n.aLittleHigh);
+    if (value < normal.$1) return DashStatus(DashLevel.littleBelow, sandL10n.aLittleLow);
+    return DashStatus(DashLevel.usual, sandL10n.usual);
   }
 }
 
@@ -132,7 +133,7 @@ class DashCard extends StatelessWidget {
     final unit = learn == null ? this.unit : learningUnit;
     final picture = learn == null ? this.picture : TicksPicture(have: learn.$1, need: learn.$2, color: color);
     final st = learn == null ? status : null;
-    final note = learn == null ? this.note : (this.note ?? 'Learning your normal');
+    final note = learn == null ? this.note : (this.note ?? sandL10n.learningYourNormal);
     final fitted = FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerLeft,
@@ -351,7 +352,7 @@ class _TrendPainter extends CustomPainter {
     final pad = math.max((hi - lo) * 0.18, 1e-6);
     lo -= pad;
     hi += pad;
-    const r = 6.0; // room for the lit point
+    final r = 6.0; // room for the lit point
     double x(int i) => r + i / math.max(1, v.length - 1) * (size.width - 2 * r);
     double y(double val) => r + (1 - (val - lo) / (hi - lo)) * (size.height - 2 * r);
 
@@ -446,7 +447,7 @@ class _TrendPainter extends CustomPainter {
 
   /// Learning: [need] short bars, the ones you have filled.
   void _ticks(Canvas canvas, Size size, int have) {
-    const gap = 4.0, h = 6.0;
+    final gap = 4.0, h = 6.0;
     final w = (size.width - gap * (need - 1)) / need;
     final top = size.height - h;
     for (var i = 0; i < need; i++) {
@@ -638,10 +639,10 @@ class _StripPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const axis = 20.0, bar = 14.0;
+    final axis = 20.0, bar = 14.0;
     final top = size.height - axis - bar;
     double x(num t) => (t - from) / math.max(1, to - from) * size.width;
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, bar), const Radius.circular(bar / 2)),
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, bar), Radius.circular(bar / 2)),
         Paint()..color = c.hairline);
     final shown = gapsWithin(gaps, from, to);
     for (final (a, b, _) in shown) {
@@ -649,7 +650,7 @@ class _StripPainter extends CustomPainter {
     }
     for (final (a, b, col) in segments) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTRB(x(a), top, math.max(x(b), x(a) + 3), top + bar), const Radius.circular(bar / 2)),
+        RRect.fromRectAndRadius(Rect.fromLTRB(x(a), top, math.max(x(b), x(a) + 3), top + bar), Radius.circular(bar / 2)),
         Paint()..color = col,
       );
     }
@@ -660,7 +661,7 @@ class _StripPainter extends CustomPainter {
     if (named != null) {
       // Under the gap's middle, kept clear of the two clock times.
       final tp = TextPainter(text: TextSpan(text: named.$3, style: style), textDirection: TextDirection.ltr)..layout();
-      const clock = 44.0;
+      final clock = 44.0;
       final mid = (x(named.$1) + x(named.$2)) / 2;
       final lx = (mid - tp.width / 2).clamp(clock, math.max(clock, size.width - clock - tp.width)).toDouble();
       if (lx + tp.width <= size.width - clock) tp.paint(canvas, Offset(lx, top + bar + 4));
@@ -697,13 +698,13 @@ class _GaugePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const bar = 10.0, axis = 20.0;
+    final bar = 10.0, axis = 20.0;
     final top = size.height - axis - bar;
-    final track = RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, bar), const Radius.circular(bar / 2));
+    final track = RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, bar), Radius.circular(bar / 2));
     canvas.drawRRect(track, Paint()..color = c.hairline);
     final fw = f.clamp(0.0, 1.0) * size.width;
     if (fw > 0) {
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, top, math.max(fw, bar), bar), const Radius.circular(bar / 2)),
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, top, math.max(fw, bar), bar), Radius.circular(bar / 2)),
           Paint()..color = color);
     }
     if (mark != null) {
@@ -806,12 +807,12 @@ class _TonightPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final from = w.windDown.millisecondsSinceEpoch, to = w.wake.millisecondsSinceEpoch;
     double x(DateTime t) => 6 + (t.millisecondsSinceEpoch - from) / math.max(1, to - from) * (size.width - 12);
-    const y = 46.0, bar = 10.0;
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, y - bar / 2, size.width, bar), const Radius.circular(bar / 2)),
+    final y = 46.0, bar = 10.0;
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, y - bar / 2, size.width, bar), Radius.circular(bar / 2)),
         Paint()..color = c.hairline);
     // Winding down, then in bed falling asleep, then asleep.
     void seg(DateTime a, DateTime b, Color col) => canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTRB(x(a), y - bar / 2, x(b), y + bar / 2), const Radius.circular(bar / 2)),
+        RRect.fromRectAndRadius(Rect.fromLTRB(x(a), y - bar / 2, x(b), y + bar / 2), Radius.circular(bar / 2)),
         Paint()..color = col);
     seg(w.windDown, w.inBed, c.sleep.withValues(alpha: 0.18));
     seg(w.inBed, w.asleep, c.sleep.withValues(alpha: 0.45));
@@ -821,7 +822,7 @@ class _TonightPainter extends CustomPainter {
     String t(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
     // Wind down and wake under the bar at its ends; in bed above it, at its
     // mark, since it sits close to wind down.
-    drawText(canvas, 'wind down', Offset(0, y + 10), label);
+    drawText(canvas, sandL10n.windDown, Offset(0, y + 10), label);
     drawText(canvas, t(w.windDown), Offset(0, y + 26), strong);
     drawText(canvas, 'wake', Offset(size.width, y + 10), label, right: true);
     drawText(canvas, t(w.wake), Offset(size.width, y + 26), strong, right: true);

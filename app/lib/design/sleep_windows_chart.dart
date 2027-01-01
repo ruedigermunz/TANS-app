@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/nightly.dart';
 import 'chart_kit.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// "How consistent is my sleep?" One bar per night from falling asleep to
 /// waking, on a shared clock axis, newest at the bottom; your usual bedtime
@@ -14,7 +15,7 @@ class SleepWindowsChart extends StatelessWidget {
   final List<StoredNight> nights;
   final int maxNights;
 
-  static const rowH = 22.0;
+  static final rowH = 22.0;
 
   @override
   Widget build(BuildContext context) {
@@ -46,14 +47,14 @@ class _Painter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (nights.isEmpty) return;
-    const labelW = 52.0, durW = 52.0;
+    final labelW = 52.0, durW = 52.0;
     final on = [for (final n in nights) _afterNoon(n.onset)];
     final off = [for (final n in nights) _afterNoon(n.wake)];
     // Axis from an hour before the earliest bedtime to an hour after the latest wake.
     final from = ((on.reduce(math.min) - 60) ~/ 60) * 60, to = ((off.reduce(math.max) + 120) ~/ 60) * 60;
     final plotL = labelW, plotR = size.width - durW;
     double x(num m) => plotL + (m - from) / (to - from) * (plotR - plotL);
-    const top = 22.0;
+    final top = 22.0;
     final cap = SignalType.caption.copyWith(color: c.textTertiary);
 
     // Usual bedtime and wake time (medians), as faint guides.
@@ -74,7 +75,7 @@ class _Painter extends CustomPainter {
       final y = top + i * SleepWindowsChart.rowH;
       final latest = i == nights.length - 1;
       final w = DateTime.fromMillisecondsSinceEpoch(n.wake * 1000);
-      const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      final wd = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
       drawText(canvas, '${wd[w.weekday - 1]} ${w.day}', Offset(0, y + 3), cap.copyWith(color: latest ? c.text : c.textTertiary));
       final l = x(on[i]), r = x(off[i]);
       canvas.drawRRect(

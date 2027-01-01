@@ -4,6 +4,7 @@ import 'package:store/store.dart';
 
 import 'imported_nights.dart';
 import 'tank.dart' show kNormalDays;
+import '../sand_l10n.dart';
 
 /// Result of importing a WHOOP or NOOP export, for display.
 class WhoopImportResult {
@@ -22,7 +23,7 @@ class WhoopImportResult {
 /// if the user cancelled; throws [FormatException] if nothing was an export.
 Future<WhoopImportResult?> pickAndImportWhoopExport(AppDatabase db, DateTime now) async {
   final picked = await FilePicker.pickFiles(
-    dialogTitle: 'Select your WHOOP export CSVs or NOOP\'s export zip',
+    dialogTitle: sandL10n.selectYourWHOOPExportCSVsOrNOOP,
     type: FileType.custom,
     allowedExtensions: ['csv', 'zip'],
   );
@@ -32,7 +33,7 @@ Future<WhoopImportResult?> pickAndImportWhoopExport(AppDatabase db, DateTime now
     for (final f in picked) f.name: await f.xFile.readAsBytes(),
   };
   final found = readExportFiles(files);
-  if (found.isEmpty) throw const FormatException('no export files');
+  if (found.isEmpty) throw FormatException(sandL10n.noExportFiles);
 
   final export = found.parse();
   final counts = await db.saveAll(

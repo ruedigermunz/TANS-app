@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
@@ -17,6 +18,8 @@ import 'screens/opening.dart' show refillShownKey;
 ///   (add --dart-define=SAND_INTRO=true for the opening, refill included, SAND_THEME=light or dark to force one)
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('de_DE');
+  await initializeDateFormatting('en_US');
   await SymbolSheet.load();
   const intro = bool.fromEnvironment('SAND_INTRO');
   // With the opening on, every launch is this morning's first: the refill

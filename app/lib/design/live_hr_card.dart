@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../data/live_hr.dart';
+import '../sand_l10n.dart';
 import 'sand_icons.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
@@ -128,8 +129,8 @@ class _LiveHrCardState extends State<LiveHrCard> with SingleTickerProviderStateM
     final c = context.signal;
     final pattern = pulsePatternLabel(widget.rr, widget.usualHrvMs);
     final footer = [
-      if (widget.moving != null) 'Strap motion: ${widget.moving! ? 'Moving' : 'Still'}',
-      if (pattern != null) 'Pulse pattern: $pattern',
+      if (widget.moving != null) widget.moving! ? sandL10n.strapMotionMoving : sandL10n.strapMotionStill,
+      if (pattern != null) sandL10n.pulsePattern(pattern),
     ].join(' · ');
     final beat = _pulse < 0.18 ? (1 - _pulse / 0.18) : 0.0;
 
@@ -144,16 +145,16 @@ class _LiveHrCardState extends State<LiveHrCard> with SingleTickerProviderStateM
               const SizedBox(width: Gap.s8),
               Expanded(
                 child: Text(
-                  'LIVE HEART RATE · STRAP LINK',
+                  sandL10n.liveHeartRateStrapLink,
                   style: SandType.tabLabel.copyWith(color: c.textSecondary, letterSpacing: 0.6),
                 ),
               ),
               Tooltip(
-                message: 'The trace is a stylised beat, timed to your pulse. It is not an ECG.',
+                message: sandL10n.traceIsAStylisedBeat,
                 triggerMode: TooltipTriggerMode.tap,
                 child: Semantics(
                   button: true,
-                  label: 'About this trace',
+                  label: sandL10n.aboutThisTrace,
                   child: Padding(
                     padding: const EdgeInsets.all(4),
                     child: Text('i', style: SandType.footnote.copyWith(color: c.textTertiary)),

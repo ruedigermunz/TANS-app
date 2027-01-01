@@ -7,18 +7,19 @@ import 'package:store/store.dart';
 
 import 'clock.dart';
 import 'tank.dart' show loadHeart;
+import '../sand_l10n.dart';
 
 /// Sports a session can be.
-const kSports = {
-  'lift': 'Lifting',
+final kSports = {
+  'lift': sandL10n.lifting,
   'bjj': 'BJJ',
-  'run': 'Run',
-  'walk': 'Walk',
-  'ride': 'Ride',
-  'swim': 'Swim',
-  'football': 'Football',
-  'mobility': 'Mobility',
-  'other': 'Other',
+  'run': sandL10n.run,
+  'walk': sandL10n.walk,
+  'ride': sandL10n.ride,
+  'swim': sandL10n.swim,
+  'football': sandL10n.football,
+  'mobility': sandL10n.mobility,
+  'other': sandL10n.other,
 };
 
 DateTime _date(DateTime t) => DateTime(t.year, t.month, t.day);
@@ -160,7 +161,7 @@ Future<List<SetLogRow>> lastTime(AppDatabase db, String exerciseId, {int? exclud
 /// A session still open this long after it started, with nothing logged, was
 /// abandoned (a Start tapped to look around). One with logged sets is closed
 /// at its last logged set.
-const kSessionStaleAfter = Duration(hours: 4);
+final kSessionStaleAfter = const Duration(hours: 4);
 
 /// Tidies sessions left open (backlog: an open BJJ session named every later
 /// activity "BJJ", 2026-10-19). With [all], every open session is tidied, as
@@ -192,7 +193,7 @@ Future<int> startSession(AppDatabase db,
   final id = await db.startTrainingSession(TrainingSessionsCompanion.insert(
     plannedId: Value(planned?.id),
     sport: planned?.sport ?? sport ?? 'lift',
-    title: planned?.name ?? title ?? kSports[sport ?? 'lift'] ?? 'Session',
+    title: planned?.name ?? title ?? kSports[sport ?? 'lift'] ?? sandL10n.session,
     startUtc: at.millisecondsSinceEpoch ~/ 1000,
     endUtc: Value(end == null ? null : end.millisecondsSinceEpoch ~/ 1000),
   ));

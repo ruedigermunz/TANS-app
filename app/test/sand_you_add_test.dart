@@ -187,9 +187,9 @@ void main() {
       await g.moveBy(const Offset(-20, 0)); // past the slop
       await t.pump();
       seen.clear();
-      await g.moveBy(const Offset(-WeightRuler.tickGap, 0));
+      await g.moveBy(Offset(-WeightRuler.tickGap, 0));
       await t.pump();
-      await g.moveBy(const Offset(-WeightRuler.tickGap, 0));
+      await g.moveBy(Offset(-WeightRuler.tickGap, 0));
       await t.pump();
       expect(seen, hasLength(2));
       expect(seen[1] - seen[0], closeTo(0.1, 1e-9));
@@ -214,7 +214,7 @@ void main() {
       calls.clear();
       // 76.9 + the drag so far is past the first ticks; go on to the next whole kg.
       for (var i = 0; i < 12; i++) {
-        await g.moveBy(const Offset(-WeightRuler.tickGap, 0));
+        await g.moveBy(Offset(-WeightRuler.tickGap, 0));
         await t.pump();
       }
       expect(calls, contains('HapticFeedbackType.lightImpact'));

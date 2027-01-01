@@ -6,6 +6,7 @@ import 'package:store/store.dart';
 import 'exercises.dart';
 import 'lift_units.dart';
 import 'training.dart';
+import '../sand_l10n.dart';
 
 /// What the Data tab shows about your sports over a period. Measures follow
 /// docs/metrics/80-performance-and-plan.md §6–10.
@@ -248,7 +249,7 @@ Future<PerformanceData> _compute(AppDatabase db, List<TrainingSessionRow> all, D
     final best = bestEfforts(t)[5000.0];
     if (best != null) fiveK.add((_at(s.startUtc), best));
   }
-  collect('run', 'Best 5 km', fiveK, (v) => formatDuration(v), lowerBetter: true);
+  collect('run', sandL10n.best5Km, fiveK, (v) => formatDuration(v), lowerBetter: true);
   if (runIn.isNotEmpty) {
     // The reference heart rate: easy minutes of the 12 weeks before the end.
     final easy = <double>[];
@@ -300,7 +301,7 @@ Future<PerformanceData> _compute(AppDatabase db, List<TrainingSessionRow> all, D
     final b = swimBests(e.value)[1500.0];
     if (b != null) fifteen.add((_at(e.key.startUtc), b.toDouble()));
   }
-  collect('swim', 'Best 1.5 km', fifteen, (v) => formatDuration(v), lowerBetter: true);
+  collect('swim', sandL10n.best15Km, fifteen, (v) => formatDuration(v), lowerBetter: true);
   if (swimIn.isNotEmpty) {
     final series = <(DateTime, double)>[];
     for (final s in swimIn) {

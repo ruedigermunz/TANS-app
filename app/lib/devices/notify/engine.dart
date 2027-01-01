@@ -5,6 +5,7 @@ import '../battery_life.dart' show batteryLeftText;
 import '../notifications.dart';
 import '../strap_contact.dart';
 import 'quiet_hours.dart';
+import '../../sand_l10n.dart';
 
 // The notification engine's decisions (docs/design/data-gaps-and-notifications.md
 // §4): which of N1–N17 should be pending or showing now, given what the
@@ -247,17 +248,17 @@ class NotifyPlan {
 }
 
 /// At most three a day from the list (§4.1, principle 3).
-const kDailyLimit = 3;
+final kDailyLimit = 3;
 
 /// Not counted towards the daily limit: battery and closed-app alerts.
-const _uncounted = {'N1', 'N2', 'N3', 'N5'};
+final _uncounted = {'N1', 'N2', 'N3', 'N5'};
 
 /// Scheduled ahead but unlikely to show (dead-man notifications pushed back
 /// while all is well, and N14 while N15 may still take its bouts): they take
 /// a place in the day's three only once they show.
-const _noReserve = {'N4', 'N6', 'N14'};
+final _noReserve = {'N4', 'N6', 'N14'};
 
-const _strapThread = 'strap', _dayThread = 'day', _activityThread = 'activity';
+final _strapThread = 'strap', _dayThread = 'day', _activityThread = 'activity';
 
 /// How a candidate meets quiet hours.
 enum _Quiet {
@@ -396,7 +397,7 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
     if (leftAt > 0 && leftAt < needed && !quiet.contains(at)) {
       out.add(_Candidate('N1', 'N1@${_date(windDown)}', SandNote(
         id: 'N1',
-        title: 'Charge your strap before bed',
+        title: sandL10n.chargeYourStrapBeforeBed,
         body: 'About ${batteryLeftText(leftAt)} of battery left, not enough for tonight. Put the battery pack on now.',
         thread: _strapThread,
         level: NoteLevel.active,
@@ -434,7 +435,7 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
     if (n3At != null && (stale || n3At.isAfter(now))) {
       out.add(_Candidate('N3', 'N3@${_s(c.at)}', SandNote(
         id: 'N3',
-        title: 'Your strap has probably run flat',
+        title: sandL10n.yourStrapHasProbablyRunFlat,
         body: 'Last seen at ${c.pct!.round()} % $seen. Charge it so tonight is measured.',
         thread: _strapThread,
         level: NoteLevel.active,
@@ -445,7 +446,7 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
       out.add(_Candidate('N4', 'N4@${_s(c.at)}', SandNote(
         id: 'N4',
         title: 'Strap not seen since ${_hm(c.at)}${_sameDay(c.at, n4At) ? '' : ' ${_weekday(c.at)}'}',
-        body: "It keeps recording while it's on your wrist. Bring your phone near it, or open SAND if it was closed.",
+        body: sandL10n.itKeepsRecordingWhileItSOn,
         thread: _strapThread,
         level: NoteLevel.active,
         route: 'strap',
@@ -462,7 +463,7 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
       final held = at.difference(c.at).inHours / 24;
       out.add(_Candidate('N6', 'N6@${_s(c.at)}', SandNote(
         id: 'N6',
-        title: 'Open SAND to download your strap',
+        title: sandL10n.openSANDToDownloadYourStrap,
         body: 'It has held ${held.round()} days of data. It keeps about ${mem6.round()}, then the oldest is overwritten.',
         thread: _strapThread,
         level: NoteLevel.active,
@@ -477,10 +478,10 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
   if (bed != null && i.connected && i.worn == false && !i.charging) {
     final from = bed.add(const Duration(minutes: 30));
     if (!now.isBefore(from) && now.isBefore(from.add(const Duration(hours: 2)))) {
-      out.add(_Candidate('N7', 'N7@${_date(bed)}', const SandNote(
+      out.add(_Candidate('N7', 'N7@${_date(bed)}', SandNote(
         id: 'N7',
-        title: 'Your strap is off your wrist',
-        body: 'Put it on so tonight is measured.',
+        title: sandL10n.yourStrapIsOffYourWrist,
+        body: sandL10n.putItOnSoTonightIsMeasured,
         thread: _strapThread,
         level: NoteLevel.active,
         route: 'strap',
@@ -492,10 +493,10 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
   // failures in a row; only when SAND is not on screen. Once a day.
   final stalled = i.stalledSince != null && now.difference(i.stalledSince!) >= const Duration(minutes: 10);
   if (!i.onScreen && (stalled || i.failedDownloads >= 3)) {
-    out.add(_Candidate('N8', 'N8@${_date(now)}', const SandNote(
+    out.add(_Candidate('N8', 'N8@${_date(now)}', SandNote(
       id: 'N8',
-      title: 'Download from your strap stalled',
-      body: 'SAND will keep trying. If it stays stuck, open the Strap page.',
+      title: sandL10n.downloadFromYourStrapStalled,
+      body: sandL10n.sandWillKeepTryingIfItStays,
       thread: _strapThread,
       level: NoteLevel.active,
       route: 'strap',
@@ -509,7 +510,7 @@ List<_Candidate> _battery(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
     final flatDays = b.flat.inHours / 24;
     out.add(_Candidate('N12', 'N12@${_s(b.from)}', SandNote(
       id: 'N12',
-      title: 'Your strap is back',
+      title: sandL10n.yourStrapIsBack,
       body: flatDays >= 1
           ? 'It was flat for ${_days(flatDays)}; ${flatDays.round() == 1 ? 'that day has' : 'those days have'} no data.'
           : '${_span(b.to.difference(b.from))} downloaded. Everything is in.',
@@ -546,7 +547,7 @@ List<_Candidate> _day(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
       id: 'morning',
       title: ill ? 'Your body may be fighting something' : m.title,
       body: ill
-          ? (m.illnessBody ?? 'Resting heart rate, HRV and skin temperature are all off your normal. Keep today easy.')
+          ? (m.illnessBody ?? sandL10n.restingHeartRateHRVAndSkinTemperature)
           : m.body,
       thread: _dayThread,
       level: NoteLevel.passive,
@@ -561,7 +562,7 @@ List<_Candidate> _day(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
     final need = i.needSeconds;
     out.add(_Candidate('N10', 'N10@${_date(wd)}', SandNote(
       id: 'N10',
-      title: 'Wind down',
+      title: sandL10n.windDown2,
       body: [
         i.planLearned ? 'In bed by ${_hm(bed)} puts tomorrow back near your usual.' : 'In bed by ${_hm(bed)}.',
         if (need != null) '${_span(Duration(seconds: need.round()))} of sleep needed.',
@@ -581,8 +582,8 @@ List<_Candidate> _day(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
       id: 'N11:${p.id}',
       title: '${p.name} at ${_hm(p.at)}',
       body: switch (p.exercises) {
-        0 => 'Tap to start.',
-        1 => '1 exercise. Tap to start.',
+        0 => sandL10n.tapToStart,
+        1 => sandL10n.n1ExerciseTapToStart,
         final n => '$n exercises. Tap to start.',
       },
       thread: _dayThread,
@@ -602,7 +603,7 @@ List<_Candidate> _day(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
     out.add(_Candidate('N17', key17, SandNote(
       id: 'N17',
       title: "You've used today's room: ${room.round()} pts",
-      body: "Anything more today digs into tomorrow's Reserve.",
+      body: sandL10n.anythingMoreTodayDigsIntoTomorrowS,
       thread: _dayThread,
       level: NoteLevel.passive,
       route: 'today',
@@ -641,7 +642,7 @@ List<_Candidate> _activity(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
       title: one == null
           ? '${g.length} activities to confirm'
           : 'Looks like a ${_span(one.length)} ${one.label}${pts == null ? '' : ' · ${pts.round()} pts of Load'}',
-      body: 'Tap to confirm or change it.',
+      body: sandL10n.tapToConfirmOrChangeIt,
       thread: _activityThread,
       level: NoteLevel.passive,
       route: 'activity',
@@ -676,8 +677,8 @@ List<_Candidate> _activity(NotifyInputs i, NotifyMemory mem, QuietHours quiet) {
     final bjj = sport == 'bjj';
     out.add(_Candidate('N16', 'N16@${b.id}', SandNote(
       id: 'N16',
-      title: bjj ? 'Looks like you started BJJ' : 'Looks like you started a lift',
-      body: bjj ? 'Start the session to time your rounds.' : 'Start the session to log your sets.',
+      title: bjj ? 'Looks like you started BJJ' : sandL10n.looksLikeYouStartedALift,
+      body: bjj ? 'Start the session to time your rounds.' : sandL10n.startTheSessionToLogYourSets,
       thread: _activityThread,
       level: NoteLevel.active,
       route: 'session:new:$sport',
@@ -699,7 +700,7 @@ bool _sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month 
 String _two(int v) => v.toString().padLeft(2, '0');
 String _hm(DateTime t) => '${_two(t.hour)}:${_two(t.minute)}';
 
-const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+final _weekdays = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
 String _weekday(DateTime t) => 'on ${_weekdays[t.weekday - 1]}';
 
 /// "at 08:24", or "on Monday at 08:24" when it was not today.

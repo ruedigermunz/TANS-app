@@ -7,6 +7,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'package:store/store.dart';
 
 import 'export.dart';
+import '../sand_l10n.dart';
 
 /// The picked file is not a SAND database, or it cannot be read.
 class RestoreInvalid implements Exception {
@@ -56,7 +57,7 @@ class RestorePreview {
 /// Lets the user pick a SAND export. Null if they cancelled.
 Future<File?> pickSandExport() async {
   final picked = await FilePicker.pickFiles(
-    dialogTitle: 'Select a SAND export',
+    dialogTitle: sandL10n.selectASANDExport,
     type: FileType.custom,
     allowedExtensions: const ['gz', 'sqlite'],
   );
@@ -77,7 +78,7 @@ Future<RestorePreview> inspectSandExport(File file, {int? currentSchema}) async 
     final prepared = await _unpack(file, work);
     await _assertSqlite(prepared);
     final version = _userVersion(prepared);
-    if (version < 1) throw const RestoreInvalid('This file is not a SAND database.');
+    if (version < 1) throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     if (version > supported) throw RestoreNewer(version, supported);
     _assertSandTables(prepared, version);
     if (version < supported) await _migrate(prepared);
@@ -94,7 +95,7 @@ Future<RestorePreview> inspectSandExport(File file, {int? currentSchema}) async 
   } catch (e) {
     if (await work.exists()) await work.delete(recursive: true);
     if (e is RestoreInvalid || e is RestoreNewer) rethrow;
-    throw RestoreInvalid('Couldn\'t read that file.');
+    throw RestoreInvalid(sandL10n.couldnTReadThatFile);
   }
 }
 
@@ -145,7 +146,7 @@ Future<File> _unpack(File file, Directory work) async {
 Future<void> _assertSqlite(File file) async {
   final bytes = await file.openRead(0, 16).fold<List<int>>(<int>[], (a, b) => a..addAll(b));
   if (bytes.length < 16 || String.fromCharCodes(bytes.take(15)) != 'SQLite format 3') {
-    throw const RestoreInvalid('This file is not a SAND database.');
+    throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
   }
 }
 
@@ -154,7 +155,7 @@ int _userVersion(File file) {
   try {
     final check = db.select('PRAGMA integrity_check');
     if (check.isEmpty || check.first.values.first != 'ok') {
-      throw const RestoreInvalid('This file is not a SAND database.');
+      throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
     return db.select('PRAGMA user_version').first.values.first! as int;
   } finally {
@@ -170,10 +171,10 @@ void _assertSandTables(File file, int version) {
     };
     // daily_cycles and sleeps have been in every SAND schema.
     if (!names.contains('daily_cycles') || !names.contains('sleeps')) {
-      throw const RestoreInvalid('This file is not a SAND database.');
+      throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
     if (version >= 3 && !names.contains('sleep_nights')) {
-      throw const RestoreInvalid('This file is not a SAND database.');
+      throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
   } finally {
     db.close();

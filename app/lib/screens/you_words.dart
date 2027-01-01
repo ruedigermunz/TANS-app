@@ -1,5 +1,6 @@
 import '../data/gaps.dart';
 import '../design/sand_gaps.dart' show gapTime;
+import '../sand_l10n.dart';
 
 // The Strap card's words, copied from docs/design/you-page.md §4. Pure:
 // the page passes in what the link knows, tests check the words. They match
@@ -84,7 +85,7 @@ class StrapCardWords {
 
 /// "2 d 6 h", "5 h", "less than 1 h".
 String timeLeft(double hours) {
-  if (hours < 1) return 'less than 1 h';
+  if (hours < 1) return sandL10n.lessThan1H;
   final h = hours.round();
   if (h < 24) return '$h h';
   return '${h ~/ 24} d ${h % 24} h';
@@ -94,13 +95,13 @@ String timeLeft(double hours) {
 /// table wins, except that a charging strap is never "off your wrist".
 StrapCardWords strapCardWords(StrapCardInput i, {required DateTime now}) {
   if (!i.paired) {
-    return const StrapCardWords(
-      title: 'Strap',
-      line1: 'No strap yet',
-      line2: 'SAND reads a WHOOP 4.0 or 5.0 directly.',
+    return StrapCardWords(
+      title: sandL10n.strap,
+      line1: sandL10n.noStrapYet,
+      line2: sandL10n.sandReadsAWHOOP40Or,
       dashed: true,
       rim: StrapRim.sand,
-      action: 'Pair your strap',
+      action: sandL10n.pairYourStrap,
     );
   }
   final pct = i.pct;
@@ -122,13 +123,13 @@ StrapCardWords strapCardWords(StrapCardInput i, {required DateTime now}) {
       return StrapCardWords(title: i.model, line1: 'Off your wrist$synced', line2: leftLine, fraction: fraction);
     }
     if (i.syncing) {
-      return StrapCardWords(title: i.model, line1: 'Downloading', fraction: fraction, progress: true);
+      return StrapCardWords(title: i.model, line1: sandL10n.downloading, fraction: fraction, progress: true);
     }
     if (pct != null && pct < 15) {
       return StrapCardWords(
         title: i.model,
         line1: '${pct.round()} %${left == null ? '' : ' · about ${timeLeft(left)} left'}',
-        line2: 'Charge it before bed.',
+        line2: sandL10n.chargeItBeforeBed,
         fraction: fraction,
         tone: StrapTone.warning,
       );
@@ -149,7 +150,7 @@ StrapCardWords strapCardWords(StrapCardInput i, {required DateTime now}) {
       return StrapCardWords(
         title: i.model,
         line1: 'Last seen$p · ${gapTime(c.at, now: now)}',
-        line2: 'Probably flat. Put the battery pack on; it reconnects by itself.',
+        line2: sandL10n.probablyFlatPutTheBatteryPackOn,
         fraction: 0,
         tone: StrapTone.grey,
         rim: StrapRim.ember,
@@ -160,15 +161,15 @@ StrapCardWords strapCardWords(StrapCardInput i, {required DateTime now}) {
   if (i.searching && !away) {
     return StrapCardWords(
       title: i.model,
-      line1: 'Looking for your strap',
-      line2: 'Keep it close and awake: tap it twice.',
+      line1: sandL10n.lookingForYourStrap,
+      line2: sandL10n.keepItCloseAndAwakeTapIt,
       sweep: true,
     );
   }
   return StrapCardWords(
     title: i.model,
     line1: c == null ? 'Not connected' : 'Last seen ${gapTime(c.at, now: now)}',
-    line2: 'It keeps recording while it\'s on your wrist. Bring your phone near it.',
+    line2: sandL10n.itKeepsRecordingWhileItSOn2,
     fraction: c?.pct == null ? null : c!.pct! / 100,
     tone: StrapTone.grey,
   );

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:metrics/metrics.dart';
 
+import '../sand_l10n.dart';
+
 /// Live heart-rate card helpers. The trace is a stylised beat timed to the
 /// strap, not an ECG. Spec: docs/metrics/91-live-heart-rate.md.
 
@@ -92,9 +94,9 @@ String? pulsePatternLabel(List<int> rr, double? usualHrvMs) {
   final live = liveRmssd(rr);
   if (live == null) return null;
   final ratio = live / usualHrvMs;
-  if (ratio >= 0.75 && ratio <= 1.35) return 'usual (est.)';
-  if (ratio < 0.75) return 'lower than usual (est.)';
-  return 'higher than usual (est.)';
+  if (ratio >= 0.75 && ratio <= 1.35) return sandL10n.pulseUsualEst;
+  if (ratio < 0.75) return sandL10n.pulseLowerEst;
+  return sandL10n.pulseHigherEst;
 }
 
 /// Still or moving from one second of strap acceleration, in raw counts

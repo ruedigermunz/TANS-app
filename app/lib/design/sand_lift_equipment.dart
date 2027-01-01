@@ -13,14 +13,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// Dumbbell weights, per hand.
-const kDumbbells = <double>[
+final kDumbbells = <double>[
   2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40, 42.5, 45, 47.5, 50, //
 ];
 
 /// Kettlebell weights.
-const kKettlebells = <double>[4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 48];
+final kKettlebells = <double>[4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 48];
 
 enum WeightShape { hex, bell }
 
@@ -49,23 +50,23 @@ String _kg(double v) {
 
 const _k = 0.62; // perspective
 
-const _metalStops = [Color(0xFFB1B2B5), Color(0xFF757679), Color(0xFF414245), Color(0xFF26272A)];
-const _metalAt = [0.0, 0.35, 0.7, 1.0];
-const _metalFaceA = Color(0xFF97989B);
-const _metalFaceB = Color(0xFF454649);
-const _endCap = Color(0xFFB1B2B5);
-const _bandStops = [Color(0xFFE6CBA6), Color(0xFFC8A57A), Color(0xFF8E6C47), Color(0xFF5E452B)];
-const _bandAt = [0.0, 0.25, 0.75, 1.0];
-const _faceStops = [Color(0xFFF6E3C8), Color(0xFFE3C49F), Color(0xFFC6A276)];
-const _faceAt = [0.0, 0.6, 1.0];
-const _faceEdge = Color(0x805E452B);
-const _faceGroove = Color(0x4D5E452B);
-const _hub = Color(0xFF3A2C1C);
-const _base = Color(0xFF5E452B);
-const _stampFill = Color(0x996E5236);
-const _stampStroke = Color(0x80FFF0D7);
-const _bandText = Color(0xBF4E3A24);
-const _ironNumber = Color(0xFFD8D9DC);
+final _metalStops = [Color(0xFFB1B2B5), Color(0xFF757679), Color(0xFF414245), Color(0xFF26272A)];
+final _metalAt = [0.0, 0.35, 0.7, 1.0];
+final _metalFaceA = Color(0xFF97989B);
+final _metalFaceB = Color(0xFF454649);
+final _endCap = Color(0xFFB1B2B5);
+final _bandStops = [Color(0xFFE6CBA6), Color(0xFFC8A57A), Color(0xFF8E6C47), Color(0xFF5E452B)];
+final _bandAt = [0.0, 0.25, 0.75, 1.0];
+final _faceStops = [Color(0xFFF6E3C8), Color(0xFFE3C49F), Color(0xFFC6A276)];
+final _faceAt = [0.0, 0.6, 1.0];
+final _faceEdge = Color(0x805E452B);
+final _faceGroove = Color(0x4D5E452B);
+final _hub = Color(0xFF3A2C1C);
+final _base = Color(0xFF5E452B);
+final _stampFill = Color(0x996E5236);
+final _stampStroke = Color(0x80FFF0D7);
+final _bandText = Color(0xBF4E3A24);
+final _ironNumber = Color(0xFFD8D9DC);
 
 class _Pal {
   const _Pal(this.dark);
@@ -79,7 +80,7 @@ class _Pal {
   Color get tokenText => dark ? _ironNumber : const Color(0xFF353639);
 }
 
-const _pickedText = Color(0xFF1A1B1E);
+final _pickedText = Color(0xFF1A1B1E);
 
 TextStyle _geist(double size, double weight, {Color? color, Paint? foreground, double tracking = 0}) => TextStyle(
   fontFamily: 'Geist',
@@ -135,7 +136,7 @@ void _metalCylinder(Canvas c, double x0, double x1, double cy, double r, {Color?
     face,
     faceColor != null
         ? (Paint()..color = faceColor)
-        : (Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [_metalFaceA, _metalFaceB]).createShader(face)),
+        : (Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [_metalFaceA, _metalFaceB]).createShader(face)),
   );
   c.drawOval(face, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.8..color = const Color(0x59000000));
 }
@@ -160,7 +161,7 @@ void _shadow(Canvas c, _Pal pal, Offset centre, double rx) {
 /// Plate face: radial sand with edge, groove and hub.
 void _plateFace(Canvas c, double x, double cy, double r, {double hub = 16}) {
   final face = _faceRect(x, cy, r);
-  c.drawOval(face, Paint()..shader = const RadialGradient(center: Alignment(-0.4, -0.5), radius: 1.0, colors: _faceStops, stops: _faceAt).createShader(face));
+  c.drawOval(face, Paint()..shader = RadialGradient(center: Alignment(-0.4, -0.5), radius: 1.0, colors: _faceStops, stops: _faceAt).createShader(face));
   c.drawOval(face, Paint()..style = PaintingStyle.stroke..strokeWidth = 1..color = _faceEdge);
   c.drawOval(_faceRect(x, cy, r * 0.86), Paint()..style = PaintingStyle.stroke..strokeWidth = 1.2..color = _faceGroove);
   final h = math.min(hub, r * 0.3);
@@ -169,9 +170,9 @@ void _plateFace(Canvas c, double x, double cy, double r, {double hub = 16}) {
 
 // -------------------------------------------------------------- the bar
 
-const _plateKg = [25.0, 20, 15, 10, 5, 2.5, 1.25];
-const _plateR = <double>[70, 66, 57, 48, 36, 28, 23];
-const _plateT = <double>[24, 21, 18, 15, 11, 9, 7];
+final _plateKg = [25.0, 20, 15, 10, 5, 2.5, 1.25];
+final _plateR = <double>[70, 66, 57, 48, 36, 28, 23];
+final _plateT = <double>[24, 21, 18, 15, 11, 9, 7];
 
 int _row(double kg) {
   var best = 0;
@@ -184,15 +185,15 @@ int _row(double kg) {
 double _radius(double kg) => _plateR[_row(kg)];
 double _thick(double kg) => _plateT[_row(kg)];
 
-const _barW = 361.0;
-const _barH = 188.0;
-const _cy = 100.0;
-const _sleeveEnd = 342.0;
-const _slide = 60.0;
-const _inTime = Duration(milliseconds: 340);
-const _outTime = Duration(milliseconds: 170);
-const _bumpTime = Duration(milliseconds: 300);
-const _overshoot = Cubic(0.22, 1.0, 0.36, 1.1);
+final _barW = 361.0;
+final _barH = 188.0;
+final _cy = 100.0;
+final _sleeveEnd = 342.0;
+final _slide = 60.0;
+final _inTime = const Duration(milliseconds: 340);
+final _outTime = const Duration(milliseconds: 170);
+final _bumpTime = const Duration(milliseconds: 300);
+final _overshoot = Cubic(0.22, 1.0, 0.36, 1.1);
 
 class _Plate {
   _Plate(this.kg, this.born, this.size);
@@ -292,7 +293,7 @@ class _BarLoadState extends State<BarLoad> with SingleTickerProviderStateMixin {
     // A bar of 0 is a plate-loaded machine: only the plates count.
     final sled = widget.bar == 0;
     final barText = sled ? 'Plates only' : 'Bar ${_kg(widget.bar)} ${widget.unit}';
-    final line = widget.perSide.isEmpty ? (sled ? 'No plates' : 'Empty bar') : '${widget.perSide.map(_kg).join(' + ')} each side';
+    final line = widget.perSide.isEmpty ? (sled ? 'No plates' : sandL10n.emptyBar) : '${widget.perSide.map(_kg).join(' + ')} each side';
     final label = '$barText with ${widget.perSide.isEmpty ? 'no plates' : '${widget.perSide.map(_kg).join(' + ')} each side'}';
     final pal = _Pal.of(context);
     return LayoutBuilder(
@@ -339,7 +340,7 @@ class _BarPainter extends CustomPainter {
   @override
   void paint(Canvas c, Size size) {
     c.scale(size.width / _barW);
-    c.clipRect(const Rect.fromLTWH(0, 0, _barW, _barH));
+    c.clipRect(Rect.fromLTWH(0, 0, _barW, _barH));
     final t = now.value;
     final alive = plates.where((p) => p.died == null).toList();
 
@@ -426,8 +427,8 @@ class PlateRack extends StatelessWidget {
   /// [plates] are in [unit], 'kg' or 'lb'.
   final String unit;
 
-  static const _w = 80.0;
-  static const _gap = 2.0;
+  static final _w = 80.0;
+  static final _gap = 2.0;
 
   @override
   Widget build(BuildContext context) {
@@ -436,9 +437,9 @@ class PlateRack extends StatelessWidget {
       height: 88,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        physics: const _SnapPhysics(extent: _w + _gap),
+        physics: _SnapPhysics(extent: _w + _gap),
         itemCount: plates.length,
-        separatorBuilder: (_, _) => const SizedBox(width: _gap),
+        separatorBuilder: (_, _) => SizedBox(width: _gap),
         itemBuilder: (context, i) {
           final kg = plates[i];
           final r = _rackRadius(_asKg(kg, unit));
@@ -456,7 +457,7 @@ class PlateRack extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    CustomPaint(size: const Size(_w, 88), painter: _IronPainter(r, pal)),
+                    CustomPaint(size: Size(_w, 88), painter: _IronPainter(r, pal)),
                     Transform.translate(offset: Offset(0, -0.22 * r), child: Text(_kg(kg), style: _geist(size, 700, color: _ironNumber))),
                     Transform.translate(
                       offset: Offset(0, 0.5 * r),
@@ -559,11 +560,11 @@ class _DumbbellPainter extends CustomPainter {
   @override
   void paint(Canvas c, Size size) {
     c.scale(size.width / 361);
-    const cy = 84.0;
+    final cy = 84.0;
     final r = 30 + 0.75 * drawn;
     final t = 28 + 0.5 * drawn;
-    const h0 = 180.5 - 42;
-    const h1 = 180.5 + 42;
+    final h0 = 180.5 - 42;
+    final h1 = 180.5 + 42;
     _shadow(c, pal, Offset(180.5, cy + r + 2), (h1 - h0) / 2 + t + 10);
     _head(c, h0 - t, h0, cy, r);
     _metalCylinder(c, h0, h1, cy, 3.5);
@@ -627,13 +628,13 @@ class _KettlebellPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = w
         ..strokeCap = StrokeCap.round
-        ..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: _bandStops, stops: _bandAt).createShader(hb),
+        ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: _bandStops, stops: _bandAt).createShader(hb),
     );
 
     // Flat base and body.
     c.drawOval(Rect.fromCenter(center: Offset(cx, cy + r * 0.97), width: r * 0.9, height: r * 0.16), Paint()..color = _base);
     final body = Rect.fromCircle(center: Offset(cx, cy), radius: r);
-    c.drawCircle(Offset(cx, cy), r, Paint()..shader = const RadialGradient(center: Alignment(-0.4, -0.5), radius: 1.0, colors: _faceStops, stops: _faceAt).createShader(body));
+    c.drawCircle(Offset(cx, cy), r, Paint()..shader = RadialGradient(center: Alignment(-0.4, -0.5), radius: 1.0, colors: _faceStops, stops: _faceAt).createShader(body));
     c.drawCircle(Offset(cx, cy), r, Paint()..style = PaintingStyle.stroke..strokeWidth = 1..color = _faceEdge);
     _stamp(c, _kg(kg), Offset(cx, cy + 0.08 * r), 0.5 * r, sx: 1);
   }
@@ -661,7 +662,7 @@ class WeightPicker extends StatefulWidget {
 }
 
 class _WeightPickerState extends State<WeightPicker> {
-  static const _w = 50.0;
+  static final _w = 50.0;
   final _scroll = ScrollController();
   bool _placed = false;
 
@@ -823,10 +824,10 @@ class PinStack extends StatefulWidget {
 }
 
 class _PinStackState extends State<PinStack> {
-  static const _row = 44.0;
-  static const _pitch = 48.0;
-  static const _height = 200.0;
-  static const _pad = (_height - _row) / 2;
+  static final _row = 44.0;
+  static final _pitch = 48.0;
+  static final _height = 200.0;
+  static final _pad = (_height - _row) / 2;
 
   late final _scroll = ScrollController(initialScrollOffset: _index * _pitch);
 
@@ -893,7 +894,7 @@ class _PinStackState extends State<PinStack> {
                       for (final x in [left + 16, left + pw - 56]) Positioned(left: x, top: 0, bottom: 0, width: 6, child: _Rod()),
                       SingleChildScrollView(
                         controller: _scroll,
-                        physics: const _SnapPhysics(extent: _pitch),
+                        physics: _SnapPhysics(extent: _pitch),
                         child: SizedBox(
                           width: w,
                           height: 2 * _pad + values.length * _pitch - (_pitch - _row),
@@ -945,7 +946,7 @@ class _PinStackState extends State<PinStack> {
             },
           ),
           const SizedBox(height: Space.sm),
-          Text('Tap where the pin goes', style: SignalType.caption.copyWith(color: c.textTertiary)),
+          Text(sandL10n.tapWhereThePinGoes, style: SignalType.caption.copyWith(color: c.textTertiary)),
         ],
       ),
     );

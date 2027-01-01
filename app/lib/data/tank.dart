@@ -21,6 +21,7 @@ import 'motion_model.dart';
 import 'places.dart';
 import 'profile.dart';
 import 'training.dart' show kSessionStaleAfter, sessionCost;
+import '../sand_l10n.dart';
 
 /// Today's tank, measured: the morning level from last night, the Load since
 /// waking from the strap, Reserve through the day, and tomorrow's forecast.
@@ -163,12 +164,12 @@ class DayToday {
   final DateTime? measuredUntil;
 
   /// How sure each number is (matches docs/metrics/audit.md).
-  static const method = MethodNote(
-    summary: 'Load: the cost of raised heart rate over the seconds the strap recorded, from your usual wake, and '
-        'any activity before it. Time without data counts as nothing, so Load is what was measured, not the whole day.',
-    citation: 'Banister 1991. docs/metrics/30-sleep-load-reserve.md',
-    confidence: 'Load: Estimate, at least this much when part of the day is missing. Activities: Unvalidated. '
-        'Stress: Unvalidated. Steps: the phone\'s own count. No Reserve without a night',
+  static final method = MethodNote(
+    summary: sandL10n.loadTheCostOfRaisedHeartRate +
+        sandL10n.anyActivityBeforeItTimeWithoutData,
+    citation: sandL10n.banister1991DocsMetrics30SleepLoad,
+    confidence: sandL10n.loadEstimateAtLeastThisMuchWhen +
+        sandL10n.stressUnvalidatedStepsThePhoneSOwn,
     version: 'day-no-night-v2', // v2: today's coverage only up to the downloaded data
   );
 
@@ -255,7 +256,7 @@ class LoadBout {
     if (session != null) return session!.title;
     final l = activity;
     // Found but not named: SAND asks (docs/metrics/41, step 7).
-    if (l == null) return 'Exercise?';
+    if (l == null) return sandL10n.exercise;
     return guessed ? '${l.title}?' : l.title;
   }
 
@@ -264,7 +265,7 @@ class LoadBout {
     final parts = [
       '${a.minutes} min',
       if (where != null) 'at $where',
-      if (activity == null || neutral) 'what was it?' else if (!isTraining) 'not training',
+      if (activity == null || neutral) sandL10n.whatWasIt else if (!isTraining) sandL10n.notTraining,
     ];
     return parts.join(', ');
   }
@@ -309,7 +310,7 @@ Future<({String top, double p, List<(String, double)> all})?> _motionGuess(AppDa
   return _motionCache[key] = guess;
 }
 
-const _motionNames = {
+final _motionNames = {
   'walking': ActivityLabel.walk,
   'running': ActivityLabel.run,
   'cycling': ActivityLabel.ride,
@@ -814,7 +815,7 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
       lastSleepHours: lastSleepHours, loadSoFar: 0);
   final ledger = <LedgerEntry>[
     LedgerEntry(
-      label: 'Sleep',
+      label: sandL10n.sleep,
       detail: '${_hm(last.asleep)} asleep, refilled to ${level.round()}',
       start: DateTime.fromMillisecondsSinceEpoch(last.onset * 1000),
       end: wake,
@@ -822,7 +823,7 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
       kind: LedgerKind.added,
     ),
     LedgerEntry(
-      label: 'Being awake',
+      label: sandL10n.beingAwake,
       detail: 'sleep pressure building since ${_clock(wake)}',
       start: wake,
       end: clampedNow,
@@ -840,7 +841,7 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
       ),
     for (final (a, b) in naps)
       LedgerEntry(
-        label: 'Nap',
+        label: sandL10n.nap,
         detail: '${(b - a) ~/ 60} min asleep',
         start: DateTime.fromMillisecondsSinceEpoch(a * 1000),
         end: DateTime.fromMillisecondsSinceEpoch(b * 1000),
@@ -852,9 +853,9 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
       ),
     if (loadPoints(imp) - boutTotal >= 0.5)
       LedgerEntry(
-        label: 'Everyday movement',
+        label: sandL10n.everydayMovement,
         detail: minor.isEmpty
-            ? 'walking about, standing, light effort'
+            ? sandL10n.walkingAboutStandingLightEffort
             : 'walking about, light effort, and ${minor.length} short ${minor.length == 1 ? 'bout' : 'bouts'} under the activity bar',
         start: wake,
         end: clampedNow,
@@ -873,17 +874,16 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
     past: past,
     forecast: forecastLine,
     ledger: ledger,
-    method: const MethodNote(
-      summary: 'Morning level: last night\'s HRV, resting heart rate and breathing compared with your previous '
-          '30 nights. Through the day it falls with sleep pressure (two-process model) and with Load, the cost '
-          'of raised heart rate (Banister impulse). Tomorrow\'s range: fitted on 753 day pairs of one person\'s '
-          'earlier strap history, not on yours yet; half of those mornings landed inside it.',
-      citation: 'Plews 2013; Buchheit 2014; Borbély 1982; Daan, Beersma & Borbély 1984; Banister 1991. '
-          'docs/metrics/30-sleep-load-reserve.md',
+    method: MethodNote(
+      summary: sandL10n.morningLevelLastNightSHRVResting +
+          sandL10n.n30NightsThroughTheDayItFalls +
+          sandL10n.ofRaisedHeartRateBanisterImpulseTomorrow +
+          sandL10n.earlierStrapHistoryNotOnYoursYet,
+      citation: '${sandL10n.plews2013Buchheit2014BorbLy1982}docs/metrics/30-sleep-load-reserve.md',
       // Honest for anyone (audit-2026-11 #3): the 0.84 was on one person's WHOOP
       // inputs, not on SAND's own measurements, and the 0–100 scale is theirs.
-      confidence: 'Estimate. The scale and the forecast were fitted on one person\'s strap history (826 nights); '
-          'SAND\'s own measurements are not checked against a reference yet. Tomorrow: ±16 for half of that person\'s days',
+      confidence: sandL10n.estimateTheScaleAndTheForecastWere +
+          sandL10n.sandSOwnMeasurementsAreNotChecked,
       version: 'tank-v4',
     ),
     tomorrow: (expected: tomorrow.expected, low: tomorrow.low, high: tomorrow.high),

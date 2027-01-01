@@ -1,5 +1,7 @@
 import 'package:store/store.dart';
 
+import '../sand_l10n.dart';
+
 /// What was eaten on one day. Macros stay null when no entry reported them.
 class DayEaten {
   const DayEaten({required this.kcal, this.proteinG, this.carbsG, this.fatG, required this.entries});
@@ -26,6 +28,6 @@ DayEaten eatenOf(List<FoodEntryRow> entries) {
 /// "1,450 of 2,300 kcal"
 String eatenOfTarget(double eaten, double? target, String Function(int) thousands) {
   final e = thousands(eaten.round());
-  if (target == null) return '$e kcal';
-  return '$e of ${thousands(target.round())} kcal';
+  if (target == null) return sandL10n.kcalAmount(e);
+  return sandL10n.eatenOfTarget(e, thousands(target.round()));
 }

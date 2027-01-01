@@ -7,6 +7,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// The shared state of one opening.
 class Opening {
@@ -24,10 +25,10 @@ class Opening {
   final heroHeld = ValueNotifier<bool>(false);
 
   /// On Today's Reserve number, so the refill knows where to land.
-  final heroKey = GlobalKey(debugLabel: 'opening hero');
+  final heroKey = GlobalKey(debugLabel: sandL10n.openingHero);
 
   // The reveal, in its own fractions of [revealLength].
-  static const revealLength = Duration(milliseconds: 950);
+  static final revealLength = const Duration(milliseconds: 950);
 
   /// The sky's light comes up first.
   static double sky(double r) => Motion.settle.transform((r / 0.65).clamp(0.0, 1.0));

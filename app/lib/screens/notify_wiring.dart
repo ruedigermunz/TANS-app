@@ -5,6 +5,7 @@ import '../data/tonight.dart';
 import '../data/verdict.dart';
 import '../devices/notify/engine.dart' show BoutNews, MorningNews;
 import '../data/findings.dart' show hm;
+import '../sand_l10n.dart';
 
 // What the app tells the notification engine (docs/design/
 // data-gaps-and-notifications.md §4.2), worded here because screens own the
@@ -58,7 +59,7 @@ List<BoutNews> boutNews(TankToday? t, [DayToday? d]) => [
 
 /// "Run" → "run"; "Lift?" → "possible lift".
 String _plain(String label) {
-  final guessed = label.endsWith('?');
+  final guessed = label.endsWith(sandL10n.msg);
   final w = (guessed ? label.substring(0, label.length - 1) : label).toLowerCase();
   return guessed ? 'possible $w' : w;
 }

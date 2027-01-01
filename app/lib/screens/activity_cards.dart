@@ -77,7 +77,7 @@ class _SessionCardState extends State<_SessionCard> {
         if (cost != null)
           Text('−${cost.toStringAsFixed(1)}', style: SandType.subhead.copyWith(color: c.textSecondary))
         else if (d != null && s.endUtc != null)
-          Text('not measured', style: SandType.footnote.copyWith(color: c.textTertiary)),
+          Text(sandL10n.notMeasured3, style: SandType.footnote.copyWith(color: c.textTertiary)),
       ],
     );
     if (picture != null) {
@@ -100,7 +100,7 @@ class _SessionCardState extends State<_SessionCard> {
     final stats = <(String, String)>[
       if (km != null) (km.toStringAsFixed(km >= 10 ? 1 : 2), 'km'),
       if (pace != null) ('${pace ~/ 60}:${(pace % 60).round().toString().padLeft(2, '0')}', '/km'),
-      if (mins != null) ('$mins', 'min') else ('Live', 'now'),
+      if (mins != null) ('$mins', 'min') else (sandL10n.live, 'now'),
       if (s.rpe != null && km == null) (s.rpe!.round().toString(), 'effort'),
     ];
     final bpm = d?.summary.meanHr;
@@ -317,7 +317,7 @@ class _BoutCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(b.points.toStringAsFixed(1), style: SandType.body.copyWith(color: c.text)),
-              Text('Load', style: SandType.footnote.copyWith(color: c.textTertiary)),
+              Text(sandL10n.load, style: SandType.footnote.copyWith(color: c.textTertiary)),
             ],
           ),
         ],
@@ -347,7 +347,7 @@ class _PastActivityCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l?.title ?? 'Activity', style: SandType.body.copyWith(color: c.text)),
+                Text(l?.title ?? sandL10n.activity, style: SandType.body.copyWith(color: c.text)),
                 Text('${_when(start)}, $mins min', style: SandType.footnote.copyWith(color: c.textSecondary)),
               ],
             ),
@@ -356,7 +356,7 @@ class _PastActivityCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(((a['points'] as num?) ?? 0).toStringAsFixed(1), style: SandType.body.copyWith(color: c.text)),
-              Text('Load', style: SandType.footnote.copyWith(color: c.textTertiary)),
+              Text(sandL10n.load, style: SandType.footnote.copyWith(color: c.textTertiary)),
             ],
           ),
         ],
@@ -368,7 +368,7 @@ class _PastActivityCard extends StatelessWidget {
 String _when(DateTime t) {
   final now = appNow();
   final d = DateTime(now.year, now.month, now.day).difference(DateTime(t.year, t.month, t.day)).inDays;
-  const w = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  final w = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
   return '${d == 0
       ? 'Today'
       : d == 1
@@ -425,5 +425,5 @@ class _AllActivities extends StatelessWidget {
   final List<Widget> items;
 
   @override
-  Widget build(BuildContext context) => SignalPage(leading: const BackLink(), title: 'Activities', children: items);
+  Widget build(BuildContext context) => SignalPage(leading: BackLink(), title: sandL10n.activities, children: items);
 }

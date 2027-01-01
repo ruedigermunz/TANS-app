@@ -170,7 +170,7 @@ class NowRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 10),
             decoration: BoxDecoration(color: c.sand, borderRadius: BorderRadius.circular(10)),
             child: Text(
-              label,
+              label == 'Now' ? sandL10n.now : label,
               style: SandType.footnote.copyWith(color: c.surface, fontWeight: FontWeight.w500),
             ),
           ),
@@ -262,9 +262,9 @@ class AgendaQuestion extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 40 + Gap.s8 + 32 + Gap.s12),
                 child: Row(
                   children: [
-                    button('Yes', onYes),
+                    button(sandL10n.yes, onYes),
                     const SizedBox(width: Gap.s8),
-                    button('Something else', onOther),
+                    button(sandL10n.somethingElse, onOther),
                   ],
                 ),
               ),
@@ -333,7 +333,7 @@ class DayAgenda extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Expanded(
-                child: Text('Your day', style: SandType.headline.copyWith(color: c.text)),
+                child: Text(sandL10n.yourDay, style: SandType.headline.copyWith(color: c.text)),
               ),
               if (note != null)
                 Flexible(
@@ -350,7 +350,7 @@ class DayAgenda extends StatelessWidget {
               if (onShare != null)
                 Semantics(
                   button: true,
-                  label: 'Share your day',
+                  label: sandL10n.shareYourDay,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onShare,

@@ -11,6 +11,7 @@ import 'sand_motion_nav.dart';
 import 'sand_tide.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// Your day as one picture to post: the window at that moment, Reserve on
 /// the sky, then every moment of the day in order (spec
@@ -28,11 +29,11 @@ class DayShareCard extends StatelessWidget {
   });
 
   /// Drawn [width] wide: the scene's sun and moon are placed for it.
-  static const width = 360.0;
+  static final width = 360.0;
 
   /// The horizon in the card, and where the list starts.
-  static const _horizon = 168.0;
-  static const _window = 292.0;
+  static final _horizon = 168.0;
+  static final _window = 292.0;
 
   final TideScene scene;
   final String date;
@@ -220,7 +221,7 @@ class _DayShareSheetState extends State<_DayShareSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Share your day',
+          sandL10n.shareYourDay,
           style: SandType.headline.copyWith(color: c.text),
         ),
         const SizedBox(height: Gap.s16),
@@ -238,7 +239,7 @@ class _DayShareSheetState extends State<_DayShareSheet> {
         ),
         const SizedBox(height: Gap.s16),
         SandButton(
-          _busy ? 'Making the picture' : 'Share',
+          _busy ? 'Making the picture' : sandL10n.share,
           color: c.text,
           icon: SandIcons.share,
           onTap: _busy ? null : _share,

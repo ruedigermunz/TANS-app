@@ -17,6 +17,7 @@ import '../devices/whoop4_link.dart';
 import '../devices/battery_life.dart';
 import 'strap_entry_native.dart' show motionCapture, strapCardInput;
 import 'strap_lead.dart';
+import '../sand_l10n.dart';
 
 /// One link for the whole app, so leaving this screen keeps the strap
 /// connected.
@@ -57,10 +58,10 @@ class _StrapScreenState extends State<StrapScreen> {
         final remembered = waiting || (l.savedId != null && l.phase == LinkPhase.idle);
         final hr = l.hr ?? l.hrsHr;
         return SandPage(
-          title: 'Strap',
+          title: sandL10n.strap,
           tone: Tone.today,
           quietSky: true,
-          leading: const BackLink('You'),
+          leading: BackLink(sandL10n.you),
           children: [
             strapLeadCard(context, strapCardInput()!),
 
@@ -72,54 +73,54 @@ class _StrapScreenState extends State<StrapScreen> {
                 moving: _freshMotion(l),
                 usualHrvMs: _usualHrv(context),
               ),
-              const SandSectionTitle('Device', top: Gap.s32),
+              SandSectionTitle(sandL10n.device, top: Gap.s32),
               _DeviceGroup(link: l),
-              const SandSectionTitle('Battery', top: Gap.s32),
+              SandSectionTitle(sandL10n.battery, top: Gap.s32),
               _BatteryGroup(link: l),
-              const SandSectionTitle('History', top: Gap.s32),
+              SandSectionTitle(sandL10n.history, top: Gap.s32),
               _HistoryGroup(link: l),
               const _GapsGroup(),
-              const SandSectionTitle('Signal', top: Gap.s32),
+              SandSectionTitle(sandL10n.signal, top: Gap.s32),
               SandGroup(children: [
                 SandRow(
-                  title: 'Beat to beat',
+                  title: sandL10n.beatToBeat,
                   value: l.rr.isEmpty ? '–' : '${l.rr.reversed.take(3).join(', ')} ms',
                 ),
-                SandRow(title: 'On your wrist', value: l.wearing == null ? '–' : (l.wearing! ? 'Yes' : 'No')),
+                SandRow(title: sandL10n.onYourWrist2, value: l.wearing == null ? '–' : (l.wearing! ? 'Yes' : sandL10n.no)),
                 SandRow(
-                  title: 'Frames',
+                  title: sandL10n.frames,
                   value: '${l.framesOk}',
                   valueNote: l.framesBad == 0 ? 'all clean' : '${l.framesBad} bad',
                   noteColor: l.framesBad == 0 ? null : c.warning,
                 ),
               ]),
-              const SandSectionTitle('Motion during activity', top: Gap.s32),
+              SandSectionTitle(sandL10n.motionDuringActivity, top: Gap.s32),
               const _CaptureGroup(),
               const SizedBox(height: Gap.s32),
-              SandButton('Disconnect', color: c.text, kind: SandButtonKind.tinted, height: 44, onTap: l.disconnect),
+              SandButton(sandL10n.disconnect, color: c.text, kind: SandButtonKind.tinted, height: 44, onTap: l.disconnect),
               const SizedBox(height: Gap.s8),
-              SandButton('Forget this strap', color: c.warning, kind: SandButtonKind.text, height: 44, onTap: l.forget),
+              SandButton(sandL10n.forgetThisStrap, color: c.warning, kind: SandButtonKind.text, height: 44, onTap: l.forget),
             ] else if (remembered) ...[
               const SizedBox(height: Gap.s12),
               Text(
                 waiting
-                    ? 'Remembered. It connects by itself whenever it is near your phone, even if you never open this page.'
-                    : 'Remembered, but connecting by itself is paused.',
+                    ? sandL10n.rememberedItConnectsByItselfWheneverIt
+                    : sandL10n.rememberedButConnectingByItselfIsPaused,
                 style: SandType.footnote.copyWith(color: c.textSecondary),
               ),
-              const SandSectionTitle('Device', top: Gap.s32),
+              SandSectionTitle(sandL10n.device, top: Gap.s32),
               _DeviceGroup(link: l),
               if (l.batteryPct != null) ...[
-                const SandSectionTitle('Last known battery', top: Gap.s32),
+                SandSectionTitle(sandL10n.lastKnownBattery, top: Gap.s32),
                 _BatteryGroup(link: l),
               ],
               const _GapsGroup(),
               const SizedBox(height: Gap.s32),
               if (!waiting) ...[
-                SandButton('Connect now', color: c.sand, height: 44, feel: Feel.commit, onTap: () => l.resume()),
+                SandButton(sandL10n.connectNow, color: c.sand, height: 44, feel: Feel.commit, onTap: () => l.resume()),
                 const SizedBox(height: Gap.s8),
               ],
-              SandButton('Forget this strap', color: c.warning, kind: SandButtonKind.text, height: 44, onTap: l.forget),
+              SandButton(sandL10n.forgetThisStrap, color: c.warning, kind: SandButtonKind.text, height: 44, onTap: l.forget),
             ] else ...[
               if (l.stalePairing) ...[
                 const SizedBox(height: Gap.s16),
@@ -128,15 +129,15 @@ class _StrapScreenState extends State<StrapScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('The strap is not accepting this iPhone yet', style: SandType.headline.copyWith(color: c.text)),
+                      Text(sandL10n.theStrapIsNotAcceptingThisIPhone, style: SandType.headline.copyWith(color: c.text)),
                       const SizedBox(height: Gap.s8),
                       Text(
-                        'A strap only pairs with a new phone while it is in pairing mode.\n\n'
-                        '1. Put the strap in pairing mode.\n'
-                        '2. Come back here, tap the strap, and accept the Bluetooth Pairing Request.\n\n'
-                        'Still refused? This iPhone may hold an old pairing: open Settings → Bluetooth, '
-                        'tap ⓘ next to your WHOOP, tap Forget This Device, then repeat both steps. '
-                        'Close the WHOOP app too, since it may still hold the strap.',
+                        sandL10n.aStrapOnlyPairsWithANew +
+                        sandL10n.n1PutTheStrapInPairingMode +
+                        sandL10n.n2ComeBackHereTapTheStrap +
+                        sandL10n.stillRefusedThisIPhoneMayHoldAn +
+                        sandL10n.tapNextToYourWHOOPTapForget +
+                        sandL10n.closeTheWHOOPAppTooSinceIt,
                         style: SandType.subhead.copyWith(color: c.textSecondary),
                       ),
                     ],
@@ -144,37 +145,37 @@ class _StrapScreenState extends State<StrapScreen> {
                 ),
               ],
               SandSectionTitle(
-                'Nearby straps',
+                sandL10n.nearbyStraps,
                 top: Gap.s32,
-                link: l.scanning ? null : 'Scan again',
+                link: l.scanning ? null : sandL10n.scanAgain,
                 onLink: l.scanning ? null : l.scan,
               ),
               SandGroup(children: [
                 if (l.found.isEmpty)
                   SandRow(
-                    title: l.scanning ? 'Looking for a WHOOP strap' : 'No WHOOP strap found yet',
-                    subtitle: 'Keep it close and awake: tap it twice.',
+                    title: l.scanning ? 'Looking for a WHOOP strap' : sandL10n.noWHOOPStrapFoundYet,
+                    subtitle: sandL10n.keepItCloseAndAwakeTapIt,
                   ),
                 for (final s in l.found.values)
                   SandRow(
                     leading: SandIconDot(SandIcons.strap, color: c.sand),
                     title: s.name,
                     subtitle: _signalWords(s.rssi),
-                    value: busy ? '…' : 'Connect',
+                    value: busy ? '…' : sandL10n.connect,
                     onTap: busy ? null : () => l.connect(s.device),
                   ),
               ]),
               const SizedBox(height: Gap.s12),
               Text(
-                'A strap talks to one app at a time, so close the WHOOP app if it is open.',
+                sandL10n.aStrapTalksToOneAppAt,
                 style: SandType.footnote.copyWith(color: c.textTertiary),
               ),
             ],
 
             SandSectionTitle(
-              'Technical log',
+              sandL10n.technicalLog,
               top: Gap.s48,
-              link: _showLog ? 'Hide' : 'Show',
+              link: _showLog ? 'Hide' : sandL10n.showLabel,
               onLink: () => setState(() => _showLog = !_showLog),
             ),
             if (_showLog)
@@ -190,7 +191,7 @@ class _StrapScreenState extends State<StrapScreen> {
     );
   }
 
-  static String _signalWords(int rssi) => rssi >= -60 ? 'Close by' : (rssi >= -80 ? 'Nearby' : 'Far, bring it closer');
+  static String _signalWords(int rssi) => rssi >= -60 ? 'Close by' : (rssi >= -80 ? 'Nearby' : sandL10n.farBringItCloser);
 }
 
 /// Motion from the last few seconds of the strap stream, or null when none arrived.
@@ -220,7 +221,7 @@ class _DeviceGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final fw = link.firmware ?? link.hello?.firmware;
     return SandGroup(children: [
-      SandRow(title: 'Firmware', value: (fw == null || fw.isEmpty) ? '–' : fw),
+      SandRow(title: sandL10n.firmware, value: (fw == null || fw.isEmpty) ? '–' : fw),
     ]);
   }
 }
@@ -239,29 +240,29 @@ class _BatteryGroup extends StatelessWidget {
     final charging = packOn && (link.charging ?? false);
     final low = pct != null && pct < 15 && !charging;
     final pack = pct == null
-        ? 'Waiting for the strap'
+        ? sandL10n.waitingForTheStrap
         : charging
-            ? 'Charging'
+            ? sandL10n.charging
             : packOn
-                ? (pct >= 95 ? 'Full, pack on' : 'On, not charging')
-                : (low ? 'Off, put it on' : 'Off');
+                ? (pct >= 95 ? 'Full, pack on' : sandL10n.onNotCharging)
+                : (low ? 'Off, put it on' : sandL10n.off);
     final left = link.batteryHoursLeft;
     final flat = _flatBy(context, left, charging);
     return SandGroup(children: [
-      SandRow(title: 'Battery pack', value: pack, valueColor: low ? c.warning : null),
+      SandRow(title: sandL10n.batteryPack, value: pack, valueColor: low ? c.warning : null),
       if (!charging && pct != null && left == null)
-        const SandRow(title: 'Time left', value: 'Learning', valueNote: 'needs 2 h off the charger'),
+        SandRow(title: sandL10n.timeLeft, value: sandL10n.learning, valueNote: sandL10n.needs2HOffTheCharger),
       if (!charging && left != null)
-        SandRow(title: 'Time left', value: 'About ${batteryLeftText(left)}', valueNote: 'at the recent rate'),
+        SandRow(title: sandL10n.timeLeft, value: 'About ${batteryLeftText(left)}', valueNote: sandL10n.atTheRecentRate),
       if (flat != null)
         SandRow(
-          title: 'Flat by about',
+          title: sandL10n.flatByAbout,
           value: hhmm(flat.$1),
           valueColor: flat.$2 ? c.warning : null,
           valueNote: flat.$2 ? 'before you usually wake' : null,
           noteColor: c.warning,
         ),
-      if (link.batteryMv != null) SandRow(title: 'Voltage', value: '${(link.batteryMv! / 1000).toStringAsFixed(2)} V'),
+      if (link.batteryMv != null) SandRow(title: sandL10n.voltage, value: '${(link.batteryMv! / 1000).toStringAsFixed(2)} V'),
     ]);
   }
 
@@ -294,9 +295,9 @@ class _CaptureGroup extends StatelessWidget {
         final since = m.since;
         return SandGroup(children: [
           SandRow(
-            title: 'Record wrist motion',
-            subtitle: 'While your heart rate says you are active, so SAND learns what each activity looks like. '
-                'About 0.3 % battery an hour.',
+            title: sandL10n.recordWristMotion,
+            subtitle: sandL10n.whileYourHeartRateSaysYouAre +
+                sandL10n.about03BatteryAnHour,
             trailing: Padding(
               padding: const EdgeInsets.only(left: Gap.s12),
               child: Switch.adaptive(value: m.enabled, activeTrackColor: c.sand, onChanged: m.setEnabled),
@@ -304,12 +305,12 @@ class _CaptureGroup extends StatelessWidget {
           ),
           if (m.enabled)
             SandRow(
-              title: 'Now',
-              value: m.capturing ? 'Recording' : 'Waiting for activity',
+              title: sandL10n.now,
+              value: m.capturing ? 'Recording' : sandL10n.waitingForActivity,
               valueColor: m.capturing ? c.strain : null,
               valueNote: since == null ? null : '${appNow().difference(since).inMinutes} min, ${m.seconds} s saved',
             ),
-          if (m.lastSummary != null) SandRow(title: 'Last', value: m.lastSummary!),
+          if (m.lastSummary != null) SandRow(title: sandL10n.last, value: m.lastSummary!),
         ]);
       },
     );
@@ -341,22 +342,22 @@ class _HistoryGroup extends StatelessWidget {
         final cov = snap.data;
         final status = link.syncing
             ? 'Downloading… ${link.syncedRecords} s'
-            : (link.syncError ?? (link.lastSyncAt == null ? 'Not yet' : 'Up to date'));
+            : (link.syncError ?? (link.lastSyncAt == null ? 'Not yet' : sandL10n.upToDate));
         return SandGroup(children: [
           SandRow(
-            title: 'Download',
+            title: sandL10n.download,
             value: status,
             valueColor: link.syncError != null ? c.warning : null,
             valueNote: link.syncing || link.syncError != null || link.lastSyncAt == null ? null : _ago(link.lastSyncAt!),
           ),
           SandRow(
-            title: 'On this phone',
+            title: sandL10n.onThisPhone,
             value: cov == null || cov.count == 0 ? 'Nothing yet' : _span(cov.count),
             valueNote: cov?.first == null
                 ? null
                 : 'since ${_GapsGroupState._date(DateTime.fromMillisecondsSinceEpoch(cov!.first! * 1000))}',
           ),
-          if (!link.syncing) SandRow(title: 'Download now', titleColor: c.sand, onTap: link.requestHistory),
+          if (!link.syncing) SandRow(title: sandL10n.downloadNow, titleColor: c.sand, onTap: link.requestHistory),
         ]);
       },
     );
@@ -383,8 +384,8 @@ class _GapsGroupState extends State<_GapsGroup> {
     });
   }
 
-  static const _wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  static const _mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  static final _wd = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
+  static final _mon = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
   static String _date(DateTime t) => '${_wd[t.weekday - 1]} ${t.day} ${_mon[t.month - 1]}';
   static String _day(DateTime t) => '${_date(t)} ${hhmm(t)}';
 
@@ -394,9 +395,9 @@ class _GapsGroupState extends State<_GapsGroup> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SandSectionTitle('Gaps', top: Gap.s32),
+        SandSectionTitle(sandL10n.gaps, top: Gap.s32),
         SandGroup(children: [
-          if (_gaps != null && gaps.isEmpty) const SandRow(title: 'No gaps in the last 14 days'),
+          if (_gaps != null && gaps.isEmpty) SandRow(title: sandL10n.noGapsInTheLast14Days),
           for (final g in gaps)
             SandRow(
               title: _span(g),

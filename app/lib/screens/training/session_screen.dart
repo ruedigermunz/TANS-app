@@ -29,6 +29,7 @@ import 'session_heart.dart';
 import 'library_screen.dart';
 import 'lift_units_sheet.dart';
 import '../../design/sand_motion_nav.dart' show SandRoute;
+import '../../sand_l10n.dart';
 
 /// What the exercise is loaded with (docs/design/session-logging.md §3).
 enum _Load { bar, dumbbell, kettlebell, pin, none }
@@ -384,7 +385,7 @@ class _SessionScreenState extends State<SessionScreen> {
 
   String _nextText(_Hand h) {
     final n = h.work.where((r) => !r.done).firstOrNull;
-    if (n == null) return 'All sets done · swipe on, or log an extra';
+    if (n == null) return sandL10n.allSetsDoneSwipeOnOrLog;
     return 'Next · set ${h.work.indexOf(n) + 1} · ${_setWhat(n, h.kg)}';
   }
 
@@ -654,7 +655,7 @@ class _SessionScreenState extends State<SessionScreen> {
         final e = set.estimate ?? kg * (1 + reps / 30);
         return _Feedback(
           position: h.position,
-          title: 'New best',
+          title: sandL10n.newBest,
           sub: 'Est. max ${LiftUnits.number(double.parse(_u.show(e).toStringAsFixed(1)))} ${_u.label}',
           tone: RestTone.best,
           badgeBest: true,
@@ -664,10 +665,10 @@ class _SessionScreenState extends State<SessionScreen> {
       if (lastRow?.reps != null && lastRow?.kg != null) {
         final now = kg * (1 + reps / 30), then = lastRow!.kg! * (1 + lastRow.reps! / 30);
         if (now > then + 1e-9) {
-          return _Feedback(position: h.position, title: 'Better than last time', sub: sub, tone: RestTone.better, badgeBest: false);
+          return _Feedback(position: h.position, title: sandL10n.betterThanLastTime, sub: sub, tone: RestTone.better, badgeBest: false);
         }
         if ((now - then).abs() <= 1e-9) {
-          return _Feedback(position: h.position, title: 'Matched last time', sub: sub, tone: RestTone.same, badgeBest: false);
+          return _Feedback(position: h.position, title: sandL10n.matchedLastTime, sub: sub, tone: RestTone.same, badgeBest: false);
         }
       }
       return _Feedback(position: h.position, title: 'Set $number done', sub: sub, tone: RestTone.same, badgeBest: false);
@@ -676,10 +677,10 @@ class _SessionScreenState extends State<SessionScreen> {
     final sub = 'Set $number${what.isEmpty ? '' : ' · $what'}';
     if (seconds != null && lastRow?.seconds != null) {
       if (seconds > lastRow!.seconds!) {
-        return _Feedback(position: h.position, title: 'Better than last time', sub: sub, tone: RestTone.better, badgeBest: false);
+        return _Feedback(position: h.position, title: sandL10n.betterThanLastTime, sub: sub, tone: RestTone.better, badgeBest: false);
       }
       if (seconds == lastRow.seconds) {
-        return _Feedback(position: h.position, title: 'Matched last time', sub: sub, tone: RestTone.same, badgeBest: false);
+        return _Feedback(position: h.position, title: sandL10n.matchedLastTime, sub: sub, tone: RestTone.same, badgeBest: false);
       }
     }
     return _Feedback(position: h.position, title: 'Set $number done', sub: sub, tone: RestTone.same, badgeBest: false);
@@ -707,7 +708,7 @@ class _SessionScreenState extends State<SessionScreen> {
   Future<void> _addExercise(int position) async {
     final e = await Navigator.of(context).push<Exercise>(
       SandRoute(
-        builder: (ctx) => LibraryScreen(title: 'Add an exercise', onPick: (x) => Navigator.of(ctx).pop(x)),
+        builder: (ctx) => LibraryScreen(title: sandL10n.addAnExercise, onPick: (x) => Navigator.of(ctx).pop(x)),
       ),
     );
     if (e == null || !mounted) return;
@@ -732,7 +733,7 @@ class _SessionScreenState extends State<SessionScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Swap ${group.first.title}', style: SandType.title.copyWith(color: context.signal.text)),
-          Text('Same movement, same main muscles', style: SandType.footnote.copyWith(color: context.signal.textSecondary)),
+          Text(sandL10n.sameMovementSameMainMuscles, style: SandType.footnote.copyWith(color: context.signal.textSecondary)),
           const SizedBox(height: Gap.s12),
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 420),
@@ -767,19 +768,19 @@ class _SessionScreenState extends State<SessionScreen> {
       (sheet) => SandGroup(children: [
         if (h.exerciseId != null)
           SandRow(
-            title: 'Swap for another',
+            title: sandL10n.swapForAnother,
             leading: SandIconDot(SandIcons.swapOrLoop, color: c.sand, muted: true),
             onTap: () => Navigator.of(sheet).pop('swap'),
           ),
         if (setup != null)
           SandRow(
-            title: h.load == _Load.pin ? 'This machine' : 'Weights',
+            title: h.load == _Load.pin ? 'This machine' : sandL10n.weights,
             value: setup.$1,
             leading: SandIconDot(SandIcons.lift, color: c.sand, muted: true),
             onTap: () => Navigator.of(sheet).pop('units'),
           ),
         SandRow(
-          title: 'Remove',
+          title: sandL10n.remove,
           titleColor: c.warning,
           leading: SandIconDot(SandIcons.delete, color: c.warning, muted: true),
           onTap: () => Navigator.of(sheet).pop('remove'),
@@ -816,15 +817,15 @@ class _SessionScreenState extends State<SessionScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('How hard was the whole session?', style: SandType.title.copyWith(color: c.text)),
+            Text(sandL10n.howHardWasTheWholeSession, style: SandType.title.copyWith(color: c.text)),
             const SizedBox(height: Gap.s4),
             Text(rpeWords(rpe), style: SandType.body.copyWith(color: c.textSecondary)),
             const SizedBox(height: Gap.s16),
             EffortRow(from: 0, value: rpe.round(), onPick: (v) => set(() => rpe = v.toDouble())),
             const SizedBox(height: Gap.s16),
-            SandField(controller: notes, hint: 'Notes: how you felt, any pain or tweak (optional)'),
+            SandField(controller: notes, hint: sandL10n.notesHowYouFeltAnyPainOr),
             const SizedBox(height: Gap.s16),
-            SandButton('Save session', color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
+            SandButton(sandL10n.saveSession, color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
           ],
         ),
       ),
@@ -877,7 +878,7 @@ class _SessionScreenState extends State<SessionScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('How many seconds?', style: SandType.title.copyWith(color: c.text)),
+          Text(sandL10n.howManySeconds, style: SandType.title.copyWith(color: c.text)),
           const SizedBox(height: Gap.s12),
           Wrap(
             spacing: Gap.s8,
@@ -944,7 +945,7 @@ class _SessionScreenState extends State<SessionScreen> {
                         ],
                       ]))
                     : Text('Logging afterwards: ${hhmm(start)} to ${hhmm(DateTime.fromMillisecondsSinceEpoch(s.endUtc! * 1000))}'),
-                trailing: SandButton('Finish', color: c.sand, kind: SandButtonKind.text, height: 44, expand: false, onTap: _finish),
+                trailing: SandButton(sandL10n.finish, color: c.sand, kind: SandButtonKind.text, height: 44, expand: false, onTap: _finish),
               ),
             ),
             SizedBox(
@@ -1022,7 +1023,7 @@ class _SessionScreenState extends State<SessionScreen> {
   Widget _addChip(int i, bool on) {
     final c = context.signal;
     return Semantics(
-      label: 'Add an exercise',
+      label: sandL10n.addAnExercise,
       button: true,
       child: SandPress(
         onTap: () => _goTo(i),
@@ -1055,7 +1056,7 @@ class _SessionScreenState extends State<SessionScreen> {
     final ideas = lib == null || last == null ? const <Exercise>[] : lib.alternatives(last).where((e) => !inSession.contains(e.id)).take(3).toList();
     return ListView(
       children: [
-        Text('Add an exercise', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.addAnExercise, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s12),
         SandGroup(children: [
           for (final e in ideas)
@@ -1066,7 +1067,7 @@ class _SessionScreenState extends State<SessionScreen> {
               onTap: () => _append(e, position),
             ),
           SandRow(
-            title: 'Search the library',
+            title: sandL10n.searchTheLibrary,
             leading: SandIconDot(SandIcons.search, color: c.sand, muted: true),
             onTap: () => _addExercise(position),
           ),
@@ -1107,7 +1108,7 @@ class _SessionScreenState extends State<SessionScreen> {
     if (h.strength && kg != null && targetKg != null && !h.fixing) {
       final d = kg - targetKg;
       targetChip = d.abs() < 1e-6
-          ? const TargetChip(tone: LiftChipTone.good, text: '✓ On target')
+          ? TargetChip(tone: LiftChipTone.good, text: sandL10n.onTarget)
           : d > 0
           ? TargetChip(tone: LiftChipTone.over, text: '+${_u.words(d)} over target')
           : TargetChip(tone: LiftChipTone.outline, text: 'Load target ${_u.words(targetKg)}', onTap: () => _setLoad(h.group, targetKg));
@@ -1115,13 +1116,13 @@ class _SessionScreenState extends State<SessionScreen> {
     Widget? lastChip;
     if (h.strength && kg != null) {
       if (lastRow?.kg == null) {
-        lastChip = const TargetChip(tone: LiftChipTone.neutral, text: 'First time');
+        lastChip = TargetChip(tone: LiftChipTone.neutral, text: sandL10n.firstTime);
       } else {
         final d = kg - lastRow!.kg!;
         lastChip = d > 1e-6
             ? TargetChip(tone: LiftChipTone.good, text: '+${_u.words(d)} on last time')
             : d.abs() <= 1e-6
-            ? const TargetChip(tone: LiftChipTone.neutral, text: 'Same weight as last time')
+            ? TargetChip(tone: LiftChipTone.neutral, text: sandL10n.sameWeightAsLastTime)
             : TargetChip(tone: LiftChipTone.neutral, text: '${_u.words(-d)} under last time');
       }
     }
@@ -1131,7 +1132,7 @@ class _SessionScreenState extends State<SessionScreen> {
     String unit;
     if (h.timed) {
       heroText = '${row?.seconds ?? 0}';
-      unit = 's to hold';
+      unit = sandL10n.sToHold;
     } else if (h.strength && kg != null) {
       heroText = _u.text(kg);
       unit = h.load == _Load.dumbbell ? '${_u.label} each' : _u.label;
@@ -1146,9 +1147,9 @@ class _SessionScreenState extends State<SessionScreen> {
     final status = h.fixing
         ? 'Fixing set ${h.idx + 1}'
         : h.next == null
-        ? 'Extra set'
+        ? sandL10n.extraSet
         : h.idx >= plannedSets
-        ? 'Extra set'
+        ? sandL10n.extraSet
         : 'Set ${h.idx + 1} of ${h.work.length}';
 
     final picture = _picture(h);
@@ -1184,7 +1185,7 @@ class _SessionScreenState extends State<SessionScreen> {
         onLog: (n) => _log(position, reps: n),
       );
     } else {
-      action = SandButton('Mark done', color: c.sand, feel: Feel.commit, onTap: () => _log(position));
+      action = SandButton(sandL10n.markDone, color: c.sand, feel: Feel.commit, onTap: () => _log(position));
     }
 
     return CardGlow(
@@ -1223,9 +1224,9 @@ class _SessionScreenState extends State<SessionScreen> {
                         ],
                       ),
                     ),
-                    _chevron(SandIcons.back, 'Previous exercise', index > 0 ? () => _goTo(index - 1) : null),
-                    _chevron(SandIcons.forward, 'Next exercise', () => _goTo(index + 1)),
-                    _chevron(SandIcons.more, 'More', () => _more(h)),
+                    _chevron(SandIcons.back, sandL10n.previousExercise, index > 0 ? () => _goTo(index - 1) : null),
+                    _chevron(SandIcons.forward, sandL10n.nextExercise, () => _goTo(index + 1)),
+                    _chevron(SandIcons.more, sandL10n.more, () => _more(h)),
                   ],
                 ),
                 const SizedBox(height: Gap.s8),
@@ -1245,7 +1246,7 @@ class _SessionScreenState extends State<SessionScreen> {
                       if (h.fixing)
                         Padding(
                           padding: const EdgeInsets.only(left: Gap.s4),
-                          child: SandButton('Cancel', color: c.textSecondary, kind: SandButtonKind.text, height: 40, expand: false,
+                          child: SandButton(sandL10n.cancel, color: c.textSecondary, kind: SandButtonKind.text, height: 40, expand: false,
                               onTap: () => setState(() => _fixingId = null)),
                         ),
                     ],
@@ -1473,7 +1474,7 @@ class _SessionScreenState extends State<SessionScreen> {
           decoration: ShapeDecoration(
             shape: ContinuousRectangleBorder(borderRadius: BorderRadius.circular(48), side: BorderSide(color: c.hairline)),
           ),
-          child: Text('Nothing to load', style: SandType.footnote.copyWith(color: c.textTertiary)),
+          child: Text(sandL10n.nothingToLoad, style: SandType.footnote.copyWith(color: c.textTertiary)),
         );
     }
   }
@@ -1505,12 +1506,12 @@ class _SessionScreenState extends State<SessionScreen> {
         const SizedBox(height: 12),
         SandButton(
           !_live
-              ? 'Log the seconds'
+              ? sandL10n.logTheSeconds
               : running
               ? 'Stop · log $seconds s'
               : holding
-              ? 'Cancel'
-              : 'Start',
+              ? sandL10n.cancel
+              : sandL10n.start,
           color: reached ? c.recovery : c.sand,
           height: 66,
           onTap: !_live
@@ -1520,7 +1521,7 @@ class _SessionScreenState extends State<SessionScreen> {
               : () => _holdStart(position),
         ),
         if (_live)
-          SandButton('Other number', color: c.textSecondary, kind: SandButtonKind.text, height: 40,
+          SandButton(sandL10n.otherNumber, color: c.textSecondary, kind: SandButtonKind.text, height: 40,
               onTap: () => _otherSeconds(position)),
       ],
     );
@@ -1548,15 +1549,15 @@ class _Bump extends StatelessWidget {
 }
 
 String rpeWords(double r) => switch (r.round()) {
-  0 => '0, rest',
-  1 => '1, very, very easy',
-  2 => '2, easy',
-  3 => '3, moderate',
-  4 => '4, somewhat hard',
+  0 => sandL10n.n0Rest,
+  1 => sandL10n.n1VeryVeryEasy,
+  2 => sandL10n.n2Easy,
+  3 => sandL10n.n3Moderate,
+  4 => sandL10n.n4SomewhatHard,
   5 || 6 => '${r.round()}, hard',
   7 || 8 => '${r.round()}, very hard',
-  9 => '9, very, very hard',
-  _ => '10, maximal',
+  9 => sandL10n.n9VeryVeryHard,
+  _ => sandL10n.n10Maximal,
 };
 
 /// A finished session: what you did, what it cost, what it set.
@@ -1597,12 +1598,12 @@ class SessionSummaryScreen extends StatelessWidget {
             const SizedBox(height: Gap.s16),
             StatGrid([
               if (s0.rpe != null)
-                Stat('Session load', Quantity.of('${sessionLoad(s0.rpe!, mins).round()}', 'AU'), c.strain, note: 'effort × minutes'),
-              Stat('Volume', Quantity.of(_u.show(volume(done)).round().toString(), _u.label), c.strain, note: '${done.length} working sets'),
-              if (strap != null) Stat('Heart rate', Quantity.of('${strap.meanHr.round()}', 'bpm avg'), c.heart, note: 'from the strap'),
-              if (strap != null) Stat('Load', Quantity.of(strap.load.toStringAsFixed(1), 'pts'), c.strain, note: 'heart-rate cost'),
+                Stat(sandL10n.sessionLoad, Quantity.of('${sessionLoad(s0.rpe!, mins).round()}', 'AU'), c.strain, note: sandL10n.effortMinutes),
+              Stat(sandL10n.volume, Quantity.of(_u.show(volume(done)).round().toString(), _u.label), c.strain, note: '${done.length} working sets'),
+              if (strap != null) Stat(sandL10n.heartRate, Quantity.of('${strap.meanHr.round()}', sandL10n.bpmAvg), c.heart, note: sandL10n.fromTheStrap),
+              if (strap != null) Stat(sandL10n.load, Quantity.of(strap.load.toStringAsFixed(1), 'pts'), c.strain, note: sandL10n.heartRateCost),
               // No heart data for the session: said, never estimated (S5).
-              if (strap == null && s0.endUtc != null) Stat('Load', Quantity.none, c.strain, note: 'not measured'),
+              if (strap == null && s0.endUtc != null) Stat(sandL10n.load, Quantity.none, c.strain, note: sandL10n.notMeasured3),
             ]),
             if (s0.endUtc != null)
               SessionHeart(
@@ -1614,7 +1615,7 @@ class SessionSummaryScreen extends StatelessWidget {
                 ],
               ),
             if (prs.isNotEmpty) ...[
-              const SandSectionTitle('Records', top: Gap.s32),
+              SandSectionTitle(sandL10n.records, top: Gap.s32),
               SandGroup(children: [
                 for (final p in prs)
                   SandRow(
@@ -1625,15 +1626,15 @@ class SessionSummaryScreen extends StatelessWidget {
                   ),
               ]),
             ],
-            const SandSectionTitle('What you did', top: Gap.s32),
+            SandSectionTitle(sandL10n.whatYouDid, top: Gap.s32),
             for (final g in (groups.keys.toList()..sort()).map((k) => groups[k]!)) ...[
               Text(g.first.title, style: SandType.headline.copyWith(color: c.text)),
               const SizedBox(height: Gap.s4),
               if (g.every((r) => !r.done))
-                Text('Skipped', style: SandType.body.copyWith(color: c.textTertiary))
+                Text(sandL10n.skipped, style: SandType.body.copyWith(color: c.textTertiary))
               else
                 DataTableView(
-                  columns: const [('Set', false), ('Weight', true), ('Reps', true), ('Time', true), ('Done', true)],
+                  columns: [(sandL10n.setLabel, false), (sandL10n.weight, true), (sandL10n.reps, true), (sandL10n.time, true), (sandL10n.done, true)],
                   rows: [
                     for (final r in g)
                       [
@@ -1648,7 +1649,7 @@ class SessionSummaryScreen extends StatelessWidget {
               const SizedBox(height: Gap.s12),
             ],
             if (s0.notes.isNotEmpty) ...[
-              const SandSectionTitle('Notes', top: Gap.s32),
+              SandSectionTitle(sandL10n.notes, top: Gap.s32),
               Text(s0.notes, style: SandType.body.copyWith(color: c.textSecondary)),
             ],
             const SizedBox(height: Gap.s32),

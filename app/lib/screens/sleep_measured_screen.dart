@@ -23,6 +23,7 @@ import '../today/today_model.dart' show MethodNote;
 import 'reading_data.dart';
 import 'sleep_pattern_screens.dart' show SleepNeedScreen;
 import '../design/sand_motion_nav.dart' show SandRoute;
+import '../sand_l10n.dart';
 
 /// Last night: what happened, as a story, a picture and a few numbers.
 /// Spec: docs/metrics/20, 21, 10.
@@ -65,7 +66,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
     return ReadingPage(
       children: [
         ReadingHero(
-          eyebrow: 'Sleep',
+          eyebrow: sandL10n.sleep,
           value: Quantity.duration((n.asleep / 60).round() * 60),
           color: c.sleep,
           verdict: Verdict.compare(n.asleep / 3600.0, earlier.map((e) => e.asleep / 3600.0), format: hm),
@@ -81,7 +82,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
           // Stages and heart rate as two charts on the same night: each reads
           // on its own (owner: keep them apart).
           if (n.stages != null) ...[
-            const ChartLabel('Your stages', callout: 'estimate', top: 0),
+            ChartLabel(sandL10n.yourStages, callout: 'estimate', top: 0),
             GapSpans(
               from: DateTime.fromMillisecondsSinceEpoch(n.onset * 1000),
               to: DateTime.fromMillisecondsSinceEpoch(n.wake * 1000),
@@ -91,7 +92,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
             const SizedBox(height: Gap.s24),
             StageRanges(stages: n.stages!),
           ],
-          ChartLabel('Heart rate overnight',
+          ChartLabel(sandL10n.heartRateOvernight,
               callout: d.lowestHr == null ? null : 'resting ${d.lowestHr!.round()} bpm', top: n.stages == null ? 0 : Gap.s32),
           GapSpans(
             from: DateTime.fromMillisecondsSinceEpoch(n.onset * 1000),
@@ -106,7 +107,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
             ),
           ),
           const SizedBox(height: Gap.s8),
-          Text('It should settle in the first half of the night and stay low; the lowest half-hour is your resting heart rate.',
+          Text(sandL10n.itShouldSettleInTheFirstHalf,
               style: SandType.footnote.copyWith(color: c.textTertiary)),
         ],
 
@@ -123,28 +124,28 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
         if (need.baselineNeedSeconds != null)
           if (nightsMeetingNeed([for (final x in pic.recent) x.asleep.toDouble()], need.tonightNeedSeconds ?? need.baselineNeedSeconds!)
               case final f?) ...[
-            const SandSectionTitle('This week'),
+            SandSectionTitle(sandL10n.thisWeek),
             FindingCard(f, color: c.sleep),
           ],
 
         if (need.lastNightPerformance != null && need.lastNightPerformance! < 0.9)
-          ActionLine('Tonight\'s bedtime makes it up.',
+          ActionLine(sandL10n.tonightSBedtimeMakesItUp,
               onTap: () => Navigator.of(context).push(SandRoute(builder: (_) => SleepNeedScreen(picture: pic)))),
 
         DetailLink(
           estimate: n.stages != null,
           children: () => [
-            const SandSectionTitle('Last night: every detail', top: 0),
+            SandSectionTitle(sandL10n.lastNightEveryDetail, top: 0),
             KeyValueTable(_nightStats(n, d)),
-            const SandSectionTitle('Every wake-up'),
+            SandSectionTitle(sandL10n.everyWakeUp),
             _awakeningsTable(n, d),
             if (asleepHistory.where((p) => p.value != null).length >= 2) ...[
               const SizedBox(height: Gap.s48),
               ChartFrame(
-                title: 'Time asleep',
+                title: sandL10n.timeAsleep,
                 legend: [
-                  LegendItem('Asleep', c.sleep),
-                  if (normalOf(asleepHistory.map((p) => p.value)) != null) LegendItem('Your normal', c.sleep, LegendMark.band),
+                  LegendItem(sandL10n.asleep, c.sleep),
+                  if (normalOf(asleepHistory.map((p) => p.value)) != null) LegendItem(sandL10n.yourNormal, c.sleep, LegendMark.band),
                 ],
                 builder: (onReadout) => TrendChart(
                   points: asleepHistory,
@@ -162,12 +163,12 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
                     [for (final x in pic.recent) DateTime.fromMillisecondsSinceEpoch(x.wake * 1000)]),
                 format: hm,
                 show: const [StatKey.n, StatKey.mean, StatKey.sd, StatKey.mean7, StatKey.minMax, StatKey.latestVsMean, StatKey.trend],
-                labels: const {StatKey.sd: 'SD (consistency)'},
+                labels: {StatKey.sd: sandL10n.sdConsistency},
               ),
             ],
-            const SandSectionTitle('Every night'),
+            SandSectionTitle(sandL10n.everyNight),
             DataTableView(
-              columns: const [('Night to', false), ('Asleep', true), ('Onset', true), ('Wake', true), ('Eff.', true)],
+              columns: [(sandL10n.nightTo, false), (sandL10n.asleep, true), (sandL10n.onset, true), (sandL10n.wake, true), (sandL10n.eff, true)],
               rows: [
                 for (final x in pic.recent.reversed)
                   [
@@ -181,12 +182,12 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
               highlight: 0,
             ),
             MethodDisclosure(MethodNote(
-              summary: 'Sleep window: wrist stillness (van Hees 2018) trimmed by heart rate (Perez-Pozuelo 2022); asleep = '
-                  'sustained stillness (van Hees 2015), bridging the strap\'s short data gaps. HRV: median of clean '
-                  '5-minute RMSSD windows. Resting HR: lowest 30-minute average. Breathing: from the rhythm breathing '
-                  'imposes on heartbeats.',
-              citation: 'van Hees 2015, 2018; Perez-Pozuelo 2022; Task Force 1996; Phillips 2017; Van Dongen 2003',
-              confidence: n.usedHr ? (n.agree ? 'Motion and heart rate agree' : 'Motion and heart rate disagree') : 'Motion only',
+              summary: sandL10n.sleepWindowWristStillnessVanHees2018 +
+                  sandL10n.sustainedStillnessVanHees2015BridgingThe +
+                  sandL10n.n5MinuteRMSSDWindowsRestingHRLowest +
+                  sandL10n.imposesOnHeartbeats,
+              citation: sandL10n.vanHees20152018PerezPozuelo2022,
+              confidence: n.usedHr ? (n.agree ? 'Motion and heart rate agree' : sandL10n.motionAndHeartRateDisagree) : sandL10n.motionOnly,
               version: kNightAlgorithm,
             )),
           ],
@@ -197,33 +198,33 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
 
   String _shortDate(int epoch) {
     final d = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
-    const w = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final w = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
     return '${w[d.weekday - 1]} ${d.day}/${d.month}';
   }
 
   /// Within-night statistics that say something about this night's quality.
   List<(String, String)> _nightStats(StoredNight n, NightDetail? d) {
     final rows = <(String, String)>[
-      ('Sleep window', hoursMinutesLong(n.window / 60)),
-      ('Awake inside it', hoursMinutesLong((n.window - n.asleep) / 60)),
+      (sandL10n.sleepWindow, hoursMinutesLong(n.window / 60)),
+      (sandL10n.awakeInsideIt, hoursMinutesLong((n.window - n.asleep) / 60)),
     ];
     final long = [for (final b in n.wakeBouts) if (b.$2 - b.$1 >= 120) b];
-    rows.add(('Awakenings ≥ 2 min', '${long.length}, ${(long.fold(0, (a, b) => a + b.$2 - b.$1) / 60).round()} min'));
-    if (n.sleepHrMean != null) rows.add(('Mean sleeping HR', '${n.sleepHrMean!.toStringAsFixed(1)} bpm'));
+    rows.add((sandL10n.awakenings2Min, '${long.length}, ${(long.fold(0, (a, b) => a + b.$2 - b.$1) / 60).round()} min'));
+    if (n.sleepHrMean != null) rows.add((sandL10n.meanSleepingHR, '${n.sleepHrMean!.toStringAsFixed(1)} bpm'));
     if (d?.lowestHr != null) {
-      rows.add(('Lowest 30 min', '${d!.lowestHr!.toStringAsFixed(1)} bpm'));
-      rows.add(('Reached after onset', hoursMinutesLong((d.lowestStart! - n.onset) / 60)));
+      rows.add((sandL10n.lowest30Min, '${d!.lowestHr!.toStringAsFixed(1)} bpm'));
+      rows.add((sandL10n.reachedAfterOnset, hoursMinutesLong((d.lowestStart! - n.onset) / 60)));
     }
     if (d != null && d.windows.isNotEmpty) {
       final valid = [for (final w in d.windows) if (w.valid) w];
-      rows.add(('Clean HRV windows', '${valid.length} of ${d.windows.length}'));
+      rows.add((sandL10n.cleanHRVWindows, '${valid.length} of ${d.windows.length}'));
       if (valid.length >= 6) {
         double med(Iterable<double> v) {
           final s = [...v]..sort();
           return s[s.length ~/ 2];
         }
         final half = valid.length ~/ 2;
-        rows.add(('HRV, 1st → 2nd half',
+        rows.add((sandL10n.hrv1st2ndHalf,
             '${med(valid.take(half).map((w) => w.rmssd!)).round()} → ${med(valid.skip(half).map((w) => w.rmssd!)).round()} ms'));
       }
     }
@@ -234,7 +235,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
     final c = context.signal;
     final bouts = [for (final b in n.wakeBouts) if (b.$2 - b.$1 >= 30) b];
     if (bouts.isEmpty) {
-      return Text('No breaks in sleep of 30 seconds or more.', style: SandType.subhead.copyWith(color: c.textSecondary));
+      return Text(sandL10n.noBreaksInSleepOf30Seconds, style: SandType.subhead.copyWith(color: c.textSecondary));
     }
     String peak((int, int) b) {
       final hrs = [for (final m in d?.minutes ?? const <NightMinute>[]) if (m.t >= b.$1 - 59 && m.t < b.$2 && m.hr != null) m.hr!];
@@ -242,7 +243,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
     }
 
     return DataTableView(
-      columns: const [('From', false), ('To', false), ('Duration', true), ('Peak HR', true), ('Counts', true)],
+      columns: [(sandL10n.from, false), (sandL10n.to, false), (sandL10n.duration, true), (sandL10n.peakHR, true), (sandL10n.counts, true)],
       rows: [
         for (final b in bouts)
           [
@@ -263,7 +264,7 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
         '${hoursMinutesLong(n.asleep / 60)} of the ${hoursMinutesLong(n.window / 60)} in between.');
     final longBouts = [for (final b in n.wakeBouts) if (b.$2 - b.$1 >= 120) b];
     if (longBouts.isEmpty) {
-      s.add('You slept straight through, with nothing longer than a moment awake.');
+      s.add(sandL10n.youSleptStraightThroughWithNothingLonger);
     } else {
       final longest = longBouts.reduce((a, b) => (b.$2 - b.$1) > (a.$2 - a.$1) ? b : a);
       final mins = ((longest.$2 - longest.$1) / 60).round();
@@ -283,10 +284,10 @@ class _MeasuredSleepScreenState extends State<MeasuredSleepScreen> {
       final first = avg(valid.take(half).map((w) => w.rmssd!)), second = avg(valid.skip(half).map((w) => w.rmssd!));
       final change = (second - first) / first;
       s.add(change > 0.15
-          ? 'HRV rose through the night, as your body moved into recovery.'
+          ? sandL10n.hrvRoseThroughTheNightAsYour
           : change < -0.15
-              ? 'HRV was higher early in the night and eased off towards morning.'
-              : 'HRV held steady through the night.');
+              ? sandL10n.hrvWasHigherEarlyInTheNight
+              : sandL10n.hrvHeldSteadyThroughTheNight);
     }
     return s.join(' ');
   }

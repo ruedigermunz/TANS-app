@@ -10,6 +10,7 @@ import '../../design/sand_charts.dart';
 import '../../design/sand_icons.dart';
 import '../../design/sand_ui.dart';
 import '../../design/signal.dart';
+import '../../sand_l10n.dart';
 
 /// What the strap saw during a logged session (backlog 11): heart rate through
 /// it with each logged set or round marked, and minutes in each zone.
@@ -58,7 +59,7 @@ class SessionHeart extends StatelessWidget {
         if (h == null) return const SizedBox.shrink();
         final hard = h.zones[3] + h.zones[4];
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          ChartLabel('Heart rate through the $what', callout: ticks.isEmpty ? null : 'dots: each set logged'),
+          ChartLabel('Heart rate through the $what', callout: ticks.isEmpty ? null : sandL10n.dotsEachSetLogged),
           AreaLine(
             points: [for (final m in h.minutes) (m.$1, m.$2)],
             color: c.heart,
@@ -66,7 +67,7 @@ class SessionHeart extends StatelessWidget {
             mark: AreaMark.highest,
             ticks: ticks,
           ),
-          ChartLabel('Time in zones', callout: '$hard min vigorous or harder'),
+          ChartLabel(sandL10n.timeInZones, callout: '$hard min vigorous or harder'),
           ZoneMinutes(minutes: h.zones, rest: h.rest, max: kHrMaxSeed.toDouble()),
         ]);
       },
@@ -85,9 +86,9 @@ class _Heart {
 Widget sessionActions(BuildContext context, {required VoidCallback onEdit, required VoidCallback onDelete}) {
   final c = context.signal;
   return SandGroup(children: [
-    SandRow(title: 'Edit', leading: SandIconDot(SandIcons.edit, color: c.sand, muted: true), onTap: onEdit),
+    SandRow(title: sandL10n.edit, leading: SandIconDot(SandIcons.edit, color: c.sand, muted: true), onTap: onEdit),
     SandRow(
-      title: 'Delete',
+      title: sandL10n.delete,
       titleColor: c.warning,
       leading: SandIconDot(SandIcons.delete, color: c.warning, muted: true),
       onTap: onDelete,

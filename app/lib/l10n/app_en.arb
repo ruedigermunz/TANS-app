@@ -1,0 +1,7656 @@
+{
+  "@@locale": "en",
+  "wasP0": "  was {p0}",
+  "@wasP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "andP0FromEverydayMovement": " and {p0} from everyday movement. ",
+  "@andP0FromEverydayMovement": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "andP0P1": " and {p0} {p1}",
+  "@andP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "atP0": " at {p0} %",
+  "@atP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ofP0": " of {p0}",
+  "@ofP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "onP0": " on {p0}",
+  "@onP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Bpm": " {p0} bpm",
+  "@p0Bpm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "syncedP0": " · synced {p0}",
+  "@syncedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0": " · {p0} %",
+  "@p0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nonDipperAndANightAboveThe": "\"non-dipper\", and a night above the day is a \"reverse dipper\".",
+  "sandWasClosedIsAlwaysOnWhile": "\"SAND was closed\" is always on while a strap is paired, because without it the strap stops syncing silently.",
+  "morton201822GPerKg": "(Morton 2018), 2.2 g per kg while losing fat (Helms 2014). Fat: a quarter of calories, at least ",
+  "gotCaught": "+ Got caught",
+  "iGotOne": "+ I got one",
+  "newMove": "+ New move",
+  "p02": "+ {p0}",
+  "@p02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n1Round": "+1 round",
+  "n30S": "+30 s",
+  "p0HTo1H": "+{p0} / h, to +1 h",
+  "@p0HTo1H": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OnLastTime": "+{p0} on last time",
+  "@p0OnLastTime": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OverTarget": "+{p0} over target",
+  "@p0OverTarget": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1": "+{p0} × {p1}",
+  "@p0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lessP0YouNapped": ", less {p0} you napped",
+  "@lessP0YouNapped": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "notDownloadedYet": ", not downloaded yet",
+  "notMeasured": ", not measured",
+  "nothingRecorded": ", nothing recorded",
+  "partlyMeasured": ", partly measured",
+  "p0BelowYourDaytimeAverage": ", {p0} % below your daytime average",
+  "@p0BelowYourDaytimeAverage": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Bridged": ", {p0} bridged",
+  "@p0Bridged": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "kmAtP0Bpm": "/km at {p0} bpm",
+  "@kmAtP0Bpm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n0Rest": "0, rest",
+  "n06GPerKgCarbsThe": "0.6 g per kg. Carbs: the rest.",
+  "n0824Monday": "08:24 Monday",
+  "n1Day": "1 day",
+  "n1ExerciseTapToStart": "1 exercise. Tap to start.",
+  "n1Km": "1 km",
+  "n1Point": "1 point",
+  "n1Pt": "1 pt",
+  "n1Rep": "1 rep",
+  "n1ThingToCheck": "1 thing to check",
+  "n1Year": "1 year",
+  "n1VeryVeryEasy": "1, very, very easy",
+  "n1RepMax": "1-rep max",
+  "n1PutTheStrapInPairingMode": "1. Put the strap in pairing mode.\n",
+  "n10Km": "10 km",
+  "n10Maximal": "10, maximal",
+  "n12": "12 %",
+  "n12About3HLeft": "12 % · about 3 h left",
+  "n12Weeks": "12 weeks",
+  "n165256": "16.5–25.6 %",
+  "n175Vs204Naive": "17.5 vs 20.4 naive",
+  "n2H10M": "2 h 10 m",
+  "n2Easy": "2, easy",
+  "n2ComeBackHereTapTheStrap": "2. Come back here, tap the strap, and accept the Bluetooth Pairing Request.\n\n",
+  "n234330": "23.4–33.0 %",
+  "n3Moderate": "3, moderate",
+  "n30Days": "30 days",
+  "n30MinBeforeYourBedtime": "30 min before your bedtime",
+  "n30NightsThroughTheDayItFalls": "30 nights. Through the day it falls with sleep pressure (two-process model) and with Load, the cost ",
+  "n3002000MsOrMoreThanMax": "300–2000 ms or more than max(200 ms, 20 %) from the local median); the night is the median of ",
+  "n34178Cm764Kg": "34 · 178 cm · 76.4 kg",
+  "n4Weeks": "4 weeks",
+  "n4SomewhatHard": "4, somewhat hard",
+  "n41": "41 %",
+  "n432562": "43.2–56.2 %",
+  "n5Km": "5 km",
+  "n5Of7Nights": "5 of 7 nights",
+  "n5MinuteRMSSDWindowsRestingHRLowest": "5-minute RMSSD windows. Resting HR: lowest 30-minute average. Breathing: from the rhythm breathing ",
+  "n5MinuteSubWindowsThatMustAgree": "5-minute sub-windows that must agree.",
+  "n50Range": "50 % range",
+  "n6ExercisesAbout22Pts": "6 exercises · about 22 pts",
+  "n6Months": "6 months",
+  "n60MinBeforeAPlannedSessionWith": "60 min before a planned session with a time",
+  "n64": "64 %",
+  "n7H50MOfSleep": "7 h 50 m of sleep",
+  "n7NightRollingMean": "7-night rolling mean",
+  "n753DayPairs": "753 day pairs",
+  "n764KgTue": "76.4 kg · Tue",
+  "n80Range": "80 % range",
+  "n9VeryVeryHard": "9, very, very hard",
+  "p03": ": {p0}",
+  "@p03": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "msg": "?",
+  "motionFrameWithP0SamplesPerAxis": "[motion] frame with {p0} samples per axis",
+  "@motionFrameWithP0SamplesPerAxis": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aBedtimeWithin30MinOfP0": "A bedtime within 30 min of {p0} is the biggest gain.",
+  "@aBedtimeWithin30MinOfP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aDayMifflinStJeor": "a day, Mifflin–St Jeor",
+  "aFairNight": "A fair night.",
+  "aFewMoreSessionsAndTheTrend": "A few more sessions and the trend shows.",
+  "aFixedCommitment": "A fixed commitment",
+  "aFullNightAndYourBodyIs": "A full night, and your body is at its normal.",
+  "aFullNight": "A full night.",
+  "aHardDay": "a hard day",
+  "aHardDaySleepALittleLonger": "A hard day: sleep a little longer.",
+  "aHeavyWeekPlannedP0HardDays": "A heavy week planned: {p0} hard days, where you usually do {p1}.",
+  "@aHeavyWeekPlannedP0HardDays": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "aLighterDaySuits": "A lighter day suits",
+  "aLittleAboveYourNormalOfP0": "A little above your normal of {p0}: within ordinary night-to-night change.",
+  "@aLittleAboveYourNormalOfP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aLittleBelowYourNormalOfP0": "A little below your normal of {p0}: within ordinary night-to-night change.",
+  "@aLittleBelowYourNormalOfP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aLittleHigh": "A little high",
+  "aLittleLow": "A little low",
+  "aLittleShort": "A little short.",
+  "aNightUnder3HAsleepGives": "A night under 3 h asleep gives no refill: there is too little sleep to compare with your normal.",
+  "aNoteOnLastNight": "A note on last night",
+  "aNoteOnToday": "A note on today",
+  "aPlaceWithoutAName": "A place without a name",
+  "aProgramIsAGoalWithIts": "A program is a goal with its sessions on a schedule: a strength block, a mobility routine, your BJJ ",
+  "aQuietWeekSoFar": "A quiet week so far.",
+  "aRecordIfYouGetIt": "a record if you get it",
+  "aSANDProgramFileEGMade": "A SAND program file, e.g. made from your spreadsheet",
+  "aSeventhOfThisWeekSDebt": "A seventh of this week's debt",
+  "aShortNight": "A short night.",
+  "aSteadyStretchAcrossYourSports": "A steady stretch across your sports.",
+  "aSteadyStretchUnderTheBar": "A steady stretch under the bar.",
+  "aStrapOnlyPairsWithANew": "A strap only pairs with a new phone while it is in pairing mode.\n\n",
+  "aStrapTalksToOneAppAt": "A strap talks to one app at a time, so close the WHOOP app if it is open.",
+  "aTenseDay": "a tense day",
+  "aToastOffersAtMostTwoActions": "A toast offers at most two actions",
+  "aUsualMorning": "A usual morning",
+  "aP0": "a {p0}",
+  "@aP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aP0Record": "A {p0} record",
+  "@aP0Record": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aP0P1": "a {p0} {p1}",
+  "@aP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "about": "About",
+  "about03BatteryAnHour": "About 0.3 % battery an hour.",
+  "about2D6HLeft": "About 2 d 6 h left",
+  "aboutYou": "About you",
+  "aboutYourUsual": "About your usual",
+  "aboutP0": "about {p0}",
+  "@aboutP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutP02": "About {p0}",
+  "@aboutP02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutP0ByBed": "about {p0} by bed",
+  "@aboutP0ByBed": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutP0Left": "About {p0} left",
+  "@aboutP0Left": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutP0LeftPutTheBatteryPack": "About {p0} left. Put the battery pack on.",
+  "@aboutP0LeftPutTheBatteryPack": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutP0OfBatteryLeftNotEnough": "About {p0} of battery left, not enough for tonight. Put the battery pack on now.",
+  "@aboutP0OfBatteryLeftNotEnough": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "aboveTheUsualRange": "above the usual range",
+  "aboveYourNormal": "above your normal",
+  "aboveYourNormalOfP0LastNight": "Above your normal of {p0} last night.",
+  "@aboveYourNormalOfP0LastNight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "academy": "Academy",
+  "acrossP0Nights": "Across {p0} nights",
+  "@acrossP0Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "active": "Active",
+  "activeMinutes": "Active minutes",
+  "activeP0": "Active {p0}",
+  "@activeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "activities": "Activities",
+  "activitiesStillToConfirmInTheEvening": "Activities still to confirm in the evening",
+  "activitiesAndHeartRateIsUnder30": "activities, and heart rate is under 30 % of reserve, because movement makes wrist heart-rate variability ",
+  "activity": "Activity",
+  "activityDetected": "Activity detected",
+  "activityEachAnswerIsComparedWithWhat": "Activity: each answer is compared with what SAND had guessed at the time. Forecast: each day's ",
+  "add": "Add",
+  "add30Seconds": "Add 30 seconds",
+  "addASession": "Add a session",
+  "addAWeek": "Add a week",
+  "addAnExercise": "Add an exercise",
+  "addAnItem": "Add an item",
+  "addExercises": "Add exercises",
+  "addItInYourBody": "Add it in your body",
+  "addRounds": "Add rounds",
+  "addSets": "Add sets",
+  "addYourBody": "Add your body",
+  "addP0": "Add {p0}",
+  "@addP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "addP0P1EachSide": "Add {p0} {p1} each side",
+  "@addP0P1EachSide": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "addOnPlate": "Add-on plate",
+  "addbutton": "AddButton",
+  "addedP0": "Added {p0}",
+  "@addedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "addedP0P1P2P3": "Added {p0} · {p1}–{p2}{p3}",
+  "@addedP0P1P2P3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "adds": "Adds",
+  "addsToLoadOnly": "Adds to Load only",
+  "addtile": "AddTile",
+  "afternoon": "Afternoon",
+  "againstNeed": "Against need",
+  "againstYourNormal": "Against your normal",
+  "againstP0": "Against: {p0}",
+  "@againstP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "alcohol": "Alcohol",
+  "alcoholOrALateCoffee": "Alcohol or a late coffee?",
+  "alcoholLateCoffee": "Alcohol, late coffee",
+  "all": "All",
+  "allClean": "all clean",
+  "allDay": "all day",
+  "allOut": "All out",
+  "allSetsDoneSwipeOnOrLog": "All sets done · swipe on, or log an extra",
+  "allSubs": "All subs…",
+  "allP0FromP1": "All {p0} from {p1}",
+  "@allP0FromP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "allP0Runs": "All {p0} runs",
+  "@allP0Runs": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "allowAlwaysSoVisitsAreNotedIn": "Allow \"Always\" so visits are noted in the background.",
+  "allowAlways": "Allow Always",
+  "alreadyLoggedToday": "already logged today",
+  "anEarlyNightPutsItBack": "An early night puts it back.",
+  "anEasierDaySuitsLighterTrainingAn": "An easier day suits: lighter training, an earlier night.",
+  "anEstimateTheWHOOP40Has": "An estimate. The WHOOP 4.0 has no beat timestamps, which limits precision",
+  "anEstimateImprovesAsFreeNightsAccumulate": "An estimate; improves as free nights accumulate",
+  "ankle": "Ankle",
+  "answers": "Answers",
+  "any": "Any",
+  "anyActivityBeforeItTimeWithoutData": "any activity before it. Time without data counts as nothing, so Load is what was measured, not the whole day.",
+  "anyDayOrNight": "Any day or night",
+  "anySport": "Any sport",
+  "anyTime": "Any time",
+  "anythingElse": "Anything else",
+  "anythingMoreTodayDigsIntoTomorrowS": "Anything more today digs into tomorrow's Reserve.",
+  "anythingThatMightShowTonight": "Anything that might show tonight?",
+  "appearance": "Appearance",
+  "apr": "Apr",
+  "april": "April",
+  "arealineOvernight": "AreaLine, overnight",
+  "armbar": "Armbar",
+  "arms": "Arms",
+  "asMeasuredByTheOtherAppNot": "As measured by the other app; not checked against SAND",
+  "asSoonAsYouCan": "as soon as you can",
+  "asleep": "Asleep",
+  "asleepP0P1ThanUsualAtP2": "Asleep {p0} {p1} than usual, at {p2}.",
+  "@asleepP0P1ThanUsualAtP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "asleepReserveFillsBackUp": "Asleep. Reserve fills back up.",
+  "at3OnYourWristNotCharging": "At 3 %, on your wrist, not charging.",
+  "at64OnYourWristNotCharging": "At 64 %, on your wrist, not charging.",
+  "atLeastThisMuchPartOfToday": "At least this much: part of today has no data",
+  "atTheRecentRate": "at the recent rate",
+  "atTheSameHeartRateYouNow": "At the same heart rate you now run {p0} s/km faster. Your easy base is growing.",
+  "@atTheSameHeartRateYouNow": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "atThisPaceYouReachP0By": "at this pace you reach {p0} by {p1}. ",
+  "@atThisPaceYouReachP0By": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "atP02": "at {p0}",
+  "@atP02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "atP03": "At {p0} %",
+  "@atP03": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "atP0IfTheRestStaysEasy": "at {p0}, if the rest stays easy",
+  "@atP0IfTheRestStaysEasy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ateStressAgainstYourOwnNotesOnce": "ate. Stress: against your own notes once the journal exists.",
+  "aug": "Aug",
+  "august": "August",
+  "average": "Average",
+  "averageMiss": "Average miss",
+  "averageOf4MeasuredDays": "Average of 4 measured days",
+  "averagePace": "Average pace",
+  "averageSpeed": "Average speed",
+  "averageP0BpmOrLowerOnThe": "Average {p0} bpm or lower on the same rounds",
+  "@averageP0BpmOrLowerOnThe": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "avgBpmBeatP0": "avg bpm · beat {p0}",
+  "@avgBpmBeatP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "awake": "Awake",
+  "awakeInsideIt": "Awake inside it",
+  "awakeValueADipOf10Or": "awake value. A dip of 10 % or more is the usual healthy pattern (\"dipper\"); under 10 % is a ",
+  "awakenings2Min": "Awakenings ≥ 2 min",
+  "back": "Back",
+  "backOnRoute": "Back on route.",
+  "backTake": "Back take",
+  "backToUpperA24Min": "Back to Upper A · 24 min",
+  "backToP0P1": "Back to {p0} · {p1}",
+  "@backToP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "backTestErrorMAE": "Back-test error (MAE)",
+  "backcard": "BackCard",
+  "baevskyChernikova2017FirstbeatStillnessRuleDocs": "Baevsky & Chernikova 2017; Firstbeat stillness rule; docs/metrics/50-stress.md",
+  "band": "Band",
+  "banister1991DocsMetrics30SleepLoad": "Banister 1991. docs/metrics/30-sleep-load-reserve.md",
+  "banister1991Foster2001ACSM11thEd": "Banister 1991; Foster 2001; ACSM 11th ed.; docs/metrics/30, 41",
+  "barP0P1": "Bar {p0} {p1}",
+  "@barP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "barTheLast4WeeksTickThe": "Bar: the last 4 weeks. Tick: the 8 weeks before.",
+  "basedOn": "Based on",
+  "baselineNights": "Baseline nights",
+  "battery": "Battery",
+  "batteryLow": "Battery low",
+  "batteryPack": "Battery pack",
+  "batteryring": "BatteryRing",
+  "beatToBeat": "Beat to beat",
+  "beatP0": "beat {p0}",
+  "@beatP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "beatsKept": "Beats kept",
+  "bedtime": "Bedtime",
+  "bedtimeIsTheLooseEndItVaries": "Bedtime is the loose end: it varies by ± {p0} min, waking by ± {p1} min.",
+  "@bedtimeIsTheLooseEndItVaries": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "bedtimeMovesAboutP0Min": "bedtime moves about {p0} min",
+  "@bedtimeMovesAboutP0Min": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "bedtimeSpreadSD": "Bedtime spread (SD)",
+  "beforeYouUsuallyWake": "before you usually wake",
+  "beingAwake": "Being awake",
+  "beingAwakeHasUsedP0SoFar": "Being awake has used {p0} so far and activity {p1}; ",
+  "@beingAwakeHasUsedP0SoFar": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "beingFixed": "being fixed",
+  "belowTheUsualRange": "below the usual range",
+  "belowYourNormal": "below your normal",
+  "belowYourNormalOfP0LastNight": "Below your normal of {p0} last night.",
+  "@belowYourNormalOfP0LastNight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "beltAndJournal": "Belt and journal",
+  "benDovEtAl2007ArchIntern": "Ben-Dov et al. 2007, Arch Intern Med 167:2116 (blunted night heart-rate dip); docs/metrics/21-sleep-details.md",
+  "best15Km": "Best 1.5 km",
+  "best5Km": "Best 5 km",
+  "bestAt135And8": "Best at 1, 3, 5 and 8 reps",
+  "bestEfforts": "Best efforts",
+  "bestEstimatedOneRepMaxFromP0": "Best estimated one-rep max from {p0} working sets.",
+  "@bestEstimatedOneRepMaxFromP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "betterThanLastTime": "Better than last time",
+  "birthYear": "Birth year",
+  "bjjDeadlineFiredP0MsLate": "BJJ deadline fired {p0} ms late",
+  "@bjjDeadlineFiredP0MsLate": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "black": "Black",
+  "blue": "Blue",
+  "body": "Body",
+  "bodyOnly": "body only",
+  "boutsSpreadsAreStandardDeviationsOfBedtime": "bouts; spreads are standard deviations of bedtime and wake time.",
+  "bpmAvg": "bpm avg",
+  "bpmFor5Min": "bpm for 5 min",
+  "bpmIn1Min": "bpm in 1 min",
+  "bpmNow": "bpm now",
+  "bpmNowP0": "bpm now, {p0}",
+  "@bpmNowP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "breathing": "Breathing",
+  "breathing1MinOrMoreAboveUsual": "Breathing 1 /min or more above usual for 2 nights: worth watching for illness.",
+  "breathingModulatesTheIntervalBetweenHeartbeatsRe": "Breathing modulates the interval between heartbeats (respiratory sinus arrhythmia). The ",
+  "breathingRate": "Breathing rate",
+  "breathingRateIsThePeakOfThat": "breathing rate is the peak of that rhythm in a Lomb–Scargle spectrum of the beat series, from ",
+  "bringYourHistory": "Bring your history",
+  "bringYourPhoneNearItIfSAND": "Bring your phone near it. If SAND was closed, it reconnects now that it is open.",
+  "brown": "Brown",
+  "bulletstrip": "BulletStrip",
+  "burned": "Burned",
+  "burnedSoFar": "Burned so far",
+  "byBedtime": "By bedtime",
+  "bySport": "By sport",
+  "cadence": "Cadence",
+  "calendar": "Calendar",
+  "calm": "Calm",
+  "calmOrStressed": "calm or stressed.",
+  "calmerThanP0OfYourLastP1": "Calmer than {p0} of your last {p1} days.",
+  "@calmerThanP0OfYourLastP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "caloriesAppearOnceAllFourAreFilled": "Calories appear once all four are filled in.",
+  "caloriesCheckedOnceFoodAndWeightAre": "Calories: checked once food and weight are logged for 2–3 weeks, from the change in weight against what you ",
+  "caloriesWhatYouBurnTodayMeasuredSo": "Calories: what you burn today, measured so far plus resting burn to midnight. Lose fat takes 0.5 % of ",
+  "cancel": "Cancel",
+  "carbs": "Carbs",
+  "caughtIn": "Caught in",
+  "change": "Change",
+  "changeGoal": "Change goal",
+  "changeIt": "Change it",
+  "changeWhatItWas": "Change what it was",
+  "chargeBeforeBed": "Charge before bed",
+  "chargeItBeforeBed": "Charge it before bed.",
+  "chargeYourStrapBeforeBed": "Charge your strap before bed",
+  "charging": "Charging",
+  "charging64": "Charging · 64 %",
+  "chargingP0": "Charging · {p0} %",
+  "@chargingP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "charltonEtAl2016Lomb1976Docs": "Charlton et al. 2016; Lomb 1976; docs/metrics/21-sleep-details.md",
+  "checkedFromTheSecondDayWithA": "Checked from the second day with a forecast and a following morning.",
+  "chest": "Chest",
+  "chooseAGPXFile": "Choose a GPX file",
+  "chooseASANDProgramFile": "Choose a SAND program file",
+  "classesOrMatchesYouAttendPlannedAround": "Classes or matches you attend: planned around, counted in Load",
+  "classesYouLogHereBuildYourMat": "Classes you log here build your mat hours, rounds, tags and hardest sessions.",
+  "classesSeveralCanRunAtOnceAnd": "classes. Several can run at once, and they share one week.",
+  "cleanHRVWindows": "Clean HRV windows",
+  "clear": "Clear",
+  "climb": "Climb",
+  "clock5S": "Clock +5 s",
+  "clock5S2": "Clock −5 s",
+  "close": "Close",
+  "closeBy": "Close by",
+  "closeTheWHOOPAppTooSinceIt": "Close the WHOOP app too, since it may still hold the strap.",
+  "closeToYourNormal": "close to your normal",
+  "coachingTipShownWhileYouDoIt": "Coaching tip, shown while you do it (optional)",
+  "compare": "Compare",
+  "compareTheReferenceIsTheMedianHeart": "compare. The reference is the median heart rate of your easy minutes over 12 weeks, rounded to 5 bpm. A run counts only ",
+  "comparedWithTheLast14Days": "Compared with the last 14 days",
+  "comparedWithYourNormal": "Compared with your normal",
+  "completeCaloriesAreNowCalculated": "Complete. Calories are now calculated.",
+  "composite": "Composite",
+  "composite06ZLnRMSSD0": "Composite = 0.6 × z(ln RMSSD) − 0.3 × z(resting HR) − 0.1 × max(0, z(breathing)), each against ",
+  "confidence": "Confidence",
+  "confidencePerNightInTheTable": "Confidence per night in the table",
+  "confirm": "Confirm",
+  "confirmAP0MinActivityP1": "Confirm a {p0} min activity · {p1}",
+  "@confirmAP0MinActivityP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "connect": "Connect",
+  "connectFromThePhoneApp": "Connect from the phone app.",
+  "connectNow": "Connect now",
+  "connected": "Connected",
+  "consistencyEveryNumber": "Consistency: every number",
+  "core": "Core",
+  "costNotMeasured": "cost not measured",
+  "costP0Reserve": "cost {p0} Reserve",
+  "@costP0Reserve": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "couldnTExportTryAgain": "Couldn't export. Try again.",
+  "couldnTReadThatFile": "Couldn't read that file.",
+  "couldnTReadThoseFilesPickThe": "Couldn't read those files. Pick the WHOOP CSVs or NOOP's export zip.",
+  "couldnTRestoreThatExport": "Couldn't restore that export.",
+  "couldnTRestoreYourCurrentDataIs": "Couldn't restore. Your current data is unchanged.",
+  "counts": "Counts",
+  "countsAsTraining": "Counts as training",
+  "coverage": "Coverage",
+  "cutShort": "cut short",
+  "cutShortSharesAreOfTheP0": "Cut short: shares are of the {p0} measured",
+  "@cutShortSharesAreOfTheP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "cvOfLnRMSSDP0Nights": "CV of ln RMSSD, {p0} nights",
+  "@cvOfLnRMSSDP0Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "dark": "Dark",
+  "dashP0": "dash {p0}",
+  "@dashP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardCards": "Dashboard cards",
+  "data": "Data",
+  "daycolumnsAWeek": "DayColumns, a week",
+  "daymark": "DayMark",
+  "days": "Days",
+  "daysFromSANDSFirstNightOn": "Days from SAND's first night on are left out, so a day never has two apps' values. Each card is ",
+  "dayswitcherAndTheCalendar": "DaySwitcher and the calendar",
+  "debtNetOfTheLast7Nights": "Debt, net of the last 7 nights",
+  "dec": "Dec",
+  "december": "December",
+  "decoupling": "Decoupling",
+  "deep": "Deep",
+  "deepSleepCameLateItUsuallyLeads": "Deep sleep came late; it usually leads the night.",
+  "defaultNeed": "Default need",
+  "delete": "Delete",
+  "deleteProgram": "Delete program",
+  "deleteSession": "Delete session",
+  "deloadEvery0Never": "Deload every (0 = never)",
+  "deviationsOnTheLogScale": "deviations on the log scale.",
+  "device": "Device",
+  "dip": "Dip",
+  "disconnect": "Disconnect",
+  "diskIsFull": "disk is full",
+  "distance": "Distance",
+  "distributionSeilerFoundInEnduranceAthletes": "distribution Seiler found in endurance athletes.",
+  "doItLaterOrSkipIt": "Do it later, or skip it?",
+  "done": "Done",
+  "doneAboutP0": "done about {p0}",
+  "@doneAboutP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "doneEarlier": "Done earlier",
+  "doneForTheWeek": "Done for the week",
+  "dotsEachSetLogged": "dots: each set logged",
+  "down01Kg": "Down 0.1 kg",
+  "downP0FromYourBest": "Down {p0} from your best.",
+  "@downP0FromYourBest": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "download": "Download",
+  "downloadFromYourStrapStalled": "Download from your strap stalled",
+  "downloadNow": "Download now",
+  "downloadStalled": "Download stalled",
+  "downloadP0P1P2S": "download {p0} – {p1}, {p2} s",
+  "@downloadP0P1P2S": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadedP0": "Downloaded {p0} %",
+  "@downloadedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "downloading": "Downloading",
+  "downloadingFromYourStrap": "Downloading from your strap",
+  "downloadingWhatItStoredPullDownTo": "Downloading what it stored. Pull down to check on it.",
+  "downloading6Of14H": "Downloading · 6 of 14 h",
+  "downloadingP0S": "Downloading… {p0} s",
+  "@downloadingP0S": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "drawn": "Drawn",
+  "drilling": "Drilling",
+  "dropAfterARound": "Drop after a round",
+  "dropInTheMinuteAfter": "Drop in the minute after",
+  "dropP0BpmInTheMinuteAfter": "Drop {p0} bpm in the minute after",
+  "@dropP0BpmInTheMinuteAfter": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "dumbbellP0P1": "Dumbbell {p0} {p1}",
+  "@dumbbellP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "dumbbells": "Dumbbells",
+  "dumbbellsGoUpBy": "Dumbbells go up by",
+  "duplicateProgram": "Duplicate program",
+  "duration": "Duration",
+  "eZCurlBar": "e-z curl bar",
+  "eGCultIndiranagar": "e.g. Cult Indiranagar",
+  "eGDrillingSparringRounds5Km": "e.g. Drilling, Sparring rounds, 5 km easy, Hip mobility flow",
+  "eGLowerStrengthExplosiveGiClass": "e.g. Lower strength, Explosive, Gi class",
+  "eGMoreExplosiveStrongerSquat": "e.g. more explosive, stronger squat",
+  "eGStrengthBlockShoulderMobility": "e.g. Strength block, Shoulder mobility",
+  "e1rmP0P1": "e1RM {p0} {p1}",
+  "@e1rmP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "each5MinuteWindowOfWakingTime": "Each 5-minute window of waking time is scored only when the wrist is still for 80 % of it, outside ",
+  "eachPlateOnTheStack": "Each plate on the stack",
+  "eachRound": "Each round",
+  "earlierNightsTwoWarmNightsInA": "earlier nights); two warm nights in a row beyond your normal are flagged as a possible sign of illness.",
+  "earlierStrapHistoryNotOnYoursYet": "earlier strap history, not on yours yet; half of those mornings landed inside it.",
+  "easy": "Easy",
+  "easyPace": "Easy pace",
+  "eatAboutP0P1": "Eat about {p0} {p1}. ",
+  "@eatAboutP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "eatP0Today": "eat {p0} today",
+  "@eatP0Today": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "eatingGoal": "Eating goal",
+  "eatingOnP0P1": "Eating on {p0} {p1}",
+  "@eatingOnP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "eatingToday": "Eating today",
+  "edit": "Edit",
+  "editOnTheMap": "Edit on the map",
+  "eff": "Eff.",
+  "efficiency": "Efficiency",
+  "effortP0": "Effort {p0}",
+  "@effortP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "effortMinutes": "effort × minutes",
+  "elbow": "Elbow",
+  "emptyBar": "Empty bar",
+  "endRoundEarly": "End round early",
+  "endRounds": "End rounds",
+  "energyOut": "Energy out",
+  "enterAHeightFrom100To230": "Enter a height from 100 to 230 cm",
+  "enterAWeightFrom30To250": "Enter a weight from 30 to 250 kg",
+  "enterAYearFrom1920ToP0": "Enter a year from 1920 to {p0}",
+  "@enterAYearFrom1920ToP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "epley1985DocsMetrics806": "Epley 1985; docs/metrics/80 §6",
+  "equipment": "Equipment",
+  "escape": "Escape",
+  "escapes": "Escapes",
+  "estMaxP0P1": "Est. max {p0} {p1}",
+  "@estMaxP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "estimate": "Estimate",
+  "estimateFromYourEarlierApp": "Estimate from your earlier app",
+  "estimateAgainstYourOwnRange": "Estimate, against your own range",
+  "estimateTheScaleAndTheForecastWere": "Estimate. The scale and the forecast were fitted on one person's strap history (826 nights); ",
+  "estimated1RepMax": "estimated 1-rep max",
+  "estimated1RepMaxIsTheEpley": "Estimated 1-rep max is the Epley formula on each session's best set of up to 10 reps: ",
+  "estimatedOneRepMax": "Estimated one-rep max",
+  "even": "Even",
+  "evening": "Evening",
+  "eveningCheck": "Evening check",
+  "every": "Every",
+  "everySessions": "Every (sessions)",
+  "everyActivity": "Every activity",
+  "everyEstimateHereIsCheckedAgainstWhat": "Every estimate here is checked against what actually happened: your answers about activities, the next ",
+  "everyExercise": "Every exercise",
+  "everyExerciseP0": "Every exercise, {p0}",
+  "@everyExerciseP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "everyHRVWindow": "Every HRV window",
+  "everyMinuteAndHowItSMeasured": "Every minute and how it's measured",
+  "everyMorning": "Every morning",
+  "everyMorningAndHowItSWorked": "Every morning and how it's worked out",
+  "everyNDays": "Every N days",
+  "everyNight": "Every night",
+  "everyNightAndHowItSMeasured": "Every night and how it's measured",
+  "everyNightAndHowItSWorked": "Every night and how it's worked out",
+  "everySecondFor90DaysThenHeart": "Every second for 90 days, then heart rate and beat gaps",
+  "everyWakeUp": "Every wake-up",
+  "everydayOther": "Everyday + other",
+  "everydayMovement": "Everyday movement",
+  "exercise": "Exercise?",
+  "exercises": "Exercises",
+  "expected": "Expected",
+  "expectedP0": "expected {p0}",
+  "@expectedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "explore": "Explore",
+  "exportLabel": "Export",
+  "exportEverything": "Export everything",
+  "exportGPX": "Export GPX",
+  "exports": "Exports",
+  "extraSet": "Extra set",
+  "extraSleepTonight": "Extra sleep tonight",
+  "failed": "Failed",
+  "failedExportYourDataAndSendIt": "Failed. Export your data and send it to the developer.",
+  "farBringItCloser": "Far, bring it closer",
+  "fasterIsHigher": "Faster is higher",
+  "fat": "Fat",
+  "feb": "Feb",
+  "february": "February",
+  "female": "Female",
+  "findingP0P1": "Finding({p0}, {p1})",
+  "@findingP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "fingers": "Fingers",
+  "finish": "Finish",
+  "finishClass": "Finish class",
+  "finishedBJJSessionsInThisPeriodShow": "Finished BJJ sessions in this period show their weeks here.",
+  "firmware": "Firmware",
+  "firstClassesWeReLearningYourNumbers": "First classes: we’re learning your numbers",
+  "firstHalf": "first half",
+  "firstThird": "first third",
+  "firstTime": "First time",
+  "fittedOn": "Fitted on",
+  "fittedOn753DaysOfYourHistory": "fitted on 753 days of your history. Activities: 10+ minutes above 30 % of reserve or moving by the ",
+  "five": "Five",
+  "fixingSetP0": "Fixing set {p0}",
+  "@fixingSetP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "flatByAbout": "Flat by about",
+  "followARoute": "Follow a route",
+  "followItAgainOnAnotherDay": "Follow it again on another day",
+  "football": "Football",
+  "forLabel": "For",
+  "forEachRunOf15MinutesOr": "For each run of 15 minutes or more, the minutes after the first five are paired as heart rate and pace, and a line ",
+  "forFixingBluetoothProblemsAtMost8": "For fixing Bluetooth problems; at most 8 MB",
+  "forRemindersAndRecognition": "For reminders and recognition",
+  "forScaleAnEasyDayCosts1": "For scale: an easy day costs 1–3, a hard training day 10–25.",
+  "forYourUsualP0": "for your usual {p0}",
+  "@forYourUsualP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "forP0": "For: {p0}",
+  "@forP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastStatistics": "Forecast statistics",
+  "forgetThisStrap": "Forget this strap",
+  "four": "Four",
+  "frames": "Frames",
+  "fri": "Fri",
+  "friday": "Friday",
+  "frielEfficiencyFactorSeiler2010IntJ": "Friel (efficiency factor); Seiler 2010, Int J Sports Physiol Perform 5:276",
+  "from": "From",
+  "fromGPSApproximate": "from GPS, approximate",
+  "fromStravaKomootOrAnyApp": "From Strava, Komoot or any app",
+  "fromTheStrap": "from the strap",
+  "fromWHOOPOrNOOPStartsReserveOn": "From WHOOP or NOOP: starts Reserve on your first morning.",
+  "fromYourBedtimeToYourUsualWake": "From your bedtime to your usual wake.",
+  "fromYourEarlierApp": "From your earlier app",
+  "fromYourRoundsP0": "From your rounds: {p0}",
+  "@fromYourRoundsP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "fullByAbout0940": "Full by about 09:40",
+  "fullPackOn": "Full, pack on",
+  "gapParts": "Gap parts",
+  "gapbandAndGapSlot": "GapBand and GapSlot",
+  "gaps": "Gaps",
+  "gapsFailedTriedAgainAfterTheNext": "gaps: failed, tried again after the next download: {p0}",
+  "@gapsFailedTriedAgainAfterTheNext": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "gapsMovingOrTraining": "gaps: moving or training",
+  "gapsP0": "gaps: {p0}",
+  "@gapsP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "goal": "Goal",
+  "goingAboutYourDay": "Going about your day.",
+  "goodToAbout10Reps": "Good to about 10 reps",
+  "gotSubmitted": "Got submitted",
+  "gpsReadyP0M": "GPS ready, ±{p0} m",
+  "@gpsReadyP0M": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "gpsStoppedP0": "GPS stopped: {p0}",
+  "@gpsStoppedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "gpsWeakP0MItImprovesOutdoors": "GPS weak (±{p0} m). It improves outdoors.",
+  "@gpsWeakP0MItImprovesOutdoors": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "greyALighterWeek": "grey: a lighter week",
+  "growsWithYourData": "Grows with your data",
+  "guard": "Guard",
+  "guessedRight": "Guessed right",
+  "guillotine": "Guillotine",
+  "gym": "Gym",
+  "gymAcademyAnd2More": "Gym, academy and 2 more",
+  "hOnTheMat": "h on the mat",
+  "hP0M": "h {p0} m",
+  "@hP0M": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "halfGuard": "Half guard",
+  "handledAbove": "handled above",
+  "hard": "Hard",
+  "hardSetsPerWeek": "Hard sets per week",
+  "hardSetsYouLogThisWeekCount": "Hard sets you log this week count here.",
+  "heartRate": "Heart rate",
+  "heartRate2": "heart rate",
+  "heartRateAndLoadForTheDay": "Heart rate and Load for the day",
+  "heartRateDriftedUp": "heart rate drifted up",
+  "heartRateForTheseDaysIsStill": "Heart rate for these days is still here; their full detail is gone.",
+  "heartRateInRounds": "Heart rate in rounds",
+  "heartRateNow": "Heart rate now",
+  "heartRateOvernight": "Heart rate overnight",
+  "heartRateRaisedAboveYourDaytimeResting": "Heart rate raised above your daytime resting",
+  "heartRateThroughTheDay": "Heart rate through the day",
+  "heartRateThroughTheP0": "Heart rate through the {p0}",
+  "@heartRateThroughTheP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "heartRateP0": "Heart rate {p0}.",
+  "@heartRateP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "heartRateCost": "heart-rate cost",
+  "heartRateImpulseBanisterEachSecondWeighted": "Heart-rate impulse (Banister): each second weighted by how far heart rate is into your reserve, ",
+  "heartRateReserve": "heart-rate reserve.",
+  "heartRateZones": "Heart-rate zones",
+  "heaviest": "Heaviest",
+  "heaviestForEachRepCount": "Heaviest for each rep count",
+  "height": "Height",
+  "heightWeightBirthYearAndSexSet": "Height, weight, birth year and sex set your resting burn.",
+  "heroP0": "hero {p0}",
+  "@heroP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "hideLabel": "Hide",
+  "high": "High",
+  "highestHeld": "Highest held",
+  "history": "History",
+  "holdingSteadyAroundP0": "Holding steady around {p0}.",
+  "@holdingSteadyAroundP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "home": "Home",
+  "hourByHour": "Hour by hour",
+  "howAccurateSANDIs": "How accurate SAND is",
+  "howFarYourAverageHeartRateAsleep": "How far your average heart rate asleep sits below your average awake, as a percentage of the ",
+  "howHard": "How hard",
+  "howHardWasIt": "How hard was it?",
+  "howHardWasTheClass": "How hard was the class?",
+  "howHardWasTheWholeSession": "How hard was the whole session?",
+  "howItSCalculated": "How it's calculated",
+  "howManySeconds": "How many seconds?",
+  "howSure": "How sure",
+  "howTheProgramWorksRestTimesRPE": "How the program works: rest times, RPE, what to do on a bad day",
+  "howTheScoreIsBuilt": "How the score is built",
+  "howToDoIt": "How to do it",
+  "howTodayWent": "How today went",
+  "hrv": "HRV",
+  "hrvHeldSteadyThroughTheNight": "HRV held steady through the night.",
+  "hrvRoseThroughTheNightAsYour": "HRV rose through the night, as your body moved into recovery.",
+  "hrvStayedLowInTheFirstHalf": "HRV stayed low in the first half of the night; it usually peaks in deep sleep, early on.",
+  "hrvWasHigherEarlyInTheNight": "HRV was higher early in the night and eased off towards morning.",
+  "hrvP0RestingHeartRateP1": "HRV {p0}, resting heart rate {p1}",
+  "@hrvP0RestingHeartRateP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "hrv1st2ndHalf": "HRV, 1st → 2nd half",
+  "hurts": "Hurts",
+  "ifYouFeelRunDownMakeToday": "If you feel run down, make today an easy one.",
+  "illnessRaiseItAsWellAsPressure": "illness raise it as well as pressure.",
+  "importFromAFile": "Import from a file",
+  "importGPX": "Import GPX",
+  "imported": "Imported",
+  "importedRoute": "Imported route",
+  "imposesOnHeartbeats": "imposes on heartbeats.",
+  "impulseVsWHOOPWorkoutStrainR0": "Impulse vs WHOOP workout strain R² 0.78 (706 workouts)",
+  "inBedBy": "in bed by",
+  "inBedBy2": "In bed by ",
+  "inBedByP0ForP1Of": "In bed by {p0} for {p1} of sleep before your usual {p2} wake.",
+  "@inBedByP0ForP1Of": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "inBedByP0PutsTomorrowBack": "In bed by {p0} puts tomorrow back near your usual.",
+  "@inBedByP0PutsTomorrowBack": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "inBedByP0TomorrowShouldStart": "In bed by {p0}, tomorrow should start near {p1} Reserve.",
+  "@inBedByP0TomorrowShouldStart": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "inBedByP0": "In bed by {p0}.",
+  "@inBedByP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "inBedP0": "in bed {p0}",
+  "@inBedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "inBedP0MinBeforeSleepYour": "In bed {p0} min before sleep, your usual time to fall asleep",
+  "@inBedP0MinBeforeSleepYour": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "inBedTheNightBegins": "In bed. The night begins.",
+  "inHand": "in hand",
+  "inNumbers": "In numbers",
+  "inSession": "In session",
+  "inSettings": "In Settings",
+  "inTheUsualRange": "in the usual range",
+  "inThisWeek": "In this week",
+  "inTrainingLoadAndActiveMinutes": "In training load and active minutes",
+  "inP0YourNormalOfP1": "In {p0} your normal of {p1}.",
+  "@inP0YourNormalOfP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "initial": "Initial",
+  "injured": "Injured",
+  "input": "Input",
+  "insideTheLikelyRange": "Inside the likely range",
+  "isFittedThroughThemPaceAtYour": "is fitted through them. Pace at your reference heart rate is where that line crosses it, so runs of different speeds ",
+  "isTheNetShortfallOverTheLast": "is the net shortfall over the last 7 nights, since restriction accumulates; tonight adds back a seventh ",
+  "itHasHeldP0DaysOfData": "It has held {p0} days of data. It keeps about {p1}, then the oldest is overwritten.",
+  "@itHasHeldP0DaysOfData": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "itKeepsRecordingWhileItSOn": "It keeps recording while it's on your wrist. Bring your phone near it, or open SAND if it was closed.",
+  "itKeepsRecordingWhileItSOn2": "It keeps recording while it's on your wrist. Bring your phone near it.",
+  "itNeedsP0MoreP1BeforeThe": "It needs {p0} more {p1} before the first reading.",
+  "@itNeedsP0MoreP1BeforeThe": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "itShouldSettleInTheFirstHalf": "It should settle in the first half of the night and stay low; the lowest half-hour is your resting heart rate.",
+  "itWasFlat": "It was flat",
+  "itWasFlatForP0P1No": "It was flat for {p0}; {p1} no data.",
+  "@itWasFlatForP0P1No": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "itWasFlatFrom0824Monday": "It was flat from 08:24 Monday to 14:10 today, so those 5 days have no data. Your normals leave them out.",
+  "itWasOffYourWristFromP0": "It was off your wrist from {p0} to {p1}{p2}, so {p3} no data.",
+  "@itWasOffYourWristFromP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "itWasProbablyFlat": "It was probably flat",
+  "jan": "Jan",
+  "january": "January",
+  "jul": "Jul",
+  "july": "July",
+  "jun": "Jun",
+  "june": "June",
+  "justDone": "Just done",
+  "justNow": "just now",
+  "kcalToEat": "kcal to eat",
+  "keepItCloseAndAwakeTapIt": "Keep it close and awake: tap it twice.",
+  "kettlebellP0P1": "Kettlebell {p0} {p1}",
+  "@kettlebellP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "kettlebells": "Kettlebells",
+  "kgE1RM": "kg e1RM",
+  "kgThisWeek": "kg this week",
+  "kilograms": "Kilograms",
+  "kilogramsLiftedPerWeek": "Kilograms lifted per week",
+  "kilometres": "Kilometres",
+  "kilometresPerWeek": "Kilometres per week",
+  "kimura": "Kimura",
+  "km": "Km",
+  "knee": "Knee",
+  "labelledBy": "Labelled by",
+  "lap": "Lap",
+  "lapP0P1P2": "Lap {p0}. {p1}, {p2}.",
+  "@lapP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "lapP0P1P22": "Lap {p0}: {p1}, {p2}",
+  "@lapP0P1P22": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "laps": "Laps",
+  "last": "Last",
+  "last12Weeks": "Last 12 weeks",
+  "last4Weeks": "Last 4 weeks",
+  "last6Months": "Last 6 months",
+  "last7Nights": "Last 7 nights",
+  "lastClass": "Last class",
+  "lastKnownBattery": "Last known battery",
+  "lastNight": "last night",
+  "lastNight2": "Last night",
+  "lastNightHasnTComeInYet": "Last night hasn't come in yet. If you wore your strap, the night is on it; open SAND near it to download.",
+  "lastNightHasnTComeInYet2": "Last night hasn't come in yet. Keep the strap near your phone and it arrives in about a minute.",
+  "lastNightAtBedtime": "Last night, at bedtime",
+  "lastNightWindowByWindow": "Last night, window by window",
+  "lastNightEveryDetail": "Last night: every detail",
+  "lastSeen1410": "Last seen 14:10",
+  "lastSeenAt30824Monday": "Last seen at 3 % · 08:24 Monday",
+  "lastSeenAtP0P1ChargeIt": "Last seen at {p0} % {p1}. Charge it so tonight is measured.",
+  "@lastSeenAtP0P1ChargeIt": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeenP0": "Last seen {p0}",
+  "@lastSeenP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeenP0P1": "Last seen{p0} · {p1}",
+  "@lastSeenP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastTime": "last time",
+  "lastTimeP0": "Last time {p0}",
+  "@lastTimeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "lastTimeP0SP1": "Last time {p0} s{p1}",
+  "@lastTimeP0SP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastTimeP0P1": "Last time {p0} × {p1}",
+  "@lastTimeP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastYear": "Last year",
+  "lastP0Days": "Last {p0} days",
+  "@lastP0Days": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "lastP0KgOnP1": "Last {p0} kg on {p1}",
+  "@lastP0KgOnP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastP0KgP1": "Last {p0} kg{p1}",
+  "@lastP0KgP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastP0Nights": "Last {p0} nights",
+  "@lastP0Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "lastP0P1": "Last {p0} {p1}",
+  "@lastP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "lastseen": "LastSeen",
+  "lateBigMeal": "Late big meal",
+  "lateCoffee": "Late coffee",
+  "later": "Later",
+  "laterToday": "Later today.",
+  "latest": "Latest",
+  "latestVsMean": "Latest vs mean",
+  "latestZ": "Latest, z",
+  "learnedFrom": "Learned from",
+  "learning": "Learning",
+  "learningYourNormal": "Learning your normal",
+  "learningYourRangeP0OfP1Still": "Learning your range, {p0} of {p1} still windows",
+  "@learningYourRangeP0OfP1Still": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "learningP0Of3": "Learning, {p0} of 3",
+  "@learningP0Of3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "learningP0OfP1": "Learning, {p0} of {p1}",
+  "@learningP0OfP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "learnsFromYourAnswers": "Learns from your answers",
+  "left": "Left",
+  "leftP0": "left: {p0}",
+  "@leftP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "legLocks": "Leg locks",
+  "legs": "Legs",
+  "length": "Length",
+  "lessThan1H": "less than 1 h",
+  "lessP0Napped": "less {p0} napped",
+  "@lessP0Napped": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "level": "Level",
+  "levelOnTheMonth": "level on the month",
+  "libraryLabel": "Library",
+  "libraryFreeExerciseDbPublicDomainMovement": "Library: free-exercise-db, public domain. Movement and qualities assigned by rule.",
+  "licences": "Licences",
+  "lifting": "Lifting",
+  "liftingRecordsYouSetShowHereDated": "Lifting records you set show here, dated.",
+  "light": "Light",
+  "live": "Live",
+  "liveFromYourStrap": "Live from your strap",
+  "lnRMSSD": "ln RMSSD",
+  "lnRMSSDLatest": "ln RMSSD, latest",
+  "load": "Load",
+  "loadBuildingUp": "Load building up",
+  "loadCost": "Load cost",
+  "loadOnP0": "Load on {p0}",
+  "@loadOnP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "loadPerDayThisWeek": "Load per day this week",
+  "loadSoFar": "Load so far",
+  "loadSOFAR": "LOAD SO FAR",
+  "loadTargetP0": "Load target {p0}",
+  "@loadTargetP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "loadToday": "Load today",
+  "loadTodayP0Pts": "Load today {p0} pts",
+  "@loadTodayP0Pts": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "loadP0P1": "Load {p0}, {p1}",
+  "@loadP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "loadEstimateAtLeastThisMuchWhen": "Load: Estimate, at least this much when part of the day is missing. Activities: Unvalidated. ",
+  "loadTheCostOfRaisedHeartRate": "Load: the cost of raised heart rate over the seconds the strap recorded, from your usual wake, and ",
+  "loading": "Loading",
+  "locationIsNotAvailableHere": "Location is not available here.",
+  "locationIsOffForSANDInSettings": "Location is off for SAND in Settings.",
+  "locationIsOffForSANDSoThe": "Location is off for SAND, so the route cannot be mapped.",
+  "locationServicesAreOffForThePhone": "Location services are off for the phone.",
+  "log": "Log",
+  "logALiftingSessionAndYourProgress": "Log a lifting session and your progress builds here: main lifts, hard sets, records.",
+  "logRoundP0": "Log round {p0}",
+  "@logRoundP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "logRoundsInYourBJJSessionsTo": "Log rounds in your BJJ sessions to see this.",
+  "logSetsRoundsOrLapsForThis": "Log sets, rounds or laps for this",
+  "logTheSeconds": "Log the seconds",
+  "logThisExerciseAndItsProgressBuilds": "Log this exercise and its progress builds here.",
+  "logWhatYouDid": "Log what you did",
+  "loggingAfterwardsP0ToP1": "Logging afterwards: {p0} to {p1}",
+  "@loggingAfterwardsP0ToP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "longest": "Longest",
+  "lookItUp": "Look it up",
+  "lookingForAWHOOPStrap": "Looking for a WHOOP strap",
+  "lookingForYourStrap": "Looking for your strap",
+  "looksLikeAP0P1P2": "Looks like a {p0} {p1}{p2}",
+  "@looksLikeAP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "looksLikeYouStartedALift": "Looks like you started a lift",
+  "looksLikeYouStartedBJJ": "Looks like you started BJJ",
+  "loop": "Loop",
+  "lowerBack": "Lower back",
+  "lowerBack2": "lower back",
+  "lowest30Min": "Lowest 30 min",
+  "lowest5Min": "Lowest 5 min",
+  "lowest5MinutesAndTheSleepMean": "lowest 5 minutes and the sleep mean are shown for reference.",
+  "machinesAreSetOnTheirOwnCard": "Machines are set on their own card. Sets you have logged keep their weight.",
+  "mainLifts": "Main lifts",
+  "mainLiftsStillRising": "main lifts still rising",
+  "maintain": "Maintain",
+  "makingThePicture": "Making the picture",
+  "male": "Male",
+  "mar": "Mar",
+  "march": "March",
+  "markDone": "Mark done",
+  "matTimePerWeek": "Mat time per week",
+  "matchedLastTime": "Matched last time",
+  "may": "May",
+  "mean": "Mean",
+  "meanHR": "Mean HR",
+  "meanSleepingHR": "Mean sleeping HR",
+  "meanAllNights": "Mean, all nights",
+  "meanLast7": "Mean, last 7",
+  "measured": "Measured",
+  "measuredByTheStrap": "measured by the strap",
+  "measuredByP0WithP1OwnMethods": "Measured by {p0} with {p1} own methods, before SAND. ",
+  "@measuredByP0WithP1OwnMethods": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "measuredFromYourStrap": "Measured from your strap",
+  "measuredUntilP0WhenTheStrapCame": "Measured until {p0}, when the strap came off your wrist.",
+  "@measuredUntilP0WhenTheStrapCame": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "measuredUntilP0WhenTheStrapP1": "Measured until {p0}, when the strap {p1}.",
+  "@measuredUntilP0WhenTheStrapP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "measurements": "Measurements",
+  "median": "Median",
+  "medianBaevskyIndex": "Median Baevsky index",
+  "medianOfP0": "median of {p0}",
+  "@medianOfP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryFilling": "Memory filling",
+  "method": "Method",
+  "metricsTestRMSSDP0MsExpectedP1": "Metrics test RMSSD {p0} ms (expected {p1}). Protocol CRC-8 {p2}.",
+  "@metricsTestRMSSDP0MsExpectedP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "middleBack": "middle back",
+  "min": "Min",
+  "minOnTheMat": "min on the mat",
+  "minStressed": "min stressed",
+  "minMax": "Min – max",
+  "minutes": "Minutes",
+  "minutesEach": "Minutes each",
+  "minutesWithDataP0HoursFilledIn": "minutes with data: {p0} hours filled in",
+  "@minutesWithDataP0HoursFilledIn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mobility": "Mobility",
+  "moderateEquivalentWHO150300Wk": "moderate-equivalent, WHO 150–300/wk",
+  "mon": "Mon",
+  "monP0SunP1": "Mon {p0} – Sun {p1}",
+  "@monP0SunP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "monday": "Monday",
+  "more": "More",
+  "morning": "Morning",
+  "morningAgainstTheForecastAndYourNights": "morning against the forecast, and your nights against your history. It fills in as you use SAND.",
+  "morningLevelLastNightSHRVResting": "Morning level: last night's HRV, resting heart rate and breathing compared with your previous ",
+  "morningLevels": "Morning levels",
+  "morningReserve": "Morning Reserve",
+  "morningScore": "Morning score",
+  "morningWeight": "Morning weight",
+  "mostDeepSleepCameInTheFirst": "Most deep sleep came in the first third of the night, as it should.",
+  "mostLikely": "Most likely",
+  "mostUsed": "Most used",
+  "mostlyBottom": "Mostly bottom",
+  "mostlyCalm": "mostly calm",
+  "mostlyDefending": "Mostly defending",
+  "mostlyTop": "Mostly top",
+  "motionFitnessIsOff": "Motion & Fitness is off",
+  "motionAndHeartRateAgree": "Motion and heart rate agree",
+  "motionAndHeartRateDisagree": "Motion and heart rate disagree",
+  "motionCaptures": "Motion captures",
+  "motionDuringActivity": "Motion during activity",
+  "motionOff": "Motion off",
+  "motionOnly": "Motion only",
+  "mount": "Mount",
+  "moveP0To": "Move {p0} to…",
+  "@moveP0To": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "movement": "Movement",
+  "movementCommutes": "movement, commutes",
+  "movesEarlierOnceTheSessionIsDone": "moves earlier once the session is done",
+  "movingTime": "Moving time",
+  "movingWithoutAPlan": "Moving, without a plan.",
+  "muscle": "Muscle",
+  "n10P0": "N10@{p0}",
+  "@n10P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n11P0": "N11:{p0}",
+  "@n11P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n11P0P1": "N11@{p0}@{p1}",
+  "@n11P0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "n12P0": "N12@{p0}",
+  "@n12P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n14P0": "N14@{p0}",
+  "@n14P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n15P0": "N15:{p0}",
+  "@n15P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n15P02": "N15@{p0}",
+  "@n15P02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n16P0": "N16@{p0}",
+  "@n16P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n17P0": "N17@{p0}",
+  "@n17P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n1P0": "N1@{p0}",
+  "@n1P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n2P0": "N2@{p0}",
+  "@n2P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n3P0": "N3@{p0}",
+  "@n3P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n4P0": "N4@{p0}",
+  "@n4P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n6P0": "N6@{p0}",
+  "@n6P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n7P0": "N7@{p0}",
+  "@n7P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "n8P0": "N8@{p0}",
+  "@n8P0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "name": "Name",
+  "nameIt": "Name it",
+  "nameItOnceItIsRecognisedFrom": "Name it once; it is recognised from then on",
+  "nameTheRoute": "Name the route",
+  "nameThisPlace": "Name this place",
+  "nameWhereIAm": "Name where I am",
+  "nameWhereYouAreNowIfYou": "Name where you are now, if you are still there",
+  "nameEGCultIndiranagar": "Name, e.g. Cult Indiranagar",
+  "nap": "Nap",
+  "nearby": "Nearby",
+  "nearbyStraps": "Nearby straps",
+  "neck": "Neck",
+  "neededForCaloriesAndLoad": "Needed for calories and Load.",
+  "needs2HOffTheCharger": "needs 2 h off the charger",
+  "needs7NightsInARow": "needs 7 nights in a row",
+  "needsAClearStop": "needs a clear stop",
+  "needsMotion": "needs Motion",
+  "neverReachedTheMacDroppedAfter14": "Never reached the Mac (dropped after 14 days): {p0}. ",
+  "@neverReachedTheMacDroppedAfter14": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "newBest": "New best",
+  "newMove2": "New move",
+  "newProgram": "New program",
+  "next": "Next",
+  "nextExercise": "Next exercise",
+  "nextMonth": "Next month",
+  "nextSetP0P1": "Next · set {p0} · {p1}",
+  "@nextSetP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nextP0": "Next · {p0}",
+  "@nextP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLaterToday": "Next, later today",
+  "nextToday": "Next, today",
+  "nextRoundP0P1": "Next: round {p0}{p1}",
+  "@nextRoundP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nightOfP0": "Night of {p0}",
+  "@nightOfP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nightOfP0P1": "Night of {p0} {p1}",
+  "@nightOfP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nightTo": "Night to",
+  "nightVsDayHeartRate": "Night vs day heart rate",
+  "nights": "Nights",
+  "nightsOfYourHistoryItShowsWhether": "nights of your history. It shows whether the shares are plausible for you, not whether each 30 seconds is ",
+  "nightsDaysTrainingPlaces": "Nights, days, training, places",
+  "nightsFailedAfterP0MsAppP1": "nights: failed after {p0} ms (app {p1}): {p2}",
+  "@nightsFailedAfterP0MsAppP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "nightsUpdatedInP0MsAppP1": "nights: updated in {p0} ms (app {p1})",
+  "@nightsUpdatedInP0MsAppP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "no": "No",
+  "noAnswersYetTapAnActivityOn": "No answers yet. Tap an activity on the timeline and say what it was.",
+  "noBreaksInSleepOf30Seconds": "No breaks in sleep of 30 seconds or more.",
+  "noCounter": "no counter",
+  "noData": "no data",
+  "noData2": "No data",
+  "noDataP0": "No data: {p0}",
+  "@noDataP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "noEffect": "no effect",
+  "noEnergyWasStoredForThisDay": "No energy was stored for this day.",
+  "noExportFiles": "no export files",
+  "noGapsInTheLast14Days": "No gaps in the last 14 days",
+  "noNightSinceP0": "No night since · {p0}",
+  "@noNightSinceP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "noNightToReadSinceP0Your": "No night to read since {p0}: your strap has not been seen.",
+  "@noNightToReadSinceP0Your": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "noNightToReadSinceP0Your2": "No night to read since {p0}: your strap was off your wrist.",
+  "@noNightToReadSinceP0Your2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "noNightToReadSinceP0Your3": "No night to read since {p0}: your strap {p1}.",
+  "@noNightToReadSinceP0Your3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "noNightYet": "No night yet.",
+  "noPlaceRecorded": "No place recorded",
+  "noPlates": "No plates",
+  "noSessionsInThisPeriod": "No sessions in this period.",
+  "noStepsRecordedYet": "no steps recorded yet",
+  "noStrapYet": "No strap yet",
+  "noSubs": "No subs",
+  "noTrackOrRoutePointsInThat": "No track or route points in that file",
+  "noWHOOPStrapFoundYet": "No WHOOP strap found yet",
+  "none": "None",
+  "noneNeeded": "none needed",
+  "noneYet": "none yet",
+  "noneYet2": "None yet.",
+  "noneNothingToTap": "none · nothing to tap",
+  "noneFollowTheTargetAsItIs": "None: follow the target as it is",
+  "normal": "Normal",
+  "notAMedicalDevice": "Not a medical device.",
+  "notAskedYet": "Not asked yet",
+  "notCharging": "not charging",
+  "notCheckedYet": "Not checked yet",
+  "notConnected": "Not connected",
+  "notCountedP0P1": "Not counted: {p0}{p1}",
+  "@notCountedP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "notDoneYet": "Not done yet",
+  "notDownloadedYet2": "not downloaded yet",
+  "notEnoughChangeYetToCallIt": "Not enough change yet to call it fitter.",
+  "notEnoughCleanHeartbeatsLastNightTo": "Not enough clean heartbeats last night to measure this.",
+  "notEnoughFreeSpaceToSaveThe": "Not enough free space to save the current data first.",
+  "notEnoughFreeSpaceNeedsP0": "Not enough free space: needs {p0}.",
+  "@notEnoughFreeSpaceNeedsP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "notInTheExport": "Not in the export",
+  "notMeasured2": "Not measured",
+  "notMeasured3": "not measured",
+  "notMeasuredTodayStrapFlat": "Not measured today: strap flat",
+  "notMeasuredYetToday": "Not measured yet today",
+  "notMeasuredP0": "Not measured: {p0}",
+  "@notMeasuredP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "notPartOfTheWebBuild": "not part of the web build",
+  "notRunningP0P1P2": "not running {p0} → {p1} ({p2})",
+  "@notRunningP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "notSeen": "Not seen",
+  "notThisWeek": "not this week",
+  "notTraining": "not training",
+  "notYet": "Not yet",
+  "note": "Note",
+  "noteForP0": "Note for {p0}",
+  "@noteForP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "notedForLastNight": "Noted for last night",
+  "notedForToday": "Noted for today",
+  "notedForP0": "Noted for {p0}",
+  "@notedForP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "notedP0": "Noted: {p0}",
+  "@notedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "notes": "Notes",
+  "notesHowYouFeltAnyPainOr": "Notes: how you felt, any pain or tweak (optional)",
+  "nothingHurts": "Nothing hurts",
+  "nothingImportedYetAddAWHOOPOr": "Nothing imported yet. Add a WHOOP or NOOP export under You › Bring your history.",
+  "nothingLeavesItUnlessYouExportIt": "Nothing leaves it unless you export it.",
+  "nothingMeasuredYetEachNightYouWear": "Nothing measured yet. Each night you wear the strap adds a point here.",
+  "nothingMeasuredP0WeekP1": "Nothing measured {p0} week{p1}.",
+  "@nothingMeasuredP0WeekP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingOf10MinutesOrMoreAbove": "Nothing of 10 minutes or more above a brisk walk yet today.",
+  "nothingPickedYet": "Nothing picked yet",
+  "nothingRecordedThisDay": "Nothing recorded this day.",
+  "nothingToLoad": "Nothing to load",
+  "nothingUnusualThisWeek": "Nothing unusual this week.",
+  "nothingYet": "Nothing yet",
+  "nothingYet2": "nothing yet",
+  "notifications": "Notifications",
+  "notifyP0": "notify: {p0}",
+  "@notifyP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "nov": "Nov",
+  "november": "November",
+  "now": "Now",
+  "now2": "Now.",
+  "numbersSportsScienceTracksForAdaptationAnd": "numbers sports science tracks for adaptation and fatigue.",
+  "nutrition": "Nutrition",
+  "oct": "Oct",
+  "october": "October",
+  "ofItSoItIsRepaidOver": "of it, so it is repaid over about a week.",
+  "ofRaisedHeartRateBanisterImpulseTomorrow": "of raised heart rate (Banister impulse). Tomorrow's range: fitted on 753 day pairs of one person's ",
+  "ofP02": "of {p0}",
+  "@ofP02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ofP0Km": "of {p0} km",
+  "@ofP0Km": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ofP0Needed": "of {p0} needed",
+  "@ofP0Needed": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ofP0ScoredWhileStillP1Calm": "Of {p0} scored while still, {p1} calm and ",
+  "@ofP0ScoredWhileStillP1Calm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "off": "Off",
+  "offAtBedtime": "Off at bedtime",
+  "offRouteP0MAway": "Off route, {p0} m away",
+  "@offRouteP0MAway": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "offRoute": "Off route.",
+  "offWrist": "off wrist",
+  "offYourWrist": "off your wrist",
+  "offYourWrist2": "Off your wrist",
+  "offYourWristSynced0829": "Off your wrist · synced 08:29",
+  "offYourWristP0": "Off your wrist{p0}",
+  "@offYourWristP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "offPutItOn": "Off, put it on",
+  "office": "Office",
+  "onSleepSCardsUntilSANDHas": "on Sleep's cards, until SAND has 30 nights of its own. The Data cards show them before ",
+  "onStrap": "on strap",
+  "onTheMat": "on the mat",
+  "onThisPhone": "On this phone",
+  "onYourWHOOPHistory175Points": "on your WHOOP history: 17.5 points",
+  "onYourWrist": "on your wrist",
+  "onYourWrist2": "On your wrist",
+  "onYourWristSynced0829": "On your wrist · synced 08:29",
+  "onP02": "on {p0}",
+  "@onP02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "onNotCharging": "On, not charging",
+  "one": "One",
+  "oneBarPerNightDashedLinesAre": "One bar per night; dashed lines are your usual times",
+  "oneFileWithAllYourNightsDays": "One file with all your nights, days, sessions and settings. Open it on your Mac with SAND's tools, or keep it as a backup.",
+  "oneNightPerDayTheOneYou": "One night per day, the one you woke from. Where both exports have a day, WHOOP's row is kept. ",
+  "oneTarget": "One target",
+  "oneWakeUp": "One wake-up",
+  "oneP0NightButYour7Night": "One {p0} night, but your 7-night average is still inside your normal.",
+  "@oneP0NightButYour7Night": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "onlyAfterCompletingEverySet": "Only after completing every set",
+  "onset": "Onset",
+  "open": "Open",
+  "openMat": "Open mat",
+  "openRoundsOfP0P1RestUntil": "Open rounds of {p0}, {p1} rest, until you stop",
+  "@openRoundsOfP0P1RestUntil": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "openSANDToDownloadYourStrap": "Open SAND to download your strap",
+  "openSession": "Open session",
+  "openSourceAGPL30": "Open source, AGPL-3.0",
+  "openStrap": "Open Strap",
+  "openSummary": "Open summary",
+  "openTheSession": "Open the session",
+  "openingHero": "opening hero",
+  "orSomethingElse": "Or something else",
+  "other": "Other",
+  "otherAppData": "Other app data",
+  "otherItem": "Other item",
+  "otherNumber": "Other number",
+  "over7Nights": "over 7 nights",
+  "overP0P1TheWHOOPRangeIs": "Over {p0} {p1}. The WHOOP range is the middle half of 804 ",
+  "@overP0P1TheWHOOPRangeIs": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "overnightRefill": "Overnight refill",
+  "overnightRefillEveryNumber": "Overnight refill: every number",
+  "p10P90": "P10 – P90",
+  "pace": "Pace",
+  "paceAtASetHeartRateNeeds": "Pace at a set heart rate needs two runs with the strap.",
+  "paceAtP0BpmEachRun": "Pace at {p0} bpm, each run",
+  "@paceAtP0BpmEachRun": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "paceNow": "Pace now",
+  "paceP0PerKilometre": "Pace {p0} per kilometre.",
+  "@paceP0PerKilometre": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "packingP0Percent": "Packing {p0} percent",
+  "@packingP0Percent": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "packingP0": "Packing · {p0} %",
+  "@packingP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "pairYourStrap": "Pair your strap",
+  "pairYourStrapThenWearItTonight": "Pair your strap, then wear it tonight.",
+  "pass": "Pass",
+  "passed": "Passed",
+  "passedSANDSNumbersMatchTheReference": "Passed. SAND's numbers match the reference test.",
+  "passing": "Passing",
+  "pastYourUsual": "past your usual",
+  "pause": "Pause",
+  "paused": "Paused",
+  "pausedProgramsLeaveYourWeek": "Paused programs leave your week",
+  "peak": "Peak",
+  "peakHeartRate": "Peak heart rate",
+  "peakHR": "Peak HR",
+  "peakP0Bpm": "peak {p0} bpm",
+  "@peakP0Bpm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "perWeek": "Per week",
+  "perfectlyRegularRegularSleepersInLargeCohorts": "perfectly regular. Regular sleepers in large cohorts score around 80; below 70 has been linked to ",
+  "period": "Period",
+  "personalRecords": "personal records",
+  "personalRecords2": "Personal records",
+  "phillipsEtAl2017WindredEtAl": "Phillips et al. 2017; Windred et al. 2024; docs/metrics/21-sleep-details.md",
+  "phonePedometer": "phone pedometer",
+  "phoneMergedAcross6MinutePausesLabelled": "phone, merged across 6-minute pauses; labelled by the phone where confident. Zones: ACSM bands of ",
+  "pickADay": "Pick a day",
+  "pickANight": "Pick a night",
+  "pickOneToFollowOrMakeA": "Pick one to follow, or make a new one.",
+  "pitch": "Pitch",
+  "places": "Places",
+  "placesAreOff": "Places are off",
+  "placesYouGoOften": "Places you go often",
+  "planARoute": "Plan a route",
+  "planOneImportGPXOrRunFree": "Plan one, import GPX, or run free",
+  "planned": "Planned",
+  "plannedToday": "Planned today",
+  "plannedP0NotDone": "planned {p0}, not done",
+  "@plannedP0NotDone": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedP0": "Planned: {p0}",
+  "@plannedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "plates": "Plates",
+  "platesOnly": "Plates only",
+  "plews2013Buchheit2014BorbLy1982": "Plews 2013; Buchheit 2014; Borbély 1982; Daan, Beersma & Borbély 1984; Banister 1991. ",
+  "plews2013Buchheit2014DocsMetrics30": "Plews 2013; Buchheit 2014; docs/metrics/30-sleep-load-reserve.md",
+  "points": "Points",
+  "pool": "Pool",
+  "possibleP0": "possible {p0}",
+  "@possibleP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "pounds": "Pounds",
+  "prP0": "PR, {p0}",
+  "@prP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "prP0P1KgP2": "PR: {p0} {p1} kg × {p2}",
+  "@prP0P1KgP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionForTheNextMorningStoredBefore": "prediction for the next morning, stored before that morning existed. Stages: your stage shares against ",
+  "previousExercise": "Previous exercise",
+  "previousMonth": "Previous month",
+  "probablyFlat": "probably flat",
+  "probablyFlat2": "Probably flat",
+  "probablyFlatPutTheBatteryPackOn": "Probably flat. Put the battery pack on; it reconnects by itself.",
+  "program": "Program",
+  "programs": "Programs",
+  "progression": "Progression",
+  "projected": "Projected",
+  "promoted": "Promoted?",
+  "promotion": "Promotion",
+  "protein": "Protein",
+  "proteinFirstP0G": "Protein first: {p0} g.",
+  "@proteinFirstP0G": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ptsSoFar": "pts so far",
+  "ptsSoFarAboutP0Planned": "pts so far, about {p0} planned",
+  "@ptsSoFarAboutP0Planned": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "ptsThatWeek": "pts that week",
+  "purple": "Purple",
+  "putItOnSoTonightIsMeasured": "Put it on so tonight is measured.",
+  "putTheBatteryPackOn": "Put the battery pack on.",
+  "quietHours": "Quiet hours",
+  "raisedTwoNightsRunningAPossibleEarly": "Raised two nights running: a possible early sign of illness.",
+  "rank084VsWHOOPRecovery826": "Rank 0.84 vs WHOOP recovery, 826 nights",
+  "rate": "Rate",
+  "rawStrapPackets": "Raw strap packets",
+  "reachedAfterOnset": "Reached after onset",
+  "readingYourNights": "Reading your nights.",
+  "reading": "Reading…",
+  "readyToAdd": "Ready to add",
+  "rearNaked": "Rear naked",
+  "recent": "Recent",
+  "recognisingActivities": "Recognising activities",
+  "recordARunFromActivityWithThe": "Record a run from Activity with the strap on to see pace at heart rate.",
+  "recordWristMotion": "Record wrist motion",
+  "recording": "Recording",
+  "records": "Records",
+  "recordsYouSetShowHereDated": "Records you set show here, dated.",
+  "recovery": "Recovery",
+  "referenceTestShippedWithSAND": "Reference test shipped with SAND",
+  "refilledTo": "Refilled to",
+  "refilledToP0ThisMorningAboutP1": "Refilled to {p0} this morning; about {p1} by {p2}",
+  "@refilledToP0ThisMorningAboutP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "refilledToP0P1": "Refilled to {p0}{p1}: ",
+  "@refilledToP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "regularityP0Nights": "regularity, {p0} nights",
+  "@regularityP0Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rem": "REM",
+  "rememberedButConnectingByItselfIsPaused": "Remembered, but connecting by itself is paused.",
+  "rememberedConnectsWhenNearby": "Remembered, connects when nearby",
+  "rememberedItConnectsByItselfWheneverIt": "Remembered. It connects by itself whenever it is near your phone, even if you never open this page.",
+  "remove": "Remove",
+  "removeTheLastWeek": "Remove the last week",
+  "removeP0": "Remove {p0}",
+  "@removeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "removeP0P1": "Remove {p0} {p1}",
+  "@removeP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "removedADayAfterYouMakeOne": "Removed a day after you make one",
+  "rename": "Rename",
+  "repairFailedTriedAgainAtNextStart": "repair failed, tried again at next start: {p0}",
+  "@repairFailedTriedAgainAtNextStart": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "repairFutureStampsP0RawPacketsRefiled": "repair future stamps: {p0} raw packets refiled under their arrival",
+  "@repairFutureStampsP0RawPacketsRefiled": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "repairLayout25DatabaseP0DayFiles": "repair layout 25: database {p0}; day files {p1}",
+  "@repairLayout25DatabaseP0DayFiles": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceCurrentData": "Replace current data",
+  "replacesTheDataOnThisPhoneCurrent": "Replaces the data on this phone. Current data is saved first.",
+  "reps": "Reps",
+  "repsDone": "Reps done",
+  "reserve": "Reserve",
+  "reserveAtDayEnd": "Reserve at day end",
+  "reserveAtP0": "Reserve at {p0}",
+  "@reserveAtP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveComparesEachMorningSHRVResting": "Reserve compares each morning's HRV, resting heart rate and breathing with your own normal. ",
+  "reserveFromP0OnWakingToP1": "Reserve from {p0} on waking to {p1} now",
+  "@reserveFromP0OnWakingToP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveNow": "Reserve now",
+  "reserveOnWakingAgainstLoadPerWeek": "Reserve on waking, against Load per week",
+  "reserveStartsInP0P1": "Reserve starts in {p0} {p1}",
+  "@reserveStartsInP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveUsesP0P1FromYourEarlier": "Reserve uses {p0} {p1} from your earlier app until SAND has measured its own.",
+  "@reserveUsesP0P1FromYourEarlier": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveP0Of100P1": "Reserve {p0} of 100. {p1}",
+  "@reserveP0Of100P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveP0P1": "Reserve {p0} · {p1}",
+  "@reserveP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rest": "Rest",
+  "restS": "Rest (s)",
+  "restLeft": "rest left",
+  "restOfTheNight": "rest of the night",
+  "restP0LeftTapToSkip": "Rest, {p0} left. Tap to skip",
+  "@restP0LeftTapToSkip": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "restedAndOnSchedule": "Rested and on schedule.",
+  "restingBurn": "Resting burn",
+  "restingHeartRate": "Resting heart rate",
+  "restingHeartRate2": "resting heart rate",
+  "restingHeartRateHRVAndSkinTemperature": "Resting heart rate, HRV and skin temperature are all off your normal. Keep today easy.",
+  "restingHR": "Resting HR",
+  "restingP0Bpm": "resting {p0} bpm",
+  "@restingP0Bpm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreFromSANDExport": "Restore from SAND export",
+  "restoring": "Restoring…",
+  "resume": "Resume",
+  "returnLabel": "Return",
+  "ribs": "Ribs",
+  "ride": "Ride",
+  "rightTheBenchmarkAgainstSleepLabRecordings": "right. The benchmark against sleep-lab recordings is in docs/metrics/22.",
+  "risingSteeplyWithIntensitySoHardMinutes": "rising steeply with intensity, so hard minutes count far more than easy ones; 0.048 points per unit, ",
+  "rmssdOverCleanBeatIntervalsInEach": "RMSSD over clean beat intervals in each 5-minute window of sleep (artefacts removed: outside ",
+  "rollP0Rounds": "Roll {p0} rounds",
+  "@rollP0Rounds": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "roomForAHardDay": "Room for a hard day",
+  "roomForP0": "room for {p0}",
+  "@roomForP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "round": "Round",
+  "roundP0Done": "Round {p0} done",
+  "@roundP0Done": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "roundP0P1": "Round {p0}{p1}",
+  "@roundP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rounds": "Rounds",
+  "roundsEnded": "Rounds ended",
+  "roundsLogged": "Rounds logged",
+  "routeP0": "Route, {p0}",
+  "@routeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "routes": "Routes",
+  "routesToFollowOnARunWalk": "Routes to follow on a run, walk or ride.",
+  "rulesAndNotes": "Rules and notes",
+  "run": "Run",
+  "runWithTheStrapOnToSee": "Run with the strap on to see pace at heart rate.",
+  "running": "Running",
+  "runs": "Runs",
+  "sToHold": "s to hold",
+  "sameAsBefore": "same as before",
+  "sameMovementSameMainMuscles": "Same movement, same main muscles",
+  "sameWeightAsLastTime": "Same weight as last time",
+  "sand01OpenSource": "SAND 0.1 · open source",
+  "sandAsksAfterYourFirstMeasuredNight": "SAND asks after your first measured night.",
+  "sandIsStillLearningYourNormal": "SAND is still learning your normal.",
+  "sandReadsAWHOOP40Or": "SAND reads a WHOOP 4.0 or 5.0 directly.",
+  "sandWillKeepTryingIfItStays": "SAND will keep trying. If it stays stuck, open the Strap page.",
+  "sandP0": "SAND {p0}",
+  "@sandP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sandP0BuildP1": "SAND {p0} (build {p1})",
+  "@sandP0BuildP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "sandSFirstNight": "SAND's first night.",
+  "sandSOwnMeasurementsAreNotChecked": "SAND's own measurements are not checked against a reference yet. Tomorrow: ±16 for half of that person's days",
+  "sandMean": "SAND, mean",
+  "sandSleepActivityNutritionData": "SAND, sleep activity nutrition data",
+  "sandgroupNotDivided": "SandGroup, not divided",
+  "sandnoteP0P1P2": "SandNote({p0}: {p1} / {p2})",
+  "@sandnoteP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "sandtabbarWithAddButton": "SandTabBar with AddButton",
+  "sat": "Sat",
+  "saturday": "Saturday",
+  "save": "Save",
+  "saveAsARoute": "Save as a route",
+  "savePlace": "Save place",
+  "saveRoute": "Save route",
+  "saveSession": "Save session",
+  "saveWeekP0": "Save week {p0}",
+  "@saveWeekP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "saveDatedToday": "Save, dated today",
+  "saved": "Saved",
+  "savedToFilesSANDReadyForStrava": "Saved to Files › SAND, ready for Strava or any app",
+  "savedP0DaysReserveStartsFromYour": "Saved {p0} days. Reserve starts from your last {p1} nights.",
+  "@savedP0DaysReserveStartsFromYour": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "savedP0DaysTheyAreOverP1": "Saved {p0} days. They are over {p1} days old, so Reserve learns from SAND's nights.",
+  "@savedP0DaysTheyAreOverP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "savedP0Kg": "Saved {p0} kg",
+  "@savedP0Kg": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "savedP0ToFilesSAND": "Saved {p0} to Files › SAND",
+  "@savedP0ToFilesSAND": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "savedP0ToYourRoutes": "Saved {p0} to your routes",
+  "@savedP0ToYourRoutes": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "scale": "Scale",
+  "scaleBreathingNeverRaisesItSleepLength": "scale. Breathing never raises it. Sleep length is not added directly.",
+  "scanAgain": "Scan again",
+  "schedule": "Schedule",
+  "scoredWhileStill": "Scored while still",
+  "sdConsistency": "SD (consistency)",
+  "searchTheLibrary": "Search the library",
+  "searchP0Exercises": "Search {p0} exercises",
+  "@searchP0Exercises": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "searchP0Techniques": "Search {p0} techniques",
+  "@searchP0Techniques": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "secondHalf": "second half",
+  "secondsEach": "Seconds each",
+  "seeTheGap": "See the gap",
+  "selectASANDExport": "Select a SAND export",
+  "selectYourWHOOPExportCSVsOrNOOP": "Select your WHOOP export CSVs or NOOP's export zip",
+  "selfCheck": "Self-check",
+  "sep": "Sep",
+  "september": "September",
+  "session": "Session",
+  "sessionDidNotStartP0": "session did not start: {p0}",
+  "@sessionDidNotStartP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLoad": "Session load",
+  "sessionReminders": "Session reminders",
+  "sessionStartPrompt": "Session start prompt",
+  "sessionP0": "Session {p0}",
+  "@sessionP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sessions": "Sessions",
+  "sessionsWithAStrapOnShowHow": "Sessions with a strap on show how hard they were.",
+  "setLabel": "Set",
+  "setDone": "Set done",
+  "setItOnceSANDKeepsItFor": "Set it once. SAND keeps it for this machine{p0}; ",
+  "@setItOnceSANDKeepsItFor": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "setLogged": "Set logged",
+  "setLoggedNewBest": "Set logged, new best",
+  "setUp": "Set up",
+  "setP0Done": "Set {p0} done",
+  "@setP0Done": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "setP0OfP1": "set {p0} of {p1}",
+  "@setP0OfP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "setP0OfP12": "Set {p0} of {p1}",
+  "@setP0OfP12": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "setP0P1P2": "Set {p0} · {p1} × {p2}",
+  "@setP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "setP0P1": "Set {p0}, {p1}",
+  "@setP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "setP0P12": "Set {p0}{p1}",
+  "@setP0P12": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "sets": "Sets",
+  "setsPerMuscle": "Sets per muscle",
+  "settings": "Settings",
+  "seven": "Seven",
+  "sex": "Sex",
+  "sfSymbolsMissingP0": "SF Symbols missing: {p0}",
+  "@sfSymbolsMissingP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "share": "Share",
+  "shareYourDay": "Share your day",
+  "shortRounds": "Short rounds",
+  "shoulder": "Shoulder",
+  "shoulders": "Shoulders",
+  "showLabel": "Show",
+  "showAllP0Rows": "Show all {p0} rows",
+  "@showAllP0Rows": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "showFewer": "Show fewer",
+  "showing80SearchOrFilterToNarrow": "Showing 80; search or filter to narrow.",
+  "shownInTheRingOnToday": "Shown in the ring on Today",
+  "sick": "Sick",
+  "side": "Side",
+  "sideControl": "Side control",
+  "signal": "Signal",
+  "sinceP0": "Since {p0}",
+  "@sinceP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sinceP02": "since {p0}",
+  "@sinceP02": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sitOutNext": "Sit out next",
+  "sittingOut": "Sitting out",
+  "sittingOutRoundP0ThenP1": "Sitting out round {p0}, then {p1}",
+  "@sittingOutRoundP0ThenP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "six": "Six",
+  "size": "Size",
+  "skinTemperature": "Skin temperature",
+  "skip": "Skip",
+  "skipRest": "Skip rest",
+  "skipped": "Skipped",
+  "skippedP0": "Skipped {p0}.",
+  "@skippedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep": "Sleep",
+  "sleep2": "Sleep ",
+  "sleepAsSoonAsYouCan": "Sleep as soon as you can",
+  "sleepAsSoonAsYouCanYou": "Sleep as soon as you can. You need {p0} of sleep.",
+  "@sleepAsSoonAsYouCanYou": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepAsSoonAsYouCanP0": "Sleep as soon as you can: {p0} of sleep before your usual {p1} wake.",
+  "@sleepAsSoonAsYouCanP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepConsistency": "Sleep consistency",
+  "sleepDebt": "Sleep debt",
+  "sleepEffect": "Sleep effect",
+  "sleepMean": "Sleep mean",
+  "sleepNeedEveryNight": "Sleep need: every night",
+  "sleepPressureBuildingSinceP0": "sleep pressure building since {p0}",
+  "@sleepPressureBuildingSinceP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepPressureSinceP0": "sleep pressure since {p0}",
+  "@sleepPressureSinceP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepRegularityIndex": "Sleep Regularity Index",
+  "sleepRegularityIndexOverTheLast7": "Sleep Regularity Index over the last 7 days, minute by minute, from the detected sleep and wake ",
+  "sleepStages": "Sleep stages",
+  "sleepWindow": "Sleep window",
+  "sleepWindowWristStillnessVanHees2018": "Sleep window: wrist stillness (van Hees 2018) trimmed by heart rate (Perez-Pozuelo 2022); asleep = ",
+  "sleepACTIVITYNUTRITIONDATA": "SLEEP, ACTIVITY, NUTRITION, DATA",
+  "sleptShort": "Slept short",
+  "sleptP0P1OfTimeInBed": "Slept {p0} · {p1} % of time in bed",
+  "@sleptP0P1OfTimeInBed": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "sleptP0P1OfYourTimeIn": "Slept {p0}, {p1} % of your time in bed.",
+  "@sleptP0P1OfYourTimeIn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "sleptP0": "Slept {p0}.",
+  "@sleptP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sleptP0P1P2": "Slept {p0}{p1}{p2}",
+  "@sleptP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "smallestPlate": "Smallest plate",
+  "smarrEtAl2020DocsMetrics23": "Smarr et al. 2020; docs/metrics/23-skin-temperature.md",
+  "smithLegPressHackSquatLeverageT": "smith|leg press|hack squat|leverage|t-bar|sled|lying machine squat",
+  "soFar": "so far",
+  "soFarToday": "So far today",
+  "solidWhenTheStrapWasWornAll": "Solid when the strap was worn all day and all night",
+  "someSleepToRepay": "Some sleep to repay.",
+  "somethingElse": "Something else",
+  "sparring": "Sparring",
+  "speed": "Speed",
+  "speedNow": "Speed now",
+  "speedP0KilometresAnHour": "Speed {p0} kilometres an hour.",
+  "@speedP0KilometresAnHour": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "splits": "Splits",
+  "sport": "Sport",
+  "stage": "Stage",
+  "stagechartNightCutShort": "StageChart, night cut short",
+  "stagesAreAnEstimate": "Stages are an estimate",
+  "standard": "Standard",
+  "standing": "Standing",
+  "start": "Start",
+  "startASession": "Start a session",
+  "startNow": "Start now",
+  "startOnTheBuzzer": "Start on the buzzer",
+  "startRound1": "Start round 1",
+  "startTheSessionToLogYourSets": "Start the session to log your sets.",
+  "startTheSessionToTimeYourRounds": "Start the session to time your rounds.",
+  "started": "Started",
+  "startedFollowingP0": "Started. Following {p0}.",
+  "@startedFollowingP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "starting": "Starting",
+  "startingInP0": "Starting in {p0}",
+  "@startingInP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "starts": "Starts",
+  "statistics": "Statistics",
+  "staysAsYouSetItSetsYou": "Stays as you set it. Sets you have logged keep their weight.",
+  "staysOnThisPhone": "Stays on this phone.",
+  "steadyAerobicEnduranceHolding": "steady: aerobic endurance holding",
+  "steepStretchesAreWhereTheDayCost": "Steep stretches are where the day cost most",
+  "step": "Step",
+  "steps": "Steps",
+  "stillLearningYourUsual": "Still learning your usual",
+  "stillRefusedThisIPhoneMayHoldAn": "Still refused? This iPhone may hold an old pairing: open Settings → Bluetooth, ",
+  "stillSyncingLastNight": "Still syncing last night.",
+  "stillAboutSixHoursOfThemIn": "still, about six hours of them in all; {p0} scored today. Until then nothing is called ",
+  "@stillAboutSixHoursOfThemIn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "stopLogP0S": "Stop · log {p0} s",
+  "@stopLogP0S": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "storage": "Storage",
+  "strain": "Strain",
+  "strap": "Strap",
+  "strapAtP0PutTheBatteryPack": "Strap at {p0} %, put the battery pack on",
+  "@strapAtP0PutTheBatteryPack": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapBack": "Strap back",
+  "strapBatteryAtP0": "Strap battery at {p0} %",
+  "@strapBatteryAtP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapBuzzesAtTheTarget": "Strap buzzes at the target",
+  "strapChargingP0": "Strap charging{p0}",
+  "@strapChargingP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapConnectedP0": "Strap connected{p0}",
+  "@strapConnectedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapData": "Strap data",
+  "strapFlat": "strap flat",
+  "strapLastSeenP0P1": "Strap last seen {p0}{p1}",
+  "@strapLastSeenP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "strapLog": "Strap log",
+  "strapNotConnectedP0": "Strap not connected{p0}",
+  "@strapNotConnectedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapNotSeen": "strap not seen",
+  "strapNotSeenSinceP0": "Strap not seen since {p0}",
+  "@strapNotSeenSinceP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapNotSeenSinceP0P1": "Strap not seen since {p0}{p1}",
+  "@strapNotSeenSinceP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "strapOff": "strap off",
+  "strapOffYourWrist": "strap off your wrist",
+  "strapOffYourWristP0": "Strap off your wrist{p0}",
+  "@strapOffYourWristP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapOff2": "Strap off?",
+  "strapProbablyFlatSinceP0": "Strap probably flat since {p0}",
+  "@strapProbablyFlatSinceP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapP0": "strap {p0}",
+  "@strapP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "strapcard": "StrapCard",
+  "strapcontactP0P1ChargingP2WornP3": "StrapContact({p0}, {p1} %, charging {p2}, worn {p3})",
+  "@strapcontactP0P1ChargingP2WornP3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "strapsThatMeasureItWHOOP50": "Straps that measure it (WHOOP 5.0); not a fever thermometer",
+  "stress": "Stress",
+  "stressIsJudgedAgainstYourOwnRange": "Stress is judged against your own range, not a population one: wrist pulse timing reads lower than ",
+  "stressIsScoredOnlyIn5Minute": "Stress is scored only in 5-minute stretches when you sit still and are not exercising. None yet today.",
+  "stressToday": "Stress today",
+  "stressWhileStill": "Stress while still",
+  "stressEveryNumber": "Stress: every number",
+  "stressUnvalidatedStepsThePhoneSOwn": "Stress: Unvalidated. Steps: the phone's own count. No Reserve without a night",
+  "stressed": "Stressed",
+  "stripes": "Stripes",
+  "stuckAtP0ForP1Weeks": "Stuck at {p0} for {p1} weeks.",
+  "@stuckAtP0ForP1Weeks": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckP0Weeks": "stuck {p0} weeks",
+  "@stuckP0Weeks": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckP0Wk": "stuck {p0} wk",
+  "@stuckP0Wk": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "submissions": "Submissions",
+  "submittedThem": "Submitted them",
+  "suggestioncard": "SuggestionCard",
+  "sun": "Sun",
+  "sunday": "Sunday",
+  "sureAndWrong": "Sure, and wrong",
+  "sustainedStillnessVanHees2015BridgingThe": "sustained stillness (van Hees 2015), bridging the strap's short data gaps. HRV: median of clean ",
+  "swapForAnother": "Swap for another",
+  "swapP0": "Swap {p0}",
+  "@swapP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sweep": "Sweep",
+  "sweepsAndPasses": "Sweeps and passes",
+  "swim": "Swim",
+  "swimming": "Swimming",
+  "swipeForEarlierWeeks": "Swipe for earlier weeks",
+  "sympatheticTensionBandsBaevskySUnder50": "sympathetic tension. Bands: Baevsky's (under 50 calm, 50 to 150 normal, 150 to 500 stressed, over 500 high) ",
+  "syncNow": "Sync now",
+  "syncedJustNow": "Synced just now",
+  "syncedP0P1": "Synced {p0}{p1}",
+  "@syncedP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "syncing": "Syncing",
+  "system": "System",
+  "tagTheTechniquesYouLogInA": "Tag the techniques you log in a class to see what you work on.",
+  "tagchips": "TagChips",
+  "takedown": "Takedown",
+  "takedowns": "Takedowns",
+  "tapAWeekToChangeIt": "Tap a week to change it",
+  "tapIfItHurts": "Tap if it hurts",
+  "tapTheMapAtEachTurn": "Tap the map at each turn",
+  "tapTheMapWhereTheRouteStarts": "Tap the map where the route starts",
+  "tapTheNextTurn": "Tap the next turn",
+  "tapToChoose": "Tap to choose",
+  "tapToConfirmOrChangeIt": "Tap to confirm or change it.",
+  "tapToStart": "Tap to start.",
+  "tapWhereThePinGoes": "Tap where the pin goes",
+  "tapNextToYourWHOOPTapForget": "tap ⓘ next to your WHOOP, tap Forget This Device, then repeat both steps. ",
+  "targetHitKeepGoing": "Target hit · keep going",
+  "targetP0P1": "Target: {p0}{p1}",
+  "@targetP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "targetsAppearSoon": "Targets appear soon.",
+  "targetsMatchWhatYouBurn": "Targets match what you burn",
+  "targetsNeedYourBody": "Targets need your body.",
+  "targetsSitAboveWhatYouBurn": "Targets sit above what you burn",
+  "targetsSitBelowWhatYouBurn": "Targets sit below what you burn",
+  "taskForce1996Miller2021PlewsEt": "Task Force 1996; Miller 2021; Plews et al. 2012, 2013; Buchheit 2014",
+  "technicalLog": "Technical log",
+  "techniqueJournal": "Technique journal",
+  "techniques": "Techniques",
+  "techniquesYouLogInAClassShow": "Techniques you log in a class show here, searchable.",
+  "tenserThanP0OfYourLastP1": "Tenser than {p0} of your last {p1} days.",
+  "@tenserThanP0OfYourLastP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "thatDay": "That day",
+  "thatDay2": "that day",
+  "thatFileIsNotASANDProgram": "That file is not a SAND program.",
+  "theChanceYouAreInTheSame": "The chance you are in the same state, asleep or awake, at the same time on consecutive days: 100 is ",
+  "theDefaultP0": "The default {p0}",
+  "@theDefaultP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "theECGThePublishedBandsComeFrom": "the ECG the published bands come from. SAND learns your range from 5-minute stretches when you sit ",
+  "theGapBetweenOnePairAndThe": "The gap between one pair and the next.",
+  "theHighEndOf": "the high end of",
+  "theLast14DaysAtMost50": "The last 14 days, at most 50 MB",
+  "theLast60DaysOfHRVResting": "The last 60 days of HRV, resting heart rate and breathing start your Reserve and the normal ",
+  "theLast7Nights": "The last 7 nights",
+  "theLightestPlateYouCanPutOn": "The lightest plate you can put on a bar.",
+  "theLowEndOf": "the low end of",
+  "theLowest30MinuteAverageHeartRate": "The lowest 30-minute average heart rate during sleep (windows need 80 % valid seconds). The ",
+  "theMedianOfSettledSkinTemperatureReadings": "The median of settled skin-temperature readings during sleep, after the first 30 minutes ",
+  "theMedianOfTheNightsThatHave": "the median of the nights that have it; the band is the middle of their spread.",
+  "theMiddleOf": "the middle of",
+  "theNight": "The night",
+  "theOvernightRefillNeeds7EarlierNights": "The overnight refill needs 7 earlier nights to know your normal; it appears on the 8th.",
+  "thePhoneThenKeepsOnlyWhatThe": "the phone then keeps only what the app needs.",
+  "thePlan": "The plan",
+  "theRangeYourWHOOPHistoryPutThem": "the range your WHOOP history put them in.",
+  "theSameRoundsCostYouLessHeart": "The same rounds cost you less: heart rate {p0} bpm lower, and it falls {p1} bpm further in the minute after each round.",
+  "@theSameRoundsCostYouLessHeart": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "theSleepRegularityIndexNeeds7Nights": "The Sleep Regularity Index needs 7 nights in a row. Meanwhile: bedtime varies by ",
+  "theSmallPlateSomeStacksHaveOn": "The small plate some stacks have on a peg or magnet.",
+  "theStrapBuzzesAtEveryStartAnd": "The strap buzzes at every start and end",
+  "theStrapFound": "The strap found",
+  "theStrapHasNoHeartRateFor": "The strap has no heart rate for that time, so this is kept for your record and adds no Load.",
+  "theStrapIsNotAcceptingThisIPhone": "The strap is not accepting this iPhone yet",
+  "theStrapSHeartRateAndLoad": "The strap's heart rate and Load for that time are attached.",
+  "theTenseStretchWasP0ToP1": "The tense stretch was {p0} to {p1}.",
+  "@theTenseStretchWasP0ToP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "theTrendAppearsWithTheSecondNight": "The trend appears with the second night.",
+  "theWeekAhead": "The week ahead",
+  "theWeightYouHaveNowStays": "the weight you have now stays.",
+  "theP0WeeksP1StalledAreThe": "The {p0} weeks {p1} stalled are the {p2} weeks Load rose and Reserve fell.",
+  "@theP0WeeksP1StalledAreThe": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "theirScoresAreNeverShown": "Their scores are never shown.",
+  "theyFillYourCardsUntilSANDHas": "They fill your cards until SAND has nights of its own, always marked as from your earlier app. ",
+  "theyTellSANDWhatEachActivityWas": "They tell SAND what each activity was.",
+  "thisExportIsFromANewerSAND": "This export is from a newer SAND. Update the app, then restore.",
+  "thisFileIsNotASANDDatabase": "This file is not a SAND database.",
+  "thisMachine": "This machine",
+  "thisPhoneHasNoStepCounter": "this phone has no step counter",
+  "thisReplacesEverythingOnThisPhoneWith": "This replaces everything on this phone with the export. SAND saves your current data first, so you can restore that file if you need it back.",
+  "thisSessionDidNotStartGoBack": "This session did not start. Go back and try again.",
+  "thisWeek": "This week",
+  "thisWeek2": "this week",
+  "three": "Three",
+  "thu": "Thu",
+  "thursday": "Thursday",
+  "tick10SetsAWeekACommon": "Tick: 10 sets a week, a common reference for growth (Schoenfeld 2017). Secondary muscles count half.",
+  "tickedOffWhenDone": "Ticked off when done.",
+  "time": "Time",
+  "timeAsleep": "Time asleep",
+  "timeInHeartRateZones": "Time in heart-rate zones",
+  "timeInZones": "Time in zones",
+  "timeLeft": "Time left",
+  "timeToWindDown": "Time to wind down.",
+  "timeP0": "Time {p0}.",
+  "@timeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineOfP0RoundsStartOnThe": "Timeline of {p0} rounds. Start on the buzzer, {p1}",
+  "@timelineOfP0RoundsStartOnThe": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "timesAWeek": "Times a week",
+  "timestrip": "TimeStrip",
+  "tintTheMorningLevelThatDayDot": "Tint: the morning level that day. Dot: training. Tap any day with data to open it as it was.",
+  "to": "To",
+  "toBeBackToYourUsual": "to be back to your usual",
+  "toBeatToday": "To beat today",
+  "toCome": "to come",
+  "today": "Today",
+  "todaySLoadSoFar": "Today's Load, so far",
+  "todaySNaps": "Today's naps",
+  "todaySRoomUsed": "Today's room used",
+  "todaySPlan": "Today’s plan",
+  "tomorrow": "Tomorrow",
+  "tomorrowLikelyP0P1": "Tomorrow likely {p0}–{p1}",
+  "@tomorrowLikelyP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "tomorrowSForecast": "Tomorrow's forecast",
+  "tomorrowIfYouDo": "Tomorrow, if you do",
+  "tonight": "Tonight",
+  "tonightAppearsAfterYourFirstNight": "Tonight appears after your first night.",
+  "tonightIsP0P1NothingToRepay": "Tonight is {p0} {p1}: nothing to repay.",
+  "@tonightIsP0P1NothingToRepay": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "tonightSBedtimeMakesItUp": "Tonight's bedtime makes it up.",
+  "tonightInBedByP0": "Tonight: in bed by {p0}",
+  "@tonightInBedByP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "tonightcardLate": "TonightCard, late",
+  "topOrBottom": "top or bottom",
+  "topSet": "Top set",
+  "touchADay": "Touch a day",
+  "touchADayDashedP0": "Touch a day. Dashed: {p0}",
+  "@touchADayDashedP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "touchTheNightToReadIt": "Touch the night to read it",
+  "touchToReadAnyMoment": "Touch to read any moment",
+  "training": "Training",
+  "trains": "Trains",
+  "travel": "Travel",
+  "trend": "Trend",
+  "triangle": "Triangle",
+  "tue": "Tue",
+  "tuesday": "Tuesday",
+  "turnOn": "Turn on",
+  "turnOnPlaces": "Turn on places",
+  "turnOnPlacesSoTheVisitsYou": "Turn on places so the visits you make are noted.",
+  "turnedOffInIPhoneSettings": "Turned off in iPhone Settings.",
+  "turtle": "Turtle",
+  "two": "Two",
+  "twoEasierDaysUsuallyBringYourAverage": "Two easier days usually bring your average back into your normal.",
+  "twoSessionsDrawTheChart": "Two sessions draw the chart.",
+  "under3HAsleep": "Under 3 h asleep",
+  "underTheHealthy10DipOnP0": "Under the healthy 10 % dip on {p0} of the last {p1} nights.",
+  "@underTheHealthy10DipOnP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "undoSet": "Undo set",
+  "unnamedPlace": "Unnamed place",
+  "unreadableTheScoreIsTheBaevskyStress": "unreadable. The score is the Baevsky Stress Index of the beat intervals: narrow, regular beats mean ",
+  "untilTheDayIsWrittenForThe": "Until the day is written for the Mac",
+  "untilTwoWeeksOfYourOwnStill": "until two weeks of your own still windows exist, then your own: median ± 1 and + 2 robust standard ",
+  "untilYouStop": "until you stop",
+  "unusuallyUpAndDownThisWeekMore": "Unusually up and down this week: more than any normal week.",
+  "up01Kg": "Up 0.1 kg",
+  "up3BpmOrMoreFor3": "Up 3 bpm or more for 3 nights: a common early sign of illness or too little recovery.",
+  "upToDate": "Up to date",
+  "upP0In12WeeksAboutP1": "Up {p0} in 12 weeks, about {p1} {p2} a week, and still rising.",
+  "@upP0In12WeeksAboutP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "update": "Update",
+  "upperAPlanned": "Upper A planned",
+  "upperA1800": "Upper A · 18:00",
+  "useThisRoute": "Use this route",
+  "used": "Used",
+  "usedByBeingAwake": "Used by being awake",
+  "usedByLoad": "Used by Load",
+  "usedOnlyForCaloriesRestingEnergyMifflin": "Used only for calories: resting energy (Mifflin–St Jeor) and energy from heart rate (Keytel). ",
+  "using8HUntilSANDLearnsYour": "Using 8 h until SAND learns your need",
+  "usual": "Usual",
+  "usualMedian30Mornings": "Usual (median, 30 mornings)",
+  "usualBedtimeP0": "usual bedtime {p0}",
+  "@usualBedtimeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "usualDay": "usual day",
+  "usualNeed": "Usual need",
+  "usualWakeP0": "usual wake {p0}",
+  "@usualWakeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "usualP0P1": "usual {p0}–{p1}",
+  "@usualP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "usuallyAboutP0P1InsideTodayS": "Usually about {p0} {p1}, inside today's room of about {p2}.",
+  "@usuallyAboutP0P1InsideTodayS": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "usuallyAboutP0P1": "Usually about {p0} {p1}.",
+  "@usuallyAboutP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "usuallyAboutP0P1AboutP2Of": "Usually about {p0} {p1}. About {p2} of today's room is left.",
+  "@usuallyAboutP0P1AboutP2Of": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "usuallyAboutP0P1TodaySRoom": "Usually about {p0} {p1}. Today's room is used up.",
+  "@usuallyAboutP0P1TodaySRoom": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "valuesMayStillChange": "Values may still change.",
+  "vanDongenEtAl2003DocsMetrics": "Van Dongen et al. 2003; docs/metrics/21-sleep-details.md",
+  "vanHees20152018PerezPozuelo2022": "van Hees 2015, 2018; Perez-Pozuelo 2022; Task Force 1996; Phillips 2017; Van Dongen 2003",
+  "verdictP0": "verdict {p0}",
+  "@verdictP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "videosAndFormGuidesOnTheWeb": "Videos and form guides on the web",
+  "voltage": "Voltage",
+  "volume": "Volume",
+  "voMax": "VO₂max",
+  "waitingForActivity": "Waiting for activity",
+  "waitingForGPSOutdoorsWithAClear": "Waiting for GPS. Outdoors with a clear sky is quickest.",
+  "waitingForMotionFitness": "waiting for Motion & Fitness",
+  "waitingForTheMac": "Waiting for the Mac",
+  "waitingForTheStrap": "Waiting for the strap",
+  "wake": "Wake",
+  "wakeTimeSpreadSD": "Wake time spread (SD)",
+  "wakingIsTheLooseEndItVaries": "Waking is the loose end: it varies by ± {p0} min, bedtime by ± {p1} min.",
+  "@wakingIsTheLooseEndItVaries": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "walk": "Walk",
+  "walkingAboutLightEffortAndP0Short": "walking about, light effort, and {p0} short {p1} under the activity bar",
+  "@walkingAboutLightEffortAndP0Short": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "walkingAboutStandingLightEffort": "walking about, standing, light effort",
+  "warmUp": "Warm-up",
+  "wasThisP0": "Was this {p0}?",
+  "@wasThisP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "wearTheStrapTonight": "Wear the strap tonight.",
+  "wed": "Wed",
+  "wednesday": "Wednesday",
+  "week1Starts": "Week 1 starts",
+  "weekByWeek": "Week by week",
+  "weekOfP0": "Week of {p0}",
+  "@weekOfP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "weekP0": "Week {p0}",
+  "@weekP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "weekP0P1": "week {p0}{p1}",
+  "@weekP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "weekchart": "WeekChart",
+  "weekdays": "Weekdays",
+  "weeklyVolume": "Weekly volume",
+  "weight": "Weight",
+  "weightKg": "Weight (kg)",
+  "weightStackPinAtP0P1": "Weight stack, pin at {p0} {p1}",
+  "@weightStackPinAtP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "weightP0KgLongPressToType": "Weight {p0} kg. Long press to type.",
+  "@weightP0KgLongPressToType": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "weight1Reps30ARecordIs": "weight × (1 + reps ÷ 30). A record is a new best for the estimate or for any rep count.",
+  "weightruler": "WeightRuler",
+  "weights": "Weights",
+  "wellAboveYourNormal": "well above your normal",
+  "wellBelowYourNormal": "well below your normal",
+  "whatHappened": "What happened",
+  "whatMovedIt": "What moved it",
+  "whatSANDDoesWithThem": "What SAND does with them",
+  "whatStandsOut": "What stands out",
+  "whatToDo": "What to do",
+  "whatWasIt": "what was it?",
+  "whatWasThis": "What was this?",
+  "whatYouDid": "What you did",
+  "whatYouWorkOn": "What you work on",
+  "when": "When",
+  "whenADetectedActivityEndsAndNeeds": "When a detected activity ends and needs confirming",
+  "whenADownloadFromTheStrapGets": "When a download from the strap gets stuck",
+  "whenSANDSeesYouStartALift": "When SAND sees you start a lift or BJJ",
+  "whenTheBatteryWillNotLastThe": "When the battery will not last the night",
+  "whenTheReferenceSitsInsideTheMiddle": "when the reference sits inside the middle 80 % of its heart rates. Easy time is zones 1–2; about 80 % easy is the ",
+  "whenTheStrapHasNotBeenHeard": "When the strap has not been heard for 6 h",
+  "whenTheStrapHasProbablyRunFlat": "When the strap has probably run flat",
+  "whenTheStrapHoldsMoreThanIt": "When the strap holds more than it can keep",
+  "whenTheStrapIsOffYourWrist": "When the strap is off your wrist at bedtime",
+  "whenTheStrapReaches15": "When the strap reaches 15 %",
+  "whenTheStrapReturnsAfter6H": "When the strap returns after 6 h or more",
+  "whenTodaySLoadReachesTheRoom": "When today's Load reaches the room for today",
+  "whenYouSleep": "When you sleep",
+  "whenP0": "When · {p0}",
+  "@whenP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "whereItWent": "Where it went",
+  "whereYesterdayEnded": "where yesterday ended",
+  "whereYouAreIsTheStrongestClue": "Where you are is the strongest clue to what an activity was. Places stay on this phone.",
+  "whereYouSpentIt": "Where you spent it",
+  "whileTheSensorWarmsWhatMattersIs": "while the sensor warms. What matters is the change against your own normal (the median of up to 30 ",
+  "whileYourHeartRateSaysYouAre": "While your heart rate says you are active, so SAND learns what each activity looks like. ",
+  "whileYourStrapWasFlat": "While your strap was flat",
+  "whileYourStrapWasOffYourWrist": "While your strap was off your wrist",
+  "whileYourStrapWasnTRecording": "While your strap wasn't recording",
+  "white": "White",
+  "whoop40": "WHOOP 4.0",
+  "whoop40RMSSDVsECGCCC": "WHOOP 4.0 RMSSD vs ECG: CCC 0.94 (Dial 2025)",
+  "whoopAndNOOP": "WHOOP and NOOP",
+  "whoopNOOP": "WHOOP, NOOP",
+  "whySANDThinksSo": "Why SAND thinks so",
+  "whyThisGuess": "Why this guess",
+  "windDown": "wind down",
+  "windDown2": "Wind down",
+  "windDownAtP0": "Wind down at {p0}.",
+  "@windDownAtP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "windDownFromP0InBedBy": "Wind down from {p0}, in bed by {p1} for {p2} of sleep.",
+  "@windDownFromP0InBedBy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "windows": "Windows",
+  "windowsWithEnoughCleanBeatsThe7": "windows with enough clean beats. The 7-night rolling mean and the CV of ln RMSSD are the two ",
+  "wokeAtP0": "Woke at {p0}",
+  "@wokeAtP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "wokeUp": "Woke up",
+  "wokeP0": "woke {p0}",
+  "@wokeP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "worseHealthOutcomes": "worse health outcomes.",
+  "wristMotionP0P1PublicDataModel": "wrist motion: {p0}, {p1} % (public-data model)",
+  "@wristMotionP0P1PublicDataModel": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "yes": "Yes",
+  "yesterday": "Yesterday",
+  "you": "You",
+  "youAndParts": "You and + parts",
+  "youFellAsleepAtP0AndWoke": "You fell asleep at {p0} and woke at {p1}, asleep for ",
+  "@youFellAsleepAtP0AndWoke": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "youGot": "You got",
+  "youRecoverFasterBetweenRounds": "You recover faster between rounds.",
+  "youSaid": "You said",
+  "youSleptStraightThroughWithNothingLonger": "You slept straight through, with nothing longer than a moment awake.",
+  "youWokeOnceForAboutP0Min": "You woke once, for about {p0} min around {p1}.",
+  "@youWokeOnceForAboutP0Min": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "youWokeWithP0AfterP1Asleep": "You woke with {p0} after {p1} asleep. ",
+  "@youWokeWithP0AfterP1Asleep": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "youWokeP0TimesTheLongestFor": "You woke {p0} times, the longest for about {p1} min around {p2}; the dots on the chart show when.",
+  "@youWokeP0TimesTheLongestFor": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "youReP0BehindOverTheLast": "You're {p0} behind over the last {p1} nights.",
+  "@youReP0BehindOverTheLast": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "youVeUsedTodaySRoomP0": "You've used today's room: {p0} pts",
+  "@youVeUsedTodaySRoomP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "youStrapNotPaired": "You. Strap not paired",
+  "youStrapP0P1": "You. Strap {p0}{p1}",
+  "@youStrapP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "your7NightAverageP0LeftYour": "Your 7-night average {p0} left your normal {p1}, on the {p2} side.",
+  "@your7NightAverageP0LeftYour": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "yourBedtimeHasMovedP0P1Over": "Your bedtime has moved {p0} {p1} over {p2} nights.",
+  "@yourBedtimeHasMovedP0P1Over": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "yourBody": "Your body",
+  "yourBodyIsFightingSomethingRestOr": "Your body is fighting something. Rest or keep it easy.",
+  "yourBodyMayBeFightingSomething": "Your body may be fighting something",
+  "yourBodyOvernight": "Your body overnight",
+  "yourBreathingIsFaster": "your breathing is faster",
+  "yourBreathingIsSlower": "your breathing is slower",
+  "yourData": "Your data",
+  "yourDay": "Your day",
+  "yourDayWhileStill": "Your day, while still",
+  "yourEasyPaceAtP0BpmIs": "Your easy pace at {p0} bpm is steady.",
+  "@yourEasyPaceAtP0BpmIs": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "yourEasyRunsAreFasterAtThe": "Your easy runs are faster at the same heart rate.",
+  "yourEvening": "Your evening",
+  "yourFirstNightAppearsHereAfterThe": "Your first night appears here after the strap syncs it.",
+  "yourFirstWeighIn": "Your first weigh-in",
+  "yourGasTank": "Your gas tank",
+  "yourGoal": "Your goal",
+  "yourGymAcademyOrPoolIsThe": "Your gym, academy or pool is the strongest clue to what an activity was.",
+  "yourHardestSessions": "Your hardest sessions",
+  "yourHeartRateSettledLowestP0Bpm": "Your heart rate settled lowest, {p0} bpm, from {p1} to ",
+  "@yourHeartRateSettledLowestP0Bpm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "yourHistorical0100": "your historical 0–100",
+  "yourHRVIsDown": "your HRV is down",
+  "yourNeedIsStillBeingLearned": "your need is still being learned",
+  "yourNeedIsThe75thPercentileOf": "Your need is the 75th percentile of time asleep on free nights (no alarm; weekends for now). Debt ",
+  "yourNormal": "Your normal",
+  "yourNormal2": "Your normal ",
+  "yourNormalP0P1P2": "your normal {p0}–{p1}{p2}",
+  "@yourNormalP0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "yourPlaces": "Your places",
+  "yourPrevious30NightsMeanAndSample": "your previous 30 nights (mean and sample SD; at least 7), then placed on your own historical 0–100 ",
+  "yourPrograms": "Your programs",
+  "yourProgressAppearsHereOnceYouLog": "Your progress appears here once you log it. {p0}",
+  "@yourProgressAppearsHereOnceYouLog": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "yourReserveOnceTheNightIsScored": "Your Reserve, once the night is scored",
+  "yourRestingHeartRateIsUp": "your resting heart rate is up",
+  "yourSkinIsCoolerThanUsual": "your skin is cooler than usual",
+  "yourSkinIsWarmerThanUsual": "your skin is warmer than usual",
+  "yourSportsHistoryIsBuilding": "Your sports history is building.",
+  "yourStages": "Your stages",
+  "yourStrapHasProbablyRunFlat": "Your strap has probably run flat",
+  "yourStrapIsBack": "Your strap is back",
+  "yourStrapIsBackAfterP0P1": "Your strap is back after {p0} {p1}. Wear it tonight and Reserve returns in the morning.",
+  "@yourStrapIsBackAfterP0P1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "yourStrapIsOffYourWrist": "Your strap is off your wrist",
+  "yourStrapProbablyRanFlatBeforeLast": "Your strap probably ran flat before last night, so there is no night to read. Charge it and wear it tonight.",
+  "yourStrapWasOffYourWristLast": "Your strap was off your wrist last night, so there is no night to read.",
+  "yourSwimsAreGettingFaster": "Your swims are getting faster.",
+  "yourUsual": "your usual",
+  "yourUsual2": "Your usual",
+  "yourUsualP0": "Your usual {p0}",
+  "@yourUsualP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "yourWeightAWeekHelms2014Build": "your weight a week (Helms 2014); build muscle adds 10 % (Iraki 2019). Protein: 1.6 g per kg ",
+  "yourWHOOPYears": "Your WHOOP years",
+  "zonesFromYourRestingP0AndMax": "Zones from your resting {p0} and max {p1} bpm, e.g. Near max {p2}",
+  "@zonesFromYourRestingP0AndMax": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P12": "{p0}  {p1}",
+  "@p0P12": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2": "{p0}  {p1} {p2}",
+  "@p0P1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p04": "{p0} %",
+  "@p04": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0EasyZones12MostBase": "{p0} % easy (zones 1–2). Most base plans aim for about 80 %.",
+  "@p0EasyZones12MostBase": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Efficient": "{p0} % efficient",
+  "@p0Efficient": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfMaxP1": "{p0} % of max {p1}",
+  "@p0OfMaxP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfNeed": "{p0} % of need",
+  "@p0OfNeed": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfTheP1YouNeeded": "{p0} % of the {p1} you needed",
+  "@p0OfTheP1YouNeeded": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P13": "{p0} %{p1}",
+  "@p0P13": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Of30": "{p0} (of 30)",
+  "@p0Of30": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Impulse": "{p0} / impulse",
+  "@p0Impulse": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0100M": "{p0} /100 m",
+  "@p0100M": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Km": "{p0} /km",
+  "@p0Km": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Min": "{p0} /min",
+  "@p0Min": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ABrokenNight": "{p0} A broken night.",
+  "@p0ABrokenNight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AMinute": "{p0} a minute",
+  "@p0AMinute": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AShortNight": "{p0} A short night.",
+  "@p0AShortNight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Activities": "{p0} activities",
+  "@p0Activities": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ActivitiesToConfirm": "{p0} activities to confirm",
+  "@p0ActivitiesToConfirm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AndP1": "{p0} and {p1}",
+  "@p0AndP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AsleepRefilledToP1": "{p0} asleep, refilled to {p1}",
+  "@p0AsleepRefilledToP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AtP1": "{p0} at {p1}",
+  "@p0AtP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AtP12": "{p0} at {p1}.",
+  "@p0AtP12": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AtP13": "{p0} at {p1}?",
+  "@p0AtP13": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0AvgP1Peak": "{p0} avg, {p1} peak",
+  "@p0AvgP1Peak": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Bad": "{p0} bad",
+  "@p0Bad": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0BeforePacking": "{p0} before packing",
+  "@p0BeforePacking": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0BeltP1": "{p0} belt{p1}",
+  "@p0BeltP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Bpm2": "{p0} bpm",
+  "@p0Bpm2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0BpmSettling": "{p0} bpm · settling",
+  "@p0BpmSettling": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ByP1": "{p0} by {p1}",
+  "@p0ByP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0CameUpP1InP2Weeks": "{p0} came up {p1} in {p2} weeks.",
+  "@p0CameUpP1InP2Weeks": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Copy": "{p0} copy",
+  "@p0Copy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0D": "{p0} d",
+  "@p0D": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0DP1H": "{p0} d {p1} h",
+  "@p0DP1H": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Days": "{p0} days",
+  "@p0Days": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0DaysFromWHOOPOrNOOPTheir": "{p0} days from WHOOP or NOOP. Their own scores are never shown.",
+  "@p0DaysFromWHOOPOrNOOPTheir": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0DaysP1H": "{p0} days {p1} h",
+  "@p0DaysP1H": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0DidnTComeUpInP1": "{p0} didn't come up in {p1} weeks.",
+  "@p0DidnTComeUpInP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0DownloadedEverythingIsIn": "{p0} downloaded. Everything is in.",
+  "@p0DownloadedEverythingIsIn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Each": "{p0} each",
+  "@p0Each": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0EachSide": "{p0} each side",
+  "@p0EachSide": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Earlier": "{p0} earlier",
+  "@p0Earlier": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Exercises": "{p0} exercises",
+  "@p0Exercises": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ExercisesTapToStart": "{p0} exercises. Tap to start.",
+  "@p0ExercisesTapToStart": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FewerThanTheP1WeeksBefore": "{p0} fewer than the {p1} weeks before",
+  "@p0FewerThanTheP1WeeksBefore": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ForTodaySLoad": "{p0} for today's Load",
+  "@p0ForTodaySLoad": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FreeNights": "{p0} free nights",
+  "@p0FreeNights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FromNOOP": "{p0} from NOOP",
+  "@p0FromNOOP": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FromTraining": "{p0} from training",
+  "@p0FromTraining": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FromWHOOP": "{p0} from WHOOP",
+  "@p0FromWHOOP": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FromYourEarlierApp": "{p0} from your earlier app",
+  "@p0FromYourEarlierApp": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0FromP1ToP2P3So": "{p0} from {p1} to {p2}{p3}, so {p4} no data. Your normals leave them out.",
+  "@p0FromP1ToP2P3So": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "p0G": "{p0} g",
+  "@p0G": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0H": "{p0} h",
+  "@p0H": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HAgo": "{p0} h ago",
+  "@p0HAgo": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HLessThanBefore": "{p0} h less than before",
+  "@p0HLessThanBefore": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HP1": "{p0} h {p1}",
+  "@p0HP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HP1M": "{p0} h {p1} m",
+  "@p0HP1M": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HP1Min": "{p0} h {p1} min",
+  "@p0HP1Min": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HardP1": "{p0} hard {p1}",
+  "@p0HardP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HardP1PlannedUsualP2": "{p0} hard {p1} planned, usual {p2}",
+  "@p0HardP1PlannedUsualP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HasBeenStuckAtP1For": "{p0} has been stuck at {p1} for {p2} weeks.",
+  "@p0HasBeenStuckAtP1For": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HasBeenStuckAtP1Kg": "{p0} has been stuck at {p1} kg for {p2} weeks.",
+  "@p0HasBeenStuckAtP1Kg": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HRVRestingHeartRateAndSleep": "{p0} HRV, resting heart rate and sleep. Wear the strap each night.",
+  "@p0HRVRestingHeartRateAndSleep": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0InBedByP1PutsTomorrow": "{p0} In bed by {p1} puts tomorrow back near your usual.",
+  "@p0InBedByP1PutsTomorrow": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0InSession": "{p0} in session",
+  "@p0InSession": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KB": "{p0} KB",
+  "@p0KB": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Kcal": "{p0} kcal",
+  "@p0Kcal": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KcalBurned": "{p0} kcal burned",
+  "@p0KcalBurned": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KcalBurnedSoFarOfAbout": "{p0} kcal burned so far of about {p1}",
+  "@p0KcalBurnedSoFarOfAbout": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Kg": "{p0} kg",
+  "@p0Kg": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KgP1OnTheMonth": "{p0} kg {p1} on the month",
+  "@p0KgP1OnTheMonth": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KgP1": "{p0} kg · {p1}",
+  "@p0KgP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KilometreP1": "{p0} kilometre{p1}.",
+  "@p0KilometreP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Km2": "{p0} km",
+  "@p0Km2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0KmH": "{p0} km/h",
+  "@p0KmH": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0LastNightSANDLearnsYourNormal": "{p0} last night. SAND learns your normal over your first 7 nights.",
+  "@p0LastNightSANDLearnsYourNormal": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0LowerAsleepThanAwakeLastNight": "{p0} lower asleep than awake last night{p1}.",
+  "@p0LowerAsleepThanAwakeLastNight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0M": "{p0} m",
+  "@p0M": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MB": "{p0} MB",
+  "@p0MB": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Min2": "{p0} min",
+  "@p0Min2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinAgo": "{p0} min ago",
+  "@p0MinAgo": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinAsleep": "{p0} min asleep",
+  "@p0MinAsleep": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinDrillingThenP1P2P3": "{p0} min drilling, then {p1} {p2}{p3}",
+  "@p0MinDrillingThenP1P2P3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinFromP1P2SOf": "{p0} min from {p1}, {p2} s of motion ({p3}{p4})",
+  "@p0MinFromP1P2SOf": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinModerateOrHarder": "{p0} min moderate or harder",
+  "@p0MinModerateOrHarder": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinOnTheMat": "{p0} min on the mat",
+  "@p0MinOnTheMat": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinVigorousOrHarder": "{p0} min vigorous or harder",
+  "@p0MinVigorousOrHarder": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinRaisedHeartRate": "{p0} min, raised heart rate",
+  "@p0MinRaisedHeartRate": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MinP1SSaved": "{p0} min, {p1} s saved",
+  "@p0MinP1SSaved": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Min3": "{p0} Min.",
+  "@p0Min3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0More": "{p0} more",
+  "@p0More": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MovingAtP1": "{p0} moving at {p1}",
+  "@p0MovingAtP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Ms": "{p0} ms",
+  "@p0Ms": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Nights": "{p0} nights",
+  "@p0Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0NightsAgo": "{p0} nights ago",
+  "@p0NightsAgo": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0NightsFromBeforeSAND": "{p0} nights from before SAND",
+  "@p0NightsFromBeforeSAND": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0NightsFromP1": "{p0} nights from {p1}",
+  "@p0NightsFromP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfSleep": "{p0} of sleep",
+  "@p0OfSleep": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfSleepNeeded": "{p0} of sleep needed.",
+  "@p0OfSleepNeeded": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfSleepP1MinMoreThan": "{p0} of sleep, {p1} min more than usual",
+  "@p0OfSleepP1MinMoreThan": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfSleepP1": "{p0} of sleep. {p1}",
+  "@p0OfSleepP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfTheLastP1NightsMet": "{p0} of the last {p1} nights met your need.",
+  "@p0OfTheLastP1NightsMet": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfTheP1InBetween": "{p0} of the {p1} in between.",
+  "@p0OfTheP1InBetween": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1": "{p0} of {p1}",
+  "@p0OfP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1Answers": "{p0} of {p1} answers",
+  "@p0OfP1Answers": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1LabelledSilentlyTargetUnder": "{p0} of {p1} labelled silently; target under 5 %",
+  "@p0OfP1LabelledSilentlyTargetUnder": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1MorningsShouldBeAbout": "{p0} of {p1} mornings; should be about 50 %",
+  "@p0OfP1MorningsShouldBeAbout": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1RoundsDoneP2": "{p0} of {p1} rounds done{p2}",
+  "@p0OfP1RoundsDoneP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1Seconds": "{p0} of {p1} seconds",
+  "@p0OfP1Seconds": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1SessionsDone": "{p0} of {p1} sessions done.",
+  "@p0OfP1SessionsDone": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1SetsDone": "{p0} of {p1} sets done",
+  "@p0OfP1SetsDone": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OfP1P2": "{p0} of {p1}–{p2} %",
+  "@p0OfP1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OnThisPhoneEachFinishedDay": "{p0} on this phone. Each finished day goes to your Mac at full detail; ",
+  "@p0OnThisPhoneEachFinishedDay": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0OnQuietP1": "{p0} on · quiet {p1}",
+  "@p0OnQuietP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Overnight": "{p0} overnight",
+  "@p0Overnight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Planned": "{p0} planned",
+  "@p0Planned": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0PlannedP1ToP2": "{p0} planned, {p1} to {p2}.",
+  "@p0PlannedP1ToP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Points": "{p0} points",
+  "@p0Points": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0PointsSinceP1": "{p0} points since {p1}: ",
+  "@p0PointsSinceP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Pts": "{p0} pts",
+  "@p0Pts": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0PtsSoFar": "{p0} pts so far",
+  "@p0PtsSoFar": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Reps": "{p0} reps",
+  "@p0Reps": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ReserveEndedTheDayAtP1": "{p0} Reserve ended the day at {p1}.",
+  "@p0ReserveEndedTheDayAtP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0RestUntilYouStop": "{p0} rest · until you stop",
+  "@p0RestUntilYouStop": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0RestP1MinOfRounds": "{p0} rest · {p1} min of rounds",
+  "@p0RestP1MinOfRounds": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0RolledP1": "{p0} rolled{p1}",
+  "@p0RolledP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Rounds": "{p0} rounds",
+  "@p0Rounds": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0RoundsOfP1P2RestP3": "{p0} rounds of {p1}, {p2} rest, {p3} minutes",
+  "@p0RoundsOfP1P2RestP3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0RoundsP1": "{p0} rounds{p1}",
+  "@p0RoundsP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0S": "{p0} s",
+  "@p0S": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SD": "{p0} SD",
+  "@p0SD": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Seconds": "{p0} seconds",
+  "@p0Seconds": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SessionsEverythingStaysEditableAfterAdding": "{p0} sessions. Everything stays editable after adding.",
+  "@p0SessionsEverythingStaysEditableAfterAdding": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SessionsP1": "{p0} sessions{p1}",
+  "@p0SessionsP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SinceWaking": "{p0} since waking",
+  "@p0SinceWaking": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SinceP1": "{p0} since {p1}",
+  "@p0SinceP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SoFar": "{p0} so far",
+  "@p0SoFar": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0SpeedSamplesP1": "{p0} speed samples ({p1})",
+  "@p0SpeedSamplesP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Started": "{p0} started.",
+  "@p0Started": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0StdP1Min": "{p0} Std. {p1} Min.",
+  "@p0StdP1Min": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Steps": "{p0} steps",
+  "@p0Steps": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0StressedAgainstYourOwnRangeCaffeine": "{p0} stressed, against your own range. Caffeine, heat, digestion and ",
+  "@p0StressedAgainstYourOwnRangeCaffeine": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ThePlanSNextStepIs": "{p0} The plan's next step is {p1}.",
+  "@p0ThePlanSNextStepIs": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ThingsToCheck": "{p0} things to check",
+  "@p0ThingsToCheck": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ThisWeek": "{p0} this week",
+  "@p0ThisWeek": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0To": "{p0} to ",
+  "@p0To": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ToRepayThisWeek": "{p0} to repay this week",
+  "@p0ToRepayThisWeek": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ToP1": "{p0} to {p1}",
+  "@p0ToP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ToP1P2MinAverageP3": "{p0} to {p1}, {p2} min, average {p3} bpm, peak {p4} bpm, ",
+  "@p0ToP1P2MinAverageP3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ToP1P2": "{p0} to {p1}{p2}.",
+  "@p0ToP1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Today": "{p0} today",
+  "@p0Today": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0TrainingP1Other": "{p0} training, {p1} other",
+  "@p0TrainingP1Other": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0UnderLastTime": "{p0} under last time",
+  "@p0UnderLastTime": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0UsedMostOfTodaySRoom": "{p0} used most of today's room. Tonight's session would take you about {p1} past it.",
+  "@p0UsedMostOfTodaySRoom": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0V": "{p0} V",
+  "@p0V": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0VisitsP1HInAll": "{p0} visits, {p1} h in all",
+  "@p0VisitsP1HInAll": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0WakeUps": "{p0} wake-ups",
+  "@p0WakeUps": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Weeks": "{p0} weeks",
+  "@p0Weeks": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0WithP1": "{p0} with {p1}",
+  "@p0WithP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Wk": "{p0} wk",
+  "@p0Wk": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0WorkFellByAThirdIn": "{p0} work fell by a third in the weeks {p1} stalled.",
+  "@p0WorkFellByAThirdIn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0WorkingSets": "{p0} working sets",
+  "@p0WorkingSets": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Yesterday": "{p0} yesterday",
+  "@p0Yesterday": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0YourNormalP1OfP2Nights": "{p0} your normal, {p1} of {p2} nights",
+  "@p0YourNormalP1OfP2Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0YourNormalP1Of7Nights": "{p0} your normal: {p1} of 7 nights.",
+  "@p0YourNormalP1Of7Nights": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P14": "{p0} {p1}",
+  "@p0P14": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P15": "{p0} {p1}\n",
+  "@p0P15": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P22": "{p0} {p1}  {p2}",
+  "@p0P1P22": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P16": "{p0} {p1} %",
+  "@p0P16": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AndP2P3InThe": "{p0} {p1} and {p2} {p3} in the last {p4}.",
+  "@p0P1AndP2P3InThe": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AtFullDetailKeptUp": "{p0} {p1} at full detail; kept up to 14 days",
+  "@p0P1AtFullDetailKeptUp": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1InP2Weeks": "{p0} {p1} in {p2} weeks",
+  "@p0P1InP2Weeks": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1InP2": "{p0} {p1} in {p2}.",
+  "@p0P1InP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1KgP2": "{p0} {p1} kg × {p2}",
+  "@p0P1KgP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1NeverReachedYourMac": "{p0} {p1} never reached your Mac.",
+  "@p0P1NeverReachedYourMac": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1NotMeasured": "{p0} {p1} not measured",
+  "@p0P1NotMeasured": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1PartlyMeasured": "{p0} {p1} partly measured",
+  "@p0P1PartlyMeasured": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1SP2SameHeart": "{p0} {p1} s {p2}, same heart",
+  "@p0P1SP2SameHeart": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1StillClimbing": "{p0} {p1} still climbing.",
+  "@p0P1StillClimbing": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1Usual": "{p0} {p1} usual",
+  "@p0P1Usual": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P23": "{p0} {p1} {p2}",
+  "@p0P1P23": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2InARow": "{p0} {p1} {p2} in a row.",
+  "@p0P1P2InARow": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2Usual": "{p0} {p1} {p2} usual",
+  "@p0P1P2Usual": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P3P4P5": "{p0} {p1} {p2} {p3} {p4} {p5}",
+  "@p0P1P2P3P4P5": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      },
+      "p5": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P3": "{p0} {p1} {p2}, {p3}",
+  "@p0P1P2P3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P3P4": "{p0} {p1} {p2}, {p3}:{p4}",
+  "@p0P1P2P3P4": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2Pts": "{p0} {p1}, {p2} pts.",
+  "@p0P1P2Pts": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P24": "{p0} {p1}/{p2}",
+  "@p0P1P24": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P32": "{p0} {p1}/{p2}  {p3}",
+  "@p0P1P2P32": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P33": "{p0} {p1}/{p2}{p3}",
+  "@p0P1P2P33": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P25": "{p0} {p1}{p2}",
+  "@p0P1P25": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P3MinP4": "{p0} {p1}–{p2} · {p3} min · {p4}",
+  "@p0P1P2P3MinP4": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P26": "{p0} · +{p1} {p2}",
+  "@p0P1P26": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0BeatP1": "{p0} · beat {p1}",
+  "@p0BeatP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Moved": "{p0} · moved",
+  "@p0Moved": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0TargetFollowsWhatYouBurn": "{p0} · target follows what you burn",
+  "@p0TargetFollowsWhatYouBurn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0WhatThatDayBurned": "{p0} · what that day burned",
+  "@p0WhatThatDayBurned": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P17": "{p0} · {p1}",
+  "@p0P17": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1CmP2Kg": "{p0} · {p1} cm · {p2} kg",
+  "@p0P1CmP2Kg": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1Pts": "{p0} · {p1} pts",
+  "@p0P1Pts": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2Plates": "{p0} · {p1} {p2} plates",
+  "@p0P1P2Plates": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2Steps": "{p0} · {p1} {p2} steps",
+  "@p0P1P2Steps": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P18": "{p0} · {p1} ×",
+  "@p0P18": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p05": "{p0} ×",
+  "@p05": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P19": "{p0} × {p1}",
+  "@p0P19": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1MP2": "{p0} × {p1} m{p2}",
+  "@p0P1MP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1TopP2P3P4P5": "{p0} × {p1} top · {p2} {p3}, {p4} {p5}",
+  "@p0P1TopP2P3P4P5": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      },
+      "p5": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P27": "{p0} × {p1} · {p2}",
+  "@p0P1P27": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P110": "{p0} ×{p1}",
+  "@p0P110": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P111": "{p0} – {p1}",
+  "@p0P111": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P28": "{p0} – {p1} · {p2}",
+  "@p0P1P28": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P34": "{p0} – {p1} · {p2} {p3}",
+  "@p0P1P2P34": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P112": "{p0} → {p1}",
+  "@p0P112": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1Ms": "{p0} → {p1} ms",
+  "@p0P1Ms": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1InBedP2P3": "{p0} → {p1} · in bed {p2} – {p3}",
+  "@p0P1InBedP2P3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0EffortP1": "{p0}, effort {p1}",
+  "@p0EffortP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Hard": "{p0}, hard",
+  "@p0Hard": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HasPicks": "{p0}, has picks",
+  "@p0HasPicks": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0NotEnoughData": "{p0}, not enough data",
+  "@p0NotEnoughData": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0PlusP1P2P3InAll": "{p0}, plus {p1}{p2}: {p3} in all.",
+  "@p0PlusP1P2P3InAll": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ReserveP1P2": "{p0}, Reserve {p1}{p2}",
+  "@p0ReserveP1P2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0ShowTheWeek": "{p0}, show the week",
+  "@p0ShowTheWeek": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0VeryHard": "{p0}, very hard",
+  "@p0VeryHard": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0WakingBy": "{p0}, waking by ",
+  "@p0WakingBy": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P113": "{p0}, {p1}",
+  "@p0P113": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P114": "{p0}, {p1} %",
+  "@p0P114": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AndP2More": "{p0}, {p1} and {p2} more",
+  "@p0P1AndP2More": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AwakeLessBrokenThanUsual": "{p0}, {p1} awake: less broken than usual ({p2}).",
+  "@p0P1AwakeLessBrokenThanUsual": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AwakeMoreBrokenThanUsual": "{p0}, {p1} awake: more broken than usual ({p2}).",
+  "@p0P1AwakeMoreBrokenThanUsual": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1Min": "{p0}, {p1} min",
+  "@p0P1Min": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1ToP2P3": "{p0}, {p1} to {p2}.{p3}",
+  "@p0P1ToP2P3": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1ToP2P32": "{p0}, {p1} to {p2}{p3}",
+  "@p0P1ToP2P32": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P29": "{p0}, {p1} {p2}",
+  "@p0P1P29": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P115": "{p0}, {p1}.",
+  "@p0P115": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P210": "{p0}, {p1}{p2}",
+  "@p0P1P210": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P2P35": "{p0}, {p1}{p2}{p3}",
+  "@p0P1P2P35": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P211": "{p0}, {p1}–{p2}",
+  "@p0P1P211": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0TapToConfirm": "{p0}. Tap to confirm.",
+  "@p0TapToConfirm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0EveryNight": "{p0}: every night",
+  "@p0EveryNight": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P116": "{p0}: {p1}.",
+  "@p0P116": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P212": "{p0}: {p1}{p2}",
+  "@p0P1P212": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1KmAtP2Bpm": "{p0}:{p1} /km at {p2} bpm",
+  "@p0P1KmAtP2Bpm": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p06": "{p0}?",
+  "@p06": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0TheSessionCostP1": "{p0}The session cost {p1}",
+  "@p0TheSessionCostP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1Pts2": "{p0}{p1} pts",
+  "@p0P1Pts2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1PtsSoFar": "{p0}{p1} pts so far",
+  "@p0P1PtsSoFar": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1SD": "{p0}{p1} SD",
+  "@p0P1SD": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1SetWeekByWeek": "{p0}{p1}, set week by week",
+  "@p0P1SetWeekByWeek": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1WkP2": "{p0}{p1}/wk ± {p2}",
+  "@p0P1WkP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AboutP2OfRoom": "{p0}{p1}: about {p2} of room.",
+  "@p0P1AboutP2OfRoom": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1P213": "{p0}–{p1}  {p2}",
+  "@p0P1P213": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1AddWhatYouDid": "{p0}–{p1}. Add what you did.",
+  "@p0P1AddWhatYouDid": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p07": "{p0}…",
+  "@p07": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "openstreetmapContributors": "© OpenStreetMap contributors",
+  "p08": "± {p0}",
+  "@p08": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Min4": "± {p0} min",
+  "@p0Min4": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p09": "× {p0}",
+  "@p09": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "msg2": "…",
+  "aboveUsual": "↑ Above usual",
+  "aboveYourUsualP0": "↑ Above your usual {p0}",
+  "@aboveYourUsualP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "fromP0InP1": "↑ from {p0} in {p1}",
+  "@fromP0InP1": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0HOnTheP1Before": "↑ {p0} h on the {p1} before",
+  "@p0HOnTheP1Before": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0MoreThanTheP1WeeksBefore": "↑ {p0} more than the {p1} weeks before",
+  "@p0MoreThanTheP1WeeksBefore": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "p0RecoveringFaster": "↑ {p0}, recovering faster",
+  "@p0RecoveringFaster": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "belowUsual": "↓ Below usual",
+  "belowYourUsualP0": "↓ Below your usual {p0}",
+  "@belowYourUsualP0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0Fitter": "↓ {p0}, fitter",
+  "@p0Fitter": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "p0P1BeatP2": "↓ {p0}{p1} · beat {p2}",
+  "@p0P1BeatP2": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "p010": "− {p0}",
+  "@p010": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "logged": "✓ logged",
+  "onTarget": "✓ On target",
+  "estShort": "est.",
+  "labelEst": "{label} · est.",
+  "@labelEst": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "liveHeartRateStrapLink": "LIVE HEART RATE · STRAP LINK",
+  "traceIsAStylisedBeat": "The trace is a stylised beat, timed to your pulse. It is not an ECG.",
+  "aboutThisTrace": "About this trace",
+  "strapMotionMoving": "Strap motion: Moving",
+  "strapMotionStill": "Strap motion: Still",
+  "pulsePattern": "Pulse pattern: {pattern}",
+  "@pulsePattern": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "pulseUsualEst": "usual (est.)",
+  "pulseLowerEst": "lower than usual (est.)",
+  "pulseHigherEst": "higher than usual (est.)",
+  "sandVersionRow": "SAND {version} (build {build}){sha} · open source",
+  "@sandVersionRow": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "sandVersionAbout": "SAND {version} (build {build})",
+  "@sandVersionAbout": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "sandOpenSource": "SAND · open source",
+  "bloodOxygen": "Blood oxygen",
+  "estimateNotMedical": "Estimate, not medical",
+  "relativeIndexLastNight": "Relative index, last night",
+  "spo2NightLine": "Low {low}  ·  {dips} dips/h{delta}",
+  "@spo2NightLine": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "dips": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "spo2VsNormal": "  ·  {delta} vs your normal",
+  "@spo2VsNormal": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "fromWhoopExportLastNight": "From your WHOOP export, last night",
+  "noOvernightOxygenYet": "No overnight oxygen yet",
+  "noOvernightOxygenDetail": "No overnight oxygen yet. SAND needs a night of WHOOP 5.0 red and infrared optical windows, or a WHOOP export with Blood oxygen %.",
+  "last30Nights": "Last 30 nights",
+  "trendAppearsSecondNight": "The trend appears with the second night.",
+  "whoopExportReference": "WHOOP export for this night: {pct} %. That is WHOOP's own figure, used as a reference.",
+  "@whoopExportReference": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "howThisIsWorkedOut": "How this is worked out",
+  "spo2MethodRatio": "Pulse oximetry compares how much red and infrared light the blood absorbs. SAND reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.",
+  "spo2MethodNight": "Each night SAND reports the mean index, the night's high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.",
+  "spo2MethodByte": "The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.",
+  "indexUnit": "index",
+  "whoopExportEstimate": "WHOOP export · Estimate, not medical",
+  "plusFood": "+ Food",
+  "eatenToday": "Eaten today",
+  "eatenThatDay": "Eaten that day",
+  "editFood": "Edit food",
+  "food": "Food",
+  "scanBarcode": "Scan barcode",
+  "lookingUpBarcode": "Looking up the barcode…",
+  "barcodeNotFound": "That barcode is not in Open Food Facts. Type the numbers from the pack.",
+  "barcodeOffline": "No connection. Type the numbers from the pack.",
+  "offAttribution": "Contains information from Open Food Facts, available under the Open Database License.",
+  "grams": "grams",
+  "proteinG": "Protein g",
+  "carbsG": "Carbs g",
+  "fatG": "Fat g",
+  "mealTime": "Meal time",
+  "favourites": "Favourites",
+  "scanTheBarcode": "Scan the barcode",
+  "scanNeedsCamera": "Scanning needs the camera. You can type the numbers instead.",
+  "cameraDidNotStart": "The camera did not start. Type the numbers instead.",
+  "holdBarcodeInFrame": "Hold the barcode inside the frame.",
+  "eatenOfTarget": "{eaten} of {target} kcal",
+  "@eatenOfTarget": {
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalAmount": "{kcal} kcal",
+  "@kcalAmount": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "proteinOf": "Protein {n}{of} g",
+  "@proteinOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "carbsOf": "Carbs {n}{of} g",
+  "@carbsOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "fatOf": "Fat {n}{of} g",
+  "@fatOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "ofAmount": " of {n}",
+  "@ofAmount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "eatingOnDay": "Eating on {day}",
+  "@eatingOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "whatThatDayBurned": "{date} · what that day burned",
+  "@whatThatDayBurned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "targetFollowsBurn": "{date} · target follows what you burn",
+  "@targetFollowsBurn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noEnergyStored": "No energy was stored for this day.",
+  "eatAbout": "Eat about {kcal} {when}. Protein first: {protein} g.",
+  "@eatAbout": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWord": "today",
+  "thatDayWord": "that day"
+}

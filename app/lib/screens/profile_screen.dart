@@ -6,6 +6,7 @@ import '../data/profile.dart';
 import '../design/components.dart' show BackLink, Segmented;
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 
 /// Sex, birth year, height and weight: what calorie equations need.
 class ProfileScreen extends StatefulWidget {
@@ -44,8 +45,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final wOk = w != null && w >= 30 && w <= 250;
     setState(() {
       _yearErr = _year.text.isEmpty || yOk ? null : 'Enter a year from 1920 to ${now - 10}';
-      _heightErr = _height.text.isEmpty || hOk ? null : 'Enter a height from 100 to 230 cm';
-      _weightErr = _weight.text.isEmpty || wOk ? null : 'Enter a weight from 30 to 250 kg';
+      _heightErr = _height.text.isEmpty || hOk ? null : sandL10n.enterAHeightFrom100To230;
+      _weightErr = _weight.text.isEmpty || wOk ? null : sandL10n.enterAWeightFrom30To250;
     });
     saveProfile(ProfileData(
       sex: profile.value.sex,
@@ -63,36 +64,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ValueListenableBuilder<ProfileData>(
       valueListenable: profile,
       builder: (context, p, _) => SandPage(
-        title: 'Body',
+        title: sandL10n.body,
         tone: Tone.today,
         quietSky: true,
         leading: const BackLink(),
         children: [
           Text(
-            'Used only for calories: resting energy (Mifflin–St Jeor) and energy from heart rate (Keytel). '
-            'Stays on this phone.',
+            sandL10n.usedOnlyForCaloriesRestingEnergyMifflin +
+            sandL10n.staysOnThisPhone,
             style: SandType.subhead.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: Gap.s24),
           SandGroup(children: [
-            _Field(label: 'Initial', note: 'Shown in the ring on Today', unit: '', controller: _initial, onChanged: _save, text: true, maxLength: 1),
+            _Field(label: sandL10n.initial, note: sandL10n.shownInTheRingOnToday, unit: '', controller: _initial, onChanged: _save, text: true, maxLength: 1),
           ]),
-          const SandSectionTitle('Sex', top: Gap.s32),
+          SandSectionTitle(sandL10n.sex, top: Gap.s32),
           Segmented(
             expand: true,
-            options: const ['Male', 'Female'],
+            options: [sandL10n.male, sandL10n.female],
             index: p.sex == null ? -1 : Sex.values.indexOf(p.sex!),
             onChanged: (i) => saveProfile(p.copyWith(sex: Sex.values[i])),
           ),
-          const SandSectionTitle('Measurements', top: Gap.s32),
+          SandSectionTitle(sandL10n.measurements, top: Gap.s32),
           SandGroup(children: [
-            _Field(label: 'Birth year', unit: '', controller: _year, onChanged: _save, decimals: false, maxLength: 4, error: _yearErr),
-            _Field(label: 'Height', unit: 'cm', controller: _height, onChanged: _save, error: _heightErr),
-            _Field(label: 'Weight', unit: 'kg', controller: _weight, onChanged: _save, error: _weightErr),
+            _Field(label: sandL10n.birthYear, unit: '', controller: _year, onChanged: _save, decimals: false, maxLength: 4, error: _yearErr),
+            _Field(label: sandL10n.height, unit: 'cm', controller: _height, onChanged: _save, error: _heightErr),
+            _Field(label: sandL10n.weight, unit: 'kg', controller: _weight, onChanged: _save, error: _weightErr),
           ]),
           const SizedBox(height: Gap.s16),
           Text(
-            p.complete ? 'Complete. Calories are now calculated.' : 'Calories appear once all four are filled in.',
+            p.complete ? 'Complete. Calories are now calculated.' : sandL10n.caloriesAppearOnceAllFourAreFilled,
             style: SandType.footnote.copyWith(color: p.complete ? c.positive : c.textTertiary),
           ),
         ],

@@ -10,6 +10,7 @@ import 'sand_motion_nav.dart';
 import 'sand_opening.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// The shared status parts of the October redesign (docs/design/redesign-2026-10.md §5).
 /// They take plain values and know nothing about the database.
@@ -188,7 +189,7 @@ class LevelTrack extends StatelessWidget {
   final Color? fill;
   final String? semanticLabel;
 
-  static const _rail = 10.0;
+  static final _rail = 10.0;
 
   @override
   Widget build(BuildContext context) {
@@ -243,7 +244,7 @@ class LevelTrack extends StatelessWidget {
                     Positioned(
                       left: x(usual!.$1),
                       top: 0,
-                      child: Text('your usual', style: SandType.footnote.copyWith(color: c.textTertiary), softWrap: false),
+                      child: Text(sandL10n.yourUsual, style: SandType.footnote.copyWith(color: c.textTertiary), softWrap: false),
                     ),
                   if (leftLabel != null && bed != null) label(leftLabel!, bed!, labelStyle),
                   if (rightLabel != null && woke != null) label(rightLabel!, woke!, labelStyle),
@@ -283,8 +284,8 @@ class _TrackPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     double x(double v) => w * v.clamp(0, 100) / 100;
-    const h = LevelTrack._rail;
-    RRect bar(double l, double r) => RRect.fromLTRBR(l, railTop, math.max(l, r), railTop + h, const Radius.circular(h / 2));
+    final h = LevelTrack._rail;
+    RRect bar(double l, double r) => RRect.fromLTRBR(l, railTop, math.max(l, r), railTop + h, Radius.circular(h / 2));
 
     canvas.drawRRect(bar(0, w), Paint()..color = c.surfaceRaised);
 
@@ -503,8 +504,8 @@ class WeekChart extends StatelessWidget {
   final String? semanticLabel;
   final Map<int, DayMarkKind> marks;
 
-  static const _days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-  static const _gap = 10.0;
+  static final _days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  static final _gap = 10.0;
 
   @override
   Widget build(BuildContext context) {
@@ -539,7 +540,7 @@ class WeekChart extends StatelessWidget {
               child: Row(
                 children: [
                   for (var i = 0; i < 7; i++) ...[
-                    if (i > 0) const SizedBox(width: _gap),
+                    if (i > 0) SizedBox(width: _gap),
                     Expanded(
                       child: Text(
                         _days[i],
@@ -975,10 +976,10 @@ class _ScalePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const h = 6.0;
+    final h = 6.0;
     final y = (size.height - h) / 2;
     double x(double v) => size.width * v.clamp(0, 100) / 100;
-    RRect bar(double a, double b) => RRect.fromLTRBR(a, y, math.max(b, a + h), y + h, const Radius.circular(h / 2));
+    RRect bar(double a, double b) => RRect.fromLTRBR(a, y, math.max(b, a + h), y + h, Radius.circular(h / 2));
     canvas.drawRRect(bar(0, size.width), Paint()..color = c.text.withValues(alpha: 0.16));
     final u = usual;
     if (u != null) canvas.drawRRect(bar(x(u.$1), x(u.$2)), Paint()..color = c.text.withValues(alpha: 0.30));

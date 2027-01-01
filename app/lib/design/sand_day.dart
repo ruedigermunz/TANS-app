@@ -10,6 +10,7 @@ import 'sand_dashboard.dart';
 import 'sand_icons.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 part 'sand_day_next.dart';
 part 'sand_day_agenda.dart';

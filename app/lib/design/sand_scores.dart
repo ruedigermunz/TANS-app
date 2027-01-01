@@ -6,6 +6,7 @@ import '../data/home_scores.dart';
 import 'sand_tide.dart' show TideScene;
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// Three circular scores at the top of Today's tide window: Strain, Recovery,
 /// Sleep. Empty rings show `--` when a value is null. An estimated ring is
@@ -47,9 +48,9 @@ class ScoreRings extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        ring('Strain', strain, c.strain, onStrain),
-        ring('Recovery', recovery, c.recovery, onRecovery),
-        ring('Sleep', sleep, c.sleep, onSleep),
+        ring(sandL10n.strain, strain, c.strain, onStrain),
+        ring(sandL10n.recovery, recovery, c.recovery, onRecovery),
+        ring(sandL10n.sleep, sleep, c.sleep, onSleep),
       ],
     );
   }
@@ -70,8 +71,8 @@ class _MiniRing extends StatelessWidget {
   final Color color, ink, ink2;
   final VoidCallback? onTap;
 
-  static const size = 44.0;
-  static const stroke = 3.5;
+  static final size = 44.0;
+  static final stroke = 3.5;
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +108,7 @@ class _MiniRing extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(estimated ? '$label · est.' : label, style: SandType.tabLabel.copyWith(color: ink2)),
+          Text(estimated ? sandL10n.labelEst(label) : label, style: SandType.tabLabel.copyWith(color: ink2)),
         ],
       ),
     );

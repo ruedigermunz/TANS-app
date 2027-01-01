@@ -14,6 +14,7 @@ import '../design/signal.dart';
 import '../design/statistics.dart' show KeyValueTable;
 import '../design/trend_chart.dart' show TrendPoint;
 import '../today/today_model.dart' show MethodNote;
+import '../sand_l10n.dart';
 
 Color stressColor(SignalColors c, StressLevel l) => switch (l) {
       StressLevel.calm => c.recovery,
@@ -22,11 +23,11 @@ Color stressColor(SignalColors c, StressLevel l) => switch (l) {
       StressLevel.high => c.heart,
     };
 
-const kStressNames = {
-  StressLevel.calm: 'Calm',
-  StressLevel.normal: 'Normal',
-  StressLevel.stressed: 'Stressed',
-  StressLevel.high: 'High',
+final kStressNames = {
+  StressLevel.calm: sandL10n.calm,
+  StressLevel.normal: sandL10n.normal,
+  StressLevel.stressed: sandL10n.stressed,
+  StressLevel.high: sandL10n.high,
 };
 
 /// Back-to-back windows of one level as one run (start, end, level), so a
@@ -88,27 +89,23 @@ class StressScreen extends StatelessWidget {
       estimate: true,
       children: [
         ReadingHero(
-          eyebrow: 'Stress today',
-          value: scored == 0 || !stressLearned ? Quantity.none : Quantity.of('${today.stressedMinutes}', 'min stressed'),
+          eyebrow: sandL10n.stressToday,
+          value: scored == 0 || !stressLearned ? Quantity.none : Quantity.of('${today.stressedMinutes}', sandL10n.minStressed),
           color: c.strain,
           detail: stressLearned
-              ? 'Estimate, against your own range'
+              ? sandL10n.estimateAgainstYourOwnRange
               : 'Learning your range, ${stressBands.windows} of ${StressBands.minWindows} still windows',
           story: !stressLearned
-              ? 'Stress is judged against your own range, not a population one: wrist pulse timing reads lower than '
-                  'the ECG the published bands come from. SAND learns your range from 5-minute stretches when you sit '
-                  'still, about six hours of them in all; ${_min(scored)} scored today. Until then nothing is called '
-                  'calm or stressed.'
+              ? '${sandL10n.stressIsJudgedAgainstYourOwnRange}${sandL10n.theECGThePublishedBandsComeFrom}still, about six hours of them in all; ${_min(scored)} scored today. Until then nothing is called ${sandL10n.calmOrStressed}'
               : scored == 0
-              ? 'Stress is scored only in 5-minute stretches when you sit still and are not exercising. None yet today.'
+              ? sandL10n.stressIsScoredOnlyIn5Minute
               : 'Of ${_min(scored)} scored while still, ${_min(today.minutes(StressLevel.calm))} calm and '
-                  '${_min(today.stressedMinutes)} stressed, against your own range. Caffeine, heat, digestion and '
-                  'illness raise it as well as pressure.',
+                  '${_min(today.stressedMinutes)} stressed, against your own range. Caffeine, heat, digestion and ${sandL10n.illnessRaiseItAsWellAsPressure}',
         ),
         const SizedBox(height: Gap.s32),
         if (scored > 0)
           ...[
-            const ChartLabel('Your day, while still', callout: 'gaps: moving or training', top: 0),
+            ChartLabel(sandL10n.yourDayWhileStill, callout: sandL10n.gapsMovingOrTraining, top: 0),
             TimeStrip(
               from: wake.millisecondsSinceEpoch ~/ 1000,
               to: math.max(wake.millisecondsSinceEpoch ~/ 1000 + 3600, now.millisecondsSinceEpoch ~/ 1000),
@@ -132,7 +129,7 @@ class StressScreen extends StatelessWidget {
             stressRank(today.stressedMinutes.toDouble(), [for (final p in pts.sublist(0, pts.length - 1)) if (p.value != null) p.value!]),
           ], color: c.strain),
         if (stressLearned && pts.where((p) => p.value != null).length >= 2) ...[
-          const SandSectionTitle('Compared with the last 14 days'),
+          SandSectionTitle(sandL10n.comparedWithTheLast14Days),
           DayColumns(
             days: [for (final p in pts.length > 14 ? pts.sublist(pts.length - 14) : pts) (p.day, p.value)],
             color: c.strain,
@@ -140,24 +137,24 @@ class StressScreen extends StatelessWidget {
           ),
         ],
         DetailLink(
-          title: 'Every minute and how it\'s measured',
+          title: sandL10n.everyMinuteAndHowItSMeasured,
           estimate: true,
           children: () => [
-            const SandSectionTitle('Stress: every number', top: 0),
+            SandSectionTitle(sandL10n.stressEveryNumber, top: 0),
             KeyValueTable([
               for (final l in StressLevel.values) (kStressNames[l]!, _min(today.minutes(l))),
-              ('Scored while still', _min(scored)),
-              if (today.medianSi != null) ('Median Baevsky index', today.medianSi!.round().toString()),
+              (sandL10n.scoredWhileStill, _min(scored)),
+              if (today.medianSi != null) (sandL10n.medianBaevskyIndex, today.medianSi!.round().toString()),
             ]),
-            const MethodDisclosure(MethodNote(
-              summary: 'Each 5-minute window of waking time is scored only when the wrist is still for 80 % of it, outside '
-                  'activities, and heart rate is under 30 % of reserve, because movement makes wrist heart-rate variability '
-                  'unreadable. The score is the Baevsky Stress Index of the beat intervals: narrow, regular beats mean '
-                  'sympathetic tension. Bands: Baevsky\'s (under 50 calm, 50 to 150 normal, 150 to 500 stressed, over 500 high) '
-                  'until two weeks of your own still windows exist, then your own: median ± 1 and + 2 robust standard '
-                  'deviations on the log scale.',
-              citation: 'Baevsky & Chernikova 2017; Firstbeat stillness rule; docs/metrics/50-stress.md',
-              confidence: 'An estimate. The WHOOP 4.0 has no beat timestamps, which limits precision',
+            MethodDisclosure(MethodNote(
+              summary: sandL10n.each5MinuteWindowOfWakingTime +
+                  sandL10n.activitiesAndHeartRateIsUnder30 +
+                  sandL10n.unreadableTheScoreIsTheBaevskyStress +
+                  sandL10n.sympatheticTensionBandsBaevskySUnder50 +
+                  sandL10n.untilTwoWeeksOfYourOwnStill +
+                  sandL10n.deviationsOnTheLogScale,
+              citation: sandL10n.baevskyChernikova2017FirstbeatStillnessRuleDocs,
+              confidence: sandL10n.anEstimateTheWHOOP40Has,
               version: 'stress-v2',
             )),
           ],

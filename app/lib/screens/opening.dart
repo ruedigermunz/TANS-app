@@ -13,6 +13,7 @@ import '../data/today_data.dart';
 import '../design/sand_opening.dart';
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 
 /// How the app opens (docs/design/system.md, "The opening").
 ///
@@ -34,7 +35,7 @@ import '../design/signal.dart';
 ///
 /// A touch ends either at once. Under Reduce Motion both are a short fade.
 /// Where the wake the refill was last played for is kept.
-const refillShownKey = 'refillShownFor';
+final refillShownKey = 'refillShownFor';
 
 class OpeningStage extends StatefulWidget {
   const OpeningStage({
@@ -75,19 +76,19 @@ class _OpeningStageState extends State<OpeningStage> with TickerProviderStateMix
 
   /// Waiting for today's data (or [_patience]) before choosing which opening.
   bool _waiting = false;
-  static const _patience = Duration(milliseconds: 2500);
+  static final _patience = const Duration(milliseconds: 2500);
   Timer? _timeout;
   SharedPreferences? _prefs;
   bool _prefsTried = false;
   /// When the app went to the background.
   DateTime? _leftAt;
-  static const _longAway = Duration(minutes: 30);
+  static final _longAway = const Duration(minutes: 30);
 
   /// The Reserve being poured, while the refill plays.
   int? _refill;
 
   /// The wake the refill was last played for.
-  static const _shownKey = refillShownKey;
+  static final _shownKey = refillShownKey;
 
   @override
   void initState() {
@@ -253,13 +254,13 @@ class _OpeningStageState extends State<OpeningStage> with TickerProviderStateMix
 // ---------------------------------------------------------------------------
 
 // Timeline, in seconds.
-const _pourEnd = 1.2; // the stream stops
-const _fill = (0.12, 1.27); // the level rises to the Reserve
-const _calm = (1.3, 1.85); // the surface stills
-const _sink = (1.45, 2.15); // the sand settles into the canvas
-const _fly = (1.45, 2.05); // the number lifts into the hero
-const _revealAt = 1.35; // the sky and Today start to come in
-const _end = 2.3;
+final _pourEnd = 1.2; // the stream stops
+final _fill = (0.12, 1.27); // the level rises to the Reserve
+final _calm = (1.3, 1.85); // the surface stills
+final _sink = (1.45, 2.15); // the sand settles into the canvas
+final _fly = (1.45, 2.05); // the number lifts into the hero
+final _revealAt = 1.35; // the sky and Today start to come in
+final _end = 2.3;
 
 double _span(double s, (double, double) w) => ((s - w.$1) / (w.$2 - w.$1)).clamp(0.0, 1.0);
 double _smooth(double u) => u * u * (3 - 2 * u);
@@ -374,7 +375,7 @@ class _RefillState extends State<_Refill> with SingleTickerProviderStateMixin {
                         top: start.dy - 26 - 12 * fly,
                         child: Opacity(
                           opacity: 1 - _span(s, (_fly.$1, _fly.$1 + 0.25)),
-                          child: Text('Reserve', style: label),
+                          child: Text(sandL10n.reserve, style: label),
                         ),
                       ),
                       Positioned(
@@ -403,7 +404,7 @@ class _Pour {
   _Pour(this.value);
   final int value;
 
-  static const _max = 1600;
+  static final _max = 1600;
   final px = Float32List(_max), py = Float32List(_max);
   final vx = Float32List(_max), vy = Float32List(_max);
   int n = 0;

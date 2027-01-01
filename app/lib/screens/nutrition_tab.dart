@@ -24,6 +24,7 @@ import 'profile_screen.dart';
 import 'day_marks.dart';
 import 'tab_common.dart';
 import 'strap_entry.dart' show strapSync;
+import '../sand_l10n.dart';
 
 /// Nutrition: energy out from the strap, what to eat for your goal
 /// (docs/metrics/60-nutrition-targets.md), and the day's food log.
@@ -35,8 +36,8 @@ class NutritionTab extends StatefulWidget {
 }
 
 class _NutritionTabState extends State<NutritionTab> {
-  static const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  static const _short = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  static final _weekdays = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
+  static final _short = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
 
   Map<DateTime, StoredDay> _stored = const {};
   bool _loaded = false;
@@ -97,9 +98,9 @@ class _NutritionTabState extends State<NutritionTab> {
           tone: Tone.nutrition,
           header: PullSyncHeader(builder: (sync) => PeriodHeader(
  syncLine: sync,
-            title: past ? 'Eating on ${_short[shown.weekday - 1]} ${shown.day}' : 'Eating today',
-            line: past ? '$dateLine · what that day burned' : '$dateLine · target follows what you burn',
-            latestLabel: past ? 'Today' : null,
+            title: past ? sandL10n.eatingOnDay('${_short[shown.weekday - 1]} ${shown.day}') : sandL10n.eatingToday,
+            line: past ? sandL10n.whatThatDayBurned(dateLine) : sandL10n.targetFollowsBurn(dateLine),
+            latestLabel: past ? sandL10n.today : null,
             onLatest: () => setState(() => _picked = null),
             dropDown: DayMarksBuilder(
               since: days.first,
@@ -116,7 +117,7 @@ class _NutritionTabState extends State<NutritionTab> {
           )),
           children: [
             if (body == null) ...[
-              const VerdictBlock(sentence: 'Targets need your body.'),
+              VerdictBlock(sentence: sandL10n.targetsNeedYourBody),
               const SizedBox(height: Gap.s24),
               SandCard(
                 onTap: () => openPage(context, const ProfileScreen()),
@@ -125,8 +126,8 @@ class _NutritionTabState extends State<NutritionTab> {
                   const SizedBox(width: Gap.s12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('Add your body', style: SandType.body.copyWith(color: c.text)),
-                      Text('Height, weight, birth year and sex set your resting burn.',
+                      Text(sandL10n.addYourBody, style: SandType.body.copyWith(color: c.text)),
+                      Text(sandL10n.heightWeightBirthYearAndSexSet,
                           style: SandType.footnote.copyWith(color: c.textSecondary)),
                     ]),
                   ),
@@ -134,14 +135,13 @@ class _NutritionTabState extends State<NutritionTab> {
                 ]),
               ),
             ] else if (targets == null || burned == null || dayBurn == null)
-              VerdictBlock(sentence: past ? 'No energy was stored for this day.' : 'Targets appear soon.')
+              VerdictBlock(sentence: past ? sandL10n.noEnergyStored : sandL10n.targetsAppearSoon)
             else ...[
               VerdictBlock(
-                sentence: 'Eat about ${thousands(targets.kcal.round())} ${past ? 'that day' : 'today'}. '
-                    'Protein first: ${targets.proteinG.round()} g.',
+                sentence: sandL10n.eatAbout(thousands(targets.kcal.round()), past ? sandL10n.thatDayWord : sandL10n.todayWord, '${targets.proteinG.round()}'),
                 value: thousands(targets.kcal.round()),
                 valueColor: Color.lerp(c.text, c.recovery, dark ? 0.4 : 0.6),
-                label: 'kcal to eat',
+                label: sandL10n.kcalToEat,
                 word: p.goal.title,
                 below: _BurnBar(burned: burned, expected: past ? burned : dayBurn, past: past),
               ),
@@ -151,15 +151,15 @@ class _NutritionTabState extends State<NutritionTab> {
             const SizedBox(height: Gap.s24),
             _EatenBlock(eaten: eaten, targetKcal: targets?.kcal, proteinTarget: targets?.proteinG, carbTarget: targets?.carbG, fatTarget: targets?.fatG),
             const SizedBox(height: Gap.s16),
-            SandButton('+ Food', color: c.recovery, icon: SandIcons.add, onTap: () => showLogFood(context, day: shown)),
+            SandButton(sandL10n.plusFood, color: c.recovery, icon: SandIcons.add, onTap: () => showLogFood(context, day: shown)),
             if (eaten.entries.isNotEmpty) ...[
-              SandSectionTitle(past ? 'Eaten that day' : 'Eaten today', top: Gap.s32),
+              SandSectionTitle(past ? sandL10n.eatenThatDay : sandL10n.eatenToday, top: Gap.s32),
               SandGroup(children: [
                 for (final e in eaten.entries)
                   Dismissible(
                     key: ValueKey(e.id),
-                    background: _SwipeHint(align: Alignment.centerLeft, color: c.recovery, label: 'Edit'),
-                    secondaryBackground: _SwipeHint(align: Alignment.centerRight, color: c.warning, label: 'Delete'),
+                    background: _SwipeHint(align: Alignment.centerLeft, color: c.recovery, label: sandL10n.edit),
+                    secondaryBackground: _SwipeHint(align: Alignment.centerRight, color: c.warning, label: sandL10n.delete),
                     confirmDismiss: (dir) async {
                       if (dir == DismissDirection.startToEnd) {
                         await showLogFood(context, day: shown, entry: e);
@@ -177,7 +177,7 @@ class _NutritionTabState extends State<NutritionTab> {
                   ),
               ]),
             ],
-            const SandSectionTitle('Your goal'),
+            SandSectionTitle(sandL10n.yourGoal),
             Segmented(
               expand: true,
               options: [for (final g in NutritionGoal.values) g.title],
@@ -185,23 +185,23 @@ class _NutritionTabState extends State<NutritionTab> {
               onChanged: (i) => saveProfile(p.copyWith(goal: NutritionGoal.values[i])),
             ),
             if (t != null && body != null && !past) ...[
-              const SandSectionTitle('Energy out'),
+              SandSectionTitle(sandL10n.energyOut),
               SandGroup(children: [
                 if (energy != null)
-                  SandRow(title: 'Burned so far', value: '${thousands(energy.totalKcal.round())} kcal', valueNote: 'measured by the strap'),
+                  SandRow(title: sandL10n.burnedSoFar, value: '${thousands(energy.totalKcal.round())} kcal', valueNote: sandL10n.measuredByTheStrap),
                 SandRow(
-                  title: 'Resting burn',
+                  title: sandL10n.restingBurn,
                   value: '${thousands(bmrKcalPerDay(body).round())} kcal',
-                  valueNote: 'a day, Mifflin–St Jeor',
+                  valueNote: sandL10n.aDayMifflinStJeor,
                 ),
               ]),
             ],
             const SizedBox(height: Gap.s48),
             Text(
-              'Calories: what you burn today, measured so far plus resting burn to midnight. Lose fat takes 0.5 % of '
-              'your weight a week (Helms 2014); build muscle adds 10 % (Iraki 2019). Protein: 1.6 g per kg '
-              '(Morton 2018), 2.2 g per kg while losing fat (Helms 2014). Fat: a quarter of calories, at least '
-              '0.6 g per kg. Carbs: the rest.',
+              sandL10n.caloriesWhatYouBurnTodayMeasuredSo +
+              sandL10n.yourWeightAWeekHelms2014Build +
+              sandL10n.morton201822GPerKg +
+              sandL10n.n06GPerKgCarbsThe,
               style: SandType.footnote.copyWith(color: c.textTertiary),
             ),
           ],
@@ -231,9 +231,9 @@ class _EatenBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.signal;
     final macros = <String>[
-      if (eaten.proteinG != null) 'Protein ${eaten.proteinG!.round()}${proteinTarget == null ? '' : ' of ${proteinTarget!.round()}'} g',
-      if (eaten.carbsG != null) 'Carbs ${eaten.carbsG!.round()}${carbTarget == null ? '' : ' of ${carbTarget!.round()}'} g',
-      if (eaten.fatG != null) 'Fat ${eaten.fatG!.round()}${fatTarget == null ? '' : ' of ${fatTarget!.round()}'} g',
+      if (eaten.proteinG != null) sandL10n.proteinOf('${eaten.proteinG!.round()}', proteinTarget == null ? '' : sandL10n.ofAmount('${proteinTarget!.round()}')),
+      if (eaten.carbsG != null) sandL10n.carbsOf('${eaten.carbsG!.round()}', carbTarget == null ? '' : sandL10n.ofAmount('${carbTarget!.round()}')),
+      if (eaten.fatG != null) sandL10n.fatOf('${eaten.fatG!.round()}', fatTarget == null ? '' : sandL10n.ofAmount('${fatTarget!.round()}')),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(eatenOfTarget(eaten.kcal, targetKcal, thousands), style: SandType.headline.copyWith(color: c.text)),
@@ -330,9 +330,9 @@ class _MacroBars extends StatelessWidget {
           ]),
         );
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      row('Protein', targets.proteinG, targets.proteinG * 4, c.heart),
-      row('Carbs', targets.carbG, targets.carbG * 4, c.sleep),
-      row('Fat', targets.fatG, targets.fatG * 9, c.sand),
+      row(sandL10n.protein, targets.proteinG, targets.proteinG * 4, c.heart),
+      row(sandL10n.carbs, targets.carbG, targets.carbG * 4, c.sleep),
+      row(sandL10n.fat, targets.fatG, targets.fatG * 9, c.sand),
     ]);
   }
 }

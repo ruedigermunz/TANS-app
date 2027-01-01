@@ -19,8 +19,9 @@ import 'common.dart' show showSandSheet, sportIcon;
 import 'library_screen.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../design/sand_live.dart' show SandField;
+import '../../sand_l10n.dart';
 
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+final _weekdays = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
 
 /// Your programs, and the week ahead across all of them
 /// (docs/areas/program-builder.md).
@@ -36,20 +37,20 @@ class ProgramsScreen extends StatelessWidget {
       builder: (context, snap) {
         final programs = snap.data ?? const <ProgramRow>[];
         return SandPage(
-          title: 'Programs',
+          title: sandL10n.programs,
           tone: Tone.activity,
           quietSky: true,
           leading: const BackLink(),
           children: [
             if (programs.isNotEmpty) ...[
-              const SandSectionTitle('The week ahead', top: Gap.s16),
+              SandSectionTitle(sandL10n.theWeekAhead, top: Gap.s16),
               const _WeekAhead(),
             ],
-            SandSectionTitle('Your programs', top: programs.isEmpty ? Gap.s16 : Gap.s32),
+            SandSectionTitle(sandL10n.yourPrograms, top: programs.isEmpty ? Gap.s16 : Gap.s32),
             if (programs.isEmpty)
               Text(
-                'A program is a goal with its sessions on a schedule: a strength block, a mobility routine, your BJJ '
-                'classes. Several can run at once, and they share one week.',
+                sandL10n.aProgramIsAGoalWithIts +
+                sandL10n.classesSeveralCanRunAtOnceAnd,
                 style: SandType.body.copyWith(color: c.textSecondary),
               )
             else
@@ -67,8 +68,8 @@ class ProgramsScreen extends StatelessWidget {
                   ),
               ]),
             const SizedBox(height: Gap.s16),
-            SandButton('New program', color: c.sand, icon: SandIcons.add, feel: Feel.commit, onTap: () async {
-              final id = await db.addProgram(name: 'New program', startDay: dayString(appNow()));
+            SandButton(sandL10n.newProgram, color: c.sand, icon: SandIcons.add, feel: Feel.commit, onTap: () async {
+              final id = await db.addProgram(name: sandL10n.newProgram, startDay: dayString(appNow()));
               if (context.mounted) {
                 Navigator.of(context).push(SandRoute(builder: (_) => ProgramEditor(programId: id, fresh: true)));
               }
@@ -103,7 +104,7 @@ class _ReadyToAdd extends StatelessWidget {
                 style: SandType.subhead.copyWith(color: c.textSecondary)),
             const SizedBox(height: Gap.s8),
             SandRow(
-              title: 'Week 1 starts',
+              title: sandL10n.week1Starts,
               value: dayString(start),
               onTap: () async {
                 final d = await showDatePicker(context: ctx, initialDate: start, firstDate: DateTime(2020), lastDate: DateTime(2100));
@@ -111,7 +112,7 @@ class _ReadyToAdd extends StatelessWidget {
               },
             ),
             const SizedBox(height: Gap.s16),
-            SandButton('Add', color: c.sand, icon: SandIcons.add, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
+            SandButton(sandL10n.add, color: c.sand, icon: SandIcons.add, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
           ],
         ),
       ),
@@ -124,13 +125,13 @@ class _ReadyToAdd extends StatelessWidget {
   }
 
   Future<void> _fromFile(BuildContext context) async {
-    final picked = await FilePicker.pickFiles(dialogTitle: 'Choose a SAND program file', type: FileType.any);
+    final picked = await FilePicker.pickFiles(dialogTitle: sandL10n.chooseASANDProgramFile, type: FileType.any);
     if (picked.isEmpty || !context.mounted) return;
     final bytes = await picked.first.xFile.readAsBytes();
     if (!context.mounted) return;
     final spec = ProgramSpec.parse(utf8.decode(bytes));
     if (spec == null) {
-      SandToast.show(context, 'That file is not a SAND program.');
+      SandToast.show(context, sandL10n.thatFileIsNotASANDProgram);
       return;
     }
     await _add(context, spec);
@@ -146,7 +147,7 @@ class _ReadyToAdd extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SandSectionTitle('Ready to add', top: Gap.s32),
+            SandSectionTitle(sandL10n.readyToAdd, top: Gap.s32),
             SandGroup(children: [
               for (final s in specs)
                 // A plus instead of a chevron: the tap adds, it does not open a page.
@@ -161,8 +162,8 @@ class _ReadyToAdd extends StatelessWidget {
                 ),
               SandRow(
                 leading: SandIconDot(SandIcons.importFile, color: c.sand),
-                title: 'Import from a file',
-                subtitle: 'A SAND program file, e.g. made from your spreadsheet',
+                title: sandL10n.importFromAFile,
+                subtitle: sandL10n.aSANDProgramFileEGMade,
                 onTap: () => _fromFile(context),
               ),
             ]),
@@ -205,7 +206,7 @@ class _WeekAhead extends StatelessWidget {
                       ),
                       Expanded(
                         child: due.isEmpty
-                            ? Text('Rest', style: SandType.subhead.copyWith(color: c.textTertiary))
+                            ? Text(sandL10n.rest, style: SandType.subhead.copyWith(color: c.textTertiary))
                             : Wrap(spacing: Gap.s12, runSpacing: Gap.s4, children: [
                                 for (final s in due)
                                   SandPress(
@@ -282,31 +283,31 @@ class _ProgramEditorState extends State<ProgramEditor> {
     final db = AppScope.dbOf(context);
     final p = _p;
     return SandPage(
-      title: 'Program',
+      title: sandL10n.program,
       tone: Tone.activity,
       quietSky: true,
-      leading: const BackLink('Programs'),
+      leading: BackLink(sandL10n.programs),
       children: [
         if (p != null) ...[
           const SizedBox(height: Gap.s16),
           SandGroup(children: [
             _TextRow(
               controller: _name,
-              label: 'Name',
-              hint: 'e.g. Strength block, Shoulder mobility',
+              label: sandL10n.name,
+              hint: sandL10n.eGStrengthBlockShoulderMobility,
               onChanged: (v) => _save(ProgramsCompanion(name: Value(v.trim().isEmpty ? 'Program' : v.trim()))),
             ),
             _TextRow(
               controller: _goal,
-              label: 'Goal',
-              hint: 'e.g. more explosive, stronger squat',
+              label: sandL10n.goal,
+              hint: sandL10n.eGMoreExplosiveStrongerSquat,
               onChanged: (v) => _save(ProgramsCompanion(goal: Value(v.trim()))),
             ),
           ]),
-          const SandSectionTitle('Schedule', top: Gap.s32),
+          SandSectionTitle(sandL10n.schedule, top: Gap.s32),
           SandGroup(children: [
             SandRow(
-              title: 'Starts',
+              title: sandL10n.starts,
               value: p.startDay,
               onTap: () async {
                 final d = await showDatePicker(
@@ -319,39 +320,39 @@ class _ProgramEditorState extends State<ProgramEditor> {
               },
             ),
             SandRow(
-              title: 'Length',
+              title: sandL10n.length,
               trailing: _Stepper(
                 value: p.weeks?.toDouble(),
                 min: 0,
                 width: 96,
-                empty: 'Open',
+                empty: sandL10n.open,
                 format: (v) => '${v.round()} wk',
                 onChanged: (v) => _save(ProgramsCompanion(weeks: Value(v <= 0 ? null : v.round()))),
               ),
             ),
             _Toggle(
-              title: 'A fixed commitment',
-              note: 'Classes or matches you attend: planned around, counted in Load',
+              title: sandL10n.aFixedCommitment,
+              note: sandL10n.classesOrMatchesYouAttendPlannedAround,
               value: p.fixed,
               onChanged: (v) => _save(ProgramsCompanion(fixed: Value(v))),
             ),
             _Toggle(
-              title: 'Active',
-              note: 'Paused programs leave your week',
+              title: sandL10n.active,
+              note: sandL10n.pausedProgramsLeaveYourWeek,
               value: p.active,
               onChanged: (v) => _save(ProgramsCompanion(active: Value(v))),
             ),
           ]),
-          const SandSectionTitle('Rules and notes', top: Gap.s32),
+          SandSectionTitle(sandL10n.rulesAndNotes, top: Gap.s32),
           SandGroup(children: [
             _TextRow(
               controller: _notes,
-              hint: 'How the program works: rest times, RPE, what to do on a bad day',
+              hint: sandL10n.howTheProgramWorksRestTimesRPE,
               lines: 2,
               onChanged: (v) => _save(ProgramsCompanion(notes: Value(v))),
             ),
           ]),
-          const SandSectionTitle('Sessions', top: Gap.s32),
+          SandSectionTitle(sandL10n.sessions, top: Gap.s32),
           StreamBuilder<List<PlannedSessionRow>>(
             stream: db.watchSessionsOf(p.id),
             builder: (context, snap) {
@@ -371,7 +372,7 @@ class _ProgramEditorState extends State<ProgramEditor> {
               );
             },
           ),
-          SandButton('Add a session', color: c.sand, kind: SandButtonKind.tinted, icon: SandIcons.add, onTap: () async {
+          SandButton(sandL10n.addASession, color: c.sand, kind: SandButtonKind.tinted, icon: SandIcons.add, onTap: () async {
             final n = (await db.sessionsOf(p.id)).length;
             final id = await db.addPlannedSession(PlannedSessionsCompanion.insert(
               programId: p.id,
@@ -385,13 +386,13 @@ class _ProgramEditorState extends State<ProgramEditor> {
             }
           }),
           const SizedBox(height: Gap.s32),
-          SandButton('Duplicate program', color: c.sand, kind: SandButtonKind.text, height: 44, onTap: () async {
+          SandButton(sandL10n.duplicateProgram, color: c.sand, kind: SandButtonKind.text, height: 44, onTap: () async {
             final id = await duplicateProgram(db, p.id);
             if (context.mounted) {
               Navigator.of(context).pushReplacement(SandRoute(builder: (_) => ProgramEditor(programId: id)));
             }
           }),
-          SandButton('Delete program', color: c.heart, kind: SandButtonKind.text, height: 44, onTap: () async {
+          SandButton(sandL10n.deleteProgram, color: c.heart, kind: SandButtonKind.text, height: 44, onTap: () async {
             await db.deleteProgram(p.id);
             if (context.mounted) Navigator.of(context).pop();
           }),
@@ -586,11 +587,11 @@ class _AddItemSheetState extends State<_AddItemSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Add an item', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.addAnItem, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s16),
-        _SheetField(controller: _text, hint: 'e.g. Drilling, Sparring rounds, 5 km easy, Hip mobility flow'),
+        _SheetField(controller: _text, hint: sandL10n.eGDrillingSparringRounds5Km),
         const SizedBox(height: Gap.s16),
-        SandButton('Add', color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(context).pop(_text.text.trim())),
+        SandButton(sandL10n.add, color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(context).pop(_text.text.trim())),
       ],
     );
   }
@@ -640,7 +641,7 @@ class _SessionEditorState extends State<SessionEditor> {
   Future<void> _addExercise() async {
     final db = AppScope.dbOf(context);
     final picked = await Navigator.of(context).push<List<Exercise>>(SandRoute(
-      builder: (ctx) => LibraryScreen(title: 'Add exercises', onPickMany: (e) => Navigator.of(ctx).pop(e)),
+      builder: (ctx) => LibraryScreen(title: sandL10n.addExercises, onPickMany: (e) => Navigator.of(ctx).pop(e)),
     ));
     if (picked == null || picked.isEmpty) return;
     var n = (await db.itemsOf(widget.sessionId)).length;
@@ -682,33 +683,33 @@ class _SessionEditorState extends State<SessionEditor> {
     final db = AppScope.dbOf(context);
     final s = _s;
     if (s == null) {
-      return const SandPage(title: 'Session', tone: Tone.activity, quietSky: true, leading: BackLink('Program'), children: []);
+      return SandPage(title: sandL10n.session, tone: Tone.activity, quietSky: true, leading: BackLink(sandL10n.program), children: []);
     }
     final sch = scheduleOf(s);
     return SandPage(
-      title: 'Session',
+      title: sandL10n.session,
       tone: Tone.activity,
       quietSky: true,
-      leading: const BackLink('Program'),
+      leading: BackLink(sandL10n.program),
       children: [
         const SizedBox(height: Gap.s16),
         SandGroup(children: [
           _TextRow(
             controller: _name,
-            label: 'Name',
-            hint: 'e.g. Lower strength, Explosive, Gi class',
+            label: sandL10n.name,
+            hint: sandL10n.eGLowerStrengthExplosiveGiClass,
             onChanged: (v) => _save(PlannedSessionsCompanion(name: Value(v.trim().isEmpty ? 'Session' : v.trim()))),
           ),
         ]),
-        const SandSectionTitle('Sport', top: Gap.s32),
+        SandSectionTitle(sandL10n.sport, top: Gap.s32),
         Wrap(spacing: Gap.s8, runSpacing: Gap.s8, children: [
           for (final e in kSports.entries)
             _Chip(e.value, icon: sportIcon(e.key), selected: s.sport == e.key, onTap: () => _save(PlannedSessionsCompanion(sport: Value(e.key)))),
         ]),
-        const SandSectionTitle('When', top: Gap.s32),
+        SandSectionTitle(sandL10n.when, top: Gap.s32),
         Segmented(
           expand: true,
-          options: const ['Weekdays', 'Per week', 'Every N days'],
+          options: [sandL10n.weekdays, sandL10n.perWeek, sandL10n.everyNDays],
           index: sch.kind.index,
           onChanged: (i) => _setSchedule(Schedule(kind: ScheduleKind.values[i], days: sch.days, times: sch.times, n: sch.n, at: sch.at)),
         ),
@@ -731,12 +732,12 @@ class _SessionEditorState extends State<SessionEditor> {
         SandGroup(children: [
           if (sch.kind == ScheduleKind.perWeek)
             SandRow(
-              title: 'Times a week',
+              title: sandL10n.timesAWeek,
               trailing: _Stepper(value: sch.times.toDouble(), min: 1, onChanged: (v) => _setSchedule(Schedule(kind: sch.kind, days: sch.days, times: v.round(), n: sch.n, at: sch.at))),
             ),
           if (sch.kind == ScheduleKind.everyNDays)
             SandRow(
-              title: 'Every',
+              title: sandL10n.every,
               trailing: _Stepper(
                 value: sch.n.toDouble(),
                 min: 1,
@@ -746,9 +747,9 @@ class _SessionEditorState extends State<SessionEditor> {
               ),
             ),
           SandRow(
-            title: 'Time',
-            subtitle: 'For reminders and recognition',
-            value: sch.at ?? 'Any time',
+            title: sandL10n.time,
+            subtitle: sandL10n.forRemindersAndRecognition,
+            value: sch.at ?? sandL10n.anyTime,
             onTap: () async {
               final now = TimeOfDay.now();
               final parts = sch.at?.split(':');
@@ -765,7 +766,7 @@ class _SessionEditorState extends State<SessionEditor> {
             },
           ),
         ]),
-        const SandSectionTitle('What to do', top: Gap.s32),
+        SandSectionTitle(sandL10n.whatToDo, top: Gap.s32),
         StreamBuilder<List<PlannedItemRow>>(
           stream: db.watchItemsOf(s.id),
           builder: (context, snap) {
@@ -786,12 +787,12 @@ class _SessionEditorState extends State<SessionEditor> {
           },
         ),
         Row(children: [
-          Expanded(child: SandButton('Exercises', color: c.sand, kind: SandButtonKind.tinted, icon: SandIcons.add, onTap: _addExercise)),
+          Expanded(child: SandButton(sandL10n.exercises, color: c.sand, kind: SandButtonKind.tinted, icon: SandIcons.add, onTap: _addExercise)),
           const SizedBox(width: Gap.s8),
-          Expanded(child: SandButton('Other item', color: c.sand, kind: SandButtonKind.tinted, icon: SandIcons.add, onTap: _addFree)),
+          Expanded(child: SandButton(sandL10n.otherItem, color: c.sand, kind: SandButtonKind.tinted, icon: SandIcons.add, onTap: _addFree)),
         ]),
         const SizedBox(height: Gap.s32),
-        SandButton('Delete session', color: c.heart, kind: SandButtonKind.text, height: 44, onTap: () async {
+        SandButton(sandL10n.deleteSession, color: c.heart, kind: SandButtonKind.text, height: 44, onTap: () async {
           await db.deletePlannedSession(s.id);
           if (context.mounted) Navigator.of(context).pop();
         }),
@@ -835,40 +836,40 @@ class TargetForm extends StatelessWidget {
       children: [
         Wrap(spacing: Gap.s8, runSpacing: Gap.s8, children: [
           for (final (k, l) in [
-            (TargetKind.sets, 'Sets'),
-            (TargetKind.time, 'Time'),
-            (TargetKind.distance, 'Distance'),
-            (TargetKind.rounds, 'Rounds'),
-            (TargetKind.done, 'Just done'),
+            (TargetKind.sets, sandL10n.sets),
+            (TargetKind.time, sandL10n.time),
+            (TargetKind.distance, sandL10n.distance),
+            (TargetKind.rounds, sandL10n.rounds),
+            (TargetKind.done, sandL10n.justDone),
           ])
             _Chip(l, selected: t.kind == k, onTap: () => onChanged(_with(kind: k))),
         ]),
         const SizedBox(height: Gap.s8),
         ...switch (t.kind) {
           TargetKind.sets => [
-              row('Sets', _Stepper(value: (t.sets ?? 3).toDouble(), min: 1, onChanged: (v) => onChanged(_with(sets: v.round())))),
+              row(sandL10n.sets, _Stepper(value: (t.sets ?? 3).toDouble(), min: 1, onChanged: (v) => onChanged(_with(sets: v.round())))),
               if (hold)
-                row('Seconds each', _Stepper(value: t.seconds!.toDouble(), step: 5, min: 5, width: 88, onChanged: (v) => onChanged(_with(seconds: v.round()))))
+                row(sandL10n.secondsEach, _Stepper(value: t.seconds!.toDouble(), step: 5, min: 5, width: 88, onChanged: (v) => onChanged(_with(seconds: v.round()))))
               else
-                row('Reps', _Stepper(value: (t.reps ?? 8).toDouble(), min: 1, onChanged: (v) => onChanged(_with(reps: v.round())))),
-              if (!hold) row('Weight (kg)', _Stepper(value: t.kg, step: 2.5, width: 88, onChanged: (v) => onChanged(_with(kg: v)))),
-              row('Rest (s)', _Stepper(value: (t.restSeconds ?? 120).toDouble(), step: 15, width: 88, onChanged: (v) => onChanged(_with(restSeconds: v.round())))),
+                row(sandL10n.reps, _Stepper(value: (t.reps ?? 8).toDouble(), min: 1, onChanged: (v) => onChanged(_with(reps: v.round())))),
+              if (!hold) row(sandL10n.weightKg, _Stepper(value: t.kg, step: 2.5, width: 88, onChanged: (v) => onChanged(_with(kg: v)))),
+              row(sandL10n.restS, _Stepper(value: (t.restSeconds ?? 120).toDouble(), step: 15, width: 88, onChanged: (v) => onChanged(_with(restSeconds: v.round())))),
             ],
           TargetKind.time => [
-              row('Minutes', _Stepper(value: ((t.seconds ?? 600) / 60), min: 1, onChanged: (v) => onChanged(_with(seconds: (v * 60).round())))),
+              row(sandL10n.minutes, _Stepper(value: ((t.seconds ?? 600) / 60), min: 1, onChanged: (v) => onChanged(_with(seconds: (v * 60).round())))),
             ],
           TargetKind.distance => [
-              row('Kilometres', _Stepper(value: (t.meters ?? 5000) / 1000, step: 0.5, onChanged: (v) => onChanged(_with(meters: v * 1000)))),
+              row(sandL10n.kilometres, _Stepper(value: (t.meters ?? 5000) / 1000, step: 0.5, onChanged: (v) => onChanged(_with(meters: v * 1000)))),
             ],
           TargetKind.rounds => [
-              row('Rounds', _Stepper(value: (t.rounds ?? 5).toDouble(), min: 1, onChanged: (v) => onChanged(_with(rounds: v.round())))),
-              row('Minutes each', _Stepper(value: (t.roundSeconds ?? 300) / 60, step: 0.5, min: 0.5, onChanged: (v) => onChanged(_with(roundSeconds: (v * 60).round())))),
-              row('Rest (s)', _Stepper(value: (t.restSeconds ?? 60).toDouble(), step: 15, width: 88, onChanged: (v) => onChanged(_with(restSeconds: v.round())))),
+              row(sandL10n.rounds, _Stepper(value: (t.rounds ?? 5).toDouble(), min: 1, onChanged: (v) => onChanged(_with(rounds: v.round())))),
+              row(sandL10n.minutesEach, _Stepper(value: (t.roundSeconds ?? 300) / 60, step: 0.5, min: 0.5, onChanged: (v) => onChanged(_with(roundSeconds: (v * 60).round())))),
+              row(sandL10n.restS, _Stepper(value: (t.restSeconds ?? 60).toDouble(), step: 15, width: 88, onChanged: (v) => onChanged(_with(restSeconds: v.round())))),
             ],
           TargetKind.done => [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Gap.s8),
-                child: Text('Ticked off when done.', style: SandType.subhead.copyWith(color: c.textSecondary)),
+                child: Text(sandL10n.tickedOffWhenDone, style: SandType.subhead.copyWith(color: c.textSecondary)),
               ),
             ],
         },
@@ -930,7 +931,7 @@ class _ItemEditorState extends State<ItemEditor> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Week ${i + 1}', style: SandType.title.copyWith(color: c.text)),
-              _Toggle(title: 'In this week', value: !off, onChanged: (v) => set(() => off = !v)),
+              _Toggle(title: sandL10n.inThisWeek, value: !off, onChanged: (v) => set(() => off = !v)),
               if (!off) TargetForm(target: t, onChanged: (x) => set(() => t = x)),
               const SizedBox(height: Gap.s16),
               SandButton('Save week ${i + 1}', color: c.sand, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop()),
@@ -954,11 +955,11 @@ class _ItemEditorState extends State<ItemEditor> {
         children: [
           Text(widget.item.title, style: SandType.title.copyWith(color: c.text)),
           const SizedBox(height: Gap.s12),
-          _SheetField(controller: _tip, hint: 'Coaching tip, shown while you do it (optional)', onChanged: (_) => _save()),
+          _SheetField(controller: _tip, hint: sandL10n.coachingTipShownWhileYouDoIt, onChanged: (_) => _save()),
           const SizedBox(height: Gap.s16),
           Segmented(
             expand: true,
-            options: const ['One target', 'Week by week'],
+            options: [sandL10n.oneTarget, sandL10n.weekByWeek],
             index: weeks == null ? 0 : 1,
             onChanged: (i) {
               setState(() {
@@ -977,7 +978,7 @@ class _ItemEditorState extends State<ItemEditor> {
           if (weeks == null) ...[
             TargetForm(target: _t, onChanged: _set),
             if (_t.kind != TargetKind.done) ...[
-              const SandSectionTitle('Progression', top: Gap.s24),
+              SandSectionTitle(sandL10n.progression, top: Gap.s24),
               _Toggle(
                 title: _p == null ? 'None: follow the target as it is' : _p!.describe(),
                 value: _p != null,
@@ -1002,29 +1003,29 @@ class _ItemEditorState extends State<ItemEditor> {
               if (_p != null) ..._progression(c),
             ],
           ] else ...[
-            Text('Tap a week to change it', style: SandType.footnote.copyWith(color: c.textSecondary)),
+            Text(sandL10n.tapAWeekToChangeIt, style: SandType.footnote.copyWith(color: c.textSecondary)),
             for (var i = 0; i < weeks.length; i++)
               SandRow(
                 title: 'Week ${i + 1}',
-                value: weeks[i]?.describe() ?? 'not this week',
+                value: weeks[i]?.describe() ?? sandL10n.notThisWeek,
                 valueColor: weeks[i] == null ? c.textTertiary : c.text,
                 onTap: () => _editWeek(i),
               ),
             const SizedBox(height: Gap.s8),
             Row(children: [
-              SandButton('Add a week', color: c.sand, kind: SandButtonKind.text, height: 36, expand: false, onTap: () {
+              SandButton(sandL10n.addAWeek, color: c.sand, kind: SandButtonKind.text, height: 36, expand: false, onTap: () {
                 setState(() => _weeks = [..._weeks!, _weeks!.last]);
                 _save();
               }),
               if (weeks.length > 1)
-                SandButton('Remove the last week', color: c.textSecondary, kind: SandButtonKind.text, height: 36, expand: false, onTap: () {
+                SandButton(sandL10n.removeTheLastWeek, color: c.textSecondary, kind: SandButtonKind.text, height: 36, expand: false, onTap: () {
                   setState(() => _weeks = _weeks!.sublist(0, _weeks!.length - 1));
                   _save();
                 }),
             ]),
           ],
           const SizedBox(height: Gap.s24),
-          SandButton('Remove', color: c.heart, kind: SandButtonKind.text, height: 44, onTap: () async {
+          SandButton(sandL10n.remove, color: c.heart, kind: SandButtonKind.text, height: 44, onTap: () async {
             await AppScope.dbOf(context).deletePlannedItem(widget.item.id);
             if (context.mounted) Navigator.of(context).pop();
           }),
@@ -1048,14 +1049,14 @@ class _ItemEditorState extends State<ItemEditor> {
           _Chip(w.name, selected: p.what == w, onTap: () => set(Progression(what: w, step: p.step, everySessions: p.everySessions, onlyIfCompleted: p.onlyIfCompleted, deloadEvery: p.deloadEvery))),
       ]),
       const SizedBox(height: Gap.s8),
-      row('Step', _Stepper(value: p.step, step: p.what == ProgressWhat.kg ? 1.25 : 1, min: -10000, width: 88,
+      row(sandL10n.step, _Stepper(value: p.step, step: p.what == ProgressWhat.kg ? 1.25 : 1, min: -10000, width: 88,
           onChanged: (v) => set(Progression(what: p.what, step: v, everySessions: p.everySessions, onlyIfCompleted: p.onlyIfCompleted, deloadEvery: p.deloadEvery)))),
-      row('Every (sessions)', _Stepper(value: p.everySessions.toDouble(), min: 1,
+      row(sandL10n.everySessions, _Stepper(value: p.everySessions.toDouble(), min: 1,
           onChanged: (v) => set(Progression(what: p.what, step: p.step, everySessions: v.round(), onlyIfCompleted: p.onlyIfCompleted, deloadEvery: p.deloadEvery)))),
-      row('Deload every (0 = never)', _Stepper(value: (p.deloadEvery ?? 0).toDouble(),
+      row(sandL10n.deloadEvery0Never, _Stepper(value: (p.deloadEvery ?? 0).toDouble(),
           onChanged: (v) => set(Progression(what: p.what, step: p.step, everySessions: p.everySessions, onlyIfCompleted: p.onlyIfCompleted, deloadEvery: v <= 0 ? null : v.round())))),
       _Toggle(
-        title: 'Only after completing every set',
+        title: sandL10n.onlyAfterCompletingEverySet,
         value: p.onlyIfCompleted,
         onChanged: (v) => set(Progression(what: p.what, step: p.step, everySessions: p.everySessions, onlyIfCompleted: v, deloadEvery: p.deloadEvery)),
       ),

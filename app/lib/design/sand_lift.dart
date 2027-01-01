@@ -10,18 +10,19 @@ import 'package:flutter/material.dart';
 import 'sand_motion.dart';
 import 'signal.dart';
 import 'sand_icons.dart';
+import '../sand_l10n.dart';
 
 bool _still(BuildContext context) => Motion.still(context);
 
 // Agreed in session-logging.md §7 and kept as they are (motion.md §6).
-const _pulseTime = Duration(milliseconds: 1100);
-const _checkTime = Duration(milliseconds: 550);
-const _popTime = Duration(milliseconds: 420);
-const _glowTime = Duration(milliseconds: 1600);
-const _riseTime = Duration(milliseconds: 540);
-const _burstTime = Duration(milliseconds: 900);
-const _prBurstTime = Duration(milliseconds: 800);
-const _bumpTime = Duration(milliseconds: 320);
+final _pulseTime = const Duration(milliseconds: 1100);
+final _checkTime = const Duration(milliseconds: 550);
+final _popTime = const Duration(milliseconds: 420);
+final _glowTime = const Duration(milliseconds: 1600);
+final _riseTime = const Duration(milliseconds: 540);
+final _burstTime = const Duration(milliseconds: 900);
+final _prBurstTime = const Duration(milliseconds: 800);
+final _bumpTime = const Duration(milliseconds: 320);
 
 TextStyle _num(BuildContext context, double size, {double weight = 500, Color? color, double tracking = 0}) =>
     SignalType.number.copyWith(
@@ -76,7 +77,7 @@ class _RepRowMark extends StatelessWidget {
 
 class _SnapPhysics extends ScrollPhysics {
   const _SnapPhysics({super.parent});
-  static const pitch = 58.0;
+  static final pitch = 58.0;
 
   @override
   _SnapPhysics applyTo(ScrollPhysics? ancestor) => _SnapPhysics(parent: buildParent(ancestor));
@@ -252,7 +253,7 @@ class _RepRowState extends State<RepRow> with SingleTickerProviderStateMixin {
         children: [
           Row(
             children: [
-              Expanded(child: Text(widget.label, style: SignalType.caption.copyWith(color: c.textSecondary))),
+              Expanded(child: Text(widget.label == 'Reps done' ? sandL10n.repsDone : widget.label, style: SignalType.caption.copyWith(color: c.textSecondary))),
               if (widget.lastTime != null) ...[
                 Container(
                   width: 12,
@@ -260,7 +261,7 @@ class _RepRowState extends State<RepRow> with SingleTickerProviderStateMixin {
                   decoration: BoxDecoration(color: c.textSecondary, borderRadius: BorderRadius.circular(2)),
                 ),
                 const SizedBox(width: 6),
-                Text('last time', style: SignalType.caption.copyWith(color: c.textTertiary)),
+                Text(sandL10n.lastTime, style: SignalType.caption.copyWith(color: c.textTertiary)),
               ],
             ],
           ),
@@ -381,9 +382,9 @@ class _DotPulse extends State<_Dot> with SingleTickerProviderStateMixin {
     };
     final word = switch (s) {
       _DotState.done => 'done',
-      _DotState.inHand => 'in hand',
-      _DotState.toCome => 'to come',
-      _DotState.fixing => 'being fixed',
+      _DotState.inHand => sandL10n.inHand,
+      _DotState.toCome => sandL10n.toCome,
+      _DotState.fixing => sandL10n.beingFixed,
     };
     return Semantics(
       button: widget.onTap != null,
@@ -595,7 +596,7 @@ class SetCheckBadge extends StatelessWidget {
     final fill = best ? c.sand : c.recovery;
     return _Pop(
       child: Semantics(
-        label: best ? 'Set logged, new best' : 'Set logged',
+        label: best ? 'Set logged, new best' : sandL10n.setLogged,
         excludeSemantics: true,
         child: Container(
           width: 52,
@@ -914,9 +915,9 @@ class _RestPanelState extends State<RestPanel> with TickerProviderStateMixin {
               if (widget.onUndo != null)
                 _Tap(
                   onTap: widget.onUndo,
-                  label: 'Undo set',
+                  label: sandL10n.undoSet,
                   height: 32,
-                  child: Text('Undo', style: SignalType.overline.copyWith(color: c.sand)),
+                  child: Text(sandL10n.undo, style: SignalType.overline.copyWith(color: c.sand)),
                 ),
             ],
           ),
@@ -949,18 +950,18 @@ class _RestPanelState extends State<RestPanel> with TickerProviderStateMixin {
         children: [
           _Tap(
             onTap: widget.onAdd30,
-            label: 'Add 30 seconds',
+            label: sandL10n.add30Seconds,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Text('+30 s', style: SignalType.overline.copyWith(color: c.textSecondary)),
+              child: Text(sandL10n.n30S, style: SignalType.overline.copyWith(color: c.textSecondary)),
             ),
           ),
           _Tap(
             onTap: widget.onSkip,
-            label: 'Skip rest',
+            label: sandL10n.skipRest,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Text('Skip', style: SignalType.overline.copyWith(color: c.sand)),
+              child: Text(sandL10n.skip, style: SignalType.overline.copyWith(color: c.sand)),
             ),
           ),
         ],
@@ -1094,7 +1095,7 @@ class _HoldRingState extends State<HoldRing> with TickerProviderStateMixin {
               if (widget.lastText != null) Text(widget.lastText!, style: SignalType.label.copyWith(color: c.text)),
               const SizedBox(height: 4),
               Text(
-                _hit ? 'Target hit · keep going' : 'Strap buzzes at the target',
+                _hit ? 'Target hit · keep going' : sandL10n.strapBuzzesAtTheTarget,
                 style: SignalType.caption.copyWith(color: _hit ? c.recovery : c.textSecondary),
               ),
             ],

@@ -15,9 +15,10 @@ import 'training/bjj_screen.dart' show BjjScreen;
 import 'training/run_screen.dart' show RunScreen;
 import 'training/session_screen.dart' show SessionScreen;
 import 'training/training_section.dart' show startPlanned;
+import '../sand_l10n.dart';
 
 /// The route name of a live session screen: the + hides while one is on top.
-const kSessionRoute = 'session';
+final kSessionRoute = 'session';
 
 /// Pushes [page] on the current tab's stack; completes when it is popped.
 /// A live session screen is named [kSessionRoute] unless [name] says otherwise.
@@ -36,7 +37,7 @@ class PullSyncHeader extends StatefulWidget {
   final PeriodHeader Function(SyncLine? sync) builder;
 
   /// How long "Synced just now" stays.
-  static const doneFor = Duration(seconds: 4);
+  static final doneFor = const Duration(seconds: 4);
 
   @override
   State<PullSyncHeader> createState() => _PullSyncHeaderState();
@@ -55,9 +56,9 @@ class _PullSyncHeaderState extends State<PullSyncHeader> {
   void _changed() {
     _clear?.cancel();
     if (SandPull.syncing.value) {
-      setState(() => _line = const SyncLine('Syncing', running: true));
+      setState(() => _line = SyncLine(sandL10n.syncing, running: true));
     } else if (_line != null) {
-      setState(() => _line = const SyncLine('Synced just now'));
+      setState(() => _line = SyncLine(sandL10n.syncedJustNow));
       _clear = Timer(PullSyncHeader.doneFor, () {
         if (mounted) setState(() => _line = null);
       });
@@ -146,14 +147,14 @@ Widget nextCardFor(
   Future<void> skip() async {
     await changePlan(db, m!, day, PlanAction.skip);
     if (!context.mounted) return;
-    SandToast.show(context, 'Skipped ${m.session.name}.', actions: [('Undo', () => undoPlanChange(db, m, day))]);
+    SandToast.show(context, 'Skipped ${m.session.name}.', actions: [(sandL10n.undo, () => undoPlanChange(db, m, day))]);
   }
 
   return NextCard(
     when: next == null
-        ? 'Not done yet'
+        ? sandL10n.notDoneYet
         : main.later
-        ? 'Next, later today'
+        ? sandL10n.nextLaterToday
         : (at == null ? 'Next, today' : 'Next · $at'),
     program: main.program.name,
     title: main.session.name,

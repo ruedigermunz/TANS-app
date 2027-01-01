@@ -16,6 +16,7 @@ import '../../design/trend_chart.dart';
 import 'common.dart';
 import '../../design/sand_motion_nav.dart' show SandRoute;
 import '../../design/sand_live.dart' show SandField;
+import '../../sand_l10n.dart';
 
 /// The exercise library: search and filter; pick one (when [onPick]) or
 /// open it (docs/areas/exercise-library.md).
@@ -62,7 +63,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Text(title, style: SandType.title.copyWith(color: context.signal.text)),
           const SizedBox(height: Gap.s16),
           Wrap(spacing: Gap.s8, runSpacing: Gap.s8, children: [
-            Choice('Any', selected: current == null, onTap: () => Navigator.of(sheet).pop('')),
+            Choice(sandL10n.any, selected: current == null, onTap: () => Navigator.of(sheet).pop('')),
             for (final o in options) Choice(capitalise(o), selected: current == o, onTap: () => Navigator.of(sheet).pop(o)),
           ]),
         ],
@@ -104,7 +105,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
 
     return SandPage(
-      title: widget.title,
+      title: widget.title == 'Library' ? sandL10n.libraryLabel : widget.title,
       tone: Tone.activity,
       quietSky: true,
       leading: const BackLink(),
@@ -125,11 +126,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
         if (lib != null)
           Wrap(spacing: Gap.s8, runSpacing: Gap.s8, children: [
             Choice(_muscle == null ? 'Muscle' : capitalise(_muscle!), selected: _muscle != null,
-                onTap: () => _filter('Muscle', lib.muscles, _muscle, (v) => _muscle = v)),
+                onTap: () => _filter(sandL10n.muscle, lib.muscles, _muscle, (v) => _muscle = v)),
             Choice(_equipment == null ? 'Equipment' : capitalise(_equipment!), selected: _equipment != null,
-                onTap: () => _filter('Equipment', lib.equipments, _equipment, (v) => _equipment = v)),
+                onTap: () => _filter(sandL10n.equipment, lib.equipments, _equipment, (v) => _equipment = v)),
             Choice(_pattern == null ? 'Movement' : capitalise(_pattern!), selected: _pattern != null,
-                onTap: () => _filter('Movement', lib.patterns, _pattern, (v) => _pattern = v)),
+                onTap: () => _filter(sandL10n.movement, lib.patterns, _pattern, (v) => _pattern = v)),
           ]),
         if (lib == null)
           const SizedBox(height: 200)
@@ -139,7 +140,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           if (results.length > 80)
             Padding(
               padding: const EdgeInsets.only(top: Gap.s12),
-              child: Text('Showing 80; search or filter to narrow.', style: SandType.footnote.copyWith(color: c.textTertiary)),
+              child: Text(sandL10n.showing80SearchOrFilterToNarrow, style: SandType.footnote.copyWith(color: c.textTertiary)),
             ),
         ],
       ],
@@ -186,7 +187,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
       children: [
         ReadingHero(
           eyebrow: e.name,
-          value: rec.bestE1rm == null ? Quantity.none : Quantity.of(rec.bestE1rm!.toStringAsFixed(1), 'kg e1RM'),
+          value: rec.bestE1rm == null ? Quantity.none : Quantity.of(rec.bestE1rm!.toStringAsFixed(1), sandL10n.kgE1RM),
           color: c.strain,
           story: sets.isEmpty
               ? 'Your progress appears here once you log it. ${e.primary.isEmpty ? '' : 'Works ${e.primary.join(', ')}.'}'
@@ -200,29 +201,29 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         if (pts.length >= 2) ...[
           const SizedBox(height: Gap.s24),
           ChartFrame(
-            title: 'Estimated one-rep max',
+            title: sandL10n.estimatedOneRepMax,
             builder: (onReadout) => TrendChart(points: pts, color: c.strain, decimals: 1, unit: ' ${liftUnits.value.label}', onReadout: onReadout),
           ),
         ],
         if (rec.repMax.isNotEmpty) ...[
-          const SandSectionTitle('Heaviest for each rep count'),
+          SandSectionTitle(sandL10n.heaviestForEachRepCount),
           DataTableView(
-            columns: const [('Reps', false), ('Heaviest', true), ('When', true)],
+            columns: [(sandL10n.reps, false), (sandL10n.heaviest, true), (sandL10n.when, true)],
             rows: [
               for (final r in rec.repMax.keys.toList()..sort())
                 ['$r', liftUnits.value.words(rec.repMax[r]!.$1), '${rec.repMax[r]!.$2.day}/${rec.repMax[r]!.$2.month}'],
             ],
           ),
         ],
-        const SandSectionTitle('About'),
+        SandSectionTitle(sandL10n.about),
         KeyValueTable([
-          ('Movement', capitalise(e.pattern)),
-          ('Equipment', capitalise(e.equipment)),
-          if (e.level != null) ('Level', capitalise(e.level!)),
-          if (e.qualities.isNotEmpty) ('Trains', e.qualities.join(', ')),
+          (sandL10n.movement, capitalise(e.pattern)),
+          (sandL10n.equipment, capitalise(e.equipment)),
+          if (e.level != null) (sandL10n.level, capitalise(e.level!)),
+          if (e.qualities.isNotEmpty) (sandL10n.trains, e.qualities.join(', ')),
         ]),
         if (e.instructions.isNotEmpty) ...[
-          const SandSectionTitle('How to do it'),
+          SandSectionTitle(sandL10n.howToDoIt),
           SandCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,8 +247,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         SandGroup(children: [
           SandRow(
             leading: SandIconDot(SandIcons.search, color: c.sand),
-            title: 'Look it up',
-            subtitle: 'Videos and form guides on the web',
+            title: sandL10n.lookItUp,
+            subtitle: sandL10n.videosAndFormGuidesOnTheWeb,
             onTap: () => launchUrl(
               Uri.parse('https://www.youtube.com/results?search_query=${Uri.encodeQueryComponent('${e.name} exercise form')}'),
               mode: LaunchMode.externalApplication,
@@ -255,7 +256,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
           ),
         ]),
         const SizedBox(height: Gap.s16),
-        Text('Library: free-exercise-db, public domain. Movement and qualities assigned by rule.',
+        Text(sandL10n.libraryFreeExerciseDbPublicDomainMovement,
             style: SandType.footnote.copyWith(color: c.textTertiary)),
       ],
     );
