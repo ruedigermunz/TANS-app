@@ -6,6 +6,16 @@ All notable changes in this fork are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.2.3] - 2027-01-01
+
+App version in `app/pubspec.yaml`: `0.2.3+686`.
+
+### Added
+
+- Optional scoring mode **Näher an WHOOP rechnen** / Score closer to WHOOP, off by default. The toggle swaps Recovery, Strain, sleep performance, sleep need and HR zones on the existing screens; a small marker sits next to the value. Imported WHOOP days keep WHOOP's own scores. Stored SAND values stay untouched; switching back restores them at once.
+- Personal calibration from imported WHOOP history: older days fit the constants, the newest days stay held out. Falls back to the published whoop-formulas constants when there is too little paired data. A settings row shows the held-out deviation; a comparison page lists mean absolute error for SAND standard, published constants and the personal fit.
+- Language on You: Same as iPhone (default), Deutsch, English. The choice is saved on the phone and applies immediately.
+
 ## [0.2.2] - 2027-01-01
 
 App version in `app/pubspec.yaml`: `0.2.2+685`.

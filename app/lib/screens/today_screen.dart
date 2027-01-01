@@ -19,6 +19,7 @@ import '../data/database.dart';
 import '../data/days.dart' show StoredDay, dayKey;
 import '../data/history.dart';
 import '../data/home_scores.dart';
+import '../data/whoop_like_mode.dart';
 import '../data/live_session.dart';
 import '../data/nightly.dart';
 import '../data/tank.dart';
@@ -394,6 +395,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       if (mounted) setState(() {});
     });
     planVersion.addListener(_planChanged);
+    whoopLike.addListener(_planChanged);
   }
 
   void _planChanged() {
@@ -408,6 +410,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     _second?.cancel();
     _sessionsSub?.cancel();
     planVersion.removeListener(_planChanged);
+    whoopLike.removeListener(_planChanged);
     addDay.value = null;
     super.dispose();
   }
@@ -1156,10 +1159,10 @@ class _SoFar extends StatelessWidget {
             SandSectionTitle(past ? 'That day' : sandL10n.soFarToday, top: Gap.s16),
             DashGrid([
               DashCard(
-                title: sandL10n.load,
+                title: whoopLikeScoresFor(t.wake)?.strain != null ? sandL10n.strain : sandL10n.load,
                 color: c.strain,
-                value: t.loadSoFar.toStringAsFixed(1),
-                unit: 'pts',
+                value: (whoopLikeScoresFor(t.wake)?.strain ?? t.loadSoFar).toStringAsFixed(1),
+                unit: whoopLikeScoresFor(t.wake)?.strain != null ? '·' : 'pts',
                 shared: past ? null : 'load-today',
                 picture: BulletStrip(value: t.loadSoFar, target: target, color: c.strain),
                 // No status word: against the whole day's allowance it would

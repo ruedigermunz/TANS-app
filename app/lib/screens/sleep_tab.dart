@@ -11,6 +11,7 @@ import '../data/database.dart';
 import '../data/findings.dart' show hm;
 import '../data/nightly.dart';
 import '../data/tank.dart';
+import '../data/whoop_like_mode.dart';
 import '../data/tonight.dart';
 import '../data/verdict.dart' show sleepSentence;
 import '../data/today_data.dart';
@@ -87,6 +88,22 @@ class _SleepTabState extends State<SleepTab> {
     AppScope.dbOf(context).gapsBetween(now.subtract(const Duration(days: 14)), now).then((g) {
       if (mounted && _gapsFor == key) setState(() => _gaps = g);
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    whoopLike.addListener(_whoopChanged);
+  }
+
+  void _whoopChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    whoopLike.removeListener(_whoopChanged);
+    super.dispose();
   }
 
   @override
@@ -293,8 +310,11 @@ class _SleepCards {
   String? _marked(String? line) => note == null ? line : [?line, 'Noted: $note'].join(' · ');
 
   Widget night() {
-    final need = pic.need.tonightNeedSeconds == null ? null : pic.need.baselineNeedSeconds;
-    final perf = pic.need.lastNightPerformance;
+    final overlay = whoopLikeScoresFor(DateTime.fromMillisecondsSinceEpoch(n.wake * 1000));
+    final need = overlay?.sleepNeedMin != null
+        ? overlay!.sleepNeedMin! * 60
+        : (pic.need.tonightNeedSeconds == null ? null : pic.need.baselineNeedSeconds);
+    final perf = overlay?.sleepPerformance != null ? overlay!.sleepPerformance! / 100 : pic.need.lastNightPerformance;
     final cut = nightCut(n, gaps);
     return DashCard(
       wide: true,
@@ -325,7 +345,8 @@ class _SleepCards {
   Widget? refill() {
     final t = tank;
     if (t == null) return null;
-    final score = t.morning.score;
+    final overlay = whoopLikeScoresFor(t.wake);
+    final score = overlay?.recovery ?? t.morning.score;
     final byDay = t.morningsByDay;
     final earlier = byDay.length > 1 ? byDay.sublist(0, byDay.length - 1) : const <double?>[];
     // Seeded from an earlier app before SAND has refills of its own to
@@ -334,7 +355,7 @@ class _SleepCards {
     return DashCard(
       title: sandL10n.overnightRefill,
       color: c.recovery,
-      value: score == null ? '—' : '${score.round()}',
+      value: score == null ? '—' : '${score.round()}${overlay?.recovery != null ? ' ·' : ''}',
       shared: score == null ? null : 'overnight-refill',
       picture: TrendPicture(values: t.mornings, color: c.recovery, normal: normalOf(earlier)),
       // The band is of earlier refills, so it counts those (not Reserve's baseline nights,

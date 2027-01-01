@@ -7,6 +7,7 @@ import 'package:metrics/metrics.dart'
 import '../data/findings.dart';
 import '../data/gaps.dart' show kMinScoredSleepSeconds;
 import '../data/tank.dart';
+import '../data/whoop_like_mode.dart';
 import '../design/analytics.dart';
 import '../design/charts.dart';
 import '../design/components.dart';
@@ -193,7 +194,8 @@ class RecoveryScreen extends StatelessWidget {
     final t = tank;
     final m = t.morning;
     final n = t.night;
-    final score = m.score;
+    final overlay = whoopLikeScoresFor(t.wake);
+    final score = overlay?.recovery ?? m.score;
     if (score == null) {
       final more = kMorningMinNights - m.baselineNights;
       final short = n.asleep < kMinScoredSleepSeconds;
@@ -261,7 +263,7 @@ class RecoveryScreen extends StatelessWidget {
       children: [
         ReadingHero(
           eyebrow: sandL10n.overnightRefill,
-          value: Quantity.of('${score.round()}'),
+          value: Quantity.of('${score.round()}${overlay?.recovery != null ? ' ·' : ''}'),
           shared: 'overnight-refill',
           color: c.recovery,
           verdict: Verdict.compare(score, earlier, better: Better.up),
@@ -348,7 +350,8 @@ class LoadScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.signal;
     final t = tank;
-    final value = t.loadSoFar;
+    final overlay = whoopLikeScoresFor(t.wake);
+    final value = overlay?.strain ?? t.loadSoFar;
     final training = t.bouts.where((b) => b.isTraining).fold(0.0, (a, b) => a + b.points);
     final other = t.bouts.where((b) => !b.isTraining).fold(0.0, (a, b) => a + b.points);
     final everyday = math.max(0.0, value - training - other);
@@ -364,8 +367,10 @@ class LoadScreen extends StatelessWidget {
     return ReadingPage(
       children: [
         ReadingHero(
-          eyebrow: past ? 'Load on ${longDate(t.wake).split(' ').first}' : sandL10n.loadToday,
-          value: Quantity.of(value.toStringAsFixed(1), 'pts'),
+          eyebrow: overlay?.strain != null
+              ? sandL10n.strain
+              : (past ? 'Load on ${longDate(t.wake).split(' ').first}' : sandL10n.loadToday),
+          value: Quantity.of('${value.toStringAsFixed(1)}${overlay?.strain != null ? ' ·' : ''}', overlay?.strain != null ? '' : 'pts'),
           shared: past ? null : 'load-today',
           color: c.strain,
           detail: 'Since ${hhmm(t.wake)}',

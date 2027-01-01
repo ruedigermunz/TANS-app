@@ -37,6 +37,7 @@ SAND is not a medical device and does not give medical advice. Its numbers are e
 | Exercise list, from free-exercise-db (github.com/yuhonas/free-exercise-db) | `app/assets/data/exercises.json` | Public domain |
 | SQLite, compiled for the web build | `app/web/sqlite3.wasm` | Public domain |
 | OpenStrap analytics score methods, ported; used on Today only when SAND has no Reserve, Load or sleep-need value | `packages/metrics/lib/src/scores.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
+| WHOOP-like recovery, strain, sleep need, sleep performance and HR-zone formulas, adapted from majcheradam/whoop-formulas | `packages/metrics/lib/src/whoop_like.dart`, `packages/metrics/lib/src/whoop_like_calibrate.dart` | MIT (github.com/majcheradam/whoop-formulas). Copyright (c) 2026 majcheradam. |
 | OpenStrap protocol WHOOP 5 HELLO firmware offsets | `packages/strap/lib/src/control.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap protocol SpO2 channel offsets (WHOOP 4 red/IR, WHOOP 5 candidate byte and layout-20 red/IR blocks) | `packages/strap/lib/src/history.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap protocol WHOOP 5 layout-18 step counter (inner[49:51]) and sleep/wake nibble (inner[73] bits 4–5) | `packages/strap/lib/src/history.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |

@@ -21,6 +21,7 @@ import 'days.dart';
 import 'motion_model.dart';
 import 'places.dart';
 import 'profile.dart';
+import 'whoop_like_mode.dart';
 import 'training.dart' show kSessionStaleAfter, sessionCost;
 import '../sand_l10n.dart';
 
@@ -1154,7 +1155,11 @@ Future<DayActivity> _dayActivity(
     );
   }
 
-  final zones = zoneSeconds(awake, restingHr: restingHr, hrMax: hrMax);
+  final zones = whoopLike.value.enabled
+      ? whoopZoneSeconds([for (final s in awake) s.hr], restingHr: whoopRest28([
+            for (final n in nights) if (n.rhr != null) n.rhr!,
+          ]) ?? restingHr, hrMax: hrMax)
+      : zoneSeconds(awake, restingHr: restingHr, hrMax: hrMax);
   var who = 0;
   for (final b in bouts) {
     // WHO 2020: walking counts too; commutes and raised heart rate at rest never do.

@@ -7992,4 +7992,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get thatDayWord => 'an dem Tag';
+
+  @override
+  String get language => 'Sprache';
+
+  @override
+  String get sameAsIPhone => 'Wie iPhone';
+
+  @override
+  String get deutsch => 'Deutsch';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get scores => 'Werte';
+
+  @override
+  String get closerToWhoop => 'Näher an WHOOP rechnen';
+
+  @override
+  String get closerToWhoopNote =>
+      'Rechnet mit WHOOP-ähnlichen Formeln, damit die Werte näher an deiner WHOOP-Historie liegen. Standardmäßig aus. Importierte WHOOP-Tage behalten WHOOPs eigene Werte.';
+
+  @override
+  String get on => 'An';
+
+  @override
+  String get working => 'Rechnet…';
+
+  @override
+  String get whoopCompareTitle => 'Nähe zu WHOOP';
+
+  @override
+  String get whoopCompareNote =>
+      'Das misst die Nähe zu WHOOP, nicht die medizinische Genauigkeit.';
+
+  @override
+  String get whoopCompareEmpty =>
+      'Schalte den Modus ein oder importiere WHOOP-Historie, um zu vergleichen.';
+
+  @override
+  String whoopHeldOutDays(int n) {
+    return '$n zurückgehaltene Tage';
+  }
+
+  @override
+  String get meanAbsoluteError => 'Mittlerer absoluter Fehler';
+
+  @override
+  String get sandStandard => 'SAND Standard';
+
+  @override
+  String get publishedWhoopFormulas => 'Veröffentlichte whoop-formulas';
+
+  @override
+  String get personallyCalibrated => 'Persönlich kalibriert';
+
+  @override
+  String get recalibrateWhoopLike => 'Erneut anpassen';
+
+  @override
+  String get whoopDeviation => 'Abweichung zu WHOOP';
+
+  @override
+  String get sleepPerformance => 'Schlafleistung';
+
+  @override
+  String get sleepNeed => 'Schlafbedarf';
 }

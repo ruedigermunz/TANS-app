@@ -2,6 +2,7 @@ import 'package:metrics/metrics.dart';
 
 import 'nightly.dart';
 import 'tank.dart';
+import 'whoop_like_mode.dart';
 
 /// Load points the Load screen calls a hard training day. The Strain ring
 /// is full at this many points (docs/metrics/90-home-scores.md).
@@ -10,9 +11,12 @@ const double kLoadRingFullPoints = 25;
 /// One ring: a 0–100 value, and whether it is an OpenStrap estimate rather
 /// than SAND's own reading.
 class HomeScore {
-  const HomeScore(this.pct, {this.estimated = false});
+  const HomeScore(this.pct, {this.estimated = false, this.whoopLike = false});
   final double pct;
   final bool estimated;
+
+  /// WHOOP-like mode is feeding this ring.
+  final bool whoopLike;
 }
 
 /// The three Today rings. A null score means not enough data (`--`).
@@ -35,6 +39,16 @@ class HomeScores {
 /// figure as the Sleep tab. OpenStrap fills a ring only when SAND has no
 /// value, and that ring is marked estimated.
 HomeScores homeScores({TankToday? tank, DayToday? day, SleepPicture? picture}) {
+  final overlay = tank == null ? null : whoopLikeScoresFor(tank.wake);
+  if (overlay != null) {
+    return HomeScores(
+      strain: overlay.strain == null ? _strain(tank, day) : HomeScore((overlay.strain! / 21 * 100).clamp(0.0, 100.0), whoopLike: true),
+      recovery: overlay.recovery == null ? _recovery(tank!) : HomeScore(overlay.recovery!.clamp(0.0, 100.0), whoopLike: true),
+      sleep: overlay.sleepPerformance == null
+          ? (picture == null ? null : _sleep(picture))
+          : HomeScore(overlay.sleepPerformance!.clamp(0.0, 100.0), whoopLike: true),
+    );
+  }
   return HomeScores(
     strain: _strain(tank, day),
     recovery: tank == null ? null : _recovery(tank),

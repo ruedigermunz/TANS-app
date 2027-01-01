@@ -7957,4 +7957,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thatDayWord => 'that day';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get sameAsIPhone => 'Same as iPhone';
+
+  @override
+  String get deutsch => 'Deutsch';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get scores => 'Scores';
+
+  @override
+  String get closerToWhoop => 'Score closer to WHOOP';
+
+  @override
+  String get closerToWhoopNote =>
+      'Uses WHOOP-like formulas so the numbers sit nearer your WHOOP history. Off by default. Imported WHOOP days keep WHOOP\'s own scores.';
+
+  @override
+  String get on => 'On';
+
+  @override
+  String get working => 'Working…';
+
+  @override
+  String get whoopCompareTitle => 'Closeness to WHOOP';
+
+  @override
+  String get whoopCompareNote =>
+      'This measures closeness to WHOOP, not medical accuracy.';
+
+  @override
+  String get whoopCompareEmpty =>
+      'Turn the mode on, or import WHOOP history, to compare.';
+
+  @override
+  String whoopHeldOutDays(int n) {
+    return '$n held-out days';
+  }
+
+  @override
+  String get meanAbsoluteError => 'Mean absolute error';
+
+  @override
+  String get sandStandard => 'SAND standard';
+
+  @override
+  String get publishedWhoopFormulas => 'Published whoop-formulas';
+
+  @override
+  String get personallyCalibrated => 'Personally calibrated';
+
+  @override
+  String get recalibrateWhoopLike => 'Fit again';
+
+  @override
+  String get whoopDeviation => 'Deviation from WHOOP';
+
+  @override
+  String get sleepPerformance => 'Sleep performance';
+
+  @override
+  String get sleepNeed => 'Sleep need';
 }

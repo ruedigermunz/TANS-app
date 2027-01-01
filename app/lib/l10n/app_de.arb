@@ -7689,5 +7689,31 @@
     }
   },
   "todayWord": "heute",
-  "thatDayWord": "an dem Tag"
+  "thatDayWord": "an dem Tag",
+  "language": "Sprache",
+  "sameAsIPhone": "Wie iPhone",
+  "deutsch": "Deutsch",
+  "english": "English",
+  "scores": "Werte",
+  "closerToWhoop": "Näher an WHOOP rechnen",
+  "closerToWhoopNote": "Rechnet mit WHOOP-ähnlichen Formeln, damit die Werte näher an deiner WHOOP-Historie liegen. Standardmäßig aus. Importierte WHOOP-Tage behalten WHOOPs eigene Werte.",
+  "on": "An",
+  "working": "Rechnet…",
+  "whoopCompareTitle": "Nähe zu WHOOP",
+  "whoopCompareNote": "Das misst die Nähe zu WHOOP, nicht die medizinische Genauigkeit.",
+  "whoopCompareEmpty": "Schalte den Modus ein oder importiere WHOOP-Historie, um zu vergleichen.",
+  "whoopHeldOutDays": "{n} zurückgehaltene Tage",
+  "@whoopHeldOutDays": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "meanAbsoluteError": "Mittlerer absoluter Fehler",
+  "sandStandard": "SAND Standard",
+  "publishedWhoopFormulas": "Veröffentlichte whoop-formulas",
+  "personallyCalibrated": "Persönlich kalibriert",
+  "recalibrateWhoopLike": "Erneut anpassen",
+  "whoopDeviation": "Abweichung zu WHOOP",
+  "sleepPerformance": "Schlafleistung",
+  "sleepNeed": "Schlafbedarf"
 }
