@@ -59,6 +59,17 @@ SAND isn't on the App Store. Install the ready-made app with SideStore (no Mac n
 
 Prefer another signing service? Each [release](https://github.com/rohit0709/sand-app/releases) has the `SAND-x.y.z.ipa` file.
 
+### IPA aus GitHub Actions (ohne Mac)
+Dieser Fork baut eine **unsignierte** IPA. Du lädst sie herunter und signierst sie selbst.
+
+1. Öffne den Tab **[Actions](https://github.com/ruedigermunz/sand-app/actions)** und den Workflow **Build SAND iOS IPA**.
+2. Öffne den neuesten erfolgreichen Lauf (Push auf `main`, Pull Request oder **Run workflow**).
+3. Lade unter **Artifacts** die Datei `SAND-<Version>-<SHA>-unsigned` herunter. Das ist ein ZIP; darin liegt die `.ipa`. Die Datei bleibt 30 Tage gespeichert. Name und Größe stehen auch in der Job-Zusammenfassung.
+4. **SideStore:** IPA aufs iPhone legen und in SideStore über **+** bzw. Teilen installieren. SideStore signiert sie mit deiner Apple-ID.
+5. **Signing-Dienst:** die unsignierte IPA hochladen, die signierte App installieren. Die App-ID möglichst unverändert lassen.
+
+Die IPA ist nicht signiert und braucht auf dem Build-Rechner kein Apple-Team. Updates nur über dieselbe Installationsart und dieselbe Apple-ID bzw. denselben Dienst, sonst startet SAND leer.
+
 ### Keeping your data when you update
 - **Update over the installed app. Never delete it first:** deleting SAND deletes everything it has stored.
 - **Stay with one way of installing.** Updates keep your data only when they come signed by the same Apple ID or service as before. Switching (say, from a signing service to SideStore) installs a fresh, empty SAND.

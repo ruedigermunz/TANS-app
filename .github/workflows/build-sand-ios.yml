@@ -1,0 +1,134 @@
+name: Build SAND iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      # pubspec.lock requires Flutter >=3.47.0 and Dart >=3.13.0.
+      # 3.47.7 matches the Tests workflow on this repo.
+      FLUTTER_VERSION: "3.47.7"
+
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Show toolchain
+        shell: bash
+        run: |
+          flutter --version
+          xcodebuild -version
+          pod --version
+
+      - name: Read app version
+        id: meta
+        shell: bash
+        run: |
+          version="$(awk '/^version:/{print $2; exit}' app/pubspec.yaml)"
+          version="${version%%+*}"
+          short_sha="$(git rev-parse --short=7 HEAD)"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "artifact=SAND-${version}-${short_sha}-unsigned" >> "$GITHUB_OUTPUT"
+          echo "ipa=SAND-${version}-${short_sha}-unsigned.ipa" >> "$GITHUB_OUTPUT"
+
+      - name: Get packages
+        shell: bash
+        run: |
+          flutter pub get
+          (cd app && flutter pub get)
+
+      - name: Prepare iOS project
+        shell: bash
+        working-directory: app
+        run: |
+          flutter precache --ios
+          # Generate the Xcode config (and a Podfile if any plugin still needs CocoaPods).
+          flutter build ios --config-only --release --no-codesign
+          if [ -f ios/Podfile ]; then
+            echo "Podfile found; installing CocoaPods dependencies."
+            (cd ios && pod install)
+          else
+            echo "No Podfile; Flutter is using Swift Package Manager for iOS plugins."
+          fi
+
+      - name: Build unsigned iPhone app
+        shell: bash
+        working-directory: app
+        env:
+          # Unsigned IPA: no Apple team or provisioning profile on the runner.
+          CODE_SIGNING_ALLOWED: "NO"
+          CODE_SIGNING_REQUIRED: "NO"
+          CODE_SIGN_IDENTITY: ""
+        run: |
+          flutter build ios --release --no-pub --no-codesign
+
+      - name: Package IPA
+        id: package
+        shell: bash
+        run: |
+          app_path="app/build/ios/iphoneos/Runner.app"
+          if [ ! -d "$app_path" ]; then
+            echo "Runner.app was not produced at ${app_path}" >&2
+            exit 1
+          fi
+          staging="$(mktemp -d)"
+          mkdir -p "$staging/Payload" dist
+          cp -a "$app_path" "$staging/Payload/"
+          ipa="$GITHUB_WORKSPACE/dist/${{ steps.meta.outputs.ipa }}"
+          (cd "$staging" && zip -qry "$ipa" Payload)
+          bytes="$(wc -c < "$ipa" | tr -d ' ')"
+          human="$(du -h "$ipa" | awk '{print $1}')"
+          echo "bytes=${bytes}" >> "$GITHUB_OUTPUT"
+          echo "human=${human}" >> "$GITHUB_OUTPUT"
+          echo "ipa_path=${ipa}" >> "$GITHUB_OUTPUT"
+          ls -lh dist
+
+      - name: Write job summary
+        shell: bash
+        run: |
+          {
+            echo "## SAND unsigned iOS IPA"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| App version | \`${{ steps.meta.outputs.version }}\` |"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo "| Short SHA | \`${{ steps.meta.outputs.short_sha }}\` |"
+            echo "| Bundle ID | \`dev.trainingos.trainingOs\` (unsigned; signing tools re-sign it) |"
+            echo "| Flutter | \`${FLUTTER_VERSION}\` |"
+            echo "| Artifact | \`${{ steps.meta.outputs.artifact }}\` |"
+            echo "| IPA file | \`${{ steps.meta.outputs.ipa }}\` |"
+            echo "| IPA size | ${{ steps.package.outputs.human }} (${{ steps.package.outputs.bytes }} bytes) |"
+            echo "| Retention | 30 days |"
+            echo
+            echo "Download the artifact from this run, unzip it, then install the IPA with SideStore or a signing service."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.artifact }}
+          path: dist/*.ipa
+          if-no-files-found: error
+          retention-days: 30
