@@ -70,6 +70,15 @@ Dieser Fork baut eine **unsignierte** IPA. Du lädst sie herunter und signierst 
 
 Die IPA ist nicht signiert und braucht auf dem Build-Rechner kein Apple-Team. Updates nur über dieselbe Installationsart und dieselbe Apple-ID bzw. denselben Dienst, sonst startet SAND leer.
 
+### IPA über Codemagic (ohne Mac)
+Wenn GitHub Actions keinen Mac zuweist, kann Codemagic dieselbe unsignierte IPA bauen.
+
+1. Auf [codemagic.io](https://codemagic.io) mit GitHub anmelden.
+2. **Add application**, das Repository `ruedigermunz/sand-app` wählen und als Konfiguration `codemagic.yaml` nehmen.
+3. Unter Webhooks **Create webhook** klicken, damit Pushes auf `main` den Build starten. Ohne Webhook geht nur der manuelle Start.
+4. **Start new build**, Workflow **SAND unsigned iOS IPA**, Branch `main`, dann starten.
+5. Nach dem Lauf die `.ipa` unter Artifacts herunterladen und wie oben mit SideStore oder einem Signing-Dienst installieren.
+
 ### Keeping your data when you update
 - **Update over the installed app. Never delete it first:** deleting SAND deletes everything it has stored.
 - **Stay with one way of installing.** Updates keep your data only when they come signed by the same Apple ID or service as before. Switching (say, from a signing service to SideStore) installs a fresh, empty SAND.
