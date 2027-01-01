@@ -1,10 +1,11 @@
 import 'package:flutter/services.dart';
+import '../sand_l10n.dart';
 
 /// The phone's motion coprocessor (iOS CoreMotion, `AppDelegate.swift`):
 /// steps, distance, floors, and the phone's own activity classification.
 /// iOS keeps 7 days of both. Elsewhere every call returns null or empty.
 abstract final class PhoneMotion {
-  static const _channel = MethodChannel('sand/motion');
+  static final _channel = MethodChannel('sand/motion');
 
   /// Why the last step count came back empty, so a screen can say so
   /// instead of a bare dash; null until a count has failed.
@@ -109,18 +110,18 @@ enum MotionAccess {
 
   /// A few words for where the count would be.
   String get why => switch (this) {
-        MotionAccess.off => 'Motion & Fitness is off',
-        MotionAccess.unsupported => 'this phone has no step counter',
-        MotionAccess.notAsked => 'waiting for Motion & Fitness',
-        MotionAccess.allowed => 'no steps recorded yet',
+        MotionAccess.off => sandL10n.motionFitnessIsOff,
+        MotionAccess.unsupported => sandL10n.thisPhoneHasNoStepCounter,
+        MotionAccess.notAsked => sandL10n.waitingForMotionFitness,
+        MotionAccess.allowed => sandL10n.noStepsRecordedYet,
       };
 
   /// The same, short enough for a tile.
   String get short => switch (this) {
-        MotionAccess.off => 'Motion off',
-        MotionAccess.unsupported => 'no counter',
-        MotionAccess.notAsked => 'needs Motion',
-        MotionAccess.allowed => 'none yet',
+        MotionAccess.off => sandL10n.motionOff,
+        MotionAccess.unsupported => sandL10n.noCounter,
+        MotionAccess.notAsked => sandL10n.needsMotion,
+        MotionAccess.allowed => sandL10n.noneYet,
       };
 }
 

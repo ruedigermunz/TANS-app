@@ -5,6 +5,7 @@ import 'package:metrics/metrics.dart' show PlaceAt;
 import 'package:store/store.dart';
 
 import '../devices/phone_places.dart';
+import '../sand_l10n.dart';
 
 /// Copies new visits from the phone into the database.
 Future<void> syncVisits(AppDatabase db) async {
@@ -28,7 +29,7 @@ Future<void> syncVisits(AppDatabase db) async {
 
 /// Metres between two coordinates (haversine).
 double distanceM(double lat1, double lon1, double lat2, double lon2) {
-  const r = 6371000.0;
+  final r = 6371000.0;
   double rad(double d) => d * math.pi / 180;
   final dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
   final a = math.pow(math.sin(dLat / 2), 2) + math.cos(rad(lat1)) * math.cos(rad(lat2)) * math.pow(math.sin(dLon / 2), 2);
@@ -93,12 +94,12 @@ List<({double lat, double lon, int visits, int hours})> unnamedPlaces(List<Visit
   return out;
 }
 
-const kPlaceKindTitles = {
-  'home': 'Home',
-  'office': 'Office',
-  'gym': 'Gym',
-  'academy': 'Academy',
-  'pool': 'Pool',
-  'pitch': 'Pitch',
-  'other': 'Other',
+final kPlaceKindTitles = {
+  'home': sandL10n.home,
+  'office': sandL10n.office,
+  'gym': sandL10n.gym,
+  'academy': sandL10n.academy,
+  'pool': sandL10n.pool,
+  'pitch': sandL10n.pitch,
+  'other': sandL10n.other,
 };

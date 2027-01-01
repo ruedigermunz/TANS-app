@@ -12,9 +12,10 @@ import '../design/sand_add.dart';
 import '../design/sand_icons.dart';
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 
-const _wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const _mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _wd = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
+final _mon = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 
 /// "Thu 15 Oct".
 String noteDayName(DateTime d) => '${_wd[d.weekday - 1]} ${d.day} ${_mon[d.month - 1]}';
@@ -87,7 +88,7 @@ class _AddNotePageState extends State<AddNotePage> {
     final which = _for;
     final key = _key;
     final before = _first[which];
-    final words = widget.day != null ? 'Noted for ${noteDayName(widget.day!)}' : (which == NoteFor.night ? 'Noted for last night' : 'Noted for today');
+    final words = widget.day != null ? 'Noted for ${noteDayName(widget.day!)}' : (which == NoteFor.night ? 'Noted for last night' : sandL10n.notedForToday);
     widget.onDone(words, () => widget.db.saveDayNote(key, which, before?.tags ?? const {}, before?.note ?? ''));
   }
 
@@ -104,20 +105,20 @@ class _AddNotePageState extends State<AddNotePage> {
             children: [
               Semantics(
                 button: true,
-                label: 'Back',
+                label: sandL10n.back,
                 child: SandPress(
                   onTap: widget.onBack,
                   child: SizedBox(width: 44, height: 44, child: SandIcon(SandIcons.back, size: 22, color: c.textSecondary)),
                 ),
               ),
-              Text(widget.day != null ? 'Note for ${noteDayName(widget.day!)}' : 'Note', style: SandType.title.copyWith(color: c.text)),
+              Text(widget.day != null ? 'Note for ${noteDayName(widget.day!)}' : sandL10n.note, style: SandType.title.copyWith(color: c.text)),
             ],
           ),
           const SizedBox(height: Gap.s12),
           if (widget.day == null) ...[
             Segmented(
               expand: true,
-              options: const ['Today', 'Last night'],
+              options: [sandL10n.today, sandL10n.lastNight2],
               index: _for == NoteFor.day ? 0 : 1,
               onChanged: (i) => _open(i == 0 ? NoteFor.day : NoteFor.night),
             ),
@@ -133,7 +134,7 @@ class _AddNotePageState extends State<AddNotePage> {
             textInputAction: TextInputAction.done,
             style: SandType.body.copyWith(color: c.text),
             decoration: InputDecoration(
-              hintText: 'Anything else',
+              hintText: sandL10n.anythingElse,
               hintStyle: SandType.body.copyWith(color: c.textTertiary),
               filled: true,
               fillColor: c.surfaceRaised,
@@ -143,7 +144,7 @@ class _AddNotePageState extends State<AddNotePage> {
             onSubmitted: (_) => _save(),
           ),
           const SizedBox(height: Gap.s16),
-          SandButton('Done', color: c.sand, onTap: _done, feel: Feel.commit),
+          SandButton(sandL10n.done, color: c.sand, onTap: _done, feel: Feel.commit),
         ],
       ),
     );

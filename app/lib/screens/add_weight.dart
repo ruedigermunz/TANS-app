@@ -8,11 +8,12 @@ import '../design/sand_add.dart';
 import '../design/sand_icons.dart';
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 
 /// Weight's range, as Body's field.
-const _lowest = 30.0, _highest = 250.0;
+final _lowest = 30.0, _highest = 250.0;
 
-const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+final _days = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
 
 /// "0.3 kg down on the month": [kg] against the weigh-in nearest 30 days ago
 /// (from 20 to 40 days back); null with no such entry. A carried row is not a
@@ -32,7 +33,7 @@ String? monthLine(double kg, List<WeightRow> log, DateTime now) {
   }
   if (best == null) return null;
   final d = ((kg - best.kg) * 10).round() / 10;
-  if (d == 0) return 'level on the month';
+  if (d == 0) return sandL10n.levelOnTheMonth;
   return '${d.abs().toStringAsFixed(1)} kg ${d < 0 ? 'down' : 'up'} on the month';
 }
 
@@ -97,7 +98,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
     final x = double.tryParse(_field.text.replaceAll(',', '.'));
     if (x == null || x < _lowest || x > _highest) {
       Feel.warn();
-      setState(() => _error = 'Enter a weight from 30 to 250 kg');
+      setState(() => _error = sandL10n.enterAWeightFrom30To250);
       return;
     }
     setState(() {
@@ -110,7 +111,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
   String get _foot {
     final last = _last;
     final month = monthLine(_kg, _log, appNow());
-    if (last == null) return 'Your first weigh-in';
+    if (last == null) return sandL10n.yourFirstWeighIn;
     final day = last.carried ? '' : ' on ${_days[DateTime.fromMillisecondsSinceEpoch(last.atUtc * 1000).weekday - 1]}';
     return ['Last ${last.kg.toStringAsFixed(1)} kg$day', ?month].join(' · ');
   }
@@ -141,20 +142,20 @@ class _AddWeightPageState extends State<AddWeightPage> {
           children: [
             Semantics(
               button: true,
-              label: 'Back',
+              label: sandL10n.back,
               child: SandPress(
                 onTap: widget.onBack,
                 child: SizedBox(width: 44, height: 44, child: SandIcon(SandIcons.back, size: 22, color: c.textSecondary)),
               ),
             ),
-            Text('Weight', style: SandType.title.copyWith(color: c.text)),
+            Text(sandL10n.weight, style: SandType.title.copyWith(color: c.text)),
           ],
         ),
         const SizedBox(height: Gap.s16),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            step(SandIcons.remove, 'Down 0.1 kg', -1),
+            step(SandIcons.remove, sandL10n.down01Kg, -1),
             const SizedBox(width: Gap.s16),
             Expanded(
               child: _typing
@@ -198,7 +199,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
                     ),
             ),
             const SizedBox(width: Gap.s16),
-            step(SandIcons.add, 'Up 0.1 kg', 1),
+            step(SandIcons.add, sandL10n.up01Kg, 1),
           ],
         ),
         const SizedBox(height: Gap.s8),
@@ -206,7 +207,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
         const SizedBox(height: Gap.s8),
         Center(child: Text(_foot, style: SandType.footnote.copyWith(color: c.textSecondary))),
         const SizedBox(height: Gap.s16),
-        SandButton(_typing ? 'Set' : 'Save', color: c.recovery, onTap: _typing ? _typed : _save),
+        SandButton(_typing ? 'Set' : sandL10n.save, color: c.recovery, onTap: _typing ? _typed : _save),
       ],
     );
   }

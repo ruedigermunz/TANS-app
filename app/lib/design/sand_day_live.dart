@@ -139,7 +139,7 @@ class LiveSessionCard extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: SandButton(
-                    'Open session',
+                    sandL10n.openSession,
                     color: c.strain,
                     kind: SandButtonKind.text,
                     height: 36,
@@ -186,7 +186,7 @@ class _SetPanel extends StatelessWidget {
           Text(set.target, style: SandType.title.copyWith(color: c.text)),
           if (set.isRecord)
             Text(
-              'a record if you get it',
+              sandL10n.aRecordIfYouGetIt,
               style: SandType.footnote.copyWith(color: c.positive, fontWeight: FontWeight.w500),
             ),
           const SizedBox(height: Gap.s12),
@@ -218,11 +218,11 @@ class _SetPanel extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(LiveSessionCard.clock(restLeft!), style: SandType.headline.copyWith(color: c.text)),
-                          Text('rest left', style: SandType.footnote.copyWith(color: c.textSecondary)),
+                          Text(sandL10n.restLeft, style: SandType.footnote.copyWith(color: c.textSecondary)),
                         ],
                       ),
                     );
-              final done = SandButton('Set done', color: c.strain, height: 48, onTap: onSetDone);
+              final done = SandButton(sandL10n.setDone, color: c.strain, height: 48, onTap: onSetDone);
               // Large text: the two no longer fit side by side.
               if (MediaQuery.textScalerOf(context).scale(1) > 1.2) {
                 return Column(

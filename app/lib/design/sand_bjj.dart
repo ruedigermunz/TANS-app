@@ -16,6 +16,7 @@ import 'components.dart';
 import 'sand_icons.dart';
 import 'sand_motion.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 bool _still(BuildContext context) => Motion.still(context);
 
@@ -291,7 +292,7 @@ class RoundTimeline extends StatelessWidget {
   final String endsText;
 
   /// Blocks drawn for an open count, the ones after [_openSolid] faded.
-  static const _openShown = 6, _openSolid = 4;
+  static final _openShown = 6, _openSolid = 4;
 
   @override
   Widget build(BuildContext context) {
@@ -307,7 +308,7 @@ class RoundTimeline extends StatelessWidget {
             height: 22,
             child: LayoutBuilder(
               builder: (context, box) {
-                const restBar = 6.0;
+                final restBar = 6.0;
                 final gaps = n - 1;
                 final total = n * roundSec + gaps * restSec;
                 // Rests are to scale but never thinner than 3 pt.
@@ -340,7 +341,7 @@ class RoundTimeline extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Start on the buzzer', style: SignalType.axis.copyWith(color: c.textTertiary)),
+              Text(sandL10n.startOnTheBuzzer, style: SignalType.axis.copyWith(color: c.textTertiary)),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(endsText, maxLines: 1, overflow: TextOverflow.ellipsis, style: SignalType.axis.copyWith(color: c.textTertiary)),
@@ -356,13 +357,13 @@ class RoundTimeline extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────── §3.4 Wheels
 
 /// Round counts for the wheel; null is open (∞).
-const List<int?> kRoundCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, null];
+final List<int?> kRoundCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, null];
 
 /// Round lengths in seconds: 2:00 … 8:00 and 10:00.
-const List<int> kRoundLengths = [120, 180, 240, 300, 360, 420, 480, 600];
+final List<int> kRoundLengths = [120, 180, 240, 300, 360, 420, 480, 600];
 
 /// Rest lengths in seconds.
-const List<int> kRestLengths = [15, 30, 45, 60, 90, 120, 180];
+final List<int> kRestLengths = [15, 30, 45, 60, 90, 120, 180];
 
 typedef RoundPlan = ({int? count, int roundSec, int restSec});
 
@@ -388,7 +389,7 @@ int _nearest<T>(List<T> list, T v, num Function(T) key) {
 int _countIndex(int? count) => count == null ? kRoundCounts.length - 1 : kRoundCounts.indexOf(count).clamp(0, kRoundCounts.length - 1);
 
 class _PlanWheelsState extends State<PlanWheels> {
-  static const _extent = 40.0;
+  static final _extent = 40.0;
   late int _c = _countIndex(widget.count);
   late int _r = _nearest<int>(kRoundLengths, widget.roundSec, (v) => v);
   late int _s = _nearest<int>(kRestLengths, widget.restSec, (v) => v);
@@ -432,7 +433,7 @@ class _PlanWheelsState extends State<PlanWheels> {
                     Expanded(
                       child: _Wheel(
                         key: const ValueKey('wheel-count'),
-                        label: 'Rounds',
+                        label: sandL10n.rounds,
                         index: _countIndex(widget.count),
                         length: kRoundCounts.length,
                         text: (i) => _countText(kRoundCounts[i]),
@@ -446,7 +447,7 @@ class _PlanWheelsState extends State<PlanWheels> {
                     Expanded(
                       child: _Wheel(
                         key: const ValueKey('wheel-round'),
-                        label: 'Each round',
+                        label: sandL10n.eachRound,
                         index: _nearest<int>(kRoundLengths, widget.roundSec, (v) => v),
                         length: kRoundLengths.length,
                         text: (i) => _clock(kRoundLengths[i]),
@@ -460,7 +461,7 @@ class _PlanWheelsState extends State<PlanWheels> {
                     Expanded(
                       child: _Wheel(
                         key: const ValueKey('wheel-rest'),
-                        label: 'Rest',
+                        label: sandL10n.rest,
                         index: _nearest<int>(kRestLengths, widget.restSec, (v) => v),
                         length: kRestLengths.length,
                         text: (i) => _clock(kRestLengths[i]),
@@ -674,7 +675,7 @@ class GoalLine extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('To beat today', style: SignalType.caption.copyWith(fontSize: 12, color: c.textTertiary)),
+                  Text(sandL10n.toBeatToday, style: SignalType.caption.copyWith(fontSize: 12, color: c.textTertiary)),
                   Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: SignalType.label.copyWith(color: c.text)),
                 ],
               ),
@@ -682,7 +683,7 @@ class GoalLine extends StatelessWidget {
           ),
           Semantics(
             button: true,
-            label: 'Change goal',
+            label: sandL10n.changeGoal,
             excludeSemantics: true,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -691,7 +692,7 @@ class GoalLine extends StatelessWidget {
                 constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text('Change', style: SignalType.overline.copyWith(color: c.sand)),
+                child: Text(sandL10n.change, style: SignalType.overline.copyWith(color: c.sand)),
               ),
             ),
           ),
@@ -721,7 +722,7 @@ class _StartRoundsButtonState extends State<StartRoundsButton> {
       children: [
         Semantics(
           button: true,
-          label: 'Start round 1',
+          label: sandL10n.startRound1,
           excludeSemantics: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -743,14 +744,14 @@ class _StartRoundsButtonState extends State<StartRoundsButton> {
                 );
               },
               child: Text(
-                'Start round 1',
+                sandL10n.startRound1,
                 style: SignalType.title.copyWith(fontSize: 18, fontWeight: FontWeight.w500, fontVariations: const [FontVariation('wght', 600)], color: c.canvas),
               ),
             ),
           ),
         ),
         const SizedBox(height: 10),
-        Text('The strap buzzes at every start and end', style: SignalType.caption.copyWith(color: c.textTertiary)),
+        Text(sandL10n.theStrapBuzzesAtEveryStartAnd, style: SignalType.caption.copyWith(color: c.textTertiary)),
       ],
     );
   }
@@ -889,8 +890,8 @@ class RestLog extends StatelessWidget {
   final ValueChanged<String> onPlace;
   final ValueChanged<int> onEffort;
 
-  static const _places = ['top', 'even', 'bottom'];
-  static const _efforts = [(4, 'Easy'), (7, 'Hard'), (9, 'All out')];
+  static final _places = ['top', 'even', 'bottom'];
+  static final _efforts = [(4, sandL10n.easy), (7, sandL10n.hard), (9, sandL10n.allOut)];
 
   @override
   Widget build(BuildContext context) {
@@ -898,7 +899,7 @@ class RestLog extends StatelessWidget {
     final hasSubs = noSubs || got.isNotEmpty || caught.isNotEmpty;
     final left = [
       if (!hasSubs) 'subs',
-      if (place == null) 'top or bottom',
+      if (place == null) sandL10n.topOrBottom,
       if (effort == null) 'effort',
     ];
     final logged = left.isEmpty;
@@ -954,11 +955,11 @@ class RestLog extends StatelessWidget {
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: label('You got')),
+              Expanded(child: label(sandL10n.youGot)),
               SizedBox(
                 width: 96,
                 child: _Choice(
-                  label: 'No subs',
+                  label: sandL10n.noSubs,
                   selected: noSubs,
                   color: c.recovery,
                   height: 44,
@@ -972,20 +973,20 @@ class RestLog extends StatelessWidget {
           const SizedBox(height: 6),
           grid('me', usualGot, got, c.sand),
           const SizedBox(height: 12),
-          label('Caught in'),
+          label(sandL10n.caughtIn),
           const SizedBox(height: 6),
           grid('them', usualCaught, caught, c.strain),
           const SizedBox(height: 16),
-          label('Where you spent it'),
+          label(sandL10n.whereYouSpentIt),
           const SizedBox(height: 6),
           Segmented(
             expand: true,
-            options: const ['Mostly top', 'Even', 'Mostly bottom'],
+            options: [sandL10n.mostlyTop, sandL10n.even, sandL10n.mostlyBottom],
             index: place == null ? -1 : _places.indexOf(place!),
             onChanged: (i) => onPlace(_places[i]),
           ),
           const SizedBox(height: 16),
-          label('How hard'),
+          label(sandL10n.howHard),
           const SizedBox(height: 6),
           Row(
             children: [
@@ -1184,7 +1185,7 @@ class _SubChipsState extends State<SubChips> {
         if (widget.subs.isEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
-            child: Text('none · nothing to tap', style: SignalType.label.copyWith(color: c.textTertiary)),
+            child: Text(sandL10n.noneNothingToTap, style: SignalType.label.copyWith(color: c.textTertiary)),
           ),
         Wrap(
           spacing: 8,
@@ -1196,8 +1197,8 @@ class _SubChipsState extends State<SubChips> {
                 () => widget.onRemove(i),
                 semantics: 'Remove ${s.by == 'me' ? 'got' : 'caught'} ${s.name}',
               ),
-            chip('+ I got one', c.sand, () => setState(() => _open = _open == 'me' ? null : 'me'), solid: false),
-            chip('+ Got caught', c.strain, () => setState(() => _open = _open == 'them' ? null : 'them'), solid: false),
+            chip(sandL10n.iGotOne, c.sand, () => setState(() => _open = _open == 'me' ? null : 'me'), solid: false),
+            chip(sandL10n.gotCaught, c.strain, () => setState(() => _open = _open == 'them' ? null : 'them'), solid: false),
           ],
         ),
         if (_open != null)
@@ -1217,7 +1218,7 @@ class _SubChipsState extends State<SubChips> {
                     },
                     semantics: '${_open == 'me' ? 'Got' : 'Caught in'} $u',
                   ),
-                chip('All subs…', c.textSecondary, () {
+                chip(sandL10n.allSubs, c.textSecondary, () {
                   final by = _open!;
                   setState(() => _open = null);
                   widget.onAll(by);
@@ -1233,7 +1234,7 @@ class _SubChipsState extends State<SubChips> {
 // ─────────────────────────────────────────────────────────────── §8 Move picker
 
 /// The positions of the drilled-moves grid.
-const List<String> kPositions = ['Guard', 'Half guard', 'Mount', 'Side', 'Back', 'Turtle', 'Standing', 'Legs'];
+List<String> kPositions = [sandL10n.guard, sandL10n.halfGuard, sandL10n.mount, sandL10n.side, sandL10n.back, sandL10n.turtle, sandL10n.standing, sandL10n.legs];
 
 /// Position grid, today's picks, and the moves of one position.
 class MovePicker extends StatelessWidget {
@@ -1276,11 +1277,11 @@ class MovePicker extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Today', style: SignalType.caption.copyWith(color: c.textTertiary)),
+              Text(sandL10n.today, style: SignalType.caption.copyWith(color: c.textTertiary)),
               if (picked.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text('Nothing picked yet', style: SignalType.label.copyWith(color: c.textTertiary)),
+                  child: Text(sandL10n.nothingPickedYet, style: SignalType.label.copyWith(color: c.textTertiary)),
                 )
               else
                 Wrap(
@@ -1416,7 +1417,7 @@ class MovePicker extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 child: Semantics(
                   button: true,
-                  label: 'New move',
+                  label: sandL10n.newMove2,
                   excludeSemantics: true,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -1426,7 +1427,7 @@ class MovePicker extends StatelessWidget {
                       child: Container(
                         height: 52,
                         alignment: Alignment.center,
-                        child: Text('+ New move', style: SignalType.overline.copyWith(color: c.sand)),
+                        child: Text(sandL10n.newMove, style: SignalType.overline.copyWith(color: c.sand)),
                       ),
                     ),
                   ),
@@ -1443,15 +1444,15 @@ class MovePicker extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────── §9 Tweaks
 
 /// The body parts that can hurt, and whether each has a side.
-const List<({String name, bool sided})> kTweakParts = [
-  (name: 'Fingers', sided: true),
-  (name: 'Neck', sided: false),
-  (name: 'Shoulder', sided: true),
-  (name: 'Elbow', sided: true),
-  (name: 'Ribs', sided: true),
-  (name: 'Lower back', sided: false),
-  (name: 'Knee', sided: true),
-  (name: 'Ankle', sided: true),
+final List<({String name, bool sided})> kTweakParts = [
+  (name: sandL10n.fingers, sided: true),
+  (name: sandL10n.neck, sided: false),
+  (name: sandL10n.shoulder, sided: true),
+  (name: sandL10n.elbow, sided: true),
+  (name: sandL10n.ribs, sided: true),
+  (name: sandL10n.lowerBack, sided: false),
+  (name: sandL10n.knee, sided: true),
+  (name: sandL10n.ankle, sided: true),
 ];
 
 /// "Nothing hurts" and a 2-column grid of parts. A part is hurt when its
@@ -1474,7 +1475,7 @@ class TweakTiles extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _Choice(
-          label: 'Nothing hurts',
+          label: sandL10n.nothingHurts,
           selected: nothingHurts,
           color: c.recovery,
           height: 56,
@@ -1497,7 +1498,7 @@ class TweakTiles extends StatelessWidget {
                       final on = side != null;
                       return _Choice(
                         label: part.name,
-                        sub: part.sided ? (on ? side : 'Tap to choose') : (on ? 'Hurts' : 'Tap if it hurts'),
+                        sub: part.sided ? (on ? side : sandL10n.tapToChoose) : (on ? 'Hurts' : sandL10n.tapIfItHurts),
                         semantics: on ? '${part.name}, ${part.sided ? side : 'hurts'}' : part.name,
                         selected: on,
                         color: c.strain,

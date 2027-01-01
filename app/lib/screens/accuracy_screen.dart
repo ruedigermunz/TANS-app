@@ -10,6 +10,7 @@ import '../design/sand_ui.dart';
 import '../design/signal.dart';
 import '../design/statistics.dart';
 import '../today/today_model.dart' show MethodNote;
+import '../sand_l10n.dart';
 
 /// How accurate SAND is: each estimate checked against what actually
 /// happened, as your answers and days accumulate. Nothing here is assumed.
@@ -51,27 +52,27 @@ class _AccuracyScreenState extends State<AccuracyScreen> {
     return ReadingPage(
       children: [
         ReadingHero(
-          eyebrow: 'How accurate SAND is',
+          eyebrow: sandL10n.howAccurateSANDIs,
           value: Quantity.of('${labels?.length ?? 0}', 'answers'),
           color: c.sand,
-          story: 'Every estimate here is checked against what actually happened: your answers about activities, the next '
-              'morning against the forecast, and your nights against your history. It fills in as you use SAND.',
+          story: sandL10n.everyEstimateHereIsCheckedAgainstWhat +
+              sandL10n.morningAgainstTheForecastAndYourNights,
         ),
         if (labels != null) ..._activities(c, labels),
         ..._forecast(c),
         ..._stages(c),
-        const SandSectionTitle('Not checked yet'),
+        SandSectionTitle(sandL10n.notCheckedYet),
         Text(
-          'Calories: checked once food and weight are logged for 2–3 weeks, from the change in weight against what you '
-          'ate. Stress: against your own notes once the journal exists.',
+          sandL10n.caloriesCheckedOnceFoodAndWeightAre +
+          sandL10n.ateStressAgainstYourOwnNotesOnce,
           style: SandType.body.copyWith(color: c.textSecondary),
         ),
-        const MethodDisclosure(MethodNote(
-          summary: 'Activity: each answer is compared with what SAND had guessed at the time. Forecast: each day\'s '
-              'prediction for the next morning, stored before that morning existed. Stages: your stage shares against '
-              'the range your WHOOP history put them in.',
+        MethodDisclosure(MethodNote(
+          summary: sandL10n.activityEachAnswerIsComparedWithWhat +
+              sandL10n.predictionForTheNextMorningStoredBefore +
+              sandL10n.theRangeYourWHOOPHistoryPutThem,
           citation: 'docs/metrics/22, 30, 42',
-          confidence: 'Grows with your data',
+          confidence: sandL10n.growsWithYourData,
           version: kDayAlgorithm,
         )),
       ],
@@ -82,8 +83,8 @@ class _AccuracyScreenState extends State<AccuracyScreen> {
     final judged = [for (final r in rows) if (r.guessed != null) r];
     if (judged.isEmpty) {
       return [
-        const SandSectionTitle('Recognising activities'),
-        Text('No answers yet. Tap an activity on the timeline and say what it was.',
+        SandSectionTitle(sandL10n.recognisingActivities),
+        Text(sandL10n.noAnswersYetTapAnActivityOn,
             style: SandType.body.copyWith(color: c.textSecondary)),
       ];
     }
@@ -97,17 +98,17 @@ class _AccuracyScreenState extends State<AccuracyScreen> {
     }
     String title(String n) => ActivityLabel.byName(n)?.title ?? n;
     return [
-      const SandSectionTitle('Recognising activities'),
+      SandSectionTitle(sandL10n.recognisingActivities),
       StatGrid([
-        Stat('Guessed right', Quantity.of('${(right / judged.length * 100).round()}', '%'), c.recovery,
+        Stat(sandL10n.guessedRight, Quantity.of('${(right / judged.length * 100).round()}', '%'), c.recovery,
             note: '$right of ${judged.length} answers'),
-        Stat('Sure, and wrong', Quantity.of('${sure.isEmpty ? 0 : (sureWrong / sure.length * 100).round()}', '%'),
+        Stat(sandL10n.sureAndWrong, Quantity.of('${sure.isEmpty ? 0 : (sureWrong / sure.length * 100).round()}', '%'),
             sureWrong == 0 ? c.recovery : c.heart,
             note: '$sureWrong of ${sure.length} labelled silently; target under 5 %'),
       ]),
       const SizedBox(height: Gap.s8),
       DataTableView(
-        columns: const [('You said', false), ('Answers', true), ('Guessed right', true)],
+        columns: [(sandL10n.youSaid, false), (sandL10n.answers, true), (sandL10n.guessedRight, true)],
         rows: [
           for (final e in perLabel.entries)
             [title(e.key), '${e.value.$1}', '${(e.value.$2 / e.value.$1 * 100).round()} %'],
@@ -128,8 +129,8 @@ class _AccuracyScreenState extends State<AccuracyScreen> {
     }
     if (pairs.isEmpty) {
       return [
-        const SandSectionTitle('Tomorrow\'s forecast'),
-        Text('Checked from the second day with a forecast and a following morning.',
+        SandSectionTitle(sandL10n.tomorrowSForecast),
+        Text(sandL10n.checkedFromTheSecondDayWithA,
             style: SandType.body.copyWith(color: c.textSecondary)),
       ];
     }
@@ -137,11 +138,11 @@ class _AccuracyScreenState extends State<AccuracyScreen> {
     final mae = errs.reduce((a, b) => a + b) / errs.length;
     final inRange = pairs.where((p) => p.$4 >= p.$1 - kForecastHalfWidth50 && p.$4 <= p.$1 + kForecastHalfWidth50).length;
     return [
-      const SandSectionTitle('Tomorrow\'s forecast'),
+      SandSectionTitle(sandL10n.tomorrowSForecast),
       StatGrid([
-        Stat('Average miss', Quantity.of(mae.toStringAsFixed(1), 'points'), mae <= 17.5 ? c.recovery : c.load,
-            note: 'on your WHOOP history: 17.5 points'),
-        Stat('Inside the likely range', Quantity.of('${(inRange / pairs.length * 100).round()}', '%'), c.sand,
+        Stat(sandL10n.averageMiss, Quantity.of(mae.toStringAsFixed(1), 'points'), mae <= 17.5 ? c.recovery : c.load,
+            note: sandL10n.onYourWHOOPHistory175Points),
+        Stat(sandL10n.insideTheLikelyRange, Quantity.of('${(inRange / pairs.length * 100).round()}', '%'), c.sand,
             note: '$inRange of ${pairs.length} mornings; should be about 50 %'),
       ]),
     ];
@@ -154,20 +155,18 @@ class _AccuracyScreenState extends State<AccuracyScreen> {
     final deep = mean(Stage.deep), rem = mean(Stage.rem), light = mean(Stage.light);
     String verdict(double v, double lo, double hi) => v < lo ? 'below' : v > hi ? 'above' : 'inside';
     return [
-      const SandSectionTitle('Sleep stages'),
+      SandSectionTitle(sandL10n.sleepStages),
       DataTableView(
-        columns: const [('Stage', false), ('SAND, mean', true), ('Your WHOOP years', true), ('', false)],
+        columns: [(sandL10n.stage, false), (sandL10n.sandMean, true), (sandL10n.yourWHOOPYears, true), ('', false)],
         rows: [
-          ['Deep', '${deep.round()} %', '16.5–25.6 %', verdict(deep, 16.5, 25.6)],
-          ['REM', '${rem.round()} %', '23.4–33.0 %', verdict(rem, 23.4, 33.0)],
-          ['Light', '${light.round()} %', '43.2–56.2 %', verdict(light, 43.2, 56.2)],
+          [sandL10n.deep, '${deep.round()} %', sandL10n.n165256, verdict(deep, 16.5, 25.6)],
+          ['REM', '${rem.round()} %', sandL10n.n234330, verdict(rem, 23.4, 33.0)],
+          [sandL10n.light, '${light.round()} %', sandL10n.n432562, verdict(light, 43.2, 56.2)],
         ],
       ),
       const SizedBox(height: Gap.s8),
       Text(
-        'Over ${staged.length} ${staged.length == 1 ? 'night' : 'nights'}. The WHOOP range is the middle half of 804 '
-        'nights of your history. It shows whether the shares are plausible for you, not whether each 30 seconds is '
-        'right. The benchmark against sleep-lab recordings is in docs/metrics/22.',
+        'Over ${staged.length} ${staged.length == 1 ? 'night' : 'nights'}. The WHOOP range is the middle half of 804 ${sandL10n.nightsOfYourHistoryItShowsWhether}${sandL10n.rightTheBenchmarkAgainstSleepLabRecordings}',
         style: SandType.footnote.copyWith(color: c.textSecondary),
       ),
     ];

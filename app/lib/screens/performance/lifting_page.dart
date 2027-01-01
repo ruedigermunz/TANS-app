@@ -17,8 +17,9 @@ import '../../design/sand_ui.dart';
 import '../../design/signal.dart';
 import '../tab_common.dart';
 import 'exercise_page.dart';
+import '../../sand_l10n.dart';
 
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
 DateTime _monday(DateTime t) => _day(t).subtract(Duration(days: t.weekday - 1));
 String _date(DateTime t) => '${t.day} ${_months[t.month - 1]}';
@@ -30,9 +31,9 @@ String _wr(double kg) => '${liftUnits.value.show(kg).round()} ${liftUnits.value.
 String _n(double v) => v % 1 == 0 ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
 
 /// Muscles grouped into six body areas.
-const _areas = {
+final _areas = {
   'Legs': ['quadriceps', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors'],
-  'Back': ['lats', 'middle back', 'lower back', 'traps'],
+  'Back': ['lats', sandL10n.middleBack, sandL10n.lowerBack2, 'traps'],
   'Chest': ['chest'],
   'Shoulders': ['shoulders'],
   'Arms': ['biceps', 'triceps', 'forearms'],
@@ -89,7 +90,7 @@ class _LiftingPageState extends State<LiftingPage> {
   Widget build(BuildContext context) {
     _future ??= _load(AppScope.dbOf(context));
     return BackLabel(
-      'Data',
+      sandL10n.data,
       child: FutureBuilder<_Loaded>(
         future: _future,
         builder: (context, snap) {
@@ -108,10 +109,10 @@ class _LiftingPageState extends State<LiftingPage> {
     if (lifts.isEmpty) {
       return [
         ReadingHero(
-          eyebrow: 'Lifting',
+          eyebrow: sandL10n.lifting,
           value: Quantity.of('0', 'sessions'),
           color: c.strain,
-          story: 'Log a lifting session and your progress builds here: main lifts, hard sets, records.',
+          story: sandL10n.logALiftingSessionAndYourProgress,
         ),
       ];
     }
@@ -172,10 +173,10 @@ class _LiftingPageState extends State<LiftingPage> {
 
     return [
       ReadingHero(
-        eyebrow: 'Lifting',
+        eyebrow: sandL10n.lifting,
         value: Quantity.of('$rising', 'of ${lifts.length}'),
         color: c.strain,
-        detail: 'main lifts still rising',
+        detail: sandL10n.mainLiftsStillRising,
         story: _sentence(p),
       ),
       if (records.isNotEmpty)
@@ -184,17 +185,17 @@ class _LiftingPageState extends State<LiftingPage> {
           child: Text('${records.length} ${records.length == 1 ? 'record' : 'records'} in $weeks weeks',
               style: SandType.footnote.copyWith(color: c.positive)),
         ),
-      const SandSectionTitle('Main lifts'),
+      SandSectionTitle(sandL10n.mainLifts),
       SandGroup(children: [
         for (final l in lifts) _LiftRowTile(line: l, lib: d.lib, rows: byEx[l.id] ?? const [], from: p.from, to: p.to),
       ]),
       if (areas.isNotEmpty) ...[
-        const SandSectionTitle('Hard sets per week'),
+        SandSectionTitle(sandL10n.hardSetsPerWeek),
         SandCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (final a in areas) _AreaBar(area: a, scale: areas.map((x) => math.max(x.recent, x.prior)).reduce(math.max)),
             const SizedBox(height: Gap.s8),
-            Text('Bar: the last 4 weeks. Tick: the 8 weeks before.', style: SandType.footnote.copyWith(color: c.textTertiary)),
+            Text(sandL10n.barTheLast4WeeksTickThe, style: SandType.footnote.copyWith(color: c.textTertiary)),
             if (footnote != null) ...[
               const SizedBox(height: Gap.s4),
               Text(footnote, style: SandType.footnote.copyWith(color: c.textSecondary)),
@@ -202,9 +203,9 @@ class _LiftingPageState extends State<LiftingPage> {
           ]),
         ),
       ],
-      const SandSectionTitle('Records'),
+      SandSectionTitle(sandL10n.records),
       records.isEmpty
-          ? Text('Lifting records you set show here, dated.', style: SandType.footnote.copyWith(color: c.textTertiary))
+          ? Text(sandL10n.liftingRecordsYouSetShowHereDated, style: SandType.footnote.copyWith(color: c.textTertiary))
           : SandGroup(children: [
               for (final r in records.take(5)) SandRow(title: r.what, subtitle: _date(r.at), value: r.value),
               if (records.length > 5)
@@ -212,7 +213,7 @@ class _LiftingPageState extends State<LiftingPage> {
                   title: '${records.length - 5} more',
                   onTap: () => openPage(
                     context,
-                    BackLabel('Lifting', child: ReadingPage(children: [
+                    BackLabel(sandL10n.lifting, child: ReadingPage(children: [
                       SandGroup(children: [for (final r in records) SandRow(title: r.what, subtitle: _date(r.at), value: r.value)]),
                     ])),
                   ),
@@ -222,31 +223,31 @@ class _LiftingPageState extends State<LiftingPage> {
       DashGrid([
         DashWide(DashCard(
           wide: true,
-          title: 'Sets per muscle',
+          title: sandL10n.setsPerMuscle,
           color: c.strain,
           value: perMuscle.isEmpty ? '0' : _n(perMuscle.fold(0.0, (a, m) => a + m.value)),
-          unit: 'this week',
+          unit: sandL10n.thisWeek2,
           pictureHeight: 0,
           picture: perMuscle.isEmpty
-              ? Text('Hard sets you log this week count here.', style: SandType.footnote.copyWith(color: c.textTertiary))
+              ? Text(sandL10n.hardSetsYouLogThisWeekCount, style: SandType.footnote.copyWith(color: c.textTertiary))
               : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   for (final m in perMuscle.take(8)) _MuscleBar(name: capitalise(m.key), sets: m.value),
                   const SizedBox(height: Gap.s4),
-                  Text('Tick: 10 sets a week, a common reference for growth (Schoenfeld 2017). Secondary muscles count half.',
+                  Text(sandL10n.tick10SetsAWeekACommon,
                       style: SandType.footnote.copyWith(color: c.textTertiary)),
                 ]),
         )),
         DashWide(DashCard(
           wide: true,
-          title: 'Kilograms lifted per week',
+          title: sandL10n.kilogramsLiftedPerWeek,
           color: c.strain,
           value: thousands(vols.last.round()),
-          unit: 'kg this week',
+          unit: sandL10n.kgThisWeek,
           pictureHeight: 0,
           picture: SizedBox(height: 80, child: LiftWeekBars(weeks: wk, values: vols, color: c.strain, grey: c.hairlineStrong)),
         )),
       ]),
-      const SandSectionTitle('Every exercise'),
+      SandSectionTitle(sandL10n.everyExercise),
       SandGroup(children: [
         SandRow(
           title: 'Every exercise, ${byEx.length}',
@@ -462,7 +463,7 @@ class _EveryExercise extends StatelessWidget {
         return y.compareTo(x);
       });
     return BackLabel(
-      'Lifting',
+      sandL10n.lifting,
       child: ReadingPage(children: [
         Text('Every exercise, ${items.length}', style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s16),

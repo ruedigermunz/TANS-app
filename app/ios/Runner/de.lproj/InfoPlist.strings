@@ -1,0 +1,4 @@
+"NSBluetoothAlwaysUsageDescription" = "SAND verbindet sich per Bluetooth mit deinem Herzfrequenz-Band und liest die Herzfrequenz live.";
+"NSLocationWhenInUseUsageDescription" = "SAND nutzt die Orte, an denen du Zeit verbringst, etwa Studio, Academy oder Schwimmbad, um zu erkennen, was eine Aktivität war, und deinen ungefähren Standort, um Sonne und Mond auf Heute zu zeichnen. Das bleibt auf deinem iPhone.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "SAND merkt sich im Hintergrund die Orte, die du besuchst, mit der stromsparenden Besuchserkennung von iOS. So wird ein Training im Studio oder in der Academy erkannt, ohne nachzufragen. Die Orte bleiben auf deinem iPhone.";
+"NSMotionUsageDescription" = "SAND zählt deine Schritte und erkennt Gehen, Laufen, Radfahren und Fahrten im Fahrzeug, damit Wege nicht als Training zählen.";

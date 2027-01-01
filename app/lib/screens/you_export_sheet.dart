@@ -13,9 +13,10 @@ import '../design/signal.dart';
 import '../design/statistics.dart' show KeyValueTable;
 import '../devices/phone_storage.dart' show storageSize;
 import 'training/common.dart' show showSandSheet;
+import '../sand_l10n.dart';
 
 /// Where the time of the last export is kept, for You's row.
-const kExportLastAt = 'export.lastAt';
+final kExportLastAt = 'export.lastAt';
 
 /// The same label, kept live: You's row listens, the sheet sets it.
 final exportLast = ValueNotifier<String?>(null);
@@ -26,7 +27,7 @@ Future<String?> exportLastLabel() async {
     final ms = (await SharedPreferences.getInstance()).getInt(kExportLastAt);
     if (ms == null) return null;
     final d = DateTime.fromMillisecondsSinceEpoch(ms);
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
     return 'Last ${d.day} ${months[d.month - 1]}';
   } catch (_) {
     return null;
@@ -62,10 +63,10 @@ class _ExportSheetState extends State<ExportSheet> {
 
   Future<List<(String, String)>> _load() async {
     Future<int> count(String sql) async => (await widget.db.customSelect(sql).getSingle()).read<int>('n');
-    final nights = await count('SELECT COUNT(*) AS n FROM sleep_nights');
-    final sessions = await count('SELECT COUNT(*) AS n FROM training_sessions');
+    final nights = await count(sandL10n.selectCOUNTASNFROMSleepNights);
+    final sessions = await count(sandL10n.selectCOUNTASNFROMTrainingSessions);
     final use = await widget.db.storageUse();
-    return [('Nights', '$nights'), ('Sessions', '$sessions'), ('Size', '${storageSize(use.file)} before packing')];
+    return [(sandL10n.nights, '$nights'), (sandL10n.sessions, '$sessions'), (sandL10n.size, '${storageSize(use.file)} before packing')];
   }
 
   void _fail(String why) {
@@ -100,7 +101,7 @@ class _ExportSheetState extends State<ExportSheet> {
     } on ExportNoSpace catch (e) {
       _fail('Not enough free space: needs ${storageSize(e.needBytes)}.');
     } catch (_) {
-      _fail('Couldn\'t export. Try again.');
+      _fail(sandL10n.couldnTExportTryAgain);
     }
   }
 
@@ -112,20 +113,20 @@ class _ExportSheetState extends State<ExportSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Export everything', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.exportEverything, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s8),
         Text(
-          'One file with all your nights, days, sessions and settings. Open it on your Mac with SAND\'s tools, or keep it as a backup.',
+          sandL10n.oneFileWithAllYourNightsDays,
           style: SandType.body.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: Gap.s16),
         FutureBuilder<List<(String, String)>>(
           future: _held,
-          builder: (context, snap) => KeyValueTable(snap.data ?? const [('Nights', '…'), ('Sessions', '…'), ('Size', '…')]),
+          builder: (context, snap) => KeyValueTable(snap.data ?? [(sandL10n.nights, sandL10n.msg2), (sandL10n.sessions, sandL10n.msg2), (sandL10n.size, sandL10n.msg2)]),
         ),
         const SizedBox(height: Gap.s24),
         if (p == null)
-          SandButton('Export', color: c.sand, onTap: _run, feel: Feel.commit)
+          SandButton(sandL10n.exportLabel, color: c.sand, onTap: _run, feel: Feel.commit)
         else
           Semantics(
             label: 'Packing ${(p * 100).round()} percent',

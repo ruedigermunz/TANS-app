@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'components.dart';
 import 'sand_icons.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// One moment of the day on the home timeline: detected, never entered.
 class TimelineEntry {
@@ -41,7 +42,7 @@ class DayTimeline extends StatelessWidget {
   const DayTimeline({super.key, required this.entries});
   final List<TimelineEntry> entries;
 
-  static const _time = 44.0, _spine = 20.0;
+  static final _time = 44.0, _spine = 20.0;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -144,7 +145,7 @@ class _Card extends StatelessWidget {
                   Text(e.amount!,
                       style: SignalType.bodyStrong.copyWith(
                           color: gain ? c.recovery : c.text, fontFeatures: const [FontFeature.tabularFigures()])),
-                  Text('Reserve', style: SignalType.caption.copyWith(color: c.textTertiary)),
+                  Text(sandL10n.reserve, style: SignalType.caption.copyWith(color: c.textTertiary)),
                 ],
               ),
             ],
@@ -242,18 +243,18 @@ class _Spine extends CustomPainter {
 
 /// Icons for what was detected.
 abstract final class TimelineIcons {
-  static const sleep = SandIcons.sleep;
-  static const workout = SandIcons.lift;
-  static const steady = SandIcons.activity;
-  static const walk = SandIcons.walk;
-  static const run = SandIcons.run;
-  static const ride = SandIcons.ride;
-  static const commute = SandIcons.commute;
-  static const raised = SandIcons.heartRaised;
-  static const bedtime = SandIcons.bedtime;
-  static const grapple = SandIcons.bjj;
-  static const ball = SandIcons.football;
-  static const swim = SandIcons.swim;
-  static const play = SandIcons.play;
-  static const chores = SandIcons.chores;
+  static final sleep = SandIcons.sleep;
+  static final workout = SandIcons.lift;
+  static final steady = SandIcons.activity;
+  static final walk = SandIcons.walk;
+  static final run = SandIcons.run;
+  static final ride = SandIcons.ride;
+  static final commute = SandIcons.commute;
+  static final raised = SandIcons.heartRaised;
+  static final bedtime = SandIcons.bedtime;
+  static final grapple = SandIcons.bjj;
+  static final ball = SandIcons.football;
+  static final swim = SandIcons.swim;
+  static final play = SandIcons.play;
+  static final chores = SandIcons.chores;
 }

@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:store/store.dart';
+import '../sand_l10n.dart';
 
 /// Stops an [exportDatabase] under way: it then throws [ExportCancelled].
 /// The database copy cannot be interrupted, so during that first step the
@@ -30,7 +31,7 @@ class ExportNoSpace implements Exception {
 }
 
 /// How much of the progress bar the copy takes; packing takes the rest.
-const _copyShare = 0.3;
+final _copyShare = 0.3;
 
 /// Exports everything SAND has stored, as one compressed SQLite file in
 /// Files › SAND › exports (sand-YYYY-MM-DD-HHMM.sqlite.gz), to share for
@@ -65,7 +66,7 @@ Future<File> exportDatabase(AppDatabase db, {void Function(double)? onProgress, 
     if (cancel?.isCancelled ?? false) throw const ExportCancelled();
   }
 
-  final size = (await db.customSelect('SELECT page_count * page_size AS b FROM pragma_page_count(), pragma_page_size()').getSingle()).read<int>('b');
+  final size = (await db.customSelect(sandL10n.selectPageCountPageSizeASB).getSingle()).read<int>('b');
   try {
     check();
     report(0);
@@ -76,7 +77,7 @@ Future<File> exportDatabase(AppDatabase db, {void Function(double)? onProgress, 
       if (size > 0 && tmp.existsSync()) report((tmp.lengthSync() / size).clamp(0, 1) * _copyShare);
     });
     try {
-      await db.customStatement('VACUUM INTO ?', [tmp.path]);
+      await db.customStatement(sandL10n.vacuumINTO, [tmp.path]);
     } finally {
       watch.cancel();
     }
@@ -116,7 +117,7 @@ Future<File> exportDatabase(AppDatabase db, {void Function(double)? onProgress, 
 /// SQLite's error reaches here across the database's isolate, so by its text.
 @visibleForTesting
 bool isNoSpace(Object e) =>
-    e is FileSystemException ? e.osError?.errorCode == 28 : e.toString().contains('disk is full');
+    e is FileSystemException ? e.osError?.errorCode == 28 : e.toString().contains(sandL10n.diskIsFull);
 
 /// Opens the share sheet on [file] (AirDrop, Files, Mail); the file stays
 /// where it is. An iPad anchors the sheet's popover on [origin], a rectangle

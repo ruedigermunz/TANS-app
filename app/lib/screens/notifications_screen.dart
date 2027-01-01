@@ -5,6 +5,7 @@ import '../design/sand_ui.dart';
 import '../design/signal.dart';
 import '../devices/notifications.dart';
 import '../devices/notify/notify_settings.dart';
+import '../sand_l10n.dart';
 
 /// You › Notifications: one switch for each notification SAND can send
 /// (docs/design/data-gaps-and-notifications.md §4.4). A settings page, so
@@ -21,35 +22,35 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 /// (id, title, the trigger in one line), grouped as the spec lists them.
-const kNotificationGroups = <(String, List<(String, String, String)>)>[
+final kNotificationGroups = <(String, List<(String, String, String)>)>[
   (
-    'Strap',
+    sandL10n.strap,
     [
-      ('N1', 'Charge before bed', 'When the battery will not last the night'),
-      ('N2', 'Battery low', 'When the strap reaches 15 %'),
-      ('N3', 'Probably flat', 'When the strap has probably run flat'),
-      ('N4', 'Not seen', 'When the strap has not been heard for 6 h'),
-      ('N6', 'Memory filling', 'When the strap holds more than it can keep'),
-      ('N7', 'Off at bedtime', 'When the strap is off your wrist at bedtime'),
-      ('N8', 'Download stalled', 'When a download from the strap gets stuck'),
-      ('N12', 'Strap back', 'When the strap returns after 6 h or more'),
+      ('N1', sandL10n.chargeBeforeBed, sandL10n.whenTheBatteryWillNotLastThe),
+      ('N2', sandL10n.batteryLow, sandL10n.whenTheStrapReaches15),
+      ('N3', sandL10n.probablyFlat2, sandL10n.whenTheStrapHasProbablyRunFlat),
+      ('N4', sandL10n.notSeen, sandL10n.whenTheStrapHasNotBeenHeard),
+      ('N6', sandL10n.memoryFilling, sandL10n.whenTheStrapHoldsMoreThanIt),
+      ('N7', sandL10n.offAtBedtime, sandL10n.whenTheStrapIsOffYourWrist),
+      ('N8', sandL10n.downloadStalled, sandL10n.whenADownloadFromTheStrapGets),
+      ('N12', sandL10n.strapBack, sandL10n.whenTheStrapReturnsAfter6H),
     ],
   ),
   (
-    'Your day',
+    sandL10n.yourDay,
     [
-      ('N9', 'Morning Reserve', 'Your Reserve, once the night is scored'),
-      ('N10', 'Wind down', '30 min before your bedtime'),
-      ('N11', 'Session reminders', '60 min before a planned session with a time'),
+      ('N9', sandL10n.morningReserve, sandL10n.yourReserveOnceTheNightIsScored),
+      ('N10', sandL10n.windDown2, sandL10n.n30MinBeforeYourBedtime),
+      ('N11', sandL10n.sessionReminders, sandL10n.n60MinBeforeAPlannedSessionWith),
     ],
   ),
   (
-    'Activity',
+    sandL10n.activity,
     [
-      ('N15', 'Activity detected', 'When a detected activity ends and needs confirming'),
-      ('N16', 'Session start prompt', 'When SAND sees you start a lift or BJJ'),
-      ('N17', 'Today\'s room used', 'When today\'s Load reaches the room for today'),
-      ('N14', 'Evening check', 'Activities still to confirm in the evening'),
+      ('N15', sandL10n.activityDetected, sandL10n.whenADetectedActivityEndsAndNeeds),
+      ('N16', sandL10n.sessionStartPrompt, sandL10n.whenSANDSeesYouStartALift),
+      ('N17', sandL10n.todaySRoomUsed, sandL10n.whenTodaySLoadReachesTheRoom),
+      ('N14', sandL10n.eveningCheck, sandL10n.activitiesStillToConfirmInTheEvening),
     ],
   ),
 ];
@@ -81,8 +82,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final c = context.signal;
     final s = _settings;
     return SignalPage(
-      title: 'Notifications',
-      leading: const BackLink('You'),
+      title: sandL10n.notifications,
+      leading: BackLink(sandL10n.you),
       children: [
         if (s != null)
           for (final (i, g) in kNotificationGroups.indexed) ...[
@@ -102,11 +103,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ],
             ),
           ],
-        const SectionLabel('Quiet hours'),
-        Text('From your bedtime to your usual wake.', style: SandType.subhead.copyWith(color: c.textSecondary)),
+        SectionLabel(sandL10n.quietHours),
+        Text(sandL10n.fromYourBedtimeToYourUsualWake, style: SandType.subhead.copyWith(color: c.textSecondary)),
         const SizedBox(height: Gap.s16),
         Text(
-          '"SAND was closed" is always on while a strap is paired, because without it the strap stops syncing silently.',
+          sandL10n.sandWasClosedIsAlwaysOnWhile,
           style: SandType.footnote.copyWith(color: c.textTertiary),
         ),
       ],

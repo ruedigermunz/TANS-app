@@ -35,6 +35,7 @@ import 'sleep_pattern_screens.dart';
 import 'strap_entry.dart';
 import 'day_marks.dart';
 import 'tab_common.dart';
+import '../sand_l10n.dart';
 
 /// Sleep: how did I sleep, how is my body, and what should I do tonight
 /// (docs/design/sleep-tab.md). A dashboard: every card opens its own Reading,
@@ -106,7 +107,7 @@ class _SleepTabState extends State<SleepTab> {
         days: days,
         today: appNow(),
         tone: Tone.sleep,
-        calendarTitle: 'Pick a night',
+        calendarTitle: sandL10n.pickANight,
         marks: marks,
         // A day with no night stays marked but has nothing to open here.
         onSelect: (d) {
@@ -129,12 +130,12 @@ class _SleepTabState extends State<SleepTab> {
     final pic = _past ?? d.picture;
     if (pic == null) {
       return SandPage(
-        title: 'Sleep',
+        title: sandL10n.sleep,
         tone: Tone.sleep,
         onRefresh: strapSync,
         children: [
           SandHero(
-            lead: d.loaded ? 'No night yet.' : 'Reading your nights.',
+            lead: d.loaded ? 'No night yet.' : sandL10n.readingYourNights,
             rest: d.loaded ? 'Your first night appears here after the strap syncs it.' : null,
           ),
         ],
@@ -162,20 +163,20 @@ class _SleepTabState extends State<SleepTab> {
     final lastNight = [
       const SizedBox(height: Gap.s24),
       DashGrid([DashWide(cards.night())]),
-      const SandSectionTitle('Your body overnight'),
+      SandSectionTitle(sandL10n.yourBodyOvernight),
       DashGrid([...cards.body(), DashWide(cards.consistency())]),
     ];
     final tonight = cards.tonight();
     final tonightSection = [
       if (tonight != null) ...[
-        SandSectionTitle('Tonight', top: evening ? Gap.s32 : Gap.s48),
+        SandSectionTitle(sandL10n.tonight, top: evening ? Gap.s32 : Gap.s48),
         tonight,
       ],
     ];
     final sentence = sleepSentence(pic, plan, evening: evening, latest: latest);
     final stale = latest ? _stale(d.gap, pic.last) : null;
     return SandPage(
-      title: 'Sleep',
+      title: sandL10n.sleep,
       tone: Tone.sleep,
       onRefresh: strapSync,
       turn: pic.last.wake,
@@ -195,8 +196,8 @@ class _SleepTabState extends State<SleepTab> {
     );
   }
 
-  static const _mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  static const _wdFull = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  static final _mon = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
+  static final _wdFull = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
 
   /// The latest night is not last night and a gap says why (§3.4): the reason
   /// for the header and the sentence. Null while there is no such gap.
@@ -206,7 +207,7 @@ class _SleepTabState extends State<SleepTab> {
     final since = _wdFull[_evening(n).weekday - 1];
     final run = lastRun(_gaps);
     final flat = switch (gap) {
-      ProbablyFlat() => run?.confirmed == true ? 'flat' : 'probably flat',
+      ProbablyFlat() => run?.confirmed == true ? 'flat' : sandL10n.probablyFlat,
       DaysMissing(:final cause) => cause == GapCause.offWrist ? null : (run?.confirmed == false ? 'probably flat' : 'flat'),
       _ => null,
     };
@@ -220,15 +221,15 @@ class _SleepTabState extends State<SleepTab> {
         );
       case DaysMissing(cause: GapCause.offWrist):
       case OffWristLastNight():
-        return (reason: 'strap off your wrist', sentence: 'No night to read since $since: your strap was off your wrist.');
+        return (reason: sandL10n.strapOffYourWrist, sentence: 'No night to read since $since: your strap was off your wrist.');
       case NotSeen():
-        return (reason: 'strap not seen', sentence: 'No night to read since $since: your strap has not been seen.');
+        return (reason: sandL10n.strapNotSeen, sentence: 'No night to read since $since: your strap has not been seen.');
       default:
         return null;
     }
   }
 
-  static const _wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  static final _wd = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
 
   /// The evening the night began: the day before the wake.
   static DateTime _evening(StoredNight n) => _dayOf(n.wake).subtract(const Duration(days: 1));
@@ -297,7 +298,7 @@ class _SleepCards {
     final cut = nightCut(n, gaps);
     return DashCard(
       wide: true,
-      title: 'The night',
+      title: sandL10n.theNight,
       color: c.sleep,
       // The hero already says how long; the card says when.
       value: '${hhmm(DateTime.fromMillisecondsSinceEpoch(n.onset * 1000))} – ${hhmm(DateTime.fromMillisecondsSinceEpoch(n.wake * 1000))}',
@@ -313,7 +314,7 @@ class _SleepCards {
       note: _marked(cut != null
           ? 'Cut short: shares are of the ${hm(cut.until.difference(DateTime.fromMillisecondsSinceEpoch(n.onset * 1000)).inSeconds)} measured'
           : perf == null
-          ? (n.stages == null ? null : 'Stages are an estimate')
+          ? (n.stages == null ? null : sandL10n.stagesAreAnEstimate)
           : '${(perf * 100).round()} % of the ${hoursMinutesLong((need ?? n.asleep) / 60)} you needed'
               '${n.stages == null ? '' : ', stages estimated'}'),
       onTap: () => _open((p) => MeasuredSleepScreen(picture: p)),
@@ -331,7 +332,7 @@ class _SleepCards {
     // compare with: say it's an estimate, not "learning".
     final seeded = score != null && normalOf(earlier) == null && t.morning.importedNights > 0;
     return DashCard(
-      title: 'Overnight refill',
+      title: sandL10n.overnightRefill,
       color: c.recovery,
       value: score == null ? '—' : '${score.round()}',
       shared: score == null ? null : 'overnight-refill',
@@ -350,7 +351,7 @@ class _SleepCards {
     final reg = pic.regularity;
     final last7 = pic.recent.length > 7 ? pic.recent.sublist(pic.recent.length - 7) : pic.recent;
     return DashCard(
-      title: 'When you sleep',
+      title: sandL10n.whenYouSleep,
       color: c.sleep,
       value: reg.sri != null ? '${reg.sri!.round()}' : (reg.onsetSdMin == null ? '—' : '±${reg.onsetSdMin!.round()}'),
       unit: reg.sri != null ? null : 'min',
@@ -388,10 +389,10 @@ class _SleepCards {
       wake: wake,
       need: '${hm(p.need)} of sleep',
       parts: [
-        (p.learned ? 'Your usual' : 'Default need', hm(p.usualNeed)),
-        ('A seventh of this week\'s debt', '+ ${hm(p.repay)}'),
-        ('Today\'s Load, so far', '+ ${hm(p.training)}'),
-        if (p.napCredit > 0) ('Today\'s naps', '− ${hm(p.napCredit)}'),
+        (p.learned ? 'Your usual' : sandL10n.defaultNeed, hm(p.usualNeed)),
+        (sandL10n.aSeventhOfThisWeekSDebt, '+ ${hm(p.repay)}'),
+        (sandL10n.todaySLoadSoFar, '+ ${hm(p.training)}'),
+        if (p.napCredit > 0) (sandL10n.todaySNaps, '− ${hm(p.napCredit)}'),
       ],
       tomorrow: tomorrow,
       onTap: openNeed,
@@ -414,7 +415,7 @@ class _SleepCards {
     final need = pic.need.baselineNeedSeconds ?? kDefaultNeedSeconds;
     final last7 = pic.recent.length > 7 ? pic.recent.sublist(pic.recent.length - 7) : pic.recent;
     return DashCard(
-      title: 'Sleep debt',
+      title: sandL10n.sleepDebt,
       color: c.sleep,
       value: hm(plan.debt),
       picture: _DebtBars(
@@ -422,7 +423,7 @@ class _SleepCards {
         color: c.sleep,
       ),
       // The need opens from Tonight only; debt is one of its parts.
-      note: 'over 7 nights',
+      note: sandL10n.over7Nights,
     );
   }
 
@@ -489,9 +490,9 @@ class _SleepCards {
 
     return [
       card(NightMetric.hrv, 'HRV', c.recovery, 'ms', 0, better: DashBetter.up),
-      card(NightMetric.restingHr, 'Resting heart rate', c.heart, 'bpm', 0, better: DashBetter.down),
-      card(NightMetric.breathing, 'Breathing', c.sleep, '/min', 1),
-      if (n.skinTemp != null) card(NightMetric.skinTemp, 'Skin temperature', c.heart, '°C', 1),
+      card(NightMetric.restingHr, sandL10n.restingHeartRate, c.heart, 'bpm', 0, better: DashBetter.down),
+      card(NightMetric.breathing, sandL10n.breathing, c.sleep, '/min', 1),
+      if (n.skinTemp != null) card(NightMetric.skinTemp, sandL10n.skinTemperature, c.heart, '°C', 1),
       ?refill(),
       debt(),
     ];

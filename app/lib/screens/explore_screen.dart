@@ -12,6 +12,7 @@ import 'reading_data.dart';
 import '../design/components.dart' show BackLink, MeasuredTag;
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 
 /// Explore: any measured metric across your stored nights, against your own
 /// normal, with plain statistics. Only measured nights; nothing filled in.
@@ -33,12 +34,12 @@ class _Choice {
 }
 
 final _choices = [
-  _Choice('Sleep', ' h', 1, (n, _) => n.asleep / 3600, (c) => c.sleep),
+  _Choice(sandL10n.sleep, ' h', 1, (n, _) => n.asleep / 3600, (c) => c.sleep),
   _Choice('HRV', ' ms', 0, (n, _) => n.hrv, (c) => c.recovery, Better.up),
-  _Choice('Resting HR', ' bpm', 0, (n, _) => n.rhr, (c) => c.heart, Better.down),
-  _Choice('Breathing', ' /min', 1, (n, _) => n.breathing, (c) => c.sleep),
-  _Choice('Overnight refill', '', 0, (_, r) => r, (c) => c.recovery, Better.up),
-  _Choice('Efficiency', ' %', 0, (n, _) => n.efficiency * 100, (c) => c.sleep, Better.up),
+  _Choice(sandL10n.restingHR, ' bpm', 0, (n, _) => n.rhr, (c) => c.heart, Better.down),
+  _Choice(sandL10n.breathing, ' /min', 1, (n, _) => n.breathing, (c) => c.sleep),
+  _Choice(sandL10n.overnightRefill, '', 0, (_, r) => r, (c) => c.recovery, Better.up),
+  _Choice(sandL10n.efficiency, ' %', 0, (n, _) => n.efficiency * 100, (c) => c.sleep, Better.up),
 ];
 
 class _ExploreScreenState extends State<ExploreScreen> {
@@ -79,10 +80,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final points = nights == null ? const <TrendPoint>[] : nightSeries(nights, (n) => ch.pick(n, _refills[nights.indexOf(n)]));
 
     return SandPage(
-      title: 'Explore',
+      title: sandL10n.explore,
       tone: Tone.data,
       quietSky: true,
-      leading: Navigator.of(context).canPop() ? const BackLink('Data') : null,
+      leading: Navigator.of(context).canPop() ? BackLink(sandL10n.data) : null,
       actions: [if (vals.isNotEmpty) const MeasuredTag()],
       children: [
         SingleChildScrollView(
@@ -126,8 +127,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
         else if (vals.isEmpty)
           Text(
             ch.label == 'Overnight refill'
-                ? 'The overnight refill needs 7 earlier nights to know your normal; it appears on the 8th.'
-                : 'Nothing measured yet. Each night you wear the strap adds a point here.',
+                ? sandL10n.theOvernightRefillNeeds7EarlierNights
+                : sandL10n.nothingMeasuredYetEachNightYouWear,
             style: SandType.body.copyWith(color: c.textSecondary),
           )
         else ...[
@@ -140,9 +141,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           const SizedBox(height: Gap.s24),
           ChartFrame(
             title: 'Last ${points.length} days',
-            legend: [LegendItem(ch.label, color), if (normalOf(vals) != null) LegendItem('Your normal', color, LegendMark.band)],
+            legend: [LegendItem(ch.label, color), if (normalOf(vals) != null) LegendItem(sandL10n.yourNormal, color, LegendMark.band)],
             builder: (onReadout) => vals.length < 2
-                ? Text('The trend appears with the second night.', style: SandType.footnote.copyWith(color: c.textSecondary))
+                ? Text(sandL10n.theTrendAppearsWithTheSecondNight, style: SandType.footnote.copyWith(color: c.textSecondary))
                 : TrendChart(
                     key: ValueKey(_i),
                     points: points,
@@ -153,15 +154,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     onReadout: onReadout,
                   ),
           ),
-          const SandSectionTitle('Statistics'),
+          SandSectionTitle(sandL10n.statistics),
           StatsTable(
             SeriesStats.of(vals, [for (var k = 0; k < nights.length; k++) if (ch.pick(nights[k], _refills[k]) != null) DateTime.fromMillisecondsSinceEpoch(nights[k].wake * 1000)]),
             format: (v) => '${v.toStringAsFixed(ch.decimals)}${ch.unit}',
             show: const [StatKey.n, StatKey.mean, StatKey.sd, StatKey.mean7, StatKey.minMax, StatKey.latestVsMean, StatKey.trend],
           ),
-          const SandSectionTitle('Data'),
+          SandSectionTitle(sandL10n.data),
           DataTableView(
-            columns: [('Night to', false), (ch.label, true)],
+            columns: [(sandL10n.nightTo, false), (ch.label, true)],
             rows: [
               for (var k = nights.length - 1; k >= 0; k--)
                 [
@@ -181,7 +182,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   static String _day(int epoch) {
     final d = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
-    const w = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final w = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
     return '${w[d.weekday - 1]} ${d.day}/${d.month}';
   }
 

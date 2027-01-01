@@ -58,7 +58,7 @@ class TonightCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text.rich(
-              TextSpan(text: 'Sleep ', children: [TextSpan(text: 'as soon as you can', style: TextStyle(color: c.sleep))]),
+              TextSpan(text: sandL10n.sleep2, children: [TextSpan(text: sandL10n.asSoonAsYouCan, style: TextStyle(color: c.sleep))]),
               style: SandType.title.copyWith(color: c.text),
             ),
             const SizedBox(height: Gap.s4),
@@ -81,7 +81,7 @@ class TonightCard extends StatelessWidget {
                 Flexible(
                   flex: 2,
                   child: Text.rich(
-                    TextSpan(text: 'In bed by ', children: [TextSpan(text: _hhmm(inBed!), style: TextStyle(color: c.sleep))]),
+                    TextSpan(text: sandL10n.inBedBy2, children: [TextSpan(text: _hhmm(inBed!), style: TextStyle(color: c.sleep))]),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: SandType.title.copyWith(color: c.text),
@@ -126,7 +126,7 @@ class TonightCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text('Tomorrow, if you do', style: SandType.subhead.copyWith(color: c.textSecondary)),
+                  child: Text(sandL10n.tomorrowIfYouDo, style: SandType.subhead.copyWith(color: c.textSecondary)),
                 ),
                 Text(tomorrow!, style: SandType.headline.copyWith(color: c.reserveHigh)),
               ],

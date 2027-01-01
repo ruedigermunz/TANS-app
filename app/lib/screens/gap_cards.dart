@@ -6,22 +6,23 @@ import '../design/sand_gaps.dart';
 import 'gap_words.dart' show gapSpans;
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 
 /// What the Strap page's "Last seen" lead says (§3.7), shared with the Strap
 /// card on Today. [gap] decides "probably flat" (and so the advice).
 ({String when, String state, String advice, bool urgent}) lastSeenWords(StrapContact c, GapState gap, DateTime now) {
   final bits = <String>[
     if (c.pct != null) 'At ${c.pct!.round()} %',
-    if (c.worn != null) c.worn! ? 'on your wrist' : 'off your wrist',
-    if (c.charging != null) c.charging! ? 'charging' : 'not charging',
+    if (c.worn != null) c.worn! ? 'on your wrist' : sandL10n.offYourWrist,
+    if (c.charging != null) c.charging! ? 'charging' : sandL10n.notCharging,
   ];
   final flat = gap is ProbablyFlat;
   return (
     when: gapTime(c.at, now: now),
     state: bits.isEmpty ? '' : _sentence(bits),
     advice: flat
-        ? 'Probably flat. Put the battery pack on; it reconnects by itself.'
-        : 'Bring your phone near it. If SAND was closed, it reconnects now that it is open.',
+        ? sandL10n.probablyFlatPutTheBatteryPackOn
+        : sandL10n.bringYourPhoneNearItIfSAND,
     urgent: flat || now.difference(c.at) >= kNotSeenAfter,
   );
 }
@@ -55,7 +56,7 @@ class StrapCard extends StatelessWidget {
           const SizedBox(height: Gap.s12),
           Align(
             alignment: Alignment.centerLeft,
-            child: SandButton('Open Strap', color: c.sand, kind: SandButtonKind.tinted, expand: false, onTap: onOpen),
+            child: SandButton(sandL10n.openStrap, color: c.sand, kind: SandButtonKind.tinted, expand: false, onTap: onOpen),
           ),
         ],
       ),
@@ -64,7 +65,7 @@ class StrapCard extends StatelessWidget {
 }
 
 /// Said under Tonight until SAND has learned the need (§3.2).
-const usingDefaultNeed = 'Using 8 h until SAND learns your need';
+final usingDefaultNeed = sandL10n.using8HUntilSANDLearnsYour;
 
 /// Loads the gaps between [from] and [to] and hands the ones a chart draws to
 /// [builder] (empty until loaded). [min]: 30 min on a daytime strip, 10 min on

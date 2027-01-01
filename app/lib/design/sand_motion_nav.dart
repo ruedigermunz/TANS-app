@@ -15,8 +15,9 @@ import 'sand_motion.dart';
 import 'sand_ui.dart' show SandType, Gap, sandGlass;
 import 'signal.dart';
 import 'sand_icons.dart';
+import '../sand_l10n.dart';
 
-const _fade = Duration(milliseconds: 200);
+final _fade = const Duration(milliseconds: 200);
 
 Widget _dimBy(Animation<double> secondary, Widget child) => Stack(
   fit: StackFit.passthrough,
@@ -158,7 +159,7 @@ class _SheetRoute<T> extends PopupRoute<T> {
   @override
   bool get barrierDismissible => true;
   @override
-  String? get barrierLabel => 'Close';
+  String? get barrierLabel => sandL10n.close;
   @override
   Duration get transitionDuration => _still ? _fade : Motion.base;
 
@@ -263,7 +264,7 @@ abstract final class SandToast {
   static _ToastHandle? _showing;
 
   static void show(BuildContext context, String text, {List<(String, VoidCallback)> actions = const [], bool tick = false}) {
-    assert(actions.length <= 2, 'A toast offers at most two actions');
+    assert(actions.length <= 2, sandL10n.aToastOffersAtMostTwoActions);
     final overlay = Overlay.of(context);
     _showing?.remove();
     late final _ToastHandle handle;
@@ -442,7 +443,7 @@ class SandPull extends StatelessWidget {
   const SandPull({super.key, required this.onRefresh});
   final Future<void> Function()? onRefresh;
 
-  static const _threshold = 64.0;
+  static final _threshold = 64.0;
 
   /// True while a pull's sync runs; [SandSyncBar]s and headers listen to it.
   static final syncing = ValueNotifier<bool>(false);

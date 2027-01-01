@@ -14,6 +14,7 @@ import '../design/sand_ui.dart';
 import '../design/signal.dart';
 import 'training/common.dart' show sportIcon;
 import 'training/start_flow.dart' show labelForSport;
+import '../sand_l10n.dart';
 
 /// The 3 × 3 sport grid in its fixed order (add-sheet.md §5.2).
 class SportGrid extends StatelessWidget {
@@ -67,7 +68,7 @@ String boutLine(LoadBout b, DateTime now) {
   String hm(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
   final today = DateTime(now.year, now.month, now.day);
   final days = today.difference(DateTime(b.start.year, b.start.month, b.start.day)).inDays;
-  const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  final wd = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
   final day = days <= 0 ? 'Today' : (days == 1 ? 'Yesterday' : wd[b.start.weekday - 1]);
   return '$day ${hm(b.start)}–${hm(b.end)} · ${b.end.difference(b.start).inMinutes} min · ${ptsWord(b.points.round())}';
 }
@@ -117,7 +118,7 @@ class AddEarlierFlow extends StatefulWidget {
 
 enum _Step { sport, when, how }
 
-const _lengths = [30, 45, 60, 90];
+final _lengths = [30, 45, 60, 90];
 
 class _AddEarlierFlowState extends State<AddEarlierFlow> {
   _Step _step = _Step.sport;
@@ -184,7 +185,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
       await db.updateTrainingSession(TrainingSessionsCompanion(id: Value(id), rpe: Value(_effort!.toDouble())));
     }
     Feel.commit();
-    final name = kSports[_sport] ?? 'Session';
+    final name = kSports[_sport] ?? sandL10n.session;
     widget.onAdded((
       words: 'Added $name · ${_clock(start)}–${_clock(end)}${bout == null ? '' : ' · ${ptsWord(bout.points.round())}'}',
       sessionId: id,
@@ -210,7 +211,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
       children: [
         Semantics(
           button: true,
-          label: 'Back',
+          label: sandL10n.back,
           child: SandPress(
             onTap: onBack,
             child: SizedBox(width: 44, height: 44, child: SandIcon(SandIcons.back, size: 22, color: c.textSecondary)),
@@ -225,7 +226,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _title(context, 'Done earlier', widget.onBack),
+          _title(context, sandL10n.doneEarlier, widget.onBack),
           const SizedBox(height: Gap.s12),
           SportGrid(onPick: (s) {
             _sport = s;
@@ -270,7 +271,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
         _title(context, 'When · ${kSports[_sport]}', () => _go(_Step.sport)),
         if (found.isNotEmpty) ...[
           const SizedBox(height: Gap.s8),
-          Text('The strap found', style: SandType.footnote.copyWith(color: c.textSecondary)),
+          Text(sandL10n.theStrapFound, style: SandType.footnote.copyWith(color: c.textSecondary)),
           const SizedBox(height: Gap.s8),
           for (final b in found) ...[
             SandCard(
@@ -288,10 +289,10 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
             const SizedBox(height: Gap.s8),
           ],
           const SizedBox(height: Gap.s4),
-          Text('Or something else', style: SandType.footnote.copyWith(color: c.textSecondary)),
+          Text(sandL10n.orSomethingElse, style: SandType.footnote.copyWith(color: c.textSecondary)),
         ],
         const SizedBox(height: Gap.s8),
-        Text('Started', style: SandType.footnote.copyWith(color: c.textSecondary)),
+        Text(sandL10n.started, style: SandType.footnote.copyWith(color: c.textSecondary)),
         SizedBox(
           height: 132,
           child: CupertinoDatePicker(
@@ -304,7 +305,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
             onDateTimeChanged: (t) => setState(() => _start = t),
           ),
         ),
-        Text('For', style: SandType.footnote.copyWith(color: c.textSecondary)),
+        Text(sandL10n.forLabel, style: SandType.footnote.copyWith(color: c.textSecondary)),
         const SizedBox(height: Gap.s8),
         Wrap(
           spacing: Gap.s8,
@@ -314,7 +315,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
                   _other = false;
                   _minutes = m;
                 })),
-            _chip(c, _other ? hoursMinutesLong(_minutes.toDouble()) : 'Other', _other, () => setState(() => _other = true)),
+            _chip(c, _other ? hoursMinutesLong(_minutes.toDouble()) : sandL10n.other, _other, () => setState(() => _other = true)),
           ],
         ),
         if (_other)
@@ -328,7 +329,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
             ),
           ),
         const SizedBox(height: Gap.s16),
-        SandButton(last ? 'Next' : 'Add', color: c.strain, onTap: last ? () => _go(_Step.how) : _add, feel: last ? null : Feel.commit),
+        SandButton(last ? 'Next' : sandL10n.add, color: c.strain, onTap: last ? () => _go(_Step.how) : _add, feel: last ? null : Feel.commit),
       ],
     );
   }
@@ -339,12 +340,12 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _title(context, 'How hard was it?', () => _go(_Step.when)),
+        _title(context, sandL10n.howHardWasIt, () => _go(_Step.when)),
         const SizedBox(height: Gap.s4),
         Padding(
           padding: const EdgeInsets.only(left: Gap.s8),
           child: Text(
-            'The strap has no heart rate for that time, so this is kept for your record and adds no Load.',
+            sandL10n.theStrapHasNoHeartRateFor,
             style: SandType.footnote.copyWith(color: c.textSecondary),
           ),
         ),
@@ -355,7 +356,7 @@ class _AddEarlierFlowState extends State<AddEarlierFlow> {
           children: [for (var i = 1; i <= 10; i++) _chip(c, '$i', _effort == i, () => setState(() => _effort = i))],
         ),
         const SizedBox(height: Gap.s16),
-        SandButton('Add', color: c.strain, onTap: _effort == null ? null : _add, feel: Feel.commit),
+        SandButton(sandL10n.add, color: c.strain, onTap: _effort == null ? null : _add, feel: Feel.commit),
       ],
     );
   }

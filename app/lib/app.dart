@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store/store.dart';
+
+import 'sand_l10n.dart';
 
 import 'data/database.dart';
 import 'design/components.dart' show BackLabel, pullToSync;
@@ -54,7 +57,7 @@ class SandRoot extends StatelessWidget {
       );
 }
 
-const _appearanceKey = 'appearance';
+final _appearanceKey = 'appearance';
 
 /// Restores the saved choice, and saves every change after it.
 Future<void> loadAppearance() async {
@@ -86,6 +89,14 @@ class TrainingOsApp extends StatelessWidget {
       builder: (context, mode, _) => MaterialApp(
         title: 'SAND',
         debugShowCheckedModeBanner: false,
+        localeListResolutionCallback: (locales, _) => sandLocaleList(locales),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         theme: signalTheme(SignalColors.light),
         darkTheme: signalTheme(SignalColors.dark),
         themeMode: mode,
@@ -117,13 +128,18 @@ class Shell extends StatefulWidget {
 }
 
 class _ShellState extends State<Shell> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
-  static const _tabs = [
-    _Tab('Today', TabGlyph.today, TodayScreen()),
-    _Tab('Sleep', TabGlyph.sleep, SleepTab()),
-    _Tab('Activity', TabGlyph.activity, ActivityTab()),
-    _Tab('Nutrition', TabGlyph.nutrition, NutritionTab()),
-    _Tab('Data', TabGlyph.data, DataTab()),
-  ];
+  static const _pages = <Widget>[TodayScreen(), SleepTab(), ActivityTab(), NutritionTab(), DataTab()];
+
+  List<_Tab> get _tabs {
+    final l = l10nOf(context);
+    return [
+      _Tab(l.today, TabGlyph.today, _pages[0]),
+      _Tab(l.sleep, TabGlyph.sleep, _pages[1]),
+      _Tab(l.activity, TabGlyph.activity, _pages[2]),
+      _Tab(l.nutrition, TabGlyph.nutrition, _pages[3]),
+      _Tab(l.data, TabGlyph.data, _pages[4]),
+    ];
+  }
 
   TodayData? _data;
 
@@ -241,10 +257,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver, SingleTicker
     super.dispose();
   }
 
-  final _keys = List.generate(_tabs.length, (_) => GlobalKey<NavigatorState>());
+  static const _tabCount = 5;
+  final _keys = List.generate(_tabCount, (_) => GlobalKey<NavigatorState>());
   // One hero controller per tab, so a shared number flies inside its own tab.
-  late final _heroes = [for (var i = 0; i < _tabs.length; i++) MaterialApp.createMaterialHeroController()];
-  late final _watchers = [for (var i = 0; i < _tabs.length; i++) _SessionWatcher(_syncAdd)];
+  late final _heroes = [for (var i = 0; i < _tabCount; i++) MaterialApp.createMaterialHeroController()];
+  late final _watchers = [for (var i = 0; i < _tabCount; i++) _SessionWatcher(_syncAdd)];
   int _index = 0;
 
   /// The + is hidden inside a live session screen, and turns to × while its

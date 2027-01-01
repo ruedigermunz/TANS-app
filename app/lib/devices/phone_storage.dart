@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:store/store.dart';
+import '../sand_l10n.dart';
 
 /// Keeps SAND small on the phone (docs/devices/sync-and-storage.md, step 4):
 /// exports go after a day (they are meant to be shared), an oversized old
@@ -43,14 +44,14 @@ Future<({int total, List<StoragePart> parts, List<String> lostDays})> phoneStora
       : <String>[];
   final strap = use.seconds + use.fresh;
   final parts = [
-    StoragePart('Strap data', strap, 'Every second for 90 days, then heart rate and beat gaps'),
-    if (use.motion > 0) StoragePart('Motion captures', use.motion, 'The last 14 days, at most 50 MB'),
-    StoragePart('Other app data', (use.file - strap - use.motion - use.raw).clamp(0, 1 << 62), 'Nights, days, training, places'),
-    if (use.raw > 0) StoragePart('Raw strap packets', use.raw, 'Until the day is written for the Mac'),
-    StoragePart('Waiting for the Mac', size(archive, (n) => n.endsWith('.sandday')),
+    StoragePart(sandL10n.strapData, strap, sandL10n.everySecondFor90DaysThenHeart),
+    if (use.motion > 0) StoragePart(sandL10n.motionCaptures, use.motion, sandL10n.theLast14DaysAtMost50),
+    StoragePart(sandL10n.otherAppData, (use.file - strap - use.motion - use.raw).clamp(0, 1 << 62), sandL10n.nightsDaysTrainingPlaces),
+    if (use.raw > 0) StoragePart(sandL10n.rawStrapPackets, use.raw, sandL10n.untilTheDayIsWrittenForThe),
+    StoragePart(sandL10n.waitingForTheMac, size(archive, (n) => n.endsWith('.sandday')),
         '$waiting ${waiting == 1 ? 'day' : 'days'} at full detail; kept up to 14 days'),
-    StoragePart('Strap log', size(docs, (n) => n.startsWith('strap-log')), 'For fixing Bluetooth problems; at most 8 MB'),
-    StoragePart('Exports', size(Directory('${docs.path}/exports'), (n) => n.endsWith('.gz')), 'Removed a day after you make one'),
+    StoragePart(sandL10n.strapLog, size(docs, (n) => n.startsWith('strap-log')), sandL10n.forFixingBluetoothProblemsAtMost8),
+    StoragePart(sandL10n.exports, size(Directory('${docs.path}/exports'), (n) => n.endsWith('.gz')), sandL10n.removedADayAfterYouMakeOne),
   ];
   return (
     total: parts.fold(0, (a, p) => a + p.bytes),

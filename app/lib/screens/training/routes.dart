@@ -15,6 +15,7 @@ import '../../design/sand_ui.dart';
 import '../../design/signal.dart';
 import 'common.dart';
 import '../../design/sand_motion_nav.dart' show SandRoute, SandToast;
+import '../../sand_l10n.dart';
 
 // Planned routes: draw one on the map, import one from GPX, keep a list
 // (docs/metrics/71-running.md).
@@ -119,9 +120,9 @@ class _RoutePlanScreenState extends State<RoutePlanScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(Gap.margin, Gap.s4, Gap.margin, Gap.s4),
             child: Row(children: [
-              const BackLink('Back'),
+              BackLink(sandL10n.back),
               const Spacer(),
-              Text(widget.editing?.name ?? 'Plan a route', style: SandType.headline.copyWith(color: c.text)),
+              Text(widget.editing?.name ?? sandL10n.planARoute, style: SandType.headline.copyWith(color: c.text)),
               const Spacer(),
               const SizedBox(width: 60),
             ]),
@@ -151,7 +152,7 @@ class _RoutePlanScreenState extends State<RoutePlanScreen> {
                         color: c.surface.withValues(alpha: 0.94),
                         shape: const StadiumBorder(),
                       ),
-                      child: Text(n == 0 ? 'Tap the map where the route starts' : 'Tap the next turn',
+                      child: Text(n == 0 ? 'Tap the map where the route starts' : sandL10n.tapTheNextTurn,
                           style: SandType.subhead.copyWith(color: c.text)),
                     ),
                   ),
@@ -168,18 +169,18 @@ class _RoutePlanScreenState extends State<RoutePlanScreen> {
               ]),
               const SizedBox(height: Gap.s12),
               Row(children: [
-                tool('Undo', SandIcons.undo, n == 0 ? null : () => _do(_draft.undo)),
+                tool(sandL10n.undo, SandIcons.undo, n == 0 ? null : () => _do(_draft.undo)),
                 const SizedBox(width: Gap.s8),
-                tool('Loop', SandIcons.swapOrLoop, n < 2 ? null : () => _do(_draft.closeLoop)),
+                tool(sandL10n.loop, SandIcons.swapOrLoop, n < 2 ? null : () => _do(_draft.closeLoop)),
                 const SizedBox(width: Gap.s8),
-                tool('Return', SandIcons.outAndBack, n < 2 ? null : () => _do(_draft.outAndBack)),
+                tool(sandL10n.returnLabel, SandIcons.outAndBack, n < 2 ? null : () => _do(_draft.outAndBack)),
                 const SizedBox(width: Gap.s8),
-                tool('Clear', SandIcons.clear, n == 0 ? null : () => _do(_draft.clear)),
+                tool(sandL10n.clear, SandIcons.clear, n == 0 ? null : () => _do(_draft.clear)),
               ]),
               const SizedBox(height: Gap.s16),
               Opacity(
                 opacity: _draft.canSave ? 1 : 0.4,
-                child: SandButton('Save route', color: c.strain, onTap: _draft.canSave ? _save : null),
+                child: SandButton(sandL10n.saveRoute, color: c.strain, onTap: _draft.canSave ? _save : null),
               ),
             ]),
           ),
@@ -233,7 +234,7 @@ Future<String?> askRouteName(BuildContext context, String initial) {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Name the route', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.nameTheRoute, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s16),
         SandField(
           key: const ValueKey('route-name'),
@@ -244,7 +245,7 @@ Future<String?> askRouteName(BuildContext context, String initial) {
           onSubmitted: (v) => Navigator.of(sheet).pop(v.trim().isEmpty ? initial : v.trim()),
         ),
         const SizedBox(height: Gap.s16),
-        SandButton('Save', color: c.strain,
+        SandButton(sandL10n.save, color: c.strain,
             onTap: () => Navigator.of(sheet).pop(ctl.text.trim().isEmpty ? initial : ctl.text.trim())),
       ],
     ),
@@ -254,13 +255,13 @@ Future<String?> askRouteName(BuildContext context, String initial) {
 /// Reads a GPX file as a new route; its id, or null if cancelled or empty.
 Future<int?> importGpxRoute(BuildContext context, {String sport = ''}) async {
   final db = AppScope.dbOf(context);
-  final picked = await FilePicker.pickFiles(dialogTitle: 'Choose a GPX file', type: FileType.any);
+  final picked = await FilePicker.pickFiles(dialogTitle: sandL10n.chooseAGPXFile, type: FileType.any);
   if (picked.isEmpty || !context.mounted) return null;
   final file = picked.first;
   final text = utf8.decode(await file.xFile.readAsBytes(), allowMalformed: true);
   if (!context.mounted) return null;
   return saveGpxRoute(db, text, fileName: file.name, sport: sport, onEmpty: () {
-    SandToast.show(context, 'No track or route points in that file');
+    SandToast.show(context, sandL10n.noTrackOrRoutePointsInThat);
   });
 }
 
@@ -316,15 +317,15 @@ class RoutesScreen extends StatelessWidget {
             ),
           const SizedBox(height: Gap.s16),
           if (pick) ...[
-            SandButton('Use this route', icon: SandIcons.start, color: c.strain, onTap: () => Navigator.of(sheet).pop('use')),
+            SandButton(sandL10n.useThisRoute, icon: SandIcons.start, color: c.strain, onTap: () => Navigator.of(sheet).pop('use')),
             const SizedBox(height: Gap.s8),
           ],
           SandGroup(children: [
-            SandRow(title: 'Rename', leading: SandIconDot(SandIcons.edit, color: c.strain, muted: true),
+            SandRow(title: sandL10n.rename, leading: SandIconDot(SandIcons.edit, color: c.strain, muted: true),
                 onTap: () => Navigator.of(sheet).pop('rename')),
-            SandRow(title: 'Edit on the map', leading: SandIconDot(SandIcons.map, color: c.strain, muted: true),
+            SandRow(title: sandL10n.editOnTheMap, leading: SandIconDot(SandIcons.map, color: c.strain, muted: true),
                 onTap: () => Navigator.of(sheet).pop('edit')),
-            SandRow(title: 'Delete', titleColor: c.warning, leading: SandIconDot(SandIcons.delete, color: c.warning, muted: true),
+            SandRow(title: sandL10n.delete, titleColor: c.warning, leading: SandIconDot(SandIcons.delete, color: c.warning, muted: true),
                 onTap: () => Navigator.of(sheet).pop('delete')),
           ]),
         ],
@@ -360,37 +361,37 @@ class RoutesScreen extends StatelessWidget {
       builder: (context, snap) {
         final routes = snap.data ?? const <RouteRow>[];
         return SandPage(
-          title: 'Routes',
+          title: sandL10n.routes,
           tone: Tone.activity,
-          leading: const BackLink('Back'),
+          leading: BackLink(sandL10n.back),
           quietSky: true,
-          subtitle: Text(pick ? 'Pick one to follow, or make a new one.' : 'Routes to follow on a run, walk or ride.',
+          subtitle: Text(pick ? 'Pick one to follow, or make a new one.' : sandL10n.routesToFollowOnARunWalk,
               style: SandType.subhead.copyWith(color: c.textSecondary)),
           children: [
             const SizedBox(height: Gap.s16),
                 SandGroup(children: [
                   SandRow(
-                    title: 'Plan a route',
-                    subtitle: 'Tap the map at each turn',
+                    title: sandL10n.planARoute,
+                    subtitle: sandL10n.tapTheMapAtEachTurn,
                     leading: SandIconDot(SandIcons.route, color: c.strain),
                     onTap: () async => opened(await nav.push(
                         SandRoute<int>(builder: (_) => RoutePlanScreen(center: center, sport: sport)))),
                   ),
                   SandRow(
-                    title: 'Import GPX',
-                    subtitle: 'From Strava, Komoot or any app',
+                    title: sandL10n.importGPX,
+                    subtitle: sandL10n.fromStravaKomootOrAnyApp,
                     leading: SandIconDot(SandIcons.importFile, color: c.strain),
                     onTap: () async => opened(await importGpxRoute(context, sport: sport)),
                   ),
                 ]),
                 if (routes.isNotEmpty) ...[
-                  const SandSectionTitle('Saved', top: Gap.s32),
+                  SandSectionTitle(sandL10n.saved, top: Gap.s32),
                   SandGroup(children: [
                     for (final r in routes)
                       SandRow(
                         key: ValueKey('route-${r.id}'),
                         title: r.name,
-                        subtitle: r.source == 'gpx' ? 'Imported' : 'Drawn',
+                        subtitle: r.source == 'gpx' ? 'Imported' : sandL10n.drawn,
                         value: routeKm(r.meters),
                         leading: SandIconDot(sportIcon(r.sport.isEmpty ? 'run' : r.sport), color: c.strain, muted: true),
                         onTap: () => _open(context, r),

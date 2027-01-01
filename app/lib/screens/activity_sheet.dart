@@ -13,6 +13,7 @@ import '../devices/phone_places.dart';
 import 'places_screen.dart' show PlaceKindChips, PlaceNameField;
 import 'training/start_flow.dart';
 import 'training/common.dart' show showSandSheet;
+import '../sand_l10n.dart';
 
 /// The icon for what an activity was.
 IconData activityIcon(ActivityLabel? l, ActivityKind kind) => switch (l) {
@@ -98,7 +99,7 @@ class _ActivitySheetState extends State<_ActivitySheet> {
           ),
           const SizedBox(height: Gap.s24),
           if (likely.isNotEmpty) ...[
-            Text(current == null ? 'Most likely' : 'Change it', style: SandType.footnote.copyWith(color: c.textSecondary)),
+            Text(current == null ? 'Most likely' : sandL10n.changeIt, style: SandType.footnote.copyWith(color: c.textSecondary)),
             const SizedBox(height: Gap.s8),
             for (final (l, p) in likely)
               Padding(
@@ -116,7 +117,7 @@ class _ActivitySheetState extends State<_ActivitySheet> {
             Align(
               alignment: Alignment.centerLeft,
               child: SandButton(
-                'Something else',
+                sandL10n.somethingElse,
                 color: c.sand,
                 kind: SandButtonKind.text,
                 height: 40,
@@ -139,15 +140,15 @@ class _ActivitySheetState extends State<_ActivitySheet> {
             const SizedBox(height: Gap.s16),
             _Raised(
               child: SandRow(
-                title: 'Counts as training',
-                subtitle: training ? 'In training load and active minutes' : 'Adds to Load only',
+                title: sandL10n.countsAsTraining,
+                subtitle: training ? 'In training load and active minutes' : sandL10n.addsToLoadOnly,
                 trailing: Switch.adaptive(value: training, activeTrackColor: c.sand, onChanged: _setTraining),
               ),
             ),
           ],
           const SizedBox(height: Gap.s16),
           SandButton(
-            'Log sets, rounds or laps for this',
+            sandL10n.logSetsRoundsOrLapsForThis,
             icon: SandIcons.program,
             color: c.text,
             kind: SandButtonKind.tinted,
@@ -162,17 +163,17 @@ class _ActivitySheetState extends State<_ActivitySheet> {
           _PlaceRow(bout: b),
           if (r != null && r.evidence.isNotEmpty && current == null) ...[
             const SizedBox(height: Gap.s16),
-            Text('Why this guess', style: SandType.footnote.copyWith(color: c.textSecondary)),
+            Text(sandL10n.whyThisGuess, style: SandType.footnote.copyWith(color: c.textSecondary)),
             const SizedBox(height: Gap.s4),
             for (final e in r.evidence)
               Text('${e[0].toUpperCase()}${e.substring(1)}', style: SandType.footnote.copyWith(color: c.text)),
             if (r.learnedFrom == 0)
-              Text('Learns from your answers', style: SandType.footnote.copyWith(color: c.textTertiary)),
+              Text(sandL10n.learnsFromYourAnswers, style: SandType.footnote.copyWith(color: c.textTertiary)),
           ],
           if (widget.onDetails != null) ...[
             const SizedBox(height: Gap.s8),
             SandRow(
-              title: 'Heart rate and Load for the day',
+              title: sandL10n.heartRateAndLoadForTheDay,
               titleColor: c.textSecondary,
               onTap: () {
                 Navigator.of(context).pop();
@@ -365,9 +366,9 @@ class _PlaceRowState extends State<_PlaceRow> {
     if (perm != PlacesPermission.always) {
       return row(
         SandIcons.place,
-        'Places are off',
-        'Your gym, academy or pool is the strongest clue to what an activity was.',
-        trailing: link(perm == PlacesPermission.denied ? 'In Settings' : 'Turn on', perm == PlacesPermission.denied ? null : _turnOn),
+        sandL10n.placesAreOff,
+        sandL10n.yourGymAcademyOrPoolIsThe,
+        trailing: link(perm == PlacesPermission.denied ? 'In Settings' : sandL10n.turnOn, perm == PlacesPermission.denied ? null : _turnOn),
       );
     }
     if (f?.placeName != null) {
@@ -376,21 +377,21 @@ class _PlaceRowState extends State<_PlaceRow> {
     if (!_naming) {
       return row(
         SandIcons.addPlace,
-        _visit == null ? 'No place recorded' : 'A place without a name',
-        _visit == null ? 'Name where you are now, if you are still there' : 'Name it once; it is recognised from then on',
-        trailing: link('Name it', () => setState(() => _naming = true)),
+        _visit == null ? 'No place recorded' : sandL10n.aPlaceWithoutAName,
+        _visit == null ? 'Name where you are now, if you are still there' : sandL10n.nameItOnceItIsRecognisedFrom,
+        trailing: link(sandL10n.nameIt, () => setState(() => _naming = true)),
       );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PlaceNameField(controller: _name, hint: 'Name, e.g. Cult Indiranagar', onSubmitted: _save),
+        PlaceNameField(controller: _name, hint: sandL10n.nameEGCultIndiranagar, onSubmitted: _save),
         const SizedBox(height: Gap.s12),
         PlaceKindChips(kind: _kind, onChanged: (k) => setState(() => _kind = k)),
         const SizedBox(height: Gap.s12),
         Align(
           alignment: Alignment.centerRight,
-          child: SandButton('Save place', color: c.sand, height: 44, expand: false, onTap: _save),
+          child: SandButton(sandL10n.savePlace, color: c.sand, height: 44, expand: false, onTap: _save),
         ),
       ],
     );

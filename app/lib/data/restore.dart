@@ -7,6 +7,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'package:store/store.dart';
 
 import 'export.dart';
+import '../sand_l10n.dart';
 
 /// The picked file is not a SAND database, or it cannot be read.
 class RestoreInvalid implements Exception {
@@ -56,7 +57,7 @@ class RestorePreview {
 /// Lets the user pick a SAND export. Null if they cancelled.
 Future<File?> pickSandExport() async {
   final picked = await FilePicker.pickFiles(
-    dialogTitle: 'Select a SAND export',
+    dialogTitle: sandL10n.selectASANDExport,
     type: FileType.custom,
     allowedExtensions: const ['gz', 'sqlite'],
   );
@@ -77,7 +78,7 @@ Future<RestorePreview> inspectSandExport(File file, {int? currentSchema}) async 
     final prepared = await _unpack(file, work);
     await _assertSqlite(prepared);
     final version = _userVersion(prepared);
-    if (version < 1) throw const RestoreInvalid('This file is not a SAND database.');
+    if (version < 1) throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     if (version > supported) throw RestoreNewer(version, supported);
     _assertSandTables(prepared, version);
     if (version < supported) await _migrate(prepared);
@@ -94,7 +95,7 @@ Future<RestorePreview> inspectSandExport(File file, {int? currentSchema}) async 
   } catch (e) {
     if (await work.exists()) await work.delete(recursive: true);
     if (e is RestoreInvalid || e is RestoreNewer) rethrow;
-    throw RestoreInvalid('Couldn\'t read that file.');
+    throw RestoreInvalid(sandL10n.couldnTReadThatFile);
   }
 }
 
@@ -145,18 +146,18 @@ Future<File> _unpack(File file, Directory work) async {
 Future<void> _assertSqlite(File file) async {
   final bytes = await file.openRead(0, 16).fold<List<int>>(<int>[], (a, b) => a..addAll(b));
   if (bytes.length < 16 || String.fromCharCodes(bytes.take(15)) != 'SQLite format 3') {
-    throw const RestoreInvalid('This file is not a SAND database.');
+    throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
   }
 }
 
 int _userVersion(File file) {
   final db = sqlite3.open(file.path);
   try {
-    final check = db.select('PRAGMA integrity_check');
+    final check = db.select(sandL10n.pragmaIntegrityCheck);
     if (check.isEmpty || check.first.values.first != 'ok') {
-      throw const RestoreInvalid('This file is not a SAND database.');
+      throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
-    return db.select('PRAGMA user_version').first.values.first! as int;
+    return db.select(sandL10n.pragmaUserVersion).first.values.first! as int;
   } finally {
     db.close();
   }
@@ -166,14 +167,14 @@ void _assertSandTables(File file, int version) {
   final db = sqlite3.open(file.path);
   try {
     final names = {
-      for (final row in db.select("SELECT name FROM sqlite_master WHERE type = 'table'")) row['name'] as String,
+      for (final row in db.select(sandL10n.selectNameFROMSqliteMasterWHEREType)) row['name'] as String,
     };
     // daily_cycles and sleeps have been in every SAND schema.
     if (!names.contains('daily_cycles') || !names.contains('sleeps')) {
-      throw const RestoreInvalid('This file is not a SAND database.');
+      throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
     if (version >= 3 && !names.contains('sleep_nights')) {
-      throw const RestoreInvalid('This file is not a SAND database.');
+      throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
   } finally {
     db.close();
@@ -183,7 +184,7 @@ void _assertSandTables(File file, int version) {
 Future<void> _migrate(File file) async {
   final db = AppDatabase(NativeDatabase(file));
   try {
-    await db.customSelect('SELECT 1').get();
+    await db.customSelect(sandL10n.select1).get();
   } finally {
     await db.close();
   }
@@ -193,7 +194,7 @@ Future<void> _migrate(File file) async {
   final db = sqlite3.open(file.path);
   try {
     int count(String table) {
-      final has = db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [table]);
+      final has = db.select(sandL10n.select1FROMSqliteMasterWHEREType, [table]);
       if (has.isEmpty) return 0;
       return db.select('SELECT COUNT(*) AS n FROM $table').first['n'] as int;
     }
@@ -207,21 +208,21 @@ Future<void> _migrate(File file) async {
 }
 
 bool _has(Database db, String table) =>
-    db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [table]).isNotEmpty;
+    db.select(sandL10n.select1FROMSqliteMasterWHEREType, [table]).isNotEmpty;
 
 Future<void> _replaceContents(AppDatabase db, File prepared) async {
   final path = prepared.path.replaceAll("'", "''");
-  await db.customStatement('PRAGMA foreign_keys = OFF');
+  await db.customStatement(sandL10n.pragmaForeignKeysOFF);
   await db.customStatement("ATTACH DATABASE '$path' AS restore_src");
   try {
     await db.transaction(() async {
       final live = await db.customSelect(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+        sandL10n.selectNameFROMSqliteMasterWHEREType2,
       ).get();
       for (final row in live) {
         final name = row.read<String>('name');
         final incoming = await db.customSelect(
-          "SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = 'table' AND name = ?",
+          sandL10n.select1ASNFROMRestoreSrc2,
           variables: [Variable<String>(name)],
         ).get();
         if (incoming.isEmpty) continue;
@@ -229,16 +230,16 @@ Future<void> _replaceContents(AppDatabase db, File prepared) async {
         await db.customStatement('INSERT INTO "$name" SELECT * FROM restore_src."$name"');
       }
       final seq = await db.customSelect(
-        "SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = 'table' AND name = 'sqlite_sequence'",
+        sandL10n.select1ASNFROMRestoreSrc,
       ).get();
       if (seq.isNotEmpty) {
-        await db.customStatement('DELETE FROM sqlite_sequence');
-        await db.customStatement('INSERT INTO sqlite_sequence SELECT * FROM restore_src.sqlite_sequence');
+        await db.customStatement(sandL10n.deleteFROMSqliteSequence);
+        await db.customStatement(sandL10n.insertINTOSqliteSequenceSELECTFROMRestore);
       }
     });
   } finally {
-    await db.customStatement('DETACH DATABASE restore_src');
-    await db.customStatement('PRAGMA foreign_keys = ON');
+    await db.customStatement(sandL10n.detachDATABASERestoreSrc);
+    await db.customStatement(sandL10n.pragmaForeignKeysON);
   }
   db.markTablesUpdated(db.allTables);
 }

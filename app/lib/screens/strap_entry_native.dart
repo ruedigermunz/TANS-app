@@ -22,6 +22,7 @@ import '../devices/sync_reminders.dart';
 import '../devices/whoop4_link.dart';
 import 'strap_screen.dart';
 import 'you_words.dart' show StrapCardInput;
+import '../sand_l10n.dart';
 
 /// The strap screen, where Bluetooth to the strap is available.
 Widget? strapScreen() => const StrapScreen();
@@ -29,9 +30,9 @@ Widget? strapScreen() => const StrapScreen();
 /// One line for the You tab, e.g. "Connected · 82 % · charging".
 String? strapStatus() {
   final l = strapLink;
-  if (l.phase == LinkPhase.waiting) return 'Remembered, connects when nearby';
+  if (l.phase == LinkPhase.waiting) return sandL10n.rememberedConnectsWhenNearby;
   if (l.phase != LinkPhase.live) return null;
-  final parts = <String>['Connected'];
+  final parts = <String>[sandL10n.connected];
   if (l.batteryPct != null) parts.add('${l.batteryPct!.round()} %');
   if (l.charging == true) parts.add('charging');
   return parts.join(', ');

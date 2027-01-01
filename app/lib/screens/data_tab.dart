@@ -31,9 +31,10 @@ import 'tab_common.dart';
 import 'performance/bjj_page.dart';
 import 'performance/lifting_page.dart';
 import 'performance/running_page.dart';
+import '../sand_l10n.dart';
 
-const _ranges = [(4, 'Last 4 weeks'), (12, 'Last 12 weeks'), (26, 'Last 6 months'), (52, 'Last year')];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _ranges = [(4, sandL10n.last4Weeks), (12, sandL10n.last12Weeks), (26, sandL10n.last6Months), (52, sandL10n.lastYear)];
+final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 DateTime _dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
 String _date(DateTime t) => '${t.day} ${_months[t.month - 1]}';
 
@@ -89,7 +90,7 @@ class _DataTabState extends State<DataTab> {
               builder: (context, perf) {
                 final p = perf.data;
                 return SandPage(
-                  title: 'Data',
+                  title: sandL10n.data,
                   tone: Tone.data,
                   onRefresh: strapSync,
                   header: PullSyncHeader(builder: (sync) => PeriodHeader(
@@ -101,7 +102,7 @@ class _DataTabState extends State<DataTab> {
                       PeriodHeader.closeOf(context);
                     }),
                     actions: [
-                      SandButton('Compare',
+                      SandButton(sandL10n.compare,
                           color: c.sand,
                           icon: SandIcons.trend,
                           kind: SandButtonKind.tinted,
@@ -137,43 +138,43 @@ class _DataTabState extends State<DataTab> {
       VerdictBlock(
         sentence: sentence,
         value: p.sessions < 4 ? null : '${p.records.length}',
-        label: p.sessions < 4 ? null : 'personal records',
+        label: p.sessions < 4 ? null : sandL10n.personalRecords,
         word: p.sessions < 4
             ? null
             : diff > 0
             ? '↑ $diff more than the $_weeks weeks before'
             : diff < 0
                 ? '${-diff} fewer than the $_weeks weeks before'
-                : 'same as before',
+                : sandL10n.sameAsBefore,
         wordColor: diff > 0 ? c.positive : c.textSecondary,
       ),
       const SizedBox(height: Gap.s24),
       _SportChips(selected: _sport, onPick: (s) => setState(() => _sport = s)),
       const SizedBox(height: Gap.s16),
       if (cards.isEmpty)
-        Text('No sessions in this period.', style: SandType.footnote.copyWith(color: c.textTertiary))
+        Text(sandL10n.noSessionsInThisPeriod, style: SandType.footnote.copyWith(color: c.textTertiary))
       else
         DashGrid(cards),
-      SandSectionTitle('Personal records'),
+      SandSectionTitle(sandL10n.personalRecords2),
       _records(context, p.records),
-      const SandSectionTitle('Your body'),
+      SandSectionTitle(sandL10n.yourBody),
       ..._body2(context, p, days),
-      const SandSectionTitle('More'),
+      SandSectionTitle(sandL10n.more),
       SandGroup(children: [
-        SandRow(title: 'Any day or night', onTap: () => openPage(context, const CalendarScreen())),
+        SandRow(title: sandL10n.anyDayOrNight, onTap: () => openPage(context, CalendarScreen())),
         if (_imported.isNotEmpty)
           SandRow(
-            title: 'From your earlier app',
+            title: sandL10n.fromYourEarlierApp,
             subtitle: '${_imported.length} nights from before SAND',
             onTap: () => openPage(context, ImportedHistoryScreen(before: _sandFirst(days))),
           ),
-        SandRow(title: 'How accurate SAND is', onTap: () => openPage(context, const AccuracyScreen())),
+        SandRow(title: sandL10n.howAccurateSANDIs, onTap: () => openPage(context, AccuracyScreen())),
       ]),
     ];
   }
 
   String _sentence(PerformanceData p) {
-    if (p.sessions < 4) return 'Your sports history is building.';
+    if (p.sessions < 4) return sandL10n.yourSportsHistoryIsBuilding;
     String lifts(List<LiftLine> l) {
       final names = [for (final x in l.take(3)) x.name.toLowerCase()];
       final s = names.length == 1 ? names.first : '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
@@ -184,9 +185,9 @@ class _DataTabState extends State<DataTab> {
       if (p.stuck.isNotEmpty)
         '${p.stuck.first.name} has been stuck at ${p.stuck.first.current.round()} kg for ${p.stuck.first.trend.stuckWeeks} weeks.',
       if (p.rising.isNotEmpty) '${lifts(p.rising)} ${p.rising.length == 1 ? 'is' : 'are'} still climbing.',
-      if (p.fitter) 'You recover faster between rounds.',
-      if ((p.runFasterSec ?? 0) >= 5) 'Your easy runs are faster at the same heart rate.',
-      if ((p.swimFasterSec ?? 0) >= 2) 'Your swims are getting faster.',
+      if (p.fitter) sandL10n.youRecoverFasterBetweenRounds,
+      if ((p.runFasterSec ?? 0) >= 5) sandL10n.yourEasyRunsAreFasterAtThe,
+      if ((p.swimFasterSec ?? 0) >= 2) sandL10n.yourSwimsAreGettingFaster,
     ];
     return parts.isEmpty ? 'A steady stretch across your sports.' : parts.take(2).join(' ');
   }
@@ -200,7 +201,7 @@ class _DataTabState extends State<DataTab> {
     final top = lines.take(3).toList();
     return DashCard(
       wide: true,
-      title: 'Lifting',
+      title: sandL10n.lifting,
       color: c.strain,
       value: '${s.sessions}',
       unit: s.sessions == 1 ? 'session' : 'sessions',
@@ -237,7 +238,7 @@ class _DataTabState extends State<DataTab> {
       title: 'BJJ',
       color: c.strain,
       value: s.weeks.fold(0.0, (a, w) => a + w.$2).toStringAsFixed(1),
-      unit: 'h on the mat',
+      unit: sandL10n.hOnTheMat,
       pictureHeight: 0,
       picture: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SizedBox(
@@ -247,11 +248,11 @@ class _DataTabState extends State<DataTab> {
         const SizedBox(height: Gap.s12),
         Row(children: [
           Expanded(
-            child: _Stat('Heart rate in rounds', hr == null ? '—' : '${hr.round()} bpm',
+            child: _Stat(sandL10n.heartRateInRounds, hr == null ? '—' : '${hr.round()} bpm',
                 hrC == null || hrC.abs() < 1 ? null : '${hrC < 0 ? '↓' : '↑'} ${hrC.abs().round()}', good: hrC != null && hrC < 0),
           ),
           Expanded(
-            child: _Stat('Drop after a round', drop == null ? '—' : '${drop.round()} bpm',
+            child: _Stat(sandL10n.dropAfterARound, drop == null ? '—' : '${drop.round()} bpm',
                 dropC == null || dropC.abs() < 1 ? null : '${dropC > 0 ? '↑' : '↓'} ${dropC.abs().round()}', good: dropC != null && dropC > 0),
           ),
         ]),
@@ -265,7 +266,7 @@ class _DataTabState extends State<DataTab> {
     final easy = s.stats['easy'], ch = s.stats['easyChange'], best = s.stats['best'];
     return DashCard(
       wide: true,
-      title: 'Running',
+      title: sandL10n.running,
       color: c.strain,
       value: '${s.sessions}',
       unit: s.sessions == 1 ? 'run' : 'runs',
@@ -278,15 +279,15 @@ class _DataTabState extends State<DataTab> {
             child: TrendPicture(values: [for (final x in s.series) -x.$2], color: c.strain),
           )
         else
-          Text('Pace at a set heart rate needs two runs with the strap.', style: SandType.footnote.copyWith(color: c.textTertiary)),
+          Text(sandL10n.paceAtASetHeartRateNeeds, style: SandType.footnote.copyWith(color: c.textTertiary)),
         const SizedBox(height: Gap.s12),
         Row(children: [
           Expanded(
-            child: _Stat('Easy pace', easy == null ? '—' : '${formatPace(easy)} /km',
+            child: _Stat(sandL10n.easyPace, easy == null ? '—' : '${formatPace(easy)} /km',
                 ch == null || ch.abs() < 1 ? null : '${ch > 0 ? '↑' : '↓'} ${ch.abs().round()} s ${ch > 0 ? 'faster' : 'slower'}, same heart',
                 good: ch != null && ch > 0),
           ),
-          Expanded(child: _Stat('Best 5 km', best == null ? '—' : formatDuration(best), null)),
+          Expanded(child: _Stat(sandL10n.best5Km, best == null ? '—' : formatDuration(best), null)),
         ]),
       ]),
       onTap: () => openPage(context, const RunningPage()),
@@ -298,7 +299,7 @@ class _DataTabState extends State<DataTab> {
     final pace = s.stats['pace'], best = s.stats['best'];
     return DashCard(
       wide: true,
-      title: 'Swimming',
+      title: sandL10n.swimming,
       color: c.strain,
       value: '${s.sessions}',
       unit: s.sessions == 1 ? 'swim' : 'swims',
@@ -308,8 +309,8 @@ class _DataTabState extends State<DataTab> {
           SizedBox(height: 72, child: TrendPicture(values: [for (final x in s.series) -x.$2], color: c.strain)),
         if (s.series.length >= 2) const SizedBox(height: Gap.s12),
         Row(children: [
-          Expanded(child: _Stat('Pace', pace == null ? '—' : '${formatPace(pace)} /100 m', null)),
-          Expanded(child: _Stat('Best 1.5 km', best == null ? '—' : formatDuration(best), null)),
+          Expanded(child: _Stat(sandL10n.pace, pace == null ? '—' : '${formatPace(pace)} /100 m', null)),
+          Expanded(child: _Stat(sandL10n.best15Km, best == null ? '—' : formatDuration(best), null)),
         ]),
       ]),
     );
@@ -320,7 +321,7 @@ class _DataTabState extends State<DataTab> {
   Widget _records(BuildContext context, List<PerfRecord> all) {
     final c = context.signal;
     if (all.isEmpty) {
-      return Text('Records you set show here, dated.', style: SandType.footnote.copyWith(color: c.textTertiary));
+      return Text(sandL10n.recordsYouSetShowHereDated, style: SandType.footnote.copyWith(color: c.textTertiary));
     }
     Widget row(PerfRecord r) => SandRow(title: r.what, subtitle: _date(r.at), value: r.value);
     return SandGroup(children: [
@@ -331,10 +332,10 @@ class _DataTabState extends State<DataTab> {
           onTap: () => openPage(
             context,
             SandPage(
-              title: 'Personal records',
+              title: sandL10n.personalRecords2,
               tone: Tone.data,
               quietSky: true,
-              leading: const BackLink('Data'),
+              leading: BackLink(sandL10n.data),
               children: [SandGroup(children: [for (final r in all) row(r)])],
             ),
           ),
@@ -391,7 +392,7 @@ class _DataTabState extends State<DataTab> {
     String? earlyNote(double? Function(ImportedDay) pick) {
       final k = early.where((d) => pick(d) != null).length;
       if (k == 0) return null;
-      final app = early.every((d) => d.fromWhoop) ? 'WHOOP' : early.every((d) => !d.fromWhoop) ? 'NOOP' : 'WHOOP, NOOP';
+      final app = early.every((d) => d.fromWhoop) ? 'WHOOP' : early.every((d) => !d.fromWhoop) ? 'NOOP' : sandL10n.whoopNOOP;
       return sandFirst == null ? 'All $k from $app' : '$k nights from $app';
     }
     // One value per day from the first imported day to SAND's last: the
@@ -434,7 +435,7 @@ class _DataTabState extends State<DataTab> {
         if (mornings.whereType<double>().length >= 2)
         DashWide(DashCard(
           wide: true,
-          title: 'Reserve on waking, against Load per week',
+          title: sandL10n.reserveOnWakingAgainstLoadPerWeek,
           color: c.recovery,
           value: mornings.lastWhere((v) => v != null, orElse: () => null)?.round().toString() ?? '—',
           pictureHeight: 0,
@@ -453,14 +454,14 @@ class _DataTabState extends State<DataTab> {
         )),
         if (lastVo2 != null)
         DashCard(
-          title: 'VO₂max',
+          title: sandL10n.voMax,
           color: c.recovery,
           value: lastVo2.toStringAsFixed(0),
           unit: 'ml/kg/min',
           picture: vo2.whereType<double>().length >= 2 ? TrendPicture(values: vo2, color: c.recovery) : null,
         ),
         DashCard(
-          title: 'Weight',
+          title: sandL10n.weight,
           color: c.sand,
           value: weight == null ? '—' : weight.toStringAsFixed(1),
           unit: weight == null ? null : 'kg',
@@ -479,7 +480,7 @@ class _DataTabState extends State<DataTab> {
         ),
         if (asleep.isNotEmpty)
         DashCard(
-          title: 'Asleep',
+          title: sandL10n.asleep,
           color: c.sleep,
           value: hm(asleep.last),
           picture: asleep.length >= 2 ? trendOn(asleepAll, asleepDates, c.sleep, normalOf(asleepAll)) : null,
@@ -591,7 +592,7 @@ class _RangeChips extends StatelessWidget {
   Widget build(BuildContext context) {
     return Wrap(spacing: Gap.s8, runSpacing: Gap.s8, children: [
       for (final (w, label) in _ranges)
-        _Pill(label: {4: '4 weeks', 12: '12 weeks', 26: '6 months', 52: '1 year'}[w]!, selected: w == weeks, onTap: () => onPick(w), semantics: label),
+        _Pill(label: {4: sandL10n.n4Weeks, 12: sandL10n.n12Weeks, 26: sandL10n.n6Months, 52: sandL10n.n1Year}[w]!, selected: w == weeks, onTap: () => onPick(w), semantics: label),
     ]);
   }
 }
@@ -603,7 +604,7 @@ class _SportChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const sports = [('all', 'All'), ('lift', 'Lifting'), ('bjj', 'BJJ'), ('run', 'Running'), ('swim', 'Swimming')];
+    final sports = [('all', sandL10n.all), ('lift', sandL10n.lifting), ('bjj', 'BJJ'), ('run', sandL10n.running), ('swim', sandL10n.swimming)];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(children: [

@@ -30,9 +30,10 @@ import '../strap_entry.dart';
 import 'common.dart';
 import 'routes.dart';
 import '../../design/sand_motion_nav.dart' show SandRoute, SandToast;
+import '../../sand_l10n.dart';
 
 /// The saved choice for spoken cues.
-const kAudioCuesPref = 'run.audioCues';
+final kAudioCuesPref = 'run.audioCues';
 
 /// "5 minutes 12 seconds", for the voice.
 String spokenDuration(double seconds) {
@@ -104,7 +105,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
 
   /// Where the map opens before the first fix: India at country scale, or
   /// the route.
-  static const _india = LatLng(20.59, 78.96);
+  static final _india = LatLng(20.59, 78.96);
 
   bool get _ride => widget.sport == 'ride';
 
@@ -169,7 +170,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     try {
       return await _ask();
     } catch (_) {
-      if (mounted) setState(() => _error = 'Location is not available here.');
+      if (mounted) setState(() => _error = sandL10n.locationIsNotAvailableHere);
       return false;
     }
   }
@@ -177,7 +178,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   Future<bool> _ask() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       setState(() {
-        _error = 'Location services are off for the phone.';
+        _error = sandL10n.locationServicesAreOffForThePhone;
         _settings = true;
       });
       return false;
@@ -186,7 +187,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     if (p == LocationPermission.denied) p = await Geolocator.requestPermission();
     if (p == LocationPermission.denied || p == LocationPermission.deniedForever) {
       setState(() {
-        _error = 'Location is off for SAND, so the route cannot be mapped.';
+        _error = sandL10n.locationIsOffForSANDSoThe;
         _settings = true;
       });
       return false;
@@ -285,10 +286,10 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
       case RouteEvent.wentOff:
         Feel.alert();
         strapBuzz(times: 3);
-        if (_audio) Speech.say('Off route.');
+        if (_audio) Speech.say(sandL10n.offRoute);
       case RouteEvent.backOn:
         Feel.commit();
-        if (_audio) Speech.say('Back on route.');
+        if (_audio) Speech.say(sandL10n.backOnRoute);
       case RouteEvent.none:
     }
   }
@@ -314,7 +315,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
   Widget _status(SignalColors c) {
     final text = _error ??
         (_accuracy == null
-            ? 'Waiting for GPS. Outdoors with a clear sky is quickest.'
+            ? sandL10n.waitingForGPSOutdoorsWithAClear
             : _accuracy! > kMaxAccuracy
                 ? 'GPS weak (±${_accuracy!.round()} m). It improves outdoors.'
                 : 'GPS ready, ±${_accuracy!.round()} m');
@@ -356,12 +357,12 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('How hard was it?', style: SandType.title.copyWith(color: c.text)),
+            Text(sandL10n.howHardWasIt, style: SandType.title.copyWith(color: c.text)),
             const SizedBox(height: Gap.s8),
             const SizedBox(height: Gap.s8),
             EffortRow(from: 0, value: rpe.round(), onPick: (v) => set(() => rpe = v.toDouble())),
             const SizedBox(height: Gap.s16),
-            SandButton('Save', color: c.strain, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
+            SandButton(sandL10n.save, color: c.strain, feel: Feel.commit, onTap: () => Navigator.of(sheet).pop(true)),
           ],
         ),
       ),
@@ -371,7 +372,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     _sub = null;
     final start = _start ?? DateTime.now();
     final h = start.hour;
-    final when = h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening';
+    final when = h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : sandL10n.evening;
     final id = await db.startTrainingSession(TrainingSessionsCompanion.insert(
       plannedId: Value(widget.planned?.id),
       sport: widget.sport,
@@ -417,7 +418,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(Gap.margin, Gap.s4, Gap.s8, Gap.s4),
               child: Row(children: [
-                const BackLink('Back'),
+                BackLink(sandL10n.back),
                 const Spacer(),
                 Text(kSports[widget.sport]!, style: SandType.headline.copyWith(color: c.text)),
                 const Spacer(),
@@ -485,7 +486,7 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                     SandGroup(children: [
                       SandRow(
                         key: const ValueKey('choose-route'),
-                        title: _route?.name ?? 'Follow a route',
+                        title: _route?.name ?? sandL10n.followARoute,
                         subtitle: _route == null ? 'Plan one, import GPX, or run free' : routeKm(_route!.meters),
                         leading: SandIconDot(SandIcons.route, color: c.strain, muted: _route == null),
                         trailing: _route == null
@@ -503,22 +504,22 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                     const SizedBox(height: Gap.s16),
                   ],
                   Row(children: [
-                    stat('Time', formatDuration(t.movingSeconds)),
-                    stat('Distance', '${(t.distance / 1000).toStringAsFixed(2)} km'),
+                    stat(sandL10n.time, formatDuration(t.movingSeconds)),
+                    stat(sandL10n.distance, '${(t.distance / 1000).toStringAsFixed(2)} km'),
                   ]),
                   const SizedBox(height: Gap.s12),
                   Row(children: [
-                    stat(_ride ? 'Speed now' : 'Pace now', _ride ? _speed(_currentPace) : formatPace(_currentPace)),
+                    stat(_ride ? 'Speed now' : sandL10n.paceNow, _ride ? _speed(_currentPace) : formatPace(_currentPace)),
                     if (fix != null)
-                      stat('Left', routeKm(fix.remaining), key: const ValueKey('route-left'))
+                      stat(sandL10n.left, routeKm(fix.remaining), key: ValueKey('route-left'))
                     else
-                      stat(_ride ? 'Average' : 'Average pace', _ride ? _speed(t.pace) : formatPace(t.pace)),
+                      stat(_ride ? 'Average' : sandL10n.averagePace, _ride ? _speed(t.pace) : formatPace(t.pace)),
                   ]),
                   if (lapNow != null || _phase == _Phase.paused) ...[
                     const SizedBox(height: Gap.s8),
                     Text(
                       [
-                        if (_phase == _Phase.paused) 'Paused',
+                        if (_phase == _Phase.paused) sandL10n.paused,
                         if (lapNow != null) 'Lap ${_laps.length + 1}: ${formatDuration(lapNow.$1)}, ${routeKm(lapNow.$2)}',
                       ].join('  ·  '),
                       style: SandType.footnote.copyWith(color: _phase == _Phase.paused ? c.strain : c.textSecondary),
@@ -526,19 +527,19 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                   ],
                   const SizedBox(height: Gap.s16),
                   if (_phase == _Phase.ready)
-                    SandButton('Start', icon: SandIcons.start, color: c.strain, onTap: _go)
+                    SandButton(sandL10n.start, icon: SandIcons.start, color: c.strain, onTap: _go)
                   else
                     // Running: lap and pause. Paused: resume or finish.
                     Row(children: [
                       Expanded(
                         child: _phase == _Phase.running
-                            ? SandButton('Lap', key: const ValueKey('lap'), icon: SandIcons.lap, color: c.strain,
+                            ? SandButton(sandL10n.lap, key: ValueKey('lap'), icon: SandIcons.lap, color: c.strain,
                                 kind: SandButtonKind.tinted, onTap: _lap)
-                            : SandButton('Finish', icon: SandIcons.finish, color: c.text, kind: SandButtonKind.tinted, onTap: _finish),
+                            : SandButton(sandL10n.finish, icon: SandIcons.finish, color: c.text, kind: SandButtonKind.tinted, onTap: _finish),
                       ),
                       const SizedBox(width: Gap.s8),
                       Expanded(
-                        child: SandButton(_phase == _Phase.paused ? 'Resume' : 'Pause',
+                        child: SandButton(_phase == _Phase.paused ? 'Resume' : sandL10n.pause,
                             icon: _phase == _Phase.paused ? SandIcons.start : SandIcons.pause, color: c.strain, onTap: _pause),
                       ),
                     ]),
@@ -746,19 +747,19 @@ class RunSummaryScreen extends StatelessWidget {
             ],
             const SizedBox(height: Gap.s16),
             StatGrid([
-              Stat('Moving time', Quantity.of(formatDuration(t.movingSeconds)), c.strain),
-              Stat(ride ? 'Average speed' : 'Average pace', Quantity.of(ride ? _speed(t.pace) : formatPace(t.pace), ride ? '' : '/km'), c.strain),
-              Stat('Climb', Quantity.of('${gain.round()}', 'm'), c.strain, note: 'from GPS, approximate'),
-              if (meanHr != null) Stat('Heart rate', Quantity.of('${meanHr.round()}', 'bpm avg'), c.heart, note: 'from the strap'),
-              if (cadence != null && !ride) Stat('Cadence', Quantity.of('${cadence.round()}', 'steps/min'), c.strain, note: 'phone pedometer'),
+              Stat(sandL10n.movingTime, Quantity.of(formatDuration(t.movingSeconds)), c.strain),
+              Stat(ride ? 'Average speed' : sandL10n.averagePace, Quantity.of(ride ? _speed(t.pace) : formatPace(t.pace), ride ? '' : '/km'), c.strain),
+              Stat(sandL10n.climb, Quantity.of('${gain.round()}', 'm'), c.strain, note: sandL10n.fromGPSApproximate),
+              if (meanHr != null) Stat(sandL10n.heartRate, Quantity.of('${meanHr.round()}', sandL10n.bpmAvg), c.heart, note: sandL10n.fromTheStrap),
+              if (cadence != null && !ride) Stat(sandL10n.cadence, Quantity.of('${cadence.round()}', 'steps/min'), c.strain, note: sandL10n.phonePedometer),
               if (dec != null)
-                Stat('Decoupling', Quantity.of(dec.toStringAsFixed(1), '%'), dec < 5 ? c.recovery : c.load,
-                    note: dec < 5 ? 'steady: aerobic endurance holding' : 'heart rate drifted up'),
+                Stat(sandL10n.decoupling, Quantity.of(dec.toStringAsFixed(1), '%'), dec < 5 ? c.recovery : c.load,
+                    note: dec < 5 ? 'steady: aerobic endurance holding' : sandL10n.heartRateDriftedUp),
             ]),
             if (sp.isNotEmpty) ...[
-              SandSectionTitle(ride ? 'Kilometres' : 'Splits', top: Gap.s32),
+              SandSectionTitle(ride ? 'Kilometres' : sandL10n.splits, top: Gap.s32),
               DataTableView(
-                columns: [('Km', false), (ride ? 'Speed' : 'Pace', true), ('Time', true), if (d.hr.isNotEmpty) ('Heart rate', true)],
+                columns: [(sandL10n.km, false), (ride ? 'Speed' : sandL10n.pace, true), (sandL10n.time, true), if (d.hr.isNotEmpty) (sandL10n.heartRate, true)],
                 rows: [
                   for (final s in sp)
                     [
@@ -771,9 +772,9 @@ class RunSummaryScreen extends StatelessWidget {
               ),
             ],
             if (d.laps.isNotEmpty) ...[
-              const SandSectionTitle('Laps', top: Gap.s32),
+              SandSectionTitle(sandL10n.laps, top: Gap.s32),
               DataTableView(
-                columns: [('Lap', false), ('Distance', true), ('Time', true), (ride ? 'Speed' : 'Pace', true)],
+                columns: [(sandL10n.lap, false), (sandL10n.distance, true), (sandL10n.time, true), (ride ? 'Speed' : sandL10n.pace, true)],
                 rows: [
                   for (final (i, l) in _lapRows(d.laps, t).indexed)
                     [
@@ -786,9 +787,9 @@ class RunSummaryScreen extends StatelessWidget {
               ),
             ],
             if (best.isNotEmpty && !ride) ...[
-              const SandSectionTitle('Best efforts', top: Gap.s32),
+              SandSectionTitle(sandL10n.bestEfforts, top: Gap.s32),
               DataTableView(
-                columns: const [('Distance', false), ('Time', true), ('Pace', true), ('', false)],
+                columns: [(sandL10n.distance, false), (sandL10n.time, true), (sandL10n.pace, true), ('', false)],
                 rows: [
                   for (final e in best.entries)
                     [
@@ -803,8 +804,8 @@ class RunSummaryScreen extends StatelessWidget {
             const SizedBox(height: Gap.s32),
             SandGroup(children: [
               SandRow(
-                title: 'Export GPX',
-                subtitle: 'Saved to Files › SAND, ready for Strava or any app',
+                title: sandL10n.exportGPX,
+                subtitle: sandL10n.savedToFilesSANDReadyForStrava,
                 leading: SandIconDot(SandIcons.download, color: c.strain),
                 onTap: () async {
                   final dir = await getApplicationDocumentsDirectory();
@@ -818,8 +819,8 @@ class RunSummaryScreen extends StatelessWidget {
               ),
               if (t.points.length >= 2)
                 SandRow(
-                  title: 'Save as a route',
-                  subtitle: 'Follow it again on another day',
+                  title: sandL10n.saveAsARoute,
+                  subtitle: sandL10n.followItAgainOnAnotherDay,
                   leading: SandIconDot(SandIcons.route, color: c.strain),
                   onTap: () async {
                     final name = await askRouteName(context, d.s.title);
@@ -837,7 +838,7 @@ class RunSummaryScreen extends StatelessWidget {
                   },
                 ),
               SandRow(
-                title: 'Delete',
+                title: sandL10n.delete,
                 titleColor: c.warning,
                 leading: SandIconDot(SandIcons.delete, color: c.warning, muted: true),
                 onTap: () async {
@@ -917,7 +918,7 @@ class _RouteMapScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(Gap.margin, Gap.s4, Gap.margin, Gap.s4),
             child: Row(children: [
-              const BackLink('Back'),
+              BackLink(sandL10n.back),
               const Spacer(),
               Text(title, style: SandType.headline.copyWith(color: c.text)),
               const Spacer(),

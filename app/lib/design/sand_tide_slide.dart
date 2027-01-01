@@ -6,6 +6,7 @@ import 'charts.dart' show hhmm;
 import 'sand_tide.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// One session on the day: done, or planned ([planned]).
 typedef TideSpan = ({DateTime start, DateTime end, String name, bool planned, double? points});
@@ -74,14 +75,14 @@ class TideDay {
     for (final (t, rising) in sunEvents) {
       if (m.difference(t).inMinutes.abs() < 7) return '${rising ? 'Sunrise' : 'Sunset'}, ${hhmm(t)}.';
     }
-    if (m.isBefore(wake)) return m.difference(from).inMinutes < 20 ? 'In bed. The night begins.' : 'Asleep. Reserve fills back up.';
+    if (m.isBefore(wake)) return m.difference(from).inMinutes < 20 ? 'In bed. The night begins.' : sandL10n.asleepReserveFillsBackUp;
     if (!m.isBefore(to)) return 'In bed by ${hhmm(to)}.';
     for (final s in spans) {
       final ahead = s.start.difference(m).inMinutes;
       if (s.planned && ahead > 0 && ahead < 40) return '${s.name} at ${hhmm(s.start)}.';
     }
-    if (m.difference(now).inMinutes.abs() < 4) return 'Now.';
-    return m.isAfter(now) ? 'Later today.' : 'Going about your day.';
+    if (m.difference(now).inMinutes.abs() < 4) return sandL10n.now2;
+    return m.isAfter(now) ? 'Later today.' : sandL10n.goingAboutYourDay;
   }
 
   /// Moments a slide clicks on: each session's start and end, now, sunrise
@@ -106,7 +107,7 @@ class TideWindow extends StatefulWidget {
   final VoidCallback? onTap;
 
   /// Minutes per point of finger: at midday the sun moves with it.
-  static const minutesPerPoint = 2.1;
+  static final minutesPerPoint = 2.1;
 
   @override
   State<TideWindow> createState() => _TideWindowState();
@@ -259,21 +260,21 @@ class _SlidePainter extends CustomPainter {
 
     // Ruler on the sand.
     final y = Tide.windowBottom - 26;
-    const left = Gap.margin, h = 6.0;
+    final left = Gap.margin, h = 6.0;
     final w = size.width - 2 * Gap.margin;
     final span = day.to.difference(day.from).inSeconds.toDouble();
     double x(DateTime t) => left + (t.difference(day.from).inSeconds / span).clamp(0.0, 1.0) * w;
     final ink = s.sandInk;
     final base = Paint()..color = ink.withValues(alpha: 0.18);
-    final r = RRect.fromLTRBR(left, y, left + w, y + h, const Radius.circular(h / 2));
+    final r = RRect.fromLTRBR(left, y, left + w, y + h, Radius.circular(h / 2));
     canvas.drawRRect(r, base);
     canvas.drawRRect(
-      RRect.fromLTRBR(left, y, x(day.wake), y + h, const Radius.circular(h / 2)),
+      RRect.fromLTRBR(left, y, x(day.wake), y + h, Radius.circular(h / 2)),
       Paint()..color = s.sleep.withValues(alpha: 0.7),
     );
     for (final sp in day.spans) {
       final a = x(sp.start), b = math.max(x(sp.end), a + h);
-      final cap = RRect.fromLTRBR(a, y, b, y + h, const Radius.circular(h / 2));
+      final cap = RRect.fromLTRBR(a, y, b, y + h, Radius.circular(h / 2));
       if (sp.planned) {
         canvas.drawRRect(cap.deflate(0.6), Paint()
           ..style = PaintingStyle.stroke

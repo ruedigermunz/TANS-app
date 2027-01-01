@@ -10,8 +10,9 @@ import '../design/sand_icons.dart';
 import '../design/signal.dart';
 import 'today_screen.dart';
 import '../design/sand_motion_nav.dart' show SandRoute;
+import '../sand_l10n.dart';
 
-const _months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+final _months = [sandL10n.january, sandL10n.february, sandL10n.march, sandL10n.april, sandL10n.may, sandL10n.june, sandL10n.july, sandL10n.august, sandL10n.september, sandL10n.october, sandL10n.november, sandL10n.december];
 
 /// Every day you have, a month at a time: tinted by the morning level, a dot
 /// for training. Tap a day to open it as it was.
@@ -74,16 +75,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
         );
 
     return SandPage(
-      title: 'Calendar',
+      title: sandL10n.calendar,
       tone: Tone.data,
       quietSky: true,
-      leading: const BackLink('Data'),
+      leading: BackLink(sandL10n.data),
       children: [
         Row(
           children: [
             Expanded(child: Text('${_months[_month.month - 1]} ${_month.year}', style: SandType.title.copyWith(color: c.text))),
-            step(SandIcons.back, 'Previous month', canBack, () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
-            step(SandIcons.forward, 'Next month', canForward, () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
+            step(SandIcons.back, sandL10n.previousMonth, canBack, () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
+            step(SandIcons.forward, sandL10n.nextMonth, canForward, () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
           ],
         ),
         const SizedBox(height: Gap.s8),
@@ -139,7 +140,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ],
           ),
         const SizedBox(height: Gap.s16),
-        Text('Tint: the morning level that day. Dot: training. Tap any day with data to open it as it was.',
+        Text(sandL10n.tintTheMorningLevelThatDayDot,
             style: SandType.footnote.copyWith(color: c.textSecondary)),
       ],
     );

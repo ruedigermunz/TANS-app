@@ -11,6 +11,7 @@ import 'sand_strap.dart';
 import 'sand_tab_icons.dart' show TabGlyph;
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// The ten states of you-page.md §4, in its order.
 List<StrapCard> strapCardStates(SignalColors c) {
@@ -30,73 +31,73 @@ List<StrapCard> strapCardStates(SignalColors c) {
   return [
     StrapCard(
       ring: ring(null, c.textTertiary, dashed: true),
-      title: 'Strap',
-      line1: 'No strap yet',
-      line2: 'SAND reads a WHOOP 4.0 or 5.0 directly.',
+      title: sandL10n.strap,
+      line1: sandL10n.noStrapYet,
+      line2: sandL10n.sandReadsAWHOOP40Or,
       rim: c.sand,
-      action: 'Pair your strap',
+      action: sandL10n.pairYourStrap,
       onAction: tap,
     ),
     StrapCard(
       ring: ring(null, c.sand, sweep: true),
-      title: 'WHOOP 4.0',
-      line1: 'Looking for your strap',
-      line2: 'Keep it close and awake: tap it twice.',
+      title: sandL10n.whoop40,
+      line1: sandL10n.lookingForYourStrap,
+      line2: sandL10n.keepItCloseAndAwakeTapIt,
       onTap: tap,
     ),
     StrapCard(
-      ring: ring(0.64, c.sand, pct: '64 %'),
-      title: 'WHOOP 4.0',
-      line1: 'On your wrist · synced 08:29',
-      line2: 'About 2 d 6 h left',
+      ring: ring(0.64, c.sand, pct: sandL10n.n64),
+      title: sandL10n.whoop40,
+      line1: sandL10n.onYourWristSynced0829,
+      line2: sandL10n.about2D6HLeft,
       onTap: tap,
     ),
     StrapCard(
-      ring: ring(0.64, c.sand, pct: '64 %'),
-      title: 'WHOOP 4.0',
-      line1: 'Off your wrist · synced 08:29',
-      line2: 'About 2 d 6 h left',
+      ring: ring(0.64, c.sand, pct: sandL10n.n64),
+      title: sandL10n.whoop40,
+      line1: sandL10n.offYourWristSynced0829,
+      line2: sandL10n.about2D6HLeft,
       onTap: tap,
     ),
     StrapCard(
       ring: ring(0.64, c.sand, icon: SandIcons.charging),
-      title: 'WHOOP 4.0',
-      line1: 'Charging · 64 %',
-      line2: 'Full by about 09:40',
+      title: sandL10n.whoop40,
+      line1: sandL10n.charging64,
+      line2: sandL10n.fullByAbout0940,
       onTap: tap,
     ),
     StrapCard(
-      ring: ring(0.64, c.sand, pct: '64 %'),
-      title: 'WHOOP 4.0',
-      line1: 'Downloading · 6 of 14 h',
+      ring: ring(0.64, c.sand, pct: sandL10n.n64),
+      title: sandL10n.whoop40,
+      line1: sandL10n.downloading6Of14H,
       below: const SandSyncBar(fraction: 6 / 14),
       onTap: tap,
     ),
     StrapCard(
-      ring: ring(0.12, c.warning, pct: '12 %'),
-      title: 'WHOOP 4.0',
-      line1: '12 % · about 3 h left',
-      line2: 'Charge it before bed.',
+      ring: ring(0.12, c.warning, pct: sandL10n.n12),
+      title: sandL10n.whoop40,
+      line1: sandL10n.n12About3HLeft,
+      line2: sandL10n.chargeItBeforeBed,
       onTap: tap,
     ),
     StrapCard(
-      ring: ring(0.41, c.textTertiary, pct: '41 %'),
-      title: 'WHOOP 4.0',
-      line1: 'Last seen 14:10',
-      line2: "It keeps recording while it's on your wrist. Bring your phone near it.",
+      ring: ring(0.41, c.textTertiary, pct: sandL10n.n41),
+      title: sandL10n.whoop40,
+      line1: sandL10n.lastSeen1410,
+      line2: sandL10n.itKeepsRecordingWhileItSOn2,
       onTap: tap,
     ),
     StrapCard(
       ring: ring(0, c.textTertiary),
-      title: 'WHOOP 4.0',
-      line1: 'Last seen at 3 % · 08:24 Monday',
-      line2: 'Probably flat. Put the battery pack on; it reconnects by itself.',
+      title: sandL10n.whoop40,
+      line1: sandL10n.lastSeenAt30824Monday,
+      line2: sandL10n.probablyFlatPutTheBatteryPackOn,
       rim: c.strain,
       onTap: tap,
     ),
-    const StrapCard(
-      title: 'Strap',
-      line1: 'Connect from the phone app.',
+    StrapCard(
+      title: sandL10n.strap,
+      line1: sandL10n.connectFromThePhoneApp,
     ),
   ];
 }
@@ -110,7 +111,7 @@ class YouAddPartsGallery extends StatefulWidget {
 
 class _YouAddPartsGalleryState extends State<YouAddPartsGallery> {
   double _kg = 76.4;
-  final _tags = {'Alcohol', 'Late coffee'};
+  final _tags = {sandL10n.alcohol, sandL10n.lateCoffee};
   bool _open = false;
 
   @override
@@ -124,10 +125,10 @@ class _YouAddPartsGalleryState extends State<YouAddPartsGallery> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(Gap.margin, Gap.s64, Gap.margin, Gap.s64),
       children: [
-        Text('You and + parts', style: SandType.largeTitle.copyWith(color: c.text)),
-        title('StrapCard'),
+        Text(sandL10n.youAndParts, style: SandType.largeTitle.copyWith(color: c.text)),
+        title(sandL10n.strapcard),
         for (final s in strapCardStates(c)) ...[s, const SizedBox(height: Gap.s12)],
-        title('BatteryRing'),
+        title(sandL10n.batteryring),
         Row(
           children: [
             BatteryRing(fraction: 0.64, color: c.sand, child: SandIcon(SandIcons.you, size: 16, color: c.textSecondary)),
@@ -139,16 +140,16 @@ class _YouAddPartsGalleryState extends State<YouAddPartsGallery> {
             BatteryRing(color: c.sand, sweep: true),
           ],
         ),
-        title('SandGroup, not divided'),
+        title(sandL10n.sandgroupNotDivided),
         SandGroup(
           divided: false,
           children: [
-            SandRow(title: 'Body', value: '34 · 178 cm · 76.4 kg', onTap: tap),
-            SandRow(title: 'Eating goal', value: 'Maintain', onTap: tap),
-            SandRow(title: 'Places', value: 'Gym, academy and 2 more', onTap: tap),
+            SandRow(title: sandL10n.body, value: sandL10n.n34178Cm764Kg, onTap: tap),
+            SandRow(title: sandL10n.eatingGoal, value: sandL10n.maintain, onTap: tap),
+            SandRow(title: sandL10n.places, value: sandL10n.gymAcademyAnd2More, onTap: tap),
           ],
         ),
-        title('AddButton'),
+        title(sandL10n.addbutton),
         Row(
           children: [
             AddButton(open: _open, onTap: () => setState(() => _open = !_open)),
@@ -158,19 +159,19 @@ class _YouAddPartsGalleryState extends State<YouAddPartsGallery> {
             AddButton(compact: true, onTap: tap),
           ],
         ),
-        title('SandTabBar with AddButton'),
+        title(sandL10n.sandtabbarWithAddButton),
         // The bar at full width, as it sits on a phone.
         SizedBox(
           height: 80,
           child: OverflowBox(
             maxWidth: MediaQuery.sizeOf(context).width,
             child: SandTabBar(
-              items: const [
-                ('Today', TabGlyph.today, Tone.today),
-                ('Sleep', TabGlyph.sleep, Tone.sleep),
-                ('Activity', TabGlyph.activity, Tone.activity),
-                ('Nutrition', TabGlyph.nutrition, Tone.nutrition),
-                ('Data', TabGlyph.data, Tone.data),
+              items: [
+                (sandL10n.today, TabGlyph.today, Tone.today),
+                (sandL10n.sleep, TabGlyph.sleep, Tone.sleep),
+                (sandL10n.activity, TabGlyph.activity, Tone.activity),
+                (sandL10n.nutrition, TabGlyph.nutrition, Tone.nutrition),
+                (sandL10n.data, TabGlyph.data, Tone.data),
               ],
               index: 3,
               onSelect: (_) {},
@@ -178,47 +179,47 @@ class _YouAddPartsGalleryState extends State<YouAddPartsGallery> {
             ),
           ),
         ),
-        title('SuggestionCard'),
+        title(sandL10n.suggestioncard),
         SuggestionCard(
           icon: SandIcons.start,
           tint: c.strain,
-          title: 'Upper A · 18:00',
-          detail: '6 exercises · about 22 pts',
-          action: 'Start',
+          title: sandL10n.upperA1800,
+          detail: sandL10n.n6ExercisesAbout22Pts,
+          action: sandL10n.start,
           onAction: tap,
         ),
         const SizedBox(height: Gap.s12),
         SuggestionCard(
           icon: SandIcons.start,
           tint: c.strain,
-          title: 'Back to Upper A · 24 min',
-          action: 'Open',
+          title: sandL10n.backToUpperA24Min,
+          action: sandL10n.open,
           onAction: tap,
           rim: true,
         ),
-        title('AddTile'),
+        title(sandL10n.addtile),
         Row(
           children: [
-            Expanded(child: AddTile(icon: SandIcons.start, hue: c.strain, title: 'Session', line: 'Upper A planned', onTap: tap)),
+            Expanded(child: AddTile(icon: SandIcons.start, hue: c.strain, title: sandL10n.session, line: sandL10n.upperAPlanned, onTap: tap)),
             const SizedBox(width: Gap.s12),
-            Expanded(child: AddTile(icon: SandIcons.bodyWeight, hue: c.recovery, title: 'Weight', line: '76.4 kg · Tue', onTap: tap)),
+            Expanded(child: AddTile(icon: SandIcons.bodyWeight, hue: c.recovery, title: sandL10n.weight, line: sandL10n.n764KgTue, onTap: tap)),
           ],
         ),
         const SizedBox(height: Gap.s12),
         Row(
           children: [
-            Expanded(child: AddTile(icon: SandIcons.edit, hue: c.sand, title: 'Note', line: 'Alcohol, late coffee', onTap: tap)),
+            Expanded(child: AddTile(icon: SandIcons.edit, hue: c.sand, title: sandL10n.note, line: sandL10n.alcoholLateCoffee, onTap: tap)),
             const SizedBox(width: Gap.s12),
-            Expanded(child: AddTile(icon: SandIcons.earlier, hue: c.strain, title: 'Done earlier', line: 'Strap off?', onTap: tap)),
+            Expanded(child: AddTile(icon: SandIcons.earlier, hue: c.strain, title: sandL10n.doneEarlier, line: sandL10n.strapOff2, onTap: tap)),
           ],
         ),
-        title('WeightRuler'),
+        title(sandL10n.weightruler),
         Text('${_kg.toStringAsFixed(1)} kg', style: SandType.title.copyWith(color: c.text), textAlign: TextAlign.center),
         const SizedBox(height: Gap.s8),
         WeightRuler(kg: _kg, onChanged: (v) => setState(() => _kg = v)),
-        title('TagChips'),
+        title(sandL10n.tagchips),
         TagChips(
-          tags: const ['Sick', 'Injured', 'Alcohol', 'Late coffee', 'Late big meal', 'Travel', 'Stressed'],
+          tags: [sandL10n.sick, sandL10n.injured, sandL10n.alcohol, sandL10n.lateCoffee, sandL10n.lateBigMeal, sandL10n.travel, sandL10n.stressed],
           selected: _tags,
           onToggle: (t) => setState(() => _tags.contains(t) ? _tags.remove(t) : _tags.add(t)),
         ),

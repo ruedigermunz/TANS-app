@@ -4,6 +4,7 @@ import 'package:metrics/metrics.dart';
 import 'package:store/store.dart';
 
 import 'training.dart';
+import '../sand_l10n.dart';
 
 // A BJJ class as stored in `training_sessions.extra` (docs/features/bjj-live-session.md,
 // "Agreements"), and what the live screen derives from past classes.
@@ -97,7 +98,7 @@ class BjjRound {
 /// The plan on the wheels.
 typedef BjjPlan = ({int? count, int roundSec, int restSec});
 
-const kBjjDefaultPlan = (count: 6, roundSec: 300, restSec: 60);
+final kBjjDefaultPlan = (count: 6, roundSec: 300, restSec: 60);
 
 /// A typed view of a BJJ session's `extra`. Unknown keys are kept, so old
 /// sessions survive a save.
@@ -172,8 +173,8 @@ class BjjExtra {
 }
 
 /// Subs to offer when there is no history (design §5).
-const kUsualGotDefault = ['Armbar', 'Triangle', 'Rear naked', 'Kimura'];
-const kUsualCaughtDefault = ['Rear naked', 'Guillotine', 'Armbar', 'Kimura'];
+final kUsualGotDefault = [sandL10n.armbar, sandL10n.triangle, sandL10n.rearNaked, sandL10n.kimura];
+final kUsualCaughtDefault = [sandL10n.rearNaked, sandL10n.guillotine, sandL10n.armbar, sandL10n.kimura];
 
 /// The 4 subs tapped most in the last 20 BJJ classes, for [by] ('me' or
 /// 'them'); the defaults fill what history does not.
@@ -222,18 +223,18 @@ Future<List<PlanPreset>> planPresets(AppDatabase db, {Target? planned}) async {
   }
 
   if (planned != null && planned.kind == TargetKind.rounds) {
-    add('Today’s plan', (count: planned.rounds, roundSec: planned.roundSeconds ?? 300, restSec: planned.restSeconds ?? 60));
+    add(sandL10n.todaySPlan, (count: planned.rounds, roundSec: planned.roundSeconds ?? 300, restSec: planned.restSeconds ?? 60));
   }
-  add('Last class', plans.isEmpty ? null : plans.first);
+  add(sandL10n.lastClass, plans.isEmpty ? null : plans.first);
   final tally = <BjjPlan, int>{};
   for (final p in plans) {
     tally[p] = (tally[p] ?? 0) + 1;
   }
   final common = tally.keys.toList()..sort((a, b) => tally[b]!.compareTo(tally[a]!));
-  add('Most used', common.isEmpty ? null : common.first);
-  add('Standard', kBjjDefaultPlan);
-  add('Open mat', (count: null, roundSec: 300, restSec: 60));
-  add('Short rounds', (count: 8, roundSec: 180, restSec: 30));
+  add(sandL10n.mostUsed, common.isEmpty ? null : common.first);
+  add(sandL10n.standard, kBjjDefaultPlan);
+  add(sandL10n.openMat, (count: null, roundSec: 300, restSec: 60));
+  add(sandL10n.shortRounds, (count: 8, roundSec: 180, restSec: 30));
   return out;
 }
 
@@ -314,7 +315,7 @@ List<BjjGoal> goalsFor(int restSec) => [
 
 /// "Drop 27 bpm in the minute after", or the learning line without a target.
 String goalLine(BjjGoal g, double? target) {
-  if (target == null) return 'First classes: we’re learning your numbers';
+  if (target == null) return sandL10n.firstClassesWeReLearningYourNumbers;
   final t = target.round();
   return switch (g) {
     BjjGoal.drop => 'Drop $t bpm in the minute after',

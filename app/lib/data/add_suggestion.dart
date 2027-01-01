@@ -4,6 +4,7 @@ import 'package:store/store.dart';
 import 'tank.dart';
 import 'today_data.dart' show AppTab;
 import 'training.dart';
+import '../sand_l10n.dart';
 
 /// The day Today is showing when it is not today, for the sheets that start
 /// on "the shown day" (docs/design/add-sheet.md §7). Null on the latest day.
@@ -37,7 +38,7 @@ class AddSuggestion {
 /// Sleep puts the note first, Nutrition the weight, and Activity leaves both
 /// out.
 List<AddRule> addRuleOrder(AppTab? from) {
-  const base = [AddRule.openSession, AddRule.confirmActivity, AddRule.plannedDue, AddRule.morningWeight, AddRule.flatGap, AddRule.dayNote];
+  final base = [AddRule.openSession, AddRule.confirmActivity, AddRule.plannedDue, AddRule.morningWeight, AddRule.flatGap, AddRule.dayNote];
   return switch (from) {
     AppTab.activity => [AddRule.openSession, AddRule.confirmActivity, AddRule.plannedDue, AddRule.flatGap],
     AppTab.sleep => [AddRule.dayNote, ...base.where((r) => r != AddRule.dayNote)],
@@ -84,14 +85,14 @@ AddSuggestion? addSuggestion({
 AddSuggestion? _open(DateTime now, TrainingSessionRow? open) {
   if (open == null) return null;
   final min = now.difference(DateTime.fromMillisecondsSinceEpoch(open.startUtc * 1000)).inMinutes;
-  return AddSuggestion(AddRule.openSession, title: 'Back to ${open.title} · ${min < 1 ? 'just now' : '$min min'}', action: 'Open', session: open);
+  return AddSuggestion(AddRule.openSession, title: 'Back to ${open.title} · ${min < 1 ? 'just now' : '$min min'}', action: sandL10n.open, session: open);
 }
 
 AddSuggestion? _confirm(DateTime now, List<LoadBout> bouts) {
   for (final b in bouts) {
     if (!b.needsAnswer || b.session != null || now.isBefore(b.endCertainAt)) continue;
     final min = b.end.difference(b.start).inMinutes;
-    return AddSuggestion(AddRule.confirmActivity, title: 'Confirm a $min min activity · ${ptsWord(b.points.round())}', action: 'Confirm', bout: b);
+    return AddSuggestion(AddRule.confirmActivity, title: 'Confirm a $min min activity · ${ptsWord(b.points.round())}', action: sandL10n.confirm, bout: b);
   }
   return null;
 }
@@ -117,7 +118,7 @@ AddSuggestion? _planned(DateTime now, List<DueSession> due, DateTime? windDown, 
       AddRule.plannedDue,
       title: when == null ? d.session.name : '${d.session.name} · ${_clock(when)}',
       detail: detailOf(d),
-      action: 'Start',
+      action: sandL10n.start,
       due: d,
     );
   }
@@ -128,8 +129,8 @@ AddSuggestion? _gap(List<StrapGap> gaps, List<TrainingSessionRow> sessions) {
   for (final g in gaps) {
     if (g.length <= const Duration(minutes: 30)) continue;
     final title = switch (g.cause) {
-      GapCause.flat => g.confirmed ? 'While your strap was flat' : 'While your strap wasn\'t recording',
-      GapCause.offWrist => 'While your strap was off your wrist',
+      GapCause.flat => g.confirmed ? 'While your strap was flat' : sandL10n.whileYourStrapWasnTRecording,
+      GapCause.offWrist => sandL10n.whileYourStrapWasOffYourWrist,
       _ => null,
     };
     if (title == null) continue;
@@ -139,12 +140,12 @@ AddSuggestion? _gap(List<StrapGap> gaps, List<TrainingSessionRow> sessions) {
       return a.isBefore(g.end) && (b == null || b.isAfter(g.start));
     });
     if (busy) continue;
-    return AddSuggestion(AddRule.flatGap, title: title, detail: '${_clock(g.start)}–${_clock(g.end)}. Add what you did.', action: 'Add', gap: g);
+    return AddSuggestion(AddRule.flatGap, title: title, detail: '${_clock(g.start)}–${_clock(g.end)}. Add what you did.', action: sandL10n.add, gap: g);
   }
   return null;
 }
 
-String _day(DateTime t) => const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][t.weekday - 1];
+String _day(DateTime t) => [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun][t.weekday - 1];
 
 /// "76.4 kg · Tue", or "76.4 kg" for the profile's old value copied into the
 /// log, which has no weigh-in day.
@@ -162,15 +163,15 @@ AddSuggestion? _weight(DateTime now, DateTime? wake, List<WeightRow> weights) {
   final last = recent.reduce((a, b) => b.atUtc >= a.atUtc ? b : a);
   return AddSuggestion(
     AddRule.morningWeight,
-    title: 'Morning weight',
+    title: sandL10n.morningWeight,
     detail: 'Last ${last.kg.toStringAsFixed(1)} kg on ${_day(at(last))}',
-    action: 'Log',
+    action: sandL10n.log,
   );
 }
 
 /// The tags of a note, in the order the Note page shows them (add-sheet.md
 /// §5.4). Period joins only when Body says female.
-const kNoteTags = ['Sick', 'Injured', 'Alcohol', 'Late coffee', 'Late big meal', 'Travel', 'Stressed', 'Period'];
+final kNoteTags = [sandL10n.sick, sandL10n.injured, sandL10n.alcohol, sandL10n.lateCoffee, sandL10n.lateBigMeal, sandL10n.travel, sandL10n.stressed, sandL10n.period];
 
 /// "Alcohol, late coffee": the tags in page order, then the line of text when
 /// there are no tags.
@@ -182,22 +183,22 @@ String? noteLine(Set<String> tags, String text) {
 
 AddSuggestion? _note(DateTime now, AppTab? from, DateTime? windDown, bool noteToday, bool noteLastNight) {
   if (from == AppTab.sleep && now.hour < 12 && !noteLastNight) {
-    return const AddSuggestion(
+    return AddSuggestion(
       AddRule.dayNote,
-      title: 'A note on last night',
-      detail: 'Alcohol or a late coffee?',
-      action: 'Add',
+      title: sandL10n.aNoteOnLastNight,
+      detail: sandL10n.alcoholOrALateCoffee,
+      action: sandL10n.add,
       noteFor: NoteFor.night,
     );
   }
   if (noteToday) return null;
   final end = windDown ?? DateTime(now.year, now.month, now.day, 21);
   if (now.isBefore(end.subtract(const Duration(minutes: 90)))) return null;
-  return const AddSuggestion(
+  return AddSuggestion(
     AddRule.dayNote,
-    title: 'A note on today',
-    detail: 'Anything that might show tonight?',
-    action: 'Add',
+    title: sandL10n.aNoteOnToday,
+    detail: sandL10n.anythingThatMightShowTonight,
+    action: sandL10n.add,
     noteFor: NoteFor.day,
   );
 }

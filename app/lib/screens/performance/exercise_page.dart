@@ -16,8 +16,9 @@ import '../../design/signal.dart';
 import '../../today/today_model.dart' show MethodNote;
 import '../tab_common.dart';
 import '../training/session_screen.dart' show SessionSummaryScreen;
+import '../../sand_l10n.dart';
 
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
 DateTime _monday(DateTime t) => _day(t).subtract(Duration(days: t.weekday - 1));
 String _date(DateTime t) => '${t.day} ${_months[t.month - 1]}';
@@ -151,7 +152,7 @@ class _ExercisePageState extends State<ExercisePage> {
     final db = AppScope.dbOf(context);
     _future ??= _load(db, widget.exerciseId, widget.name);
     return BackLabel(
-      'Lifting',
+      sandL10n.lifting,
       child: FutureBuilder<_ExerciseData>(
         future: _future,
         builder: (context, snap) {
@@ -175,7 +176,7 @@ class _ExercisePageState extends State<ExercisePage> {
           eyebrow: d.name,
           value: Quantity.of('0', 'sessions'),
           color: c.strain,
-          story: 'Log this exercise and its progress builds here.',
+          story: sandL10n.logThisExerciseAndItsProgressBuilds,
         ),
       ];
     }
@@ -254,7 +255,7 @@ class _ExercisePageState extends State<ExercisePage> {
         eyebrow: d.name,
         value: latest == null ? Quantity.of('–') : Quantity.of('${liftUnits.value.show(latest.estimate!).round()}', liftUnits.value.label),
         color: c.strain,
-        detail: 'estimated 1-rep max',
+        detail: sandL10n.estimated1RepMax,
         story: d.next == null ? story : "$story The plan's next step is ${d.next}.",
       ),
       if (word.isNotEmpty)
@@ -263,10 +264,10 @@ class _ExercisePageState extends State<ExercisePage> {
           child: Text(word, style: SandType.footnote.copyWith(color: wordColor)),
         ),
       const SizedBox(height: Gap.s24),
-      Segmented(options: const ['1-rep max', 'Top set', 'Volume'], index: _mode, expand: true, onChanged: (i) => setState(() => _mode = i)),
+      Segmented(options: [sandL10n.n1RepMax, sandL10n.topSet, sandL10n.volume], index: _mode, expand: true, onChanged: (i) => setState(() => _mode = i)),
       const SizedBox(height: Gap.s16),
       pts.length < 2
-          ? Text('Two sessions draw the chart.', style: SandType.footnote.copyWith(color: c.textTertiary))
+          ? Text(sandL10n.twoSessionsDrawTheChart, style: SandType.footnote.copyWith(color: c.textTertiary))
           : SizedBox(
               height: 140,
               child: CustomPaint(
@@ -274,16 +275,16 @@ class _ExercisePageState extends State<ExercisePage> {
                 painter: _DotChart(pts, c, unit: _mode == 2 ? '' : ' ${liftUnits.value.label}'),
               ),
             ),
-      const SandSectionTitle('Best at 1, 3, 5 and 8 reps'),
+      SandSectionTitle(sandL10n.bestAt135And8),
       Row(children: [
         for (final (i, reps) in const [1, 3, 5, 8].indexed) ...[
           if (i > 0) const SizedBox(width: Gap.s8),
           Expanded(child: _RepBest(reps: reps, best: recs.repMax[reps])),
         ],
       ]),
-      const SandSectionTitle('Weekly volume'),
+      SandSectionTitle(sandL10n.weeklyVolume),
       SizedBox(height: 96, child: LiftWeekBars(weeks: weeks, values: vols, deload: deload, color: c.strain, grey: c.hairlineStrong)),
-      const SandSectionTitle('Sessions'),
+      SandSectionTitle(sandL10n.sessions),
       SandGroup(children: [
         for (final s in newest.take(8)) sessionRow(s),
         if (newest.length > 8)
@@ -295,11 +296,11 @@ class _ExercisePageState extends State<ExercisePage> {
             ),
           ),
       ]),
-      const MethodDisclosure(MethodNote(
-        summary: 'Estimated 1-rep max is the Epley formula on each session\'s best set of up to 10 reps: '
-            'weight × (1 + reps ÷ 30). A record is a new best for the estimate or for any rep count.',
-        citation: 'Epley 1985; docs/metrics/80 §6',
-        confidence: 'Good to about 10 reps',
+      MethodDisclosure(MethodNote(
+        summary: sandL10n.estimated1RepMaxIsTheEpley +
+            sandL10n.weight1Reps30ARecordIs,
+        citation: sandL10n.epley1985DocsMetrics806,
+        confidence: sandL10n.goodToAbout10Reps,
         version: 'lift-v1',
       )),
     ];
@@ -372,10 +373,10 @@ class LiftWeekBars extends StatelessWidget {
         const Spacer(),
         if (deload.contains(true)) ...[
           const Spacer(),
-          Text('grey: a lighter week', style: SandType.footnote.copyWith(color: c.textTertiary)),
+          Text(sandL10n.greyALighterWeek, style: SandType.footnote.copyWith(color: c.textTertiary)),
         ],
         const Spacer(),
-        Text('this week', style: SandType.footnote.copyWith(color: c.textTertiary)),
+        Text(sandL10n.thisWeek2, style: SandType.footnote.copyWith(color: c.textTertiary)),
       ]),
     ]);
   }
@@ -390,7 +391,7 @@ class _DotChart extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const left = 0.0, bottom = 16.0, top = 14.0;
+    final left = 0.0, bottom = 16.0, top = 14.0;
     final lo = pts.map((p) => p.$2).reduce(math.min), hi = pts.map((p) => p.$2).reduce(math.max);
     final pad = (hi - lo) * 0.12 + 0.5;
     final a = lo - pad, b = hi + pad;

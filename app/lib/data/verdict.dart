@@ -5,6 +5,7 @@ import '../screens/reading_data.dart' show baselineOf, normalOf;
 import 'nightly.dart';
 import 'tank.dart';
 import 'tonight.dart';
+import '../sand_l10n.dart';
 
 /// One place writes every tab's sentence, from the same status words the
 /// cards use, so a sentence and the cards under it never disagree
@@ -26,7 +27,7 @@ List<Cause> bodyCauses(SleepPicture pic) {
   final causes = <Cause>[];
   final perf = pic.need.lastNightPerformance;
   if (perf == null ? pic.last.asleep < 6 * 3600 : perf < 0.9) {
-    causes.add(const Cause(BodySignal.sleep, DashLevel.below, 'Slept short'));
+    causes.add(Cause(BodySignal.sleep, DashLevel.below, sandL10n.sleptShort));
   }
   // HRV and resting heart rate count only when off the worse way: a lower
   // resting heart rate is no reason for a lighter day.
@@ -42,10 +43,10 @@ List<Cause> bodyCauses(SleepPicture pic) {
     }
   }
 
-  signal(BodySignal.hrv, (x) => x.hrv, 1, null, 'your HRV is down');
-  signal(BodySignal.restingHr, (x) => x.rhr, 1, 'your resting heart rate is up', null);
-  signal(BodySignal.breathing, (x) => x.breathing, 0.1, 'your breathing is faster', 'your breathing is slower');
-  signal(BodySignal.skinTemp, (x) => x.skinTemp, 0.1, 'your skin is warmer than usual', 'your skin is cooler than usual');
+  signal(BodySignal.hrv, (x) => x.hrv, 1, null, sandL10n.yourHRVIsDown);
+  signal(BodySignal.restingHr, (x) => x.rhr, 1, sandL10n.yourRestingHeartRateIsUp, null);
+  signal(BodySignal.breathing, (x) => x.breathing, 0.1, sandL10n.yourBreathingIsFaster, sandL10n.yourBreathingIsSlower);
+  signal(BodySignal.skinTemp, (x) => x.skinTemp, 0.1, sandL10n.yourSkinIsWarmerThanUsual, sandL10n.yourSkinIsCoolerThanUsual);
   return causes;
 }
 
@@ -83,12 +84,12 @@ class TodayVerdictInput {
 String todaySentence(TodayVerdictInput i) {
   final t = i.tank;
   if (t?.illness != null && t!.illness!.state != IllnessWatch.clear) {
-    return 'Your body is fighting something. Rest or keep it easy.';
+    return sandL10n.yourBodyIsFightingSomethingRestOr;
   }
   if (t == null) {
     return i.anyNight
-        ? "Last night hasn't come in yet. Keep the strap near your phone and it arrives in about a minute."
-        : 'Wear the strap tonight.';
+        ? sandL10n.lastNightHasnTComeInYet2
+        : sandL10n.wearTheStrapTonight;
   }
   final level = t.morning.score;
   if (level == null) return _learning(t, i.picture);
@@ -96,7 +97,7 @@ String todaySentence(TodayVerdictInput i) {
   final plan = i.plan;
   if (plan != null && plan.inBedBy != null && plan.eveningNow(i.now)) {
     final down = plan.windDown!;
-    final lead = i.now.isBefore(down) ? 'Wind down at ${_hhmm(down)}.' : 'Time to wind down.';
+    final lead = i.now.isBefore(down) ? 'Wind down at ${_hhmm(down)}.' : sandL10n.timeToWindDown;
     return '$lead In bed by ${_hhmm(plan.inBedBy!)} puts tomorrow back near your usual.';
   }
   final s = i.lastSession;
@@ -113,14 +114,14 @@ String todaySentence(TodayVerdictInput i) {
   }
   final diff = level - _usual(t, level);
   final word = diff >= 10
-      ? 'Room for a hard day'
+      ? sandL10n.roomForAHardDay
       : diff <= -10
-          ? 'A lighter day suits'
+          ? sandL10n.aLighterDaySuits
           // Until Reserve has its normal, the status beside the number says
           // "Learning", so the sentence does not call the morning usual.
           : _reserveNormal(t) == null
-              ? 'Still learning your usual'
-              : 'A usual morning';
+              ? sandL10n.stillLearningYourUsual
+              : sandL10n.aUsualMorning;
   final why = i.picture == null ? '' : causesSentence(bodyCauses(i.picture!));
   return room == null ? '$why$word.' : '$why$word: about ${_pts(room)} of room.';
 }
@@ -142,25 +143,25 @@ String _pts(double v) => v.round() == 1 ? '1 pt' : '${v.round()} pts';
 ({String lead, String rest}) sleepSentence(SleepPicture pic, TonightPlan plan, {required bool evening, required bool latest}) {
   final n = pic.last;
   if (evening && latest) {
-    if (plan.inBedBy == null) return (lead: 'Tonight appears after your first night.', rest: '');
+    if (plan.inBedBy == null) return (lead: sandL10n.tonightAppearsAfterYourFirstNight, rest: '');
     final lead = plan.training >= 15 * 60
-        ? 'A hard day: sleep a little longer.'
+        ? sandL10n.aHardDaySleepALittleLonger
         : plan.debt > 20 * 60
-            ? 'Some sleep to repay.'
-            : 'Rested and on schedule.';
+            ? sandL10n.someSleepToRepay
+            : sandL10n.restedAndOnSchedule;
     return (lead: lead, rest: 'Wind down from ${_hhmm(plan.windDown!)}, in bed by ${_hhmm(plan.inBedBy!)} for ${_hm(plan.need)} of sleep.');
   }
-  if (n.provisional) return (lead: 'Still syncing last night.', rest: 'Values may still change.');
+  if (n.provisional) return (lead: sandL10n.stillSyncingLastNight, rest: sandL10n.valuesMayStillChange);
   if (normalOf(pic.recent.sublist(0, pic.recent.length - 1).map((x) => x.hrv)) == null) {
     final perf = pic.need.lastNightPerformance;
     final lead = perf == null
-        ? (n.asleep >= 7 * 3600 ? 'A full night.' : (n.asleep >= 6 * 3600 ? 'A fair night.' : 'A short night.'))
-        : (perf >= 0.95 ? 'A full night.' : (perf >= 0.85 ? 'A little short.' : 'A short night.'));
-    return (lead: lead, rest: 'SAND is still learning your normal.');
+        ? (n.asleep >= 7 * 3600 ? 'A full night.' : (n.asleep >= 6 * 3600 ? 'A fair night.' : sandL10n.aShortNight))
+        : (perf >= 0.95 ? 'A full night.' : (perf >= 0.85 ? 'A little short.' : sandL10n.aShortNight));
+    return (lead: lead, rest: sandL10n.sandIsStillLearningYourNormal);
   }
   final causes = bodyCauses(pic);
-  if (causes.isEmpty) return (lead: 'A full night, and your body is at its normal.', rest: '');
-  return (lead: causesSentence(causes).trim(), rest: 'An early night puts it back.');
+  if (causes.isEmpty) return (lead: sandL10n.aFullNightAndYourBodyIs, rest: '');
+  return (lead: causesSentence(causes).trim(), rest: sandL10n.anEarlyNightPutsItBack);
 }
 
 String activitySentence({
@@ -177,7 +178,7 @@ String activitySentence({
         '${backToBack == null ? '' : ' $backToBack sit back to back.'}';
   }
   if (planned > 0) return '$done of $planned sessions done.';
-  return soFar < 0.5 ? 'A quiet week so far.' : 'Moving, without a plan.';
+  return soFar < 0.5 ? 'A quiet week so far.' : sandL10n.movingWithoutAPlan;
 }
 
 // "Usual" is the median of the earlier mornings (from 3).

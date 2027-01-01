@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'components.dart';
 import 'sand_icons.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 // Statistics and data tables: the "Statistics" and "Data" sections every
 // Reading ends with (docs/design/analytics-language.md).
@@ -131,20 +132,20 @@ class StatsTable extends StatelessWidget {
     (String, String)? row(StatKey k) {
       String l(String d) => labels[k] ?? d;
       return switch (k) {
-        StatKey.n => (l('Nights'), '${s.n}'),
-        StatKey.latest => (l('Latest'), format(s.last)),
-        StatKey.mean => (l('Mean'), format(s.mean)),
+        StatKey.n => (l(sandL10n.nights), '${s.n}'),
+        StatKey.latest => (l(sandL10n.latest), format(s.last)),
+        StatKey.mean => (l(sandL10n.mean), format(s.mean)),
         StatKey.sd => s.sd == null ? null : (l('SD'), format(s.sd!)),
         StatKey.cv => s.cv == null ? null : (l('CV'), '${s.cv!.toStringAsFixed(1)} %'),
-        StatKey.median => (l('Median'), format(s.percentile(50))),
-        StatKey.spread => s.n < 5 ? null : (l('P10 – P90'), '${format(s.percentile(10))} – ${format(s.percentile(90))}'),
-        StatKey.minMax => (l('Min – max'), '${format(s.min)} – ${format(s.max)}'),
-        StatKey.mean7 => s.n < 7 ? null : (l('Mean, last 7'), format(s.meanLast(7))),
-        StatKey.latestVsMean => s.n < 3 ? null : (l('Latest vs mean'), '${sign(s.last - s.mean)}${format((s.last - s.mean).abs())}'),
-        StatKey.z => s.zLast == null ? null : (l('Latest, z'), '${sign(s.zLast!)}${s.zLast!.abs().toStringAsFixed(2)} SD'),
+        StatKey.median => (l(sandL10n.median), format(s.percentile(50))),
+        StatKey.spread => s.n < 5 ? null : (l(sandL10n.p10P90), '${format(s.percentile(10))} – ${format(s.percentile(90))}'),
+        StatKey.minMax => (l(sandL10n.minMax), '${format(s.min)} – ${format(s.max)}'),
+        StatKey.mean7 => s.n < 7 ? null : (l(sandL10n.meanLast7), format(s.meanLast(7))),
+        StatKey.latestVsMean => s.n < 3 ? null : (l(sandL10n.latestVsMean), '${sign(s.last - s.mean)}${format((s.last - s.mean).abs())}'),
+        StatKey.z => s.zLast == null ? null : (l(sandL10n.latestZ), '${sign(s.zLast!)}${s.zLast!.abs().toStringAsFixed(2)} SD'),
         StatKey.trend => trend == null || s.n < 10
             ? null
-            : (l('Trend'), '${sign(trend.$1)}${format(trend.$1.abs())}/wk ± ${format(trend.$2)}'),
+            : (l(sandL10n.trend), '${sign(trend.$1)}${format(trend.$1.abs())}/wk ± ${format(trend.$2)}'),
       };
     }
 

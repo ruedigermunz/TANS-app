@@ -5,6 +5,7 @@ import '../design/sand_ui.dart';
 import '../design/signal.dart';
 import '../design/statistics.dart' show KeyValueTable;
 import 'training/common.dart' show showSandSheet;
+import '../sand_l10n.dart';
 
 /// Asks before a restore replaces the phone's data.
 Future<bool> showRestoreSheet(BuildContext context, RestorePreview preview) async {
@@ -43,7 +44,7 @@ class _RestoreSheetState extends State<RestoreSheet> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _failure = 'Couldn\'t restore. Your current data is unchanged.';
+          _failure = sandL10n.couldnTRestoreYourCurrentDataIs;
         });
       }
     }
@@ -57,28 +58,28 @@ class _RestoreSheetState extends State<RestoreSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Restore from SAND export', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.restoreFromSANDExport, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s8),
         Text(
-          'This replaces everything on this phone with the export. SAND saves your current data first, so you can restore that file if you need it back.',
+          sandL10n.thisReplacesEverythingOnThisPhoneWith,
           style: SandType.body.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: Gap.s16),
         KeyValueTable([
-          ('Nights', '${p.nights}'),
-          ('Sessions', '${p.sessions}'),
-          ('Days', '${p.days}'),
-          ('Export', _when(p.exportedAt)),
+          (sandL10n.nights, '${p.nights}'),
+          (sandL10n.sessions, '${p.sessions}'),
+          (sandL10n.days, '${p.days}'),
+          (sandL10n.exportLabel, _when(p.exportedAt)),
         ]),
         const SizedBox(height: Gap.s24),
         SandButton(
-          _busy ? 'Restoring…' : 'Replace current data',
+          _busy ? 'Restoring…' : sandL10n.replaceCurrentData,
           color: c.warning,
           onTap: _busy ? null : _run,
           feel: Feel.commit,
         ),
         const SizedBox(height: Gap.s8),
-        SandButton('Cancel', color: c.text, kind: SandButtonKind.text, height: 44, onTap: _busy ? null : () => Navigator.of(context).pop(false)),
+        SandButton(sandL10n.cancel, color: c.text, kind: SandButtonKind.text, height: 44, onTap: _busy ? null : () => Navigator.of(context).pop(false)),
         if (_failure != null) ...[
           const SizedBox(height: Gap.s8),
           Text(_failure!, style: SandType.subhead.copyWith(color: c.warning)),
@@ -90,7 +91,7 @@ class _RestoreSheetState extends State<RestoreSheet> {
 
 String _when(DateTime? at) {
   if (at == null) return '–';
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  final months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
   String two(int v) => v.toString().padLeft(2, '0');
   return '${at.day} ${months[at.month - 1]} ${at.year}, ${two(at.hour)}:${two(at.minute)}';
 }

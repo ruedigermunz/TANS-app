@@ -77,7 +77,7 @@ class NextCard extends StatelessWidget {
           const SizedBox(height: Gap.s16),
           SandPress(
             onLongPress: onLongPressStart,
-            child: SandButton('Start', color: c.sand, icon: SandIcons.start, height: 48, onTap: onStart),
+            child: SandButton(sandL10n.start, color: c.sand, icon: SandIcons.start, height: 48, onTap: onStart),
           ),
           if (m != null) ...[
             const SizedBox(height: Gap.s16),
@@ -95,7 +95,7 @@ class NextCard extends StatelessWidget {
                   if (m.onLater != null)
                     Expanded(
                       child: SandButton(
-                        'Later',
+                        sandL10n.later,
                         color: c.sand,
                         kind: SandButtonKind.tinted,
                         height: 44,
@@ -106,7 +106,7 @@ class NextCard extends StatelessWidget {
                   if (m.onSkip != null)
                     Expanded(
                       child: SandButton(
-                        'Skip',
+                        sandL10n.skip,
                         color: c.sand,
                         kind: SandButtonKind.tinted,
                         height: 44,

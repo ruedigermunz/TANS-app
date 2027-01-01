@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'chart_kit.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// One day's value; null when nothing was measured.
 class TrendPoint {
@@ -43,8 +44,8 @@ class TrendChart extends StatefulWidget {
   State<TrendChart> createState() => _TrendChartState();
 }
 
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _weekdays = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
+final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 
 class _TrendChartState extends State<TrendChart> with SingleTickerProviderStateMixin {
   late final _draw = AnimationController(vsync: this, duration: Motion.draw);
@@ -135,7 +136,7 @@ class _TrendPainter extends CustomPainter {
   final int? at;
   final String Function(double) label;
 
-  static const _top = 26.0, _axis = 20.0;
+  static final _top = 26.0, _axis = 20.0;
 
   @override
   void paint(Canvas canvas, Size size) {

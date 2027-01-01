@@ -14,6 +14,7 @@ import 'charts.dart' show hhmm;
 import 'sand_icons.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// A stretch with no data, as charts take it. [label] is the cause in plain
 /// words ("strap flat", "off wrist"), drawn when it fits. App maps the
@@ -53,8 +54,8 @@ String gapTime(DateTime t, {required DateTime now}) {
   return '${t.day} ${_months[t.month - 1]}';
 }
 
-const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _weekdays = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
+final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 
 // ---------------------------------------------------------------------------
 // GapBand: the one hatch for missing time.
@@ -78,7 +79,7 @@ void paintGapBand(Canvas canvas, Rect r, SignalColors c, {String? label, double 
     ..isAntiAlias = true;
   // 45° hairlines, 6 pt apart, anchored to the canvas so neighbouring bands
   // line up as one pattern.
-  const step = 6.0;
+  final step = 6.0;
   final start = ((r.left - r.height) / step).floor() * step;
   for (var x = start; x < r.right; x += step) {
     canvas.drawLine(Offset(x, r.bottom), Offset(x + r.height, r.top), line);
@@ -291,8 +292,8 @@ class BackCard extends StatelessWidget {
   /// Tapping the card (it is then put away).
   final VoidCallback? onTap;
 
-  static const title = 'Your strap is back';
-  static const downloadingBody = 'Downloading what it stored. Pull down to check on it.';
+  static final title = sandL10n.yourStrapIsBack;
+  static final downloadingBody = sandL10n.downloadingWhatItStoredPullDownTo;
 
   @override
   Widget build(BuildContext context) {
@@ -335,7 +336,7 @@ class BackCard extends StatelessWidget {
                         Text(body!, style: SandType.subhead.copyWith(color: c.textSecondary)),
                         if (onSeeGap != null) ...[
                           const SizedBox(height: Gap.s4),
-                          _Link('See the gap', onTap: onSeeGap!),
+                          _Link(sandL10n.seeTheGap, onTap: onSeeGap!),
                         ],
                       ],
                     ),
@@ -484,7 +485,7 @@ class LastSeen extends StatelessWidget {
           Row(children: [
             DayMark(kind: urgent ? DayMarkKind.empty : DayMarkKind.full, color: tone, size: 8),
             const SizedBox(width: Gap.s8),
-            Text('Not connected', style: SandType.footnote.copyWith(color: tone)),
+            Text(sandL10n.notConnected, style: SandType.footnote.copyWith(color: tone)),
           ]),
           const SizedBox(height: Gap.s8),
           Text('Last seen $when', style: SandType.title.copyWith(color: c.text)),

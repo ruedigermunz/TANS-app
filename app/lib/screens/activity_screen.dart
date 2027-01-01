@@ -13,6 +13,7 @@ import '../design/signal.dart';
 import 'activity_sheet.dart';
 import 'tab_common.dart' show openPage;
 import 'training/training_section.dart' show sessionPage;
+import '../sand_l10n.dart';
 
 /// A detected activity in full (docs/backlog.md #11): what it was, heart
 /// rate through it, time in zones, the numbers that matter, and why SAND
@@ -56,7 +57,7 @@ class ActivityScreen extends StatelessWidget {
       trailing: const MeasuredTag(),
       children: [
         SandHero(
-          lead: label.endsWith('?') ? label : '$label.',
+          lead: label.endsWith(sandL10n.msg) ? label : '$label.',
           rest: '${hhmm(b.start)} to ${hhmm(b.end)}${where == null ? '' : ', $where'}.',
           value: '$minutes',
           valueColor: b.isTraining ? Color.lerp(c.text, c.strain, 0.45) : c.text,
@@ -66,12 +67,12 @@ class ActivityScreen extends StatelessWidget {
         const SizedBox(height: Gap.s32),
         IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Expanded(child: _Stat('Average', mean == null ? '—' : '${mean.round()}', 'bpm')),
+            Expanded(child: _Stat(sandL10n.average, mean == null ? '—' : '${mean.round()}', 'bpm')),
             const SizedBox(width: Gap.s8),
-            Expanded(child: _Stat('Peak', peak == null ? '—' : '${peak.round()}', 'bpm')),
+            Expanded(child: _Stat(sandL10n.peak, peak == null ? '—' : '${peak.round()}', 'bpm')),
             const SizedBox(width: Gap.s8),
             Expanded(
-              child: _Stat('Recovery', b.hrr == null ? '—' : '−${b.hrr!.round()}', 'bpm in 1 min',
+              child: _Stat(sandL10n.recovery, b.hrr == null ? '—' : '−${b.hrr!.round()}', sandL10n.bpmIn1Min,
                   note: b.hrr == null ? 'needs a clear stop' : null),
             ),
           ]),
@@ -79,7 +80,7 @@ class ActivityScreen extends StatelessWidget {
         if (b.hrCeiling != null) ...[
           const SizedBox(height: Gap.s8),
           Row(children: [
-            Expanded(child: _Stat('Highest held', '${b.hrCeiling}', 'bpm for 5 min')),
+            Expanded(child: _Stat(sandL10n.highestHeld, '${b.hrCeiling}', sandL10n.bpmFor5Min)),
             const SizedBox(width: Gap.s8),
             const Expanded(child: SizedBox()),
             const SizedBox(width: Gap.s8),
@@ -87,7 +88,7 @@ class ActivityScreen extends StatelessWidget {
           ]),
         ],
         if (around.where((m) => m.$2 != null).length >= 3) ...[
-          const ChartLabel('Heart rate'),
+          ChartLabel(sandL10n.heartRate),
           AreaLine(
             points: around,
             color: c.heart,
@@ -97,21 +98,21 @@ class ActivityScreen extends StatelessWidget {
           ),
         ],
         if (inside.isNotEmpty) ...[
-          ChartLabel('Time in zones', callout: '${(zones[2] + zones[3] + zones[4])} min moderate or harder'),
+          ChartLabel(sandL10n.timeInZones, callout: '${(zones[2] + zones[3] + zones[4])} min moderate or harder'),
           ZoneMinutes(minutes: zones, rest: tank.restingHr, max: tank.hrMax),
         ],
-        const SandSectionTitle('Why SAND thinks so'),
+        SandSectionTitle(sandL10n.whySANDThinksSo),
         SandGroup(children: [
           for (final e in b.recognition?.evidence ?? const <String>[])
             SandRow(title: '${e[0].toUpperCase()}${e.substring(1)}'),
           if (b.features?.stepsPerMin != null)
-            SandRow(title: 'Steps', value: '${b.features!.stepsPerMin!.round()} a minute'),
+            SandRow(title: sandL10n.steps, value: '${b.features!.stepsPerMin!.round()} a minute'),
           if ((b.recognition?.evidence ?? const []).isEmpty && b.features?.stepsPerMin == null)
-            const SandRow(title: 'Heart rate raised above your daytime resting'),
+            SandRow(title: sandL10n.heartRateRaisedAboveYourDaytimeResting),
         ]),
         const SizedBox(height: Gap.s32),
         SandButton(
-          b.confirmed == null ? 'What was this?' : 'Change what it was',
+          b.confirmed == null ? 'What was this?' : sandL10n.changeWhatItWas,
           icon: SandIcons.edit,
           color: c.strain,
           kind: SandButtonKind.tinted,
@@ -120,7 +121,7 @@ class ActivityScreen extends StatelessWidget {
         if (b.session != null) ...[
           const SizedBox(height: Gap.s12),
           SandButton(
-            'Open the session',
+            sandL10n.openTheSession,
             icon: SandIcons.next,
             color: c.strain,
             kind: SandButtonKind.text,

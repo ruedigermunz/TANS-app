@@ -14,6 +14,7 @@ import 'common.dart';
 import 'run_screen.dart';
 import 'session_screen.dart';
 import '../../design/sand_motion_nav.dart' show SandRoute;
+import '../../sand_l10n.dart';
 
 /// What a sport is called as a recognised activity, so logging a session
 /// also teaches recognition (docs/metrics/42).
@@ -43,9 +44,9 @@ Future<void> showStartSheet(BuildContext context, {LoadBout? bout}) async {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(bout == null ? 'Start a session' : 'Log what you did', style: SignalType.title.copyWith(color: c.text)),
+          Text(bout == null ? 'Start a session' : sandL10n.logWhatYouDid, style: SignalType.title.copyWith(color: c.text)),
           if (bout != null)
-            Text('The strap\'s heart rate and Load for that time are attached.',
+            Text(sandL10n.theStrapSHeartRateAndLoad,
                 style: SignalType.caption.copyWith(color: c.textSecondary)),
           const SizedBox(height: Space.md),
           FutureBuilder<List<DueSession>>(
@@ -54,7 +55,7 @@ Future<void> showStartSheet(BuildContext context, {LoadBout? bout}) async {
               final due = snap.data ?? const <DueSession>[];
               if (due.isEmpty) return const SizedBox.shrink();
               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Planned', style: SignalType.caption.copyWith(color: c.textSecondary)),
+                Text(sandL10n.planned, style: SignalType.caption.copyWith(color: c.textSecondary)),
                 const SizedBox(height: Space.xs),
                 for (final d in due)
                   LinkRow(
@@ -67,7 +68,7 @@ Future<void> showStartSheet(BuildContext context, {LoadBout? bout}) async {
               ]);
             },
           ),
-          Text('Any sport', style: SignalType.caption.copyWith(color: c.textSecondary)),
+          Text(sandL10n.anySport, style: SignalType.caption.copyWith(color: c.textSecondary)),
           const SizedBox(height: Space.sm),
           Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
             for (final e in kSports.entries)
@@ -91,7 +92,7 @@ Future<void> showStartSheet(BuildContext context, {LoadBout? bout}) async {
 /// Navigator of [context] (the + sheet and the start sheet both end here).
 Future<void> startSport(BuildContext context, String sport, {PlannedSessionRow? planned}) async {
   final nav = Navigator.of(context);
-  const live = RouteSettings(name: 'session');
+  final live = RouteSettings(name: 'session');
   if (planned == null && (sport == 'run' || sport == 'walk' || sport == 'ride')) {
     nav.push(SandRoute(settings: live, builder: (_) => RunScreen(sport: sport)));
     return;
@@ -139,13 +140,13 @@ class _StartingSessionState extends State<StartingSession> {
     final c = context.signal;
     return SignalPage(
       leading: const BackLink(),
-      title: widget.planned?.name ?? kSports[widget.sport] ?? 'Session',
+      title: widget.planned?.name ?? kSports[widget.sport] ?? sandL10n.session,
       children: [
-        Text(_failed ? 'This session did not start. Go back and try again.' : 'Starting', style: SignalType.caption.copyWith(color: c.textSecondary)),
+        Text(_failed ? 'This session did not start. Go back and try again.' : sandL10n.starting, style: SignalType.caption.copyWith(color: c.textSecondary)),
       ],
     );
   }
 }
 
 /// Icon for the start button.
-const kStartIcon = SandIcons.start;
+final kStartIcon = SandIcons.start;

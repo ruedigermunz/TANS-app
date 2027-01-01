@@ -15,6 +15,7 @@ import 'sand_gaps.dart';
 import 'sand_parts.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// Every gap part, with the strap flat from 08:24 Monday 26 Oct (the
 /// owner's real week, with made-up numbers).
@@ -31,59 +32,59 @@ class GapPartsGallery extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(Gap.margin, Gap.s64, Gap.margin, Gap.s64),
       children: [
-        Text('Gap parts', style: SandType.largeTitle.copyWith(color: c.text)),
-        title('BackCard'),
+        Text(sandL10n.gapParts, style: SandType.largeTitle.copyWith(color: c.text)),
+        title(sandL10n.backcard),
         const BackCard.downloading(),
         const SizedBox(height: Gap.s12),
         const BackCard.downloading(progress: 0.4),
         const SizedBox(height: Gap.s12),
         BackCard.done(
-          body: 'It was flat from 08:24 Monday to 14:10 today, so those 5 days have no data. Your normals leave them out.',
+          body: sandL10n.itWasFlatFrom0824Monday,
           onSeeGap: () {},
         ),
-        title('LastSeen'),
-        const SandCard(
+        title(sandL10n.lastseen),
+        SandCard(
           child: LastSeen(
-            when: '08:24 Monday',
-            state: 'At 3 %, on your wrist, not charging.',
-            advice: 'Probably flat. Put the battery pack on; it reconnects by itself.',
+            when: sandL10n.n0824Monday,
+            state: sandL10n.at3OnYourWristNotCharging,
+            advice: sandL10n.probablyFlatPutTheBatteryPackOn,
             urgent: true,
           ),
         ),
         const SizedBox(height: Gap.s12),
-        const SandCard(
+        SandCard(
           child: LastSeen(
             when: '14:10',
-            state: 'At 64 %, on your wrist, not charging.',
-            advice: 'Bring your phone near it. If SAND was closed, it reconnects now that it is open.',
+            state: sandL10n.at64OnYourWristNotCharging,
+            advice: sandL10n.bringYourPhoneNearItIfSAND,
           ),
         ),
-        title('DayMark'),
+        title(sandL10n.daymark),
         const _Week(),
-        title('DaySwitcher and the calendar'),
+        title(sandL10n.dayswitcherAndTheCalendar),
         const _MarkedStrip(),
-        title('WeekChart'),
+        title(sandL10n.weekchart),
         const _MarkedWeek(),
-        title('TonightCard, late'),
-        const TonightCard.late(need: '7 h 50 m of sleep'),
-        title('GapBand and GapSlot'),
-        const SizedBox(height: 40, child: GapBand(label: 'strap flat')),
+        title(sandL10n.tonightcardLate),
+        TonightCard.late(need: sandL10n.n7H50MOfSleep),
+        title(sandL10n.gapbandAndGapSlot),
+        SizedBox(height: 40, child: GapBand(label: sandL10n.strapFlat)),
         const SizedBox(height: Gap.s12),
-        const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: GapSlot(label: 'strap flat')),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: GapSlot(label: sandL10n.strapFlat)),
           SizedBox(width: Gap.s12),
           Expanded(child: GapSlot()),
         ]),
-        title('StageChart, night cut short'),
-        StageChart(stages: _night, gaps: [GapSpan(start: _t(26, 5, 10), end: _t(26, 7, 0), label: 'strap flat')]),
-        title('AreaLine, overnight'),
+        title(sandL10n.stagechartNightCutShort),
+        StageChart(stages: _night, gaps: [GapSpan(start: _t(26, 5, 10), end: _t(26, 7, 0), label: sandL10n.strapFlat)]),
+        title(sandL10n.arealineOvernight),
         AreaLine(
           points: _heart,
           color: c.heart,
           unit: 'bpm',
-          gaps: [GapSpan(start: _t(26, 2, 10), end: _t(26, 3, 20), label: 'off wrist')],
+          gaps: [GapSpan(start: _t(26, 2, 10), end: _t(26, 3, 20), label: sandL10n.offWrist)],
         ),
-        title('TimeStrip'),
+        title(sandL10n.timestrip),
         TimeStrip(
           from: _s(_t(27, 7, 0)),
           to: _s(_t(27, 21, 0)),
@@ -91,9 +92,9 @@ class GapPartsGallery extends StatelessWidget {
             (_s(_t(27, 7, 30)), _s(_t(27, 8, 10)), c.strain),
             (_s(_t(27, 17, 0)), _s(_t(27, 18, 30)), c.strain.withValues(alpha: 0.45)),
           ],
-          gaps: [GapSpan(start: _t(27, 9, 10), end: _t(27, 12, 40), label: 'strap off')],
+          gaps: [GapSpan(start: _t(27, 9, 10), end: _t(27, 12, 40), label: sandL10n.strapOff)],
         ),
-        title('DayColumns, a week'),
+        title(sandL10n.daycolumnsAWeek),
         DayColumns(
           days: [
             (_t(20, 0, 0), 8.0),
@@ -107,21 +108,21 @@ class GapPartsGallery extends StatelessWidget {
           ],
           color: c.strain,
           target: 9,
-          targetLabel: 'usual day',
+          targetLabel: sandL10n.usualDay,
           format: (v) => '${v.toStringAsFixed(0)} pts',
-          gaps: [GapSpan(start: _t(26, 8, 24), end: _t(31, 14, 10), label: 'strap flat')],
+          gaps: [GapSpan(start: _t(26, 8, 24), end: _t(31, 14, 10), label: sandL10n.strapFlat)],
         ),
-        title('BulletStrip'),
+        title(sandL10n.bulletstrip),
         SizedBox(height: 24, child: BulletStrip(value: 4.2, target: 9, color: c.strain, gaps: [_flat])),
         const SizedBox(height: Gap.s8),
         SizedBox(height: 24, child: BulletStrip(value: 0, target: 9, color: c.strain, gaps: [_flat])),
-        title('Dashboard cards'),
+        title(sandL10n.dashboardCards),
         DashGrid([
           DashCard(
-            title: 'Reserve',
+            title: sandL10n.reserve,
             color: c.recovery,
             value: '64',
-            note: 'Average of 4 measured days',
+            note: sandL10n.averageOf4MeasuredDays,
             picture: TrendPicture(
               values: [58, 62, 55, 66, 61, 64, null, null, null, null, null, 64],
               dates: [for (var i = 0; i < 12; i++) _t(20 + i, 0, 0)],
@@ -131,10 +132,10 @@ class GapPartsGallery extends StatelessWidget {
             ),
           ),
           DashCard(
-            title: 'When you sleep',
+            title: sandL10n.whenYouSleep,
             color: c.sleep,
             value: '23:10',
-            note: '5 of 7 nights',
+            note: sandL10n.n5Of7Nights,
             picture: WindowsPicture(
               windows: [
                 for (final (d, on, off) in [(20, 23.0, 7.0), (21, 23.5, 7.2), (22, 22.8, 6.5), (23, 23.2, 7.0), (24, 0.3, 7.6)])
@@ -148,15 +149,15 @@ class GapPartsGallery extends StatelessWidget {
             ),
           ),
           DashWide(DashCard(
-            title: 'Stress while still',
+            title: sandL10n.stressWhileStill,
             color: c.strain,
-            value: '2 h 10 m',
+            value: sandL10n.n2H10M,
             wide: true,
             picture: StripPicture(
               from: _s(_t(27, 7, 0)),
               to: _s(_t(27, 21, 0)),
               segments: [(_s(_t(27, 14, 0)), _s(_t(27, 15, 30)), c.strain)],
-              gaps: [GapSpan(start: _t(27, 9, 10), end: _t(27, 12, 40), label: 'strap off')],
+              gaps: [GapSpan(start: _t(27, 9, 10), end: _t(27, 12, 40), label: sandL10n.strapOff)],
             ),
           )),
         ]),
@@ -173,12 +174,12 @@ int _s(DateTime t) => t.millisecondsSinceEpoch ~/ 1000;
 DateTime _at(int day, double hours) =>
     DateTime(2026, 10, day + (hours < 12 ? 1 : 0)).add(Duration(minutes: (hours * 60).round()));
 
-final _flat = GapSpan(start: _t(26, 8, 24), end: _t(31, 14, 10), label: 'strap flat');
+final _flat = GapSpan(start: _t(26, 8, 24), end: _t(31, 14, 10), label: sandL10n.strapFlat);
 
 /// 23:10 to 05:10, then the strap ran flat.
 final _night = () {
   final start = _s(_t(25, 23, 10));
-  const pattern = [Stage.light, Stage.deep, Stage.light, Stage.rem, Stage.light, Stage.wake];
+  final pattern = [Stage.light, Stage.deep, Stage.light, Stage.rem, Stage.light, Stage.wake];
   final epochs = <Stage>[];
   for (var i = 0; i < 6 * 120; i++) {
     final cycle = (i ~/ 30) % pattern.length;
@@ -200,12 +201,12 @@ class _Week extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.signal;
-    const days = [
+    final days = [
       (24, DayMarkKind.full, 'measured'),
-      (25, DayMarkKind.half, 'cut short'),
+      (25, DayMarkKind.half, sandL10n.cutShort),
       (26, DayMarkKind.none, 'flat'),
       (27, DayMarkKind.none, ''),
-      (28, DayMarkKind.empty, 'on strap'),
+      (28, DayMarkKind.empty, sandL10n.onStrap),
       (29, DayMarkKind.empty, ''),
       (30, DayMarkKind.none, 'future'),
     ];
@@ -255,12 +256,12 @@ class _MarkedWeek extends StatelessWidget {
   const _MarkedWeek();
 
   @override
-  Widget build(BuildContext context) => const WeekChart(
+  Widget build(BuildContext context) => WeekChart(
         done: [4.2, null, null, 6, 9, null, null],
         planned: [null, null, null, null, 3, 11, null],
         todayIndex: 4,
         usualDay: (5, 8),
-        semanticLabel: 'Load per day this week',
+        semanticLabel: sandL10n.loadPerDayThisWeek,
         marks: {0: DayMarkKind.half, 1: DayMarkKind.none, 2: DayMarkKind.none, 3: DayMarkKind.half, 4: DayMarkKind.full},
       );
 }

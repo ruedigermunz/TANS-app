@@ -13,6 +13,7 @@ import 'components.dart' show SectionLabel;
 import 'sand_icons.dart';
 import 'sand_motion_nav.dart' show SandRoute;
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// The colour a finding's evidence is lit in: attention ember, good sage,
 /// a plain change in the metric's own hue.
@@ -37,9 +38,9 @@ class Findings extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionLabel('What stands out'),
+        SectionLabel(sandL10n.whatStandsOut),
         if (shown.isEmpty)
-          Text(empty, style: SignalType.label.copyWith(color: c.textSecondary))
+          Text(empty == 'Nothing unusual this week.' ? sandL10n.nothingUnusualThisWeek : empty, style: SignalType.label.copyWith(color: c.textSecondary))
         else
           for (final (i, f) in shown.indexed) ...[
             if (i > 0) const SizedBox(height: Space.sm),
@@ -111,7 +112,7 @@ class ProofView extends StatelessWidget {
         BarsProof() => _BarsPainter(p, color, base, c),
         ClockProof() => _ClockPainter(p, color, base, c),
         StripProof() => _StripPainter(p, color, c),
-        SplitProof() => throw StateError('handled above'),
+        SplitProof() => throw StateError(sandL10n.handledAbove),
       },
     );
   }
@@ -140,7 +141,7 @@ class _SeriesPainter extends CustomPainter {
     final pad = math.max((hi - lo) * 0.15, 1e-6);
     lo -= pad;
     hi += pad;
-    const r = 4.0;
+    final r = 4.0;
     double x(int i) => r + i / math.max(1, v.length - 1) * (size.width - 2 * r);
     double y(double val) => r + (1 - (val - lo) / (hi - lo)) * (size.height - 2 * r);
     if (p.normal != null) {
@@ -192,7 +193,7 @@ class _BarsPainter extends CustomPainter {
     final v = p.values;
     if (v.isEmpty) return;
     final hi = math.max([...v.whereType<double>(), p.target ?? 0].reduce(math.max), 1e-6) * 1.1;
-    const gap = 6.0;
+    final gap = 6.0;
     final w = (size.width - gap * (v.length - 1)) / v.length;
     final from = p.highlight == 0 ? v.length : v.length - p.highlight;
     for (final (i, val) in v.indexed) {
@@ -228,7 +229,7 @@ class _ClockPainter extends CustomPainter {
     if (all.isEmpty) return;
     final lo = all.map((w) => w.$1).reduce(math.min) - 30;
     final hi = all.map((w) => math.max(w.$2, w.$1 + 1)).reduce(math.max) + 30;
-    const axis = 18.0;
+    final axis = 18.0;
     final h = size.height - axis;
     double x(int m) => (m - lo) / (hi - lo) * size.width;
     final u = p.usual;
@@ -267,17 +268,17 @@ class _StripPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const axis = 18.0, bar = 12.0;
+    final axis = 18.0, bar = 12.0;
     final top = (size.height - axis - bar) / 2;
     double x(num t) => (t - p.from) / math.max(1, p.to - p.from) * size.width;
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, bar), const Radius.circular(bar / 2)),
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, bar), Radius.circular(bar / 2)),
         Paint()..color = c.hairline);
     for (final (a, b) in p.stretches) {
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(x(a), top, math.max(x(b), x(a) + 3), top + bar), const Radius.circular(bar / 2)),
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(x(a), top, math.max(x(b), x(a) + 3), top + bar), Radius.circular(bar / 2)),
           Paint()..color = lit.withValues(alpha: 0.3));
     }
     final (a, b) = p.lit;
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(x(a), top, math.max(x(b), x(a) + 3), top + bar), const Radius.circular(bar / 2)),
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(x(a), top, math.max(x(b), x(a) + 3), top + bar), Radius.circular(bar / 2)),
         Paint()..color = lit);
     String clock(int e) {
       final t = DateTime.fromMillisecondsSinceEpoch(e * 1000);
@@ -379,14 +380,14 @@ class CompareDots extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionLabel(title),
+        SectionLabel(title == 'Compared with your normal' ? sandL10n.comparedWithYourNormal : title),
         Wrap(alignment: WrapAlignment.spaceBetween, spacing: Space.lg, runSpacing: Space.xs, children: [
           Text.rich(TextSpan(children: [
-            TextSpan(text: '$nowLabel ', style: TextStyle(color: c.textSecondary)),
+            TextSpan(text: '${nowLabel == 'This week' ? sandL10n.thisWeek : nowLabel} ', style: TextStyle(color: c.textSecondary)),
             TextSpan(text: format(now), style: TextStyle(color: c.text)),
           ]), style: SignalType.label),
           Text.rich(TextSpan(children: [
-            TextSpan(text: 'Your normal ', style: TextStyle(color: c.textSecondary)),
+            TextSpan(text: sandL10n.yourNormal2, style: TextStyle(color: c.textSecondary)),
             TextSpan(text: '${format(normal.$1)} to ${format(normal.$2)}', style: TextStyle(color: c.text)),
           ]), style: SignalType.label),
         ]),
@@ -462,7 +463,7 @@ class ActionLine extends StatelessWidget {
 /// The last row of a Reading: opens level 3 (full statistics, every row,
 /// the method) as a page of its own.
 class DetailLink extends StatelessWidget {
-  const DetailLink({super.key, required this.children, this.title = "Every night and how it's measured", this.estimate = false});
+  const DetailLink({super.key, required this.children, this.title = 'Every night and how it\'s measured', this.estimate = false});
 
   /// Level 3's content, built when opened.
   final List<Widget> Function() children;
@@ -484,7 +485,7 @@ class DetailLink extends StatelessWidget {
           child: Row(children: [
             SandIcon(SandIcons.table, size: 18, color: c.textSecondary),
             const SizedBox(width: Space.md),
-            Expanded(child: Text(title, style: SignalType.label.copyWith(color: c.text))),
+            Expanded(child: Text(title == 'Every night and how it\'s measured' ? sandL10n.everyNightAndHowItSMeasured : title, style: SignalType.label.copyWith(color: c.text))),
             SandIcon(SandIcons.forward, size: 18, color: c.textTertiary),
           ]),
         ),

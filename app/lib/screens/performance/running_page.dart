@@ -16,8 +16,9 @@ import '../../design/signal.dart';
 import '../../today/today_model.dart' show MethodNote;
 import '../activity_tab.dart' show RoutePainter;
 import '../tab_common.dart';
+import '../../sand_l10n.dart';
 
-const _months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+final _months = [sandL10n.january, sandL10n.february, sandL10n.march, sandL10n.april, sandL10n.may, sandL10n.june, sandL10n.july, sandL10n.august, sandL10n.september, sandL10n.october, sandL10n.november, sandL10n.december];
 String _date(DateTime t) => '${t.day} ${_months[t.month - 1].substring(0, 3)}';
 DateTime _monday(DateTime t) {
   final d = DateTime(t.year, t.month, t.day);
@@ -182,14 +183,14 @@ Future<RunningData> loadRunning(AppDatabase db, {required DateTime now, double h
   );
 }
 
-const _method = MethodNote(
-  summary: 'For each run of 15 minutes or more, the minutes after the first five are paired as heart rate and pace, and a line '
-      'is fitted through them. Pace at your reference heart rate is where that line crosses it, so runs of different speeds '
-      'compare. The reference is the median heart rate of your easy minutes over 12 weeks, rounded to 5 bpm. A run counts only '
-      'when the reference sits inside the middle 80 % of its heart rates. Easy time is zones 1–2; about 80 % easy is the '
-      'distribution Seiler found in endurance athletes.',
-  citation: 'Friel (efficiency factor); Seiler 2010, Int J Sports Physiol Perform 5:276',
-  confidence: 'Estimate',
+final _method = MethodNote(
+  summary: sandL10n.forEachRunOf15MinutesOr +
+      sandL10n.isFittedThroughThemPaceAtYour +
+      sandL10n.compareTheReferenceIsTheMedianHeart +
+      sandL10n.whenTheReferenceSitsInsideTheMiddle +
+      sandL10n.distributionSeilerFoundInEnduranceAthletes,
+  citation: sandL10n.frielEfficiencyFactorSeiler2010IntJ,
+  confidence: sandL10n.estimate,
   version: 'docs/metrics/80 §8',
 );
 
@@ -219,7 +220,7 @@ class _RunningPageState extends State<RunningPage> {
 
   @override
   Widget build(BuildContext context) => BackLabel(
-        'Data',
+        sandL10n.data,
         child: FutureBuilder<RunningData>(
           future: _future,
           builder: (context, snap) {
@@ -237,8 +238,8 @@ class _RunningPageState extends State<RunningPage> {
     final String story;
     if (latest == null || d.ref == null) {
       story = d.runs.isEmpty
-          ? 'Record a run from Activity with the strap on to see pace at heart rate.'
-          : 'Run with the strap on to see pace at heart rate.';
+          ? sandL10n.recordARunFromActivityWithThe
+          : sandL10n.runWithTheStrapOnToSee;
     } else if (f != null && f >= 5) {
       story = 'At the same heart rate you now run ${f.round()} s/km faster. Your easy base is growing.';
     } else {
@@ -249,7 +250,7 @@ class _RunningPageState extends State<RunningPage> {
       estimate: true,
       children: [
         ReadingHero(
-          eyebrow: 'Running',
+          eyebrow: sandL10n.running,
           value: latest == null ? Quantity.none : Quantity.of(formatPace(latest), '/km at ${d.ref!.round()} bpm'),
           color: c.strain,
           detail: f != null && f >= 5 && first != null ? '↑ from ${formatPace(first.$2)} in ${_months[first.$1.month - 1]}' : null,
@@ -261,16 +262,16 @@ class _RunningPageState extends State<RunningPage> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(height: 110, child: CustomPaint(painter: _PacePainter(d.series, c), size: Size.infinite)),
               const SizedBox(height: Gap.s8),
-              Text('Faster is higher', style: SandType.footnote.copyWith(color: c.textTertiary)),
+              Text(sandL10n.fasterIsHigher, style: SandType.footnote.copyWith(color: c.textTertiary)),
             ]),
           ),
         ],
         if (d.efforts.isNotEmpty) ...[
-          const SandSectionTitle('Best efforts'),
+          SandSectionTitle(sandL10n.bestEfforts),
           _efforts(context, d),
         ],
         if (d.runs.isNotEmpty) ...[
-          const SandSectionTitle('Kilometres per week'),
+          SandSectionTitle(sandL10n.kilometresPerWeek),
           SandCard(
             child: DayColumns(
               days: [for (final w in d.weeks) (w.$1, w.$2)],
@@ -281,11 +282,11 @@ class _RunningPageState extends State<RunningPage> {
           ),
         ],
         if (d.zoneTotal > 0) ...[
-          const SandSectionTitle('Time in heart-rate zones'),
+          SandSectionTitle(sandL10n.timeInHeartRateZones),
           _zones(context, d),
         ],
         if (d.runs.isNotEmpty) ...[
-          const SandSectionTitle('Runs'),
+          SandSectionTitle(sandL10n.runs),
           for (final r in d.runs.take(3)) ...[_runRow(context, r, d), const SizedBox(height: Gap.s8)],
           if (d.runs.length > 3)
             SandRow(
@@ -293,14 +294,14 @@ class _RunningPageState extends State<RunningPage> {
               onTap: () => openPage(
                 context,
                 SignalPage(
-                  leading: const BackLink('Running'),
-                  title: 'Runs',
+                  leading: BackLink(sandL10n.running),
+                  title: sandL10n.runs,
                   children: [for (final r in d.runs) Padding(padding: const EdgeInsets.only(bottom: Gap.s8), child: _runRow(context, r, d))],
                 ),
               ),
             ),
         ],
-        const MethodDisclosure(_method),
+        MethodDisclosure(_method),
       ],
     );
   }
@@ -325,12 +326,12 @@ class _RunningPageState extends State<RunningPage> {
     Widget effort(String label, double k) => cell(label, e(k) == null ? '–' : formatDuration(e(k)!.seconds), e(k)?.at, e(k)?.pr ?? false);
     final l = d.longest;
     return Column(children: [
-      Row(children: [effort('1 km', 1000), const SizedBox(width: Gap.s8), effort('5 km', 5000)]),
+      Row(children: [effort(sandL10n.n1Km, 1000), SizedBox(width: Gap.s8), effort(sandL10n.n5Km, 5000)]),
       const SizedBox(height: Gap.s8),
       Row(children: [
-        effort('10 km', 10000),
+        effort(sandL10n.n10Km, 10000),
         const SizedBox(width: Gap.s8),
-        cell('Longest', l == null ? '–' : '${(l.track.distance / 1000).toStringAsFixed(1)} km', l?.at, false),
+        cell(sandL10n.longest, l == null ? '–' : '${(l.track.distance / 1000).toStringAsFixed(1)} km', l?.at, false),
       ]),
     ]);
   }
@@ -410,7 +411,7 @@ class _PacePainter extends CustomPainter {
       lo -= 5;
       hi += 5;
     }
-    const left = 44.0, pad = 8.0;
+    final left = 44.0, pad = 8.0;
     final t0 = pts.first.$1.millisecondsSinceEpoch, t1 = pts.last.$1.millisecondsSinceEpoch;
     double x(DateTime t) => t1 == t0 ? left + (size.width - left) / 2 : left + (t.millisecondsSinceEpoch - t0) / (t1 - t0) * (size.width - left - pad);
     // Slow (large) at the bottom, fast (small) at the top.

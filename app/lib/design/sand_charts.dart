@@ -14,6 +14,7 @@ import 'charts.dart' show hhmm;
 import 'sand_gaps.dart';
 import 'sand_ui.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 /// Stage colours: the sleep family, deeper is stronger; REM in its own
 /// lilac so it stands apart; awake grey.
@@ -24,7 +25,7 @@ Color sandStageColor(SignalColors c, Stage s) => switch (s) {
       Stage.wake => c.textTertiary,
     };
 
-const _stageNames = {Stage.wake: 'Awake', Stage.rem: 'REM', Stage.light: 'Light', Stage.deep: 'Deep'};
+final _stageNames = {Stage.wake: sandL10n.awake, Stage.rem: 'REM', Stage.light: sandL10n.light, Stage.deep: sandL10n.deep};
 
 String _hm(int seconds) {
   final m = (seconds / 60).round();
@@ -43,7 +44,7 @@ class _Readout extends StatelessWidget {
     return SizedBox(
       height: 20,
       child: Text(
-        text ?? hint,
+        text ?? (hint == 'Touch to read any moment' ? sandL10n.touchToReadAnyMoment : hint),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: SandType.footnote.copyWith(color: text == null ? c.textTertiary : c.text),
@@ -138,10 +139,10 @@ class StageChart extends StatelessWidget {
     final (from, to) = _stageSpan(s, gaps);
     return _Scrub(
       height: height,
-      hint: 'Touch the night to read it',
+      hint: sandL10n.touchTheNightToReadIt,
       paint: (x) => _StagePainter(s, c, x, gaps),
       read: (x, w) {
-        const left = 52.0;
+        final left = 52.0;
         if (x < left) return null;
         final t = from + ((x - left) / (w - left) * (to - from)).round();
         final gap = _gapAt(gaps, t);
@@ -181,11 +182,11 @@ class _StagePainter extends CustomPainter {
   final double? scrub;
   final List<GapSpan> gaps;
 
-  static const _lanes = [Stage.wake, Stage.rem, Stage.light, Stage.deep];
+  static final _lanes = [Stage.wake, Stage.rem, Stage.light, Stage.deep];
 
   @override
   void paint(Canvas canvas, Size size) {
-    const left = 52.0, axis = 22.0;
+    final left = 52.0, axis = 22.0;
     final (from, to) = _stageSpan(s, gaps);
     final w = size.width - left, h = size.height - axis;
     final lane = h / _lanes.length;
@@ -323,7 +324,7 @@ class StageRanges extends StatelessWidget {
   const StageRanges({super.key, required this.stages});
   final SleepStages stages;
 
-  static const ranges = {Stage.deep: (0.13, 0.23), Stage.light: (0.50, 0.65), Stage.rem: (0.20, 0.25)};
+  static final ranges = {Stage.deep: (0.13, 0.23), Stage.light: (0.50, 0.65), Stage.rem: (0.20, 0.25)};
 
   @override
   Widget build(BuildContext context) {
@@ -335,7 +336,7 @@ class StageRanges extends StatelessWidget {
           () {
             final share = stages.shareOfSleep(st);
             final (lo, hi) = ranges[st]!;
-            final word = share < lo ? 'below the usual range' : (share > hi ? 'above the usual range' : 'in the usual range');
+            final word = share < lo ? 'below the usual range' : (share > hi ? 'above the usual range' : sandL10n.inTheUsualRange);
             return Padding(
               padding: const EdgeInsets.only(bottom: Gap.s16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -446,7 +447,7 @@ class AreaLine extends StatelessWidget {
         final (from, to) = _areaSpan(pts, gaps);
         final t = from + (x / w * (to - from)).round();
         final gap = _gapAt(gaps, t);
-        if (gap != null) return dateAxis ? (gap.label ?? 'no data') : _gapReading(gap);
+        if (gap != null) return dateAxis ? (gap.label ?? sandL10n.noData) : _gapReading(gap);
         (int, double?)? best;
         for (final p in pts) {
           if (p.$2 == null) continue;
@@ -506,7 +507,7 @@ class _AreaPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final vals = pts.map((p) => p.$2).whereType<double>().toList();
     if (vals.length < 2) return;
-    const axis = 22.0, top = 18.0;
+    final axis = 22.0, top = 18.0;
     final h = size.height - axis;
     var lo = vals.reduce(math.min), hi = vals.reduce(math.max);
     if (normal != null) {
@@ -638,7 +639,7 @@ class _AreaPainter extends CustomPainter {
   }
 
   /// Height under the lowest point: gap, label pill, gap.
-  static const _markRoom = 10 + 22 + 6.0;
+  static final _markRoom = 10 + 22 + 6.0;
 
   @override
   bool shouldRepaint(_AreaPainter o) => o.scrub != scrub || o.pts != pts || o.color != color || o.gaps != gaps;
@@ -687,7 +688,7 @@ class DayColumns extends StatelessWidget {
         if (days.isEmpty) return null;
         final i = (x / w * days.length).floor().clamp(0, days.length - 1);
         final (d, v) = days[i];
-        const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        final wd = [sandL10n.mon, sandL10n.tue, sandL10n.wed, sandL10n.thu, sandL10n.fri, sandL10n.sat, sandL10n.sun];
         final gap = _dayGap(gaps, d);
         if (gap != null) {
           final why = gap.label == null ? '' : ': ${gap.label}';
@@ -721,7 +722,7 @@ class _ColumnsPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (days.isEmpty) return;
-    const axis = 22.0, top = 20.0;
+    final axis = 22.0, top = 20.0;
     final h = size.height - axis;
     final vals = days.map((d) => d.$2).whereType<double>();
     final max = [...vals, target ?? 0].fold<double>(0, math.max) * 1.12;
@@ -754,7 +755,7 @@ class _ColumnsPainter extends CustomPainter {
               center: true);
         }
       }
-      const wd = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      final wd = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
       drawText(canvas, wd[d.weekday - 1], Offset(x0 + w / 2, h + 4),
           SandType.footnote.copyWith(color: i == days.length - 1 && !(v == null && gap != null) ? c.text : c.textTertiary),
           center: true);
@@ -871,7 +872,7 @@ class _StripPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const axis = 22.0;
+    final axis = 22.0;
     final h = size.height - axis;
     double x(num t) => (t - from) / math.max(1, to - from) * size.width;
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, size.width, h), const Radius.circular(8)),

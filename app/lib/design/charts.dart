@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../today/today_model.dart';
 import 'chart_kit.dart';
 import 'signal.dart';
+import '../sand_l10n.dart';
 
 // Chart rules (docs/design/design-language.md):
 // - Values sit on a common scale; position carries the data, colour the metric.
@@ -243,7 +244,7 @@ class LedgerBar {
 /// entry, the background cost of being awake, now, then planned entries and
 /// the projected bedtime value.
 List<LedgerBar> ledgerBars(ReserveToday r) {
-  final bars = <LedgerBar>[LedgerBar('Last night', 0, r.yesterdayEnd, LedgerKind.added, isTotal: true)];
+  final bars = <LedgerBar>[LedgerBar(sandL10n.lastNight2, 0, r.yesterdayEnd, LedgerKind.added, isTotal: true)];
   var running = r.yesterdayEnd;
   final realised = r.ledger.where((e) => e.kind != LedgerKind.planned).toList();
   for (final e in realised) {
@@ -252,9 +253,9 @@ List<LedgerBar> ledgerBars(ReserveToday r) {
   }
   final awake = r.nowValue - running;
   if (awake.abs() >= 0.5) {
-    bars.add(LedgerBar('Being awake', running, r.nowValue, LedgerKind.spent));
+    bars.add(LedgerBar(sandL10n.beingAwake, running, r.nowValue, LedgerKind.spent));
   }
-  bars.add(LedgerBar('Now', 0, r.nowValue, LedgerKind.added, isTotal: true));
+  bars.add(LedgerBar(sandL10n.now, 0, r.nowValue, LedgerKind.added, isTotal: true));
   running = r.nowValue;
   final planned = r.ledger.where((e) => e.kind == LedgerKind.planned).toList();
   for (final e in planned) {
@@ -263,9 +264,9 @@ List<LedgerBar> ledgerBars(ReserveToday r) {
   }
   final rest = r.bedtimeValue - running;
   if (rest.abs() >= 0.5) {
-    bars.add(LedgerBar('Evening', running, r.bedtimeValue, LedgerKind.planned));
+    bars.add(LedgerBar(sandL10n.evening, running, r.bedtimeValue, LedgerKind.planned));
   }
-  bars.add(LedgerBar('Bedtime', 0, r.bedtimeValue, LedgerKind.planned, isTotal: true));
+  bars.add(LedgerBar(sandL10n.bedtime, 0, r.bedtimeValue, LedgerKind.planned, isTotal: true));
   return bars;
 }
 
@@ -299,8 +300,8 @@ class _LedgerPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const top = 18.0;
-    const labelSpace = 30.0;
+    final top = 18.0;
+    final labelSpace = 30.0;
     final bottom = size.height - labelSpace;
     final maxV = bars.map((b) => math.max(b.from, b.to)).reduce(math.max).clamp(40, 100).toDouble();
     double y(double v) => bottom - (v / maxV) * (bottom - top);
@@ -445,7 +446,7 @@ class _BaselinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const top = 20.0;
+    final top = 20.0;
     final bottom = size.height - 16;
     final vals = v.whereType<double>().toList();
     if (vals.length < 2) return;
@@ -499,7 +500,7 @@ class _BaselinePainter extends CustomPainter {
       canvas.drawCircle(o, 4, Paint()..color = c.canvas);
       canvas.drawCircle(o, 3.2, Paint()..color = color);
     }
-    _text(canvas, '30 days', Offset(0, bottom + 4), axis);
+    _text(canvas, sandL10n.n30Days, Offset(0, bottom + 4), axis);
     _text(canvas, 'today', Offset(size.width, bottom + 4), axis, align: Alignment.topRight);
   }
 

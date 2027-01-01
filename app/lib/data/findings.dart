@@ -8,6 +8,7 @@
 // clearly outside ordinary night-to-night change.
 
 import 'dart:math' as math;
+import '../sand_l10n.dart';
 
 /// How a finding reads: attention first, then a change, then good news.
 enum FindingTone { attention, change, good }
@@ -134,7 +135,7 @@ String _clock(int afterNoon) {
   return '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
 }
 
-String _count(int n) => const ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'][n.clamp(0, 7)];
+String _count(int n) => [sandL10n.no, sandL10n.one, sandL10n.two, sandL10n.three, sandL10n.four, sandL10n.five, sandL10n.six, sandL10n.seven][n.clamp(0, 7)];
 
 /// Unix seconds → minutes after local noon.
 int afterNoon(int epoch) {
@@ -188,12 +189,12 @@ Finding? awakeAgainstUsual(List<double> awakeSeconds, int wakeUps) {
 Finding? deepTiming({required int deepFirstThird, required int deepTotal}) {
   if (deepTotal < 20 * 60) return null;
   final share = deepFirstThird / deepTotal;
-  final proof = SplitProof([('first third', deepFirstThird / 60), ('rest of the night', (deepTotal - deepFirstThird) / 60)],
+  final proof = SplitProof([(sandL10n.firstThird, deepFirstThird / 60), (sandL10n.restOfTheNight, (deepTotal - deepFirstThird) / 60)],
       emphasis: share >= 0.5 ? 0 : 1);
   if (share >= 0.5) {
-    return Finding('Most deep sleep came in the first third of the night, as it should.', FindingTone.good, proof);
+    return Finding(sandL10n.mostDeepSleepCameInTheFirst, FindingTone.good, proof);
   }
-  if (share < 1 / 3) return Finding('Deep sleep came late; it usually leads the night.', FindingTone.change, proof);
+  if (share < 1 / 3) return Finding(sandL10n.deepSleepCameLateItUsuallyLeads, FindingTone.change, proof);
   return null;
 }
 
@@ -237,7 +238,7 @@ Finding needWhy(
     SplitProof([
       ('usual', usualSeconds / 60),
       if (repay >= 60) ('repay', repay / 60),
-      if (training >= 60) ('Load', training / 60),
+      if (training >= 60) (sandL10n.load, training / 60),
     ], emphasis: 1),
   );
 }
@@ -376,7 +377,7 @@ Finding? swingier(List<double?> values) {
   final before = [for (var i = 7; i <= v.length - 7; i++) cv(v.sublist(i - 7, i))];
   final usual = median(before);
   if (usual == null || usual == 0 || now < usual * 1.5) return null;
-  return Finding('Unusually up and down this week: more than any normal week.', FindingTone.change,
+  return Finding(sandL10n.unusuallyUpAndDownThisWeekMore, FindingTone.change,
       SeriesProof(values.length > 21 ? values.sublist(values.length - 21) : values, highlight: 7));
 }
 
@@ -397,8 +398,8 @@ Finding? risenFor(List<double?> values, {required double by, required String tex
 Finding? firstHalfLow({required double? firstHalf, required double? secondHalf}) {
   if (firstHalf == null || secondHalf == null || secondHalf <= 0) return null;
   if (firstHalf > secondHalf * 0.85) return null;
-  return Finding('HRV stayed low in the first half of the night; it usually peaks in deep sleep, early on.',
-      FindingTone.change, SplitProof([('first half', firstHalf), ('second half', secondHalf)]));
+  return Finding(sandL10n.hrvStayedLowInTheFirstHalf,
+      FindingTone.change, SplitProof([(sandL10n.firstHalf, firstHalf), (sandL10n.secondHalf, secondHalf)]));
 }
 
 /// Night vs day dip under 10 % on 3 or more of the last 7 nights.

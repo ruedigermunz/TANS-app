@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../sand_l10n.dart';
 import '../data/findings.dart' show hm;
 import '../data/tank.dart';
 import '../design/analytics.dart';
@@ -27,7 +28,7 @@ class SoFarNoNightCard extends StatelessWidget {
     final steps = day.day.steps;
     final energy = day.measured ? day.day.energy : null;
     final lines = <String>[
-      if (load == null) flat ? 'Not measured today: strap flat' : 'Not measured yet today'
+      if (load == null) flat ? 'Not measured today: strap flat' : sandL10n.notMeasuredYetToday
       else '${day.loadIsFloor ? 'At least ' : ''}${load.toStringAsFixed(0)} pts so far',
       if (steps != null) '${_thousands(steps)} steps',
       if (day.measured && day.day.whoMinutes > 0) 'Active ${hm(day.day.whoMinutes * 60)}',
@@ -39,7 +40,7 @@ class SoFarNoNightCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('So far today', style: SandType.headline.copyWith(color: c.text)),
+          Text(sandL10n.soFarToday, style: SandType.headline.copyWith(color: c.text)),
           const SizedBox(height: Gap.s4),
           for (final l in lines) Text(l, style: SandType.subhead.copyWith(color: c.textSecondary)),
           if (load != null && left.isNotEmpty) ...[
@@ -81,7 +82,7 @@ class ActivityNoNightCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Activity', style: SandType.headline.copyWith(color: c.text)),
+          Text(sandL10n.activity, style: SandType.headline.copyWith(color: c.text)),
           const SizedBox(height: Gap.s4),
           for (final s in day.sessions)
             row(
@@ -109,16 +110,16 @@ class NoNightReading extends StatelessWidget {
       estimate: true,
       children: [
         ReadingHero(
-          eyebrow: 'LOAD SO FAR',
-          value: load == null ? Quantity.of('Not measured') : Quantity.of(load.toStringAsFixed(0), 'pts'),
+          eyebrow: sandL10n.loadSOFAR,
+          value: load == null ? Quantity.of(sandL10n.notMeasured2) : Quantity.of(load.toStringAsFixed(0), 'pts'),
           color: context.signal.strain,
           detail: load == null ? null : (day.loadIsFloor ? 'At least this much: part of today has no data' : null),
         ),
-        const SectionLabel('How sure'),
+        SectionLabel(sandL10n.howSure),
         MethodDisclosure(DayToday.method),
       ],
     );
   }
 }
 
-String _thousands(int n) => n < 1000 ? '$n' : '${n ~/ 1000},${(n % 1000).toString().padLeft(3, '0')}';
+String _thousands(int n) => formatThousands(n);

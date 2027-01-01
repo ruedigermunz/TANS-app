@@ -20,12 +20,13 @@ import '../../design/statistics.dart';
 import '../tab_common.dart';
 import '../training/bjj_screen.dart' show BjjSummaryScreen, kBelts, kBjjTags;
 import '../training/common.dart';
+import '../../sand_l10n.dart';
 
 /// Data › BJJ: mat time, your gas tank, what you work on, your hardest
 /// sessions (docs/tasks/R15, spec docs/metrics/80-performance-and-plan.md §7).
 
-const _phases = ['Drilling', 'Sparring', 'Open mat'];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _phases = [sandL10n.drilling, sandL10n.sparring, sandL10n.openMat];
+final _months = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 
 Map<String, Object?> _extra(TrainingSessionRow s) {
   try {
@@ -93,7 +94,7 @@ class BjjData {
 Map<String, double> matSplit(int start, int end, Map<String, Object?> x) {
   final out = {for (final p in _phases) p: 0.0};
   final marks = _list(x, 'phases')..sort((a, b) => ((a['at'] as num?) ?? 0).compareTo((b['at'] as num?) ?? 0));
-  String name(Object? n) => n == 'Open mat' ? 'Open mat' : n == 'Sparring' ? 'Sparring' : 'Drilling';
+  String name(Object? n) => n == 'Open mat' ? 'Open mat' : n == 'Sparring' ? 'Sparring' : sandL10n.drilling;
   if (marks.isNotEmpty) {
     for (final (i, m) in marks.indexed) {
       final from = i == 0 ? start : ((m['at'] as num).toInt()).clamp(start, end);
@@ -107,8 +108,8 @@ Map<String, double> matSplit(int start, int end, Map<String, Object?> x) {
     if (r['start'] is num && r['end'] is num) spar += math.max(0, (r['end'] as num).toInt() - (r['start'] as num).toInt());
   }
   spar = math.min(spar, end - start);
-  out['Sparring'] = spar.toDouble();
-  out['Drilling'] = (end - start - spar).toDouble();
+  out[sandL10n.sparring] = spar.toDouble();
+  out[sandL10n.drilling] = (end - start - spar).toDouble();
   return out;
 }
 
@@ -229,7 +230,7 @@ class _BjjPageState extends State<BjjPage> {
   Widget build(BuildContext context) {
     final db = AppScope.dbOf(context);
     return BackLabel(
-      'Data',
+      sandL10n.data,
       child: StreamBuilder<List<TrainingSessionRow>>(
         stream: db.watchTrainingSessions(),
         builder: (context, snap) {
@@ -253,7 +254,7 @@ class _BjjPageState extends State<BjjPage> {
                         ..._gas(context, d),
                         ..._tags(context, d),
                         ..._hardest(context, d),
-                        const SandSectionTitle('Belt and journal', top: Gap.s32),
+                        SandSectionTitle(sandL10n.beltAndJournal, top: Gap.s32),
                         _BeltAndJournal(sessions: [for (final s in all) if (s.sport == 'bjj' && s.endUtc != null) s]),
                       ],
               );
@@ -273,7 +274,7 @@ class _BjjPageState extends State<BjjPage> {
       final drop = _latest(d.dropSeries).$2!.round();
       story = 'The same rounds cost you less: heart rate $hr bpm lower, and it falls $drop bpm further in the minute after each round.';
     } else if (d.sessions == 0) {
-      story = 'Classes you log here build your mat hours, rounds, tags and hardest sessions.';
+      story = sandL10n.classesYouLogHereBuildYourMat;
     } else {
       story = '${d.sessions} ${d.sessions == 1 ? 'session' : 'sessions'} and ${d.rounds} ${d.rounds == 1 ? 'round' : 'rounds'} in the last $range.';
     }
@@ -285,7 +286,7 @@ class _BjjPageState extends State<BjjPage> {
             ? '↑ $rounded h on the $range before'
             : '$rounded h less than before';
     return [
-      ReadingHero(eyebrow: 'BJJ', value: Quantity.of(d.hours.toStringAsFixed(1), 'h'), color: c.strain, detail: 'on the mat', story: story),
+      ReadingHero(eyebrow: 'BJJ', value: Quantity.of(d.hours.toStringAsFixed(1), 'h'), color: c.strain, detail: sandL10n.onTheMat, story: story),
       if (word != null)
         Padding(
           padding: const EdgeInsets.only(top: Gap.s8),
@@ -300,9 +301,9 @@ class _BjjPageState extends State<BjjPage> {
     final colors = [c.strain.withValues(alpha: 0.22), c.strain.withValues(alpha: 0.55), c.strain];
     String label(DateTime t) => '${t.day} ${_months[t.month - 1]}';
     return [
-      const SandSectionTitle('Mat time per week', top: Gap.s32),
+      SandSectionTitle(sandL10n.matTimePerWeek, top: Gap.s32),
       if (total == 0)
-        Text('Finished BJJ sessions in this period show their weeks here.', style: SandType.footnote.copyWith(color: c.textTertiary))
+        Text(sandL10n.finishedBJJSessionsInThisPeriodShow, style: SandType.footnote.copyWith(color: c.textTertiary))
       else ...[
         SizedBox(
           height: 120,
@@ -356,18 +357,18 @@ class _BjjPageState extends State<BjjPage> {
     }
 
     return [
-      const SandSectionTitle('Your gas tank', top: Gap.s32),
+      SandSectionTitle(sandL10n.yourGasTank, top: Gap.s32),
       if (!d.hasGasTank || d.dropSeries.length < 4)
-        Text('Log rounds in your BJJ sessions to see this.', style: SandType.footnote.copyWith(color: c.textTertiary))
+        Text(sandL10n.logRoundsInYourBJJSessionsTo, style: SandType.footnote.copyWith(color: c.textTertiary))
       else ...[
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          col('Heart rate in rounds', d.hrSeries, wantFall: true),
+          col(sandL10n.heartRateInRounds, d.hrSeries, wantFall: true),
           const SizedBox(width: Gap.s16),
-          col('Drop in the minute after', d.dropSeries, wantFall: false),
+          col(sandL10n.dropInTheMinuteAfter, d.dropSeries, wantFall: false),
         ]),
         if (!d.fitter) ...[
           const SizedBox(height: Gap.s8),
-          Text('Not enough change yet to call it fitter.', style: SandType.footnote.copyWith(color: c.textTertiary)),
+          Text(sandL10n.notEnoughChangeYetToCallIt, style: SandType.footnote.copyWith(color: c.textTertiary)),
         ],
       ],
     ];
@@ -378,9 +379,9 @@ class _BjjPageState extends State<BjjPage> {
     final top = d.tags.isEmpty ? 1 : d.tags.first.$2;
     final least = d.leastTag;
     return [
-      const SandSectionTitle('What you work on', top: Gap.s32),
+      SandSectionTitle(sandL10n.whatYouWorkOn, top: Gap.s32),
       if (d.tags.isEmpty)
-        Text('Tag the techniques you log in a class to see what you work on.', style: SandType.footnote.copyWith(color: c.textTertiary))
+        Text(sandL10n.tagTheTechniquesYouLogInA, style: SandType.footnote.copyWith(color: c.textTertiary))
       else ...[
         for (final (tag, n) in d.tags)
           Padding(
@@ -420,9 +421,9 @@ class _BjjPageState extends State<BjjPage> {
   List<Widget> _hardest(BuildContext context, BjjData d) {
     final c = context.signal;
     return [
-      const SandSectionTitle('Your hardest sessions', top: Gap.s32),
+      SandSectionTitle(sandL10n.yourHardestSessions, top: Gap.s32),
       if (d.hardest.isEmpty)
-        Text('Sessions with a strap on show how hard they were.', style: SandType.footnote.copyWith(color: c.textTertiary))
+        Text(sandL10n.sessionsWithAStrapOnShowHow, style: SandType.footnote.copyWith(color: c.textTertiary))
       else
         SandGroup(children: [
           for (final h in d.hardest)
@@ -485,7 +486,7 @@ class _BeltAndJournal extends StatefulWidget {
 }
 
 class _BeltAndJournalState extends State<_BeltAndJournal> {
-  String _belt = 'White';
+  String _belt = sandL10n.white;
   int _stripes = 0;
   List<Map<String, Object?>> _promotions = const [];
   final _q = TextEditingController();
@@ -506,7 +507,7 @@ class _BeltAndJournalState extends State<_BeltAndJournal> {
     try {
       final p = await SharedPreferences.getInstance();
       setState(() {
-        _belt = p.getString('bjj.belt') ?? 'White';
+        _belt = p.getString('bjj.belt') ?? sandL10n.white;
         _stripes = p.getInt('bjj.stripes') ?? 0;
         _promotions = [for (final e in jsonDecode(p.getString('bjj.promotions') ?? '[]') as List) (e as Map).cast<String, Object?>()];
       });
@@ -538,8 +539,8 @@ class _BeltAndJournalState extends State<_BeltAndJournal> {
       final o = ((r['outcomes'] as List?) ?? const []).cast<String>();
       final name = (r['submission'] as String?)?.trim();
       if (name == null || name.isEmpty) continue;
-      if (o.contains('Submitted them')) subsFor[name.toLowerCase()] = (subsFor[name.toLowerCase()] ?? 0) + 1;
-      if (o.contains('Got submitted')) subsAgainst[name.toLowerCase()] = (subsAgainst[name.toLowerCase()] ?? 0) + 1;
+      if (o.contains(sandL10n.submittedThem)) subsFor[name.toLowerCase()] = (subsFor[name.toLowerCase()] ?? 0) + 1;
+      if (o.contains(sandL10n.gotSubmitted)) subsAgainst[name.toLowerCase()] = (subsAgainst[name.toLowerCase()] ?? 0) + 1;
     }
     final journal = [
       for (final s in all)
@@ -558,7 +559,7 @@ class _BeltAndJournalState extends State<_BeltAndJournal> {
               Expanded(child: Text('$_belt belt${_stripes == 0 ? '' : ', $_stripes stripe${_stripes == 1 ? '' : 's'}'}',
                   style: SandType.title.copyWith(color: c.text))),
               SandButton(
-                'Promoted?',
+                sandL10n.promoted,
                 color: c.sand,
                 kind: SandButtonKind.text,
                 height: 44,
@@ -573,18 +574,18 @@ class _BeltAndJournalState extends State<_BeltAndJournal> {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Promotion', style: SandType.title.copyWith(color: c.text)),
+                          Text(sandL10n.promotion, style: SandType.title.copyWith(color: c.text)),
                           const SizedBox(height: Gap.s12),
                           Wrap(spacing: Gap.s8, runSpacing: Gap.s8, children: [
                             for (final x in kBelts) Choice(x, selected: b == x, onTap: () => set(() => b = x)),
                           ]),
                           const SizedBox(height: Gap.s12),
                           Row(children: [
-                            Expanded(child: Text('Stripes', style: SandType.body.copyWith(color: c.text))),
+                            Expanded(child: Text(sandL10n.stripes, style: SandType.body.copyWith(color: c.text))),
                             NumStepper(value: st.toDouble(), onChanged: (v) => set(() => st = v.round().clamp(0, 4))),
                           ]),
                           const SizedBox(height: Gap.s12),
-                          PrimaryButton('Save, dated today', onPressed: () => Navigator.of(sheet).pop(true)),
+                          PrimaryButton(sandL10n.saveDatedToday, onPressed: () => Navigator.of(sheet).pop(true)),
                         ],
                       ),
                     ),
@@ -597,16 +598,16 @@ class _BeltAndJournalState extends State<_BeltAndJournal> {
               Text('${p['day']}: ${p['belt']}${(p['stripes'] as int) == 0 ? '' : ', ${p['stripes']} stripes'}',
                   style: SandType.footnote.copyWith(color: c.textSecondary)),
             if (rounds.isNotEmpty) ...[
-              const SandSectionTitle('Submissions', top: Gap.s24),
+              SandSectionTitle(sandL10n.submissions, top: Gap.s24),
               KeyValueTable([
-                ('Rounds logged', '${rounds.length}'),
+                (sandL10n.roundsLogged, '${rounds.length}'),
                 for (final e in (subsFor.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).take(6)) ('For: ${e.key}', '${e.value}'),
                 for (final e in (subsAgainst.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).take(6)) ('Against: ${e.key}', '${e.value}'),
               ]),
             ],
-            const SandSectionTitle('Technique journal', top: Gap.s24),
+            SandSectionTitle(sandL10n.techniqueJournal, top: Gap.s24),
             if (journal.isEmpty)
-              Text('Techniques you log in a class show here, searchable.',
+              Text(sandL10n.techniquesYouLogInAClassShow,
                   style: SandType.footnote.copyWith(color: c.textTertiary))
             else
               SandField(

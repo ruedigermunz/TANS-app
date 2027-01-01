@@ -12,6 +12,7 @@ import '../design/signal.dart';
 import 'training/common.dart' show showSandSheet;
 import '../devices/phone_places.dart';
 import '../design/sand_live.dart' show SandField;
+import '../sand_l10n.dart';
 
 /// Your places: the ones you named, and the ones you keep returning to that
 /// have no name yet. Recognition uses them (docs/metrics/42).
@@ -71,13 +72,13 @@ class _PlacesScreenState extends State<PlacesScreen> {
     final perm = _perm;
     final canName = perm == PlacesPermission.always || perm == PlacesPermission.whenInUse;
     return SandPage(
-      title: 'Places',
+      title: sandL10n.places,
       tone: Tone.today,
       quietSky: true,
       leading: const BackLink(),
       children: [
         Text(
-          'Where you are is the strongest clue to what an activity was. Places stay on this phone.',
+          sandL10n.whereYouAreIsTheStrongestClue,
           style: SandType.subhead.copyWith(color: c.textSecondary),
         ),
         if (perm != null && perm != PlacesPermission.always && perm != PlacesPermission.unavailable) ...[
@@ -88,16 +89,16 @@ class _PlacesScreenState extends State<PlacesScreen> {
               children: [
                 Text(
                   perm == PlacesPermission.denied
-                      ? 'Location is off for SAND in Settings.'
+                      ? sandL10n.locationIsOffForSANDInSettings
                       : perm == PlacesPermission.whenInUse
-                          ? 'Allow "Always" so visits are noted in the background.'
-                          : 'Turn on places so the visits you make are noted.',
+                          ? sandL10n.allowAlwaysSoVisitsAreNotedIn
+                          : sandL10n.turnOnPlacesSoTheVisitsYou,
                   style: SandType.body.copyWith(color: c.text),
                 ),
                 if (perm != PlacesPermission.denied) ...[
                   const SizedBox(height: Gap.s16),
                   SandButton(
-                    perm == PlacesPermission.whenInUse ? 'Allow Always' : 'Turn on places',
+                    perm == PlacesPermission.whenInUse ? 'Allow Always' : sandL10n.turnOnPlaces,
                     color: c.sand,
                     height: 44,
                     onTap: () async {
@@ -119,14 +120,14 @@ class _PlacesScreenState extends State<PlacesScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SandSectionTitle(
-                  'Your places',
+                  sandL10n.yourPlaces,
                   top: Gap.s32,
                   link: canName ? 'Name where I am' : null,
                   onLink: _here,
                   tone: Tone.today,
                 ),
                 if (places.isEmpty)
-                  Text('None yet.', style: SandType.subhead.copyWith(color: c.textTertiary))
+                  Text(sandL10n.noneYet2, style: SandType.subhead.copyWith(color: c.textTertiary))
                 else
                   SandGroup(children: [
                     for (final p in places)
@@ -138,7 +139,7 @@ class _PlacesScreenState extends State<PlacesScreen> {
                           subtitle: kPlaceKindTitles[p.kind] ?? p.kind,
                           trailing: Semantics(
                             button: true,
-                            label: 'Remove',
+                            label: sandL10n.remove,
                             child: SandPress(
                               onTap: () => db.deletePlace(p.id),
                               child: SizedBox(
@@ -152,12 +153,12 @@ class _PlacesScreenState extends State<PlacesScreen> {
                       ),
                   ]),
                 if (unnamed.isNotEmpty) ...[
-                  const SandSectionTitle('Places you go often', top: Gap.s32),
+                  SandSectionTitle(sandL10n.placesYouGoOften, top: Gap.s32),
                   SandGroup(children: [
                     for (final u in unnamed.take(8))
                       SandRow(
                         leading: SandIcon(SandIcons.addPlace, size: 18, color: c.textSecondary),
-                        title: 'Unnamed place',
+                        title: sandL10n.unnamedPlace,
                         subtitle: '${u.visits} visits, ${u.hours} h in all',
                         onTap: () => _name(u.lat, u.lon),
                       ),
@@ -203,13 +204,13 @@ class _NameSheetState extends State<_NameSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Name this place', style: SandType.title.copyWith(color: c.text)),
+        Text(sandL10n.nameThisPlace, style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s16),
-        PlaceNameField(controller: _name, hint: 'e.g. Cult Indiranagar', onSubmitted: _done),
+        PlaceNameField(controller: _name, hint: sandL10n.eGCultIndiranagar, onSubmitted: _done),
         const SizedBox(height: Gap.s16),
         PlaceKindChips(kind: _kind, onChanged: (k) => setState(() => _kind = k)),
         const SizedBox(height: Gap.s24),
-        SandButton('Save', color: c.sand, onTap: _done),
+        SandButton(sandL10n.save, color: c.sand, onTap: _done),
       ],
     );
   }

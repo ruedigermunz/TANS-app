@@ -6,6 +6,7 @@ import '../../design/sand_add.dart' show TagChips;
 import '../../design/sand_ui.dart';
 import '../../design/signal.dart';
 import 'common.dart' show showSandSheet;
+import '../../sand_l10n.dart';
 
 /// The free weights a sheet is about: from an exercise card only its own
 /// kind shows; from You, all of them.
@@ -45,10 +46,10 @@ Future<void> showLiftUnits(BuildContext context, {FreeWeight? only}) => showSand
                 ],
               );
           final title = switch (only) {
-            null => 'Weights',
-            FreeWeight.bar => 'Plates',
-            FreeWeight.dumbbell => 'Dumbbells',
-            FreeWeight.kettlebell => 'Kettlebells',
+            null => sandL10n.weights,
+            FreeWeight.bar => sandL10n.plates,
+            FreeWeight.dumbbell => sandL10n.dumbbells,
+            FreeWeight.kettlebell => sandL10n.kettlebells,
           };
           return Column(
             mainAxisSize: MainAxisSize.min,
@@ -58,24 +59,24 @@ Future<void> showLiftUnits(BuildContext context, {FreeWeight? only}) => showSand
               const SizedBox(height: Gap.s4),
               Text(
                   only == null
-                      ? 'Machines are set on their own card. Sets you have logged keep their weight.'
-                      : 'Stays as you set it. Sets you have logged keep their weight.',
+                      ? sandL10n.machinesAreSetOnTheirOwnCard
+                      : sandL10n.staysAsYouSetItSetsYou,
                   style: SandType.footnote.copyWith(color: c.textSecondary)),
               const SizedBox(height: Gap.s16),
               Segmented(
                 expand: true,
-                options: const ['Kilograms', 'Pounds'],
+                options: [sandL10n.kilograms, sandL10n.pounds],
                 index: l.unit.index,
                 onChanged: (i) => setWeightUnit(WeightUnit.values[i]),
               ),
               if (shows(FreeWeight.bar))
-                steps('Smallest plate', 'The lightest plate you can put on a bar.', LiftUnits.plateChoices(l.unit), l.plate,
+                steps(sandL10n.smallestPlate, sandL10n.theLightestPlateYouCanPutOn, LiftUnits.plateChoices(l.unit), l.plate,
                     (v) => l.copyWith(plate: v)),
               if (shows(FreeWeight.dumbbell))
-                steps('Dumbbells go up by', 'The gap between one pair and the next.', LiftUnits.dumbbellChoices(l.unit), l.dumbbell,
+                steps(sandL10n.dumbbellsGoUpBy, sandL10n.theGapBetweenOnePairAndThe, LiftUnits.dumbbellChoices(l.unit), l.dumbbell,
                     (v) => l.copyWith(dumbbell: v)),
               const SizedBox(height: Gap.s24),
-              SandButton('Done', color: c.sand, onTap: () => Navigator.of(sheet).pop()),
+              SandButton(sandL10n.done, color: c.sand, onTap: () => Navigator.of(sheet).pop()),
             ],
           );
         },
@@ -98,11 +99,10 @@ Future<void> showMachineStack(BuildContext context, {required MachineAt at, requ
             children: [
               Text(name, style: SandType.title.copyWith(color: c.text)),
               const SizedBox(height: Gap.s4),
-              Text('Set it once. SAND keeps it for this machine${at.place == null ? '' : ' at this gym'}; '
-                  'the weight you have now stays.',
+              Text('Set it once. SAND keeps it for this machine${at.place == null ? '' : ' at this gym'}; ${sandL10n.theWeightYouHaveNowStays}',
                   style: SandType.footnote.copyWith(color: c.textSecondary)),
               const SizedBox(height: Gap.s24),
-              Text('Each plate on the stack', style: SandType.headline.copyWith(color: c.text)),
+              Text(sandL10n.eachPlateOnTheStack, style: SandType.headline.copyWith(color: c.text)),
               const SizedBox(height: Gap.s8),
               TagChips(
                 tags: [for (final v in LiftUnits.stackChoices(l.unit)) w(v)],
@@ -110,9 +110,9 @@ Future<void> showMachineStack(BuildContext context, {required MachineAt at, requ
                 onToggle: (t) => saveStack(at, (step: LiftUnits.stackChoices(l.unit).firstWhere((v) => w(v) == t), addOn: now.addOn)),
               ),
               const SizedBox(height: Gap.s24),
-              Text('Add-on plate', style: SandType.headline.copyWith(color: c.text)),
+              Text(sandL10n.addOnPlate, style: SandType.headline.copyWith(color: c.text)),
               const SizedBox(height: Gap.s4),
-              Text('The small plate some stacks have on a peg or magnet.', style: SandType.footnote.copyWith(color: c.textSecondary)),
+              Text(sandL10n.theSmallPlateSomeStacksHaveOn, style: SandType.footnote.copyWith(color: c.textSecondary)),
               const SizedBox(height: Gap.s8),
               Segmented(
                 expand: true,
@@ -121,7 +121,7 @@ Future<void> showMachineStack(BuildContext context, {required MachineAt at, requ
                 onChanged: (i) => saveStack(at, (step: now.step, addOn: addOns[i])),
               ),
               const SizedBox(height: Gap.s24),
-              SandButton('Done', color: c.sand, onTap: () => Navigator.of(sheet).pop()),
+              SandButton(sandL10n.done, color: c.sand, onTap: () => Navigator.of(sheet).pop()),
             ],
           );
         },

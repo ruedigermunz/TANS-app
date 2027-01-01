@@ -3,11 +3,12 @@ import 'package:store/store.dart';
 
 import 'days.dart';
 import 'training.dart';
+import '../sand_l10n.dart';
 
 // What planned sessions usually cost and which days are hard (docs/metrics/80
 // §2–5). Descriptive: nothing here predicts.
 
-const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+final _weekdays = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
 
 DateTime _day(DateTime t, [int plusDays = 0]) => DateTime(t.year, t.month, t.day + plusDays);
 

@@ -29,7 +29,7 @@ class _PlanCard extends StatelessWidget {
       if (due.isEmpty) {
         body = Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Text('Rest', style: SandType.subhead.copyWith(color: c.textTertiary)),
+          child: Text(sandL10n.rest, style: SandType.subhead.copyWith(color: c.textTertiary)),
         );
       } else {
         body = Column(

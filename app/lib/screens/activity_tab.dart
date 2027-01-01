@@ -31,12 +31,13 @@ import 'training/common.dart' show Choice, showSandSheet, sportIcon;
 import 'training/programs_screen.dart';
 import 'strap_entry.dart' show strapSync;
 import 'training/training_section.dart' show sessionPage, startPlanned;
+import '../sand_l10n.dart';
 part 'activity_week_data.dart';
 part 'activity_plan_card.dart';
 part 'activity_cards.dart';
 
-const _dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const _monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+final _dayNames = [sandL10n.monday, sandL10n.tuesday, sandL10n.wednesday, sandL10n.thursday, sandL10n.friday, sandL10n.saturday, sandL10n.sunday];
+final _monthNames = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.may, sandL10n.jun, sandL10n.jul, sandL10n.aug, sandL10n.sep, sandL10n.oct, sandL10n.nov, sandL10n.dec];
 
 String _short(DateTime d) => '${d.day} ${_monthNames[d.month - 1]}';
 
@@ -160,11 +161,11 @@ class _ActivityTabState extends State<ActivityTab> {
                 tone: Tone.activity,
                 header: PullSyncHeader(builder: (sync) => PeriodHeader(
  syncLine: sync,
-                  title: past ? 'Week of ${_short(shownMonday)}' : 'This week',
+                  title: past ? 'Week of ${_short(shownMonday)}' : sandL10n.thisWeek,
                   line: [_range(shownMonday), ?w?.programLine].join(' · '),
                   actions: [
                     SandButton(
-                      'Programs',
+                      sandL10n.programs,
                       icon: SandIcons.program,
                       color: c.strain,
                       kind: SandButtonKind.tinted,
@@ -226,7 +227,7 @@ class _ActivityTabState extends State<ActivityTab> {
       } else if (expected < usual * 0.85) {
         word = '↓ Below your usual ${usual.round()}';
       } else {
-        word = 'About your usual';
+        word = sandL10n.aboutYourUsual;
       }
     }
     final sentence = past
@@ -250,9 +251,9 @@ class _ActivityTabState extends State<ActivityTab> {
       label: [
         if (!nothing)
           past
-              ? 'pts that week'
+              ? sandL10n.ptsThatWeek
               : planned == null
-              ? 'pts so far'
+              ? sandL10n.ptsSoFar
               : 'pts so far, about ${planned.round()} planned',
         if (missing > 0) '$missing ${missing == 1 ? 'day' : 'days'} not measured',
       ].join(', '),
@@ -263,7 +264,7 @@ class _ActivityTabState extends State<ActivityTab> {
         planned: past ? List.filled(7, null) : _plannedShown(wp, usual),
         todayIndex: wp.todayIndex,
         usualDay: usual == null ? null : (usual / 7 * 0.8, usual / 7 * 1.2),
-        semanticLabel: 'Load per day this week',
+        semanticLabel: sandL10n.loadPerDayThisWeek,
         marks: {
           for (final (i, cov) in _coverage.indexed)
             if (past || i <= wp.todayIndex)
@@ -280,7 +281,7 @@ class _ActivityTabState extends State<ActivityTab> {
 
   List<Widget> _bySport(BuildContext context, _WeekData w) {
     final cards = <Widget>[];
-    for (final (sport, name) in const [('lift', 'Lifting'), ('bjj', 'BJJ'), ('run', 'Running'), ('swim', 'Swimming')]) {
+    for (final (sport, name) in [('lift', sandL10n.lifting), ('bjj', 'BJJ'), ('run', sandL10n.running), ('swim', sandL10n.swimming)]) {
       final done = w.done.where((s) => s.sport == sport).toList();
       final plannedN = w.plannedBySport[sport] ?? 0;
       if (plannedN == 0 && done.isEmpty) continue;
@@ -333,14 +334,14 @@ class _ActivityTabState extends State<ActivityTab> {
       );
     }
     if (cards.isEmpty) return const [];
-    return [const SandSectionTitle('By sport', tone: Tone.activity), DashGrid(cards)];
+    return [SandSectionTitle(sandL10n.bySport, tone: Tone.activity), DashGrid(cards)];
   }
 
   List<Widget> _plan(BuildContext context, _WeekData w) {
     // No plan: Programs sits in the header; nothing to show here.
     if (w.sessions.every((d) => d.isEmpty)) return const [];
     return [
-      const SandSectionTitle('The plan', tone: Tone.activity),
+      SandSectionTitle(sandL10n.thePlan, tone: Tone.activity),
       _PlanCard(week: w, past: _back > 0),
     ];
   }
@@ -357,8 +358,8 @@ class _ActivityTabState extends State<ActivityTab> {
     final items = _recent(context, sessions, t, days, limit: 4);
     return [
       SandSectionTitle(
-        'Recent',
-        link: 'All',
+        sandL10n.recent,
+        link: sandL10n.all,
         tone: Tone.activity,
         onLink: () => openPage(context, _AllActivities(items: _recent(context, sessions, t, days, rich: 4))),
       ),
