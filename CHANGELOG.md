@@ -1,0 +1,39 @@
+# Changelog
+
+Fork notes: This fork of [rohit0709/sand-app](https://github.com/rohit0709/sand-app) is built unsigned via Codemagic and GitHub Actions, then sideloaded.
+
+All notable changes in this fork are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.2.1] - 2027-01-01
+
+Fork of SAND 0.2.0. App version in `app/pubspec.yaml`: `0.2.1+684`.
+
+### Added
+
+- Strap firmware on the Strap page. ([#5](https://github.com/ruedigermunz/sand-app/pull/5))
+- Strain, Recovery and Sleep score rings on the Today hero card. ([#5](https://github.com/ruedigermunz/sand-app/pull/5))
+- Restore from a SAND export on You. ([#6](https://github.com/ruedigermunz/sand-app/pull/6))
+- Live heart-rate card on the Strap screen, with BPM and a scrolling trace. ([#8](https://github.com/ruedigermunz/sand-app/pull/8))
+- Food log on the Nutrition tab, with recents, favourites and barcode scan via Open Food Facts (ported from OpenStrap Edge, AGPL). ([#9](https://github.com/ruedigermunz/sand-app/pull/9))
+- Nightly relative SpO2 estimate on the Data tab (OpenStrap). Estimate, not medical. ([#10](https://github.com/ruedigermunz/sand-app/pull/10))
+- German localization that follows the iPhone language. ([#11](https://github.com/ruedigermunz/sand-app/pull/11))
+
+### Changed
+
+- Home rings show SAND's Reserve, Load and sleep-need values. OpenStrap is used only when SAND has no value, and that ring is marked `est.`. ([#8](https://github.com/ruedigermunz/sand-app/pull/8))
+- You shows the real version, CI build number and short SHA, for example `SAND 0.2.1 (build N)`. ([#8](https://github.com/ruedigermunz/sand-app/pull/8))
+
+### Fixed
+
+- The Today hero beach fills the card when the rings, a long verdict, the learning bar or bedtime make it taller. ([#8](https://github.com/ruedigermunz/sand-app/pull/8))
+
+### Build & CI
+
+- GitHub Actions workflow builds an unsigned iOS IPA. ([#1](https://github.com/ruedigermunz/sand-app/pull/1))
+- The unsigned IPA job runs on `macos-latest`. ([#2](https://github.com/ruedigermunz/sand-app/pull/2))
+- Tests run on Ubuntu so Mac runners stay free for the IPA build. ([#3](https://github.com/ruedigermunz/sand-app/pull/3))
+- Codemagic workflow builds the same unsigned IPA when GitHub Mac runners are unavailable. ([#4](https://github.com/ruedigermunz/sand-app/pull/4))
+- Codemagic emails IPA download links to `NOTIFY_EMAIL`. ([#7](https://github.com/ruedigermunz/sand-app/pull/7))
+- GitHub Actions and Codemagic pass the commit-count build number and short SHA into the IPA. ([#8](https://github.com/ruedigermunz/sand-app/pull/8))
