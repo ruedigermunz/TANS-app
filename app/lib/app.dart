@@ -36,6 +36,24 @@ import 'design/sand_motion_nav.dart' show SandRoute;
 /// Light, dark or follow the system. Shared so the You tab can change it.
 final appearance = ValueNotifier<ThemeMode>(ThemeMode.system);
 
+/// Bumped after a restore so [SandRoot] rebuilds every tab from the new data.
+final sandEpoch = ValueNotifier<int>(0);
+
+/// Reloads Today and the other tabs after the database was replaced.
+void reloadSandApp() => sandEpoch.value++;
+
+/// Host that rebuilds [TrainingOsApp] when [sandEpoch] changes.
+class SandRoot extends StatelessWidget {
+  const SandRoot({super.key, required this.db});
+  final AppDatabase db;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+        valueListenable: sandEpoch,
+        builder: (_, epoch, _) => TrainingOsApp(key: ValueKey(epoch), db: db, intro: epoch == 0),
+      );
+}
+
 const _appearanceKey = 'appearance';
 
 /// Restores the saved choice, and saves every change after it.

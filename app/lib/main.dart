@@ -17,7 +17,7 @@ Future<void> main() async {
   loadProfile().then((_) => followWeightLog(db));
   loadLiftUnits();
   loadAppearance();
-  runApp(TrainingOsApp(db: db));
+  runApp(SandRoot(db: db));
   // Save strap history to the database, and reconnect a remembered strap.
   strapAutoStart(db);
 }

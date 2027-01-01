@@ -57,6 +57,10 @@ void main() {
         // You opens from Today's header.
         await tester.tap(find.byIcon(SandIcons.you));
         await settleWithDb(tester);
+        await tester.scrollUntilVisible(find.text('Restore from SAND export'), 200);
+        expect(find.text('Export everything'), findsOneWidget);
+        expect(find.text('Restore from SAND export'), findsOneWidget);
+        expect(find.text('Bring your history'), findsOneWidget);
         await openAndBack(tester, find.text('Body'), 'Measurements');
         await unmount(tester, db);
       });
