@@ -181,6 +181,11 @@ StrapSample _sample(StrapSampleRow r) => StrapSample(
       opticalRaw: r.opticalRaw,
       ambientRaw: r.ambientRaw,
       skinTempC: r.skinTempC,
+      spo2Red: r.spo2Red,
+      spo2Ir: r.spo2Ir,
+      spo2RedAc: r.spo2RedAc,
+      spo2IrAc: r.spo2IrAc,
+      spo2Raw: r.spo2Raw,
       layoutVersion: r.layoutVersion,
     );
 

@@ -13,6 +13,7 @@ class ImportedDay {
     this.restingHr,
     this.breathing,
     this.asleepHours,
+    this.spo2Pct,
   });
 
   /// The calendar day woken on, local midnight.
@@ -22,6 +23,9 @@ class ImportedDay {
   final double? restingHr;
   final double? breathing;
   final double? asleepHours;
+
+  /// WHOOP export "Blood oxygen %". Reference only; SAND's own estimate is relative.
+  final double? spo2Pct;
 
   bool get fromWhoop => source == DataSource.whoopExport;
 }
@@ -60,8 +64,9 @@ Future<List<ImportedDay>> importedDays(AppDatabase db, {DateTime? before}) async
       restingHr: c?.restingHr,
       breathing: s?.respiratoryRate,
       asleepHours: asleep,
+      spo2Pct: (c?.spo2Pct ?? 0) > 0 ? c!.spo2Pct : null,
     );
-    if (d.hrv == null && d.restingHr == null && d.breathing == null && d.asleepHours == null) continue;
+    if (d.hrv == null && d.restingHr == null && d.breathing == null && d.asleepHours == null && d.spo2Pct == null) continue;
     if (before != null && !d.date.isBefore(DateTime(before.year, before.month, before.day))) continue;
     final had = byDay[parts[1]];
     if (had == null || (!had.fromWhoop && d.fromWhoop)) byDay[parts[1]] = d;
