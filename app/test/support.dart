@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:model/model.dart';
 import 'package:store/store.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:training_os/app.dart';
 import 'package:training_os/data/clock.dart';
 import 'package:training_os/data/nightly.dart';
@@ -64,6 +65,13 @@ Future<void> pumpApp(WidgetTester tester, AppDatabase db, Size size, ThemeMode m
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   appearance.value = mode;
+  PackageInfo.setMockInitialValues(
+    appName: 'SAND',
+    packageName: 'dev.trainingos.trainingOs',
+    version: '0.2.1',
+    buildNumber: '1',
+    buildSignature: '',
+  );
   // Reduce Motion on: continuous animations (the sand clock) stop, so the
   // tree can settle; also exercises that path.
   tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);

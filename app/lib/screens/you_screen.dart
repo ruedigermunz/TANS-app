@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:store/store.dart';
 
 import '../app.dart' show appearance, reloadSandApp;
+import '../data/app_version.dart';
 import '../data/clock.dart';
 import '../data/database.dart';
 import '../data/lift_units.dart';
@@ -40,10 +41,6 @@ import 'training/common.dart' show showSandSheet;
 import 'training/lift_units_sheet.dart';
 import 'you_export_sheet.dart';
 import 'you_restore_sheet.dart';
-
-/// The version shown in About; keep in step with pubspec.yaml (`0.1.0+1`).
-const kSandVersion = '0.1.0';
-const kSandBuild = '1';
 
 /// Strap, body, notifications, appearance, data and about (docs/design/you-page.md).
 class YouScreen extends StatefulWidget {
@@ -197,7 +194,7 @@ class _YouScreenState extends State<YouScreen> {
         ]),
         const SizedBox(height: Gap.s32),
         SandGroup(divided: false, children: [
-          SandRow(title: 'SAND 0.1 · open source', onTap: () => showSandSheet<void>(context, (_) => const _AboutSheet())),
+          const _VersionRow(),
         ]),
         const SizedBox(height: Space.xxl),
         const Center(child: SandMark()),
@@ -365,8 +362,34 @@ class _ExportRowState extends State<_ExportRow> {
       );
 }
 
+class _VersionRow extends StatefulWidget {
+  const _VersionRow();
+
+  @override
+  State<_VersionRow> createState() => _VersionRowState();
+}
+
+class _VersionRowState extends State<_VersionRow> {
+  SandVersion? _version;
+
+  @override
+  void initState() {
+    super.initState();
+    SandVersion.load().then((v) {
+      if (mounted) setState(() => _version = v);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => SandRow(
+        title: _version?.row ?? 'SAND · open source',
+        onTap: () => showSandSheet<void>(context, (_) => _AboutSheet(version: _version)),
+      );
+}
+
 class _AboutSheet extends StatelessWidget {
-  const _AboutSheet();
+  const _AboutSheet({this.version});
+  final SandVersion? version;
 
   @override
   Widget build(BuildContext context) {
@@ -374,11 +397,12 @@ class _AboutSheet extends StatelessWidget {
     final check = OpenStrapCheck.run();
     final rmssd = check.rmssdMs?.toStringAsFixed(2) ?? '–';
     final crc = check.crc8 == null ? 'not part of the web build' : '0x${check.crc8!.toRadixString(16).padLeft(2, '0')}';
+    final shown = version;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('SAND $kSandVersion (build $kSandBuild)', style: SandType.title.copyWith(color: c.text)),
+        Text(shown?.about ?? 'SAND', style: SandType.title.copyWith(color: c.text)),
         const SizedBox(height: Gap.s8),
         Text('Open source, AGPL-3.0', style: SandType.body.copyWith(color: c.textSecondary)),
         const SizedBox(height: Gap.s4),
@@ -389,7 +413,7 @@ class _AboutSheet extends StatelessWidget {
           kind: SandButtonKind.tinted,
           color: c.sand,
           height: 44,
-          onTap: () => showLicensePage(context: context, applicationName: 'SAND', applicationVersion: kSandVersion),
+          onTap: () => showLicensePage(context: context, applicationName: 'SAND', applicationVersion: shown?.version),
         ),
         const SizedBox(height: Gap.s24),
         Text('Self-check', style: SandType.headline.copyWith(color: c.text)),
@@ -405,7 +429,7 @@ class _AboutSheet extends StatelessWidget {
           summary: 'Metrics test RMSSD $rmssd ms (expected ${OpenStrapCheck.expectedRmssd}). Protocol CRC-8 $crc.',
           citation: 'Reference test shipped with SAND',
           confidence: check.passed ? 'Passed' : 'Failed',
-          version: 'SAND $kSandVersion',
+          version: shown?.about ?? 'SAND',
         )),
       ],
     );

@@ -2,40 +2,54 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../data/home_scores.dart';
 import 'sand_tide.dart' show TideScene;
 import 'sand_ui.dart';
 import 'signal.dart';
 
 /// Three circular scores at the top of Today's tide window: Strain, Recovery,
-/// Sleep. Empty rings show `--` when a value is null.
+/// Sleep. Empty rings show `--` when a value is null. An estimated ring is
+/// drawn lighter and labelled est.
 class ScoreRings extends StatelessWidget {
   const ScoreRings({
     super.key,
-    this.strainPct,
-    this.recoveryPct,
-    this.sleepPct,
+    this.strain,
+    this.recovery,
+    this.sleep,
     this.scene,
+    this.onStrain,
+    this.onRecovery,
+    this.onSleep,
   });
 
-  final double? strainPct;
-  final double? recoveryPct;
-  final double? sleepPct;
+  final HomeScore? strain;
+  final HomeScore? recovery;
+  final HomeScore? sleep;
   final TideScene? scene;
+  final VoidCallback? onStrain;
+  final VoidCallback? onRecovery;
+  final VoidCallback? onSleep;
 
   @override
   Widget build(BuildContext context) {
     final c = context.signal;
     final ink = scene?.ink ?? c.text;
     final ink2 = scene?.ink2 ?? c.textSecondary;
-    Widget ring(String label, double? pct, Color tint) =>
-        _MiniRing(label: label, pct: pct, color: tint, ink: ink, ink2: ink2);
+    Widget ring(String label, HomeScore? score, Color tint, VoidCallback? onTap) => _MiniRing(
+          label: label,
+          score: score,
+          color: tint,
+          ink: ink,
+          ink2: ink2,
+          onTap: onTap,
+        );
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        ring('Strain', strainPct, c.strain),
-        ring('Recovery', recoveryPct, c.recovery),
-        ring('Sleep', sleepPct, c.sleep),
+        ring('Strain', strain, c.strain, onStrain),
+        ring('Recovery', recovery, c.recovery, onRecovery),
+        ring('Sleep', sleep, c.sleep, onSleep),
       ],
     );
   }
@@ -44,24 +58,33 @@ class ScoreRings extends StatelessWidget {
 class _MiniRing extends StatelessWidget {
   const _MiniRing({
     required this.label,
-    required this.pct,
+    required this.score,
     required this.color,
     required this.ink,
     required this.ink2,
+    this.onTap,
   });
 
   final String label;
-  final double? pct;
+  final HomeScore? score;
   final Color color, ink, ink2;
+  final VoidCallback? onTap;
 
   static const size = 44.0;
   static const stroke = 3.5;
 
   @override
   Widget build(BuildContext context) {
-    final text = pct == null ? '--' : '${pct!.round()} %';
-    return Semantics(
-      label: pct == null ? '$label, not enough data' : '$label $text',
+    final pct = score?.pct;
+    final estimated = score?.estimated ?? false;
+    final text = pct == null ? '--' : '${pct.round()} %';
+    final ring = Semantics(
+      button: onTap != null,
+      label: pct == null
+          ? '$label, not enough data'
+          : estimated
+              ? '$label $text, estimate'
+              : '$label $text',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -70,8 +93,8 @@ class _MiniRing extends StatelessWidget {
             height: size,
             child: CustomPaint(
               painter: _RingPainter(
-                progress: pct == null ? 0 : (pct! / 100).clamp(0.0, 1.0),
-                color: color,
+                progress: pct == null ? 0 : (pct / 100).clamp(0.0, 1.0),
+                color: estimated ? color.withValues(alpha: 0.55) : color,
                 track: ink.withValues(alpha: 0.22),
                 stroke: stroke,
               ),
@@ -84,10 +107,12 @@ class _MiniRing extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(label, style: SandType.tabLabel.copyWith(color: ink2)),
+          Text(estimated ? '$label · est.' : label, style: SandType.tabLabel.copyWith(color: ink2)),
         ],
       ),
     );
+    if (onTap == null) return ring;
+    return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: ring);
   }
 }
 

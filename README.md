@@ -64,7 +64,7 @@ Dieser Fork baut eine **unsignierte** IPA. Du lädst sie herunter und signierst 
 
 1. Öffne den Tab **[Actions](https://github.com/ruedigermunz/sand-app/actions)** und den Workflow **Build SAND iOS IPA**.
 2. Öffne den neuesten erfolgreichen Lauf (Push auf `main`, Pull Request oder **Run workflow**).
-3. Lade unter **Artifacts** die Datei `SAND-<Version>-<SHA>-unsigned` herunter. Das ist ein ZIP; darin liegt die `.ipa`. Die Datei bleibt 30 Tage gespeichert. Name und Größe stehen auch in der Job-Zusammenfassung.
+3. Lade unter **Artifacts** die Datei `SAND-<Version>-<Build>-<SHA>-unsigned` herunter. Das ist ein ZIP; darin liegt die `.ipa`. Die Datei bleibt 30 Tage gespeichert. Name und Größe stehen auch in der Job-Zusammenfassung.
 4. **SideStore:** IPA aufs iPhone legen und in SideStore über **+** bzw. Teilen installieren. SideStore signiert sie mit deiner Apple-ID.
 5. **Signing-Dienst:** die unsignierte IPA hochladen, die signierte App installieren. Die App-ID möglichst unverändert lassen.
 

@@ -36,7 +36,7 @@ SAND is not a medical device and does not give medical advice. Its numbers are e
 | Phosphor icons | `app/assets/fonts/Phosphor-*.ttf` | MIT (`app/assets/fonts/Phosphor-LICENSE.txt`) |
 | Exercise list, from free-exercise-db (github.com/yuhonas/free-exercise-db) | `app/assets/data/exercises.json` | Public domain |
 | SQLite, compiled for the web build | `app/web/sqlite3.wasm` | Public domain |
-| OpenStrap analytics score methods, ported | `packages/metrics/lib/src/scores.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
+| OpenStrap analytics score methods, ported; used on Today only when SAND has no Reserve, Load or sleep-need value | `packages/metrics/lib/src/scores.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |
 | OpenStrap protocol WHOOP 5 HELLO firmware offsets | `packages/strap/lib/src/control.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap protocol SpO2 channel offsets (WHOOP 4 red/IR, WHOOP 5 candidate byte and layout-20 red/IR blocks) | `packages/strap/lib/src/history.dart` | AGPL-3.0 (github.com/OpenStrap/protocol) |
 | OpenStrap analytics relative oxygen-desaturation method | `packages/metrics/lib/src/spo2.dart` | AGPL-3.0 (github.com/OpenStrap/analytics) |

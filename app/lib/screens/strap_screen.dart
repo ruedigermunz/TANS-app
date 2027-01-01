@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../design/components.dart' show BackLink;
-import '../design/sand_motion.dart' show SandDigits;
+import '../design/live_hr_card.dart';
 import '../design/sand_ui.dart';
+import 'reading_data.dart' show baselineOf;
 import '../design/signal.dart';
 import '../data/clock.dart';
 import '../data/database.dart';
@@ -65,30 +66,11 @@ class _StrapScreenState extends State<StrapScreen> {
 
             if (live) ...[
               const SizedBox(height: Gap.s16),
-              SandCard(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Heart rate now', style: SandType.subhead.copyWith(color: c.textSecondary)),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
-                            children: [
-                              SandDigits(hr == null ? '–' : '$hr', style: SandType.display.copyWith(color: c.heart)),
-                              const SizedBox(width: Gap.s8),
-                              Text('bpm', style: SandType.subhead.copyWith(color: c.textSecondary)),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (hr != null) _Pulse(bpm: hr, color: c.heart),
-                  ],
-                ),
+              LiveHrCard(
+                bpm: hr,
+                rr: l.rr,
+                moving: _freshMotion(l),
+                usualHrvMs: _usualHrv(context),
               ),
               const SandSectionTitle('Device', top: Gap.s32),
               _DeviceGroup(link: l),
@@ -211,70 +193,19 @@ class _StrapScreenState extends State<StrapScreen> {
   static String _signalWords(int rssi) => rssi >= -60 ? 'Close by' : (rssi >= -80 ? 'Nearby' : 'Far, bring it closer');
 }
 
-/// A small dot that beats at the live heart rate.
-class _Pulse extends StatefulWidget {
-  const _Pulse({required this.bpm, required this.color});
-  final int bpm;
-  final Color color;
-
-  @override
-  State<_Pulse> createState() => _PulseState();
+/// Motion from the last few seconds of the strap stream, or null when none arrived.
+bool? _freshMotion(Whoop4Link link) {
+  final at = link.motionAt;
+  if (at == null || link.strapMoving == null) return null;
+  if (DateTime.now().difference(at) > const Duration(seconds: 4)) return null;
+  return link.strapMoving;
 }
 
-class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
-  late final AnimationController _a = AnimationController(vsync: this, duration: _period);
-  bool _running = false;
-
-  /// The beat plays at the heart rate; under Reduce Motion the dot stands still at rest.
-  void _sync() {
-    final go = !Motion.still(context);
-    if (go == _running) return;
-    _running = go;
-    if (go) {
-      _a.repeat();
-    } else {
-      _a
-        ..stop()
-        ..value = 1;
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _sync();
-  }
-
-  Duration get _period => Duration(milliseconds: (60000 / widget.bpm.clamp(30, 220)).round());
-
-  @override
-  void didUpdateWidget(_Pulse old) {
-    super.didUpdateWidget(old);
-    if (old.bpm != widget.bpm) {
-      _a.duration = _period;
-      if (_running) _a.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _a.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _a,
-    builder: (context, _) {
-      final t = Curves.easeOut.transform(1 - _a.value);
-      return Container(
-        width: 14 + 6 * t,
-        height: 14 + 6 * t,
-        margin: const EdgeInsets.only(bottom: 10, right: 4),
-        decoration: BoxDecoration(shape: BoxShape.circle, color: widget.color.withValues(alpha: 0.35 + 0.65 * t)),
-      );
-    },
-  );
+/// Usual overnight HRV from the person's own nights, or null while that is unknown.
+double? _usualHrv(BuildContext context) {
+  final pic = context.dependOnInheritedWidgetOfExactType<TodayScope>()?.notifier?.picture;
+  if (pic == null) return null;
+  return baselineOf(pic.byDay((n) => n.hrv)).usual;
 }
 
 

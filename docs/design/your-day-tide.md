@@ -15,7 +15,7 @@ The owner, 10 Nov, said three things:
 - **The window is a card.** The beach and the verdict on it (`_WindowCard`, `today_screen.dart`) sit on a plain `SandPage` under the normal header, with the shape and shadow of every other card.
   - The scene keeps `Tide`'s geometry. It is shifted so the card starts 96 pt into it and ends at `Tide.windowBottom`.
   - The scene is drawn at the card's width.
-  - `TideScene.at(sandTo:)` keeps the sand solid to the card's edge, so no page shows through.
+  - `TideScene.at(sandTo:)` keeps the sand solid to the card's edge, so no page shows through. The beach is stretched to the card's full height, including when the rings, a long verdict or the learning bar make the card taller.
   - The sun, the moon, sliding the day, `ReserveScale` and the horizon that follows the verdict all work as before.
 - **One card order all day:**
   1. the window card;
