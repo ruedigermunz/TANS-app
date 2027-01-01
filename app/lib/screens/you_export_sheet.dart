@@ -63,8 +63,8 @@ class _ExportSheetState extends State<ExportSheet> {
 
   Future<List<(String, String)>> _load() async {
     Future<int> count(String sql) async => (await widget.db.customSelect(sql).getSingle()).read<int>('n');
-    final nights = await count(sandL10n.selectCOUNTASNFROMSleepNights);
-    final sessions = await count(sandL10n.selectCOUNTASNFROMTrainingSessions);
+    final nights = await count('SELECT COUNT(*) AS n FROM sleep_nights');
+    final sessions = await count('SELECT COUNT(*) AS n FROM training_sessions');
     final use = await widget.db.storageUse();
     return [(sandL10n.nights, '$nights'), (sandL10n.sessions, '$sessions'), (sandL10n.size, '${storageSize(use.file)} before packing')];
   }

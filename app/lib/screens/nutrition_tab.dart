@@ -98,9 +98,9 @@ class _NutritionTabState extends State<NutritionTab> {
           tone: Tone.nutrition,
           header: PullSyncHeader(builder: (sync) => PeriodHeader(
  syncLine: sync,
-            title: past ? 'Eating on ${_short[shown.weekday - 1]} ${shown.day}' : sandL10n.eatingToday,
-            line: past ? '$dateLine · what that day burned' : '$dateLine · target follows what you burn',
-            latestLabel: past ? 'Today' : null,
+            title: past ? sandL10n.eatingOnDay('${_short[shown.weekday - 1]} ${shown.day}') : sandL10n.eatingToday,
+            line: past ? sandL10n.whatThatDayBurned(dateLine) : sandL10n.targetFollowsBurn(dateLine),
+            latestLabel: past ? sandL10n.today : null,
             onLatest: () => setState(() => _picked = null),
             dropDown: DayMarksBuilder(
               since: days.first,
@@ -135,11 +135,10 @@ class _NutritionTabState extends State<NutritionTab> {
                 ]),
               ),
             ] else if (targets == null || burned == null || dayBurn == null)
-              VerdictBlock(sentence: past ? 'No energy was stored for this day.' : sandL10n.targetsAppearSoon)
+              VerdictBlock(sentence: past ? sandL10n.noEnergyStored : sandL10n.targetsAppearSoon)
             else ...[
               VerdictBlock(
-                sentence: 'Eat about ${thousands(targets.kcal.round())} ${past ? 'that day' : 'today'}. '
-                    'Protein first: ${targets.proteinG.round()} g.',
+                sentence: sandL10n.eatAbout(thousands(targets.kcal.round()), past ? sandL10n.thatDayWord : sandL10n.todayWord, '${targets.proteinG.round()}'),
                 value: thousands(targets.kcal.round()),
                 valueColor: Color.lerp(c.text, c.recovery, dark ? 0.4 : 0.6),
                 label: sandL10n.kcalToEat,
@@ -152,15 +151,15 @@ class _NutritionTabState extends State<NutritionTab> {
             const SizedBox(height: Gap.s24),
             _EatenBlock(eaten: eaten, targetKcal: targets?.kcal, proteinTarget: targets?.proteinG, carbTarget: targets?.carbG, fatTarget: targets?.fatG),
             const SizedBox(height: Gap.s16),
-            SandButton('+ Food', color: c.recovery, icon: SandIcons.add, onTap: () => showLogFood(context, day: shown)),
+            SandButton(sandL10n.plusFood, color: c.recovery, icon: SandIcons.add, onTap: () => showLogFood(context, day: shown)),
             if (eaten.entries.isNotEmpty) ...[
-              SandSectionTitle(past ? 'Eaten that day' : 'Eaten today', top: Gap.s32),
+              SandSectionTitle(past ? sandL10n.eatenThatDay : sandL10n.eatenToday, top: Gap.s32),
               SandGroup(children: [
                 for (final e in eaten.entries)
                   Dismissible(
                     key: ValueKey(e.id),
-                    background: _SwipeHint(align: Alignment.centerLeft, color: c.recovery, label: 'Edit'),
-                    secondaryBackground: _SwipeHint(align: Alignment.centerRight, color: c.warning, label: 'Delete'),
+                    background: _SwipeHint(align: Alignment.centerLeft, color: c.recovery, label: sandL10n.edit),
+                    secondaryBackground: _SwipeHint(align: Alignment.centerRight, color: c.warning, label: sandL10n.delete),
                     confirmDismiss: (dir) async {
                       if (dir == DismissDirection.startToEnd) {
                         await showLogFood(context, day: shown, entry: e);
@@ -232,9 +231,9 @@ class _EatenBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.signal;
     final macros = <String>[
-      if (eaten.proteinG != null) 'Protein ${eaten.proteinG!.round()}${proteinTarget == null ? '' : ' of ${proteinTarget!.round()}'} g',
-      if (eaten.carbsG != null) 'Carbs ${eaten.carbsG!.round()}${carbTarget == null ? '' : ' of ${carbTarget!.round()}'} g',
-      if (eaten.fatG != null) 'Fat ${eaten.fatG!.round()}${fatTarget == null ? '' : ' of ${fatTarget!.round()}'} g',
+      if (eaten.proteinG != null) sandL10n.proteinOf('${eaten.proteinG!.round()}', proteinTarget == null ? '' : sandL10n.ofAmount('${proteinTarget!.round()}')),
+      if (eaten.carbsG != null) sandL10n.carbsOf('${eaten.carbsG!.round()}', carbTarget == null ? '' : sandL10n.ofAmount('${carbTarget!.round()}')),
+      if (eaten.fatG != null) sandL10n.fatOf('${eaten.fatG!.round()}', fatTarget == null ? '' : sandL10n.ofAmount('${fatTarget!.round()}')),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(eatenOfTarget(eaten.kcal, targetKcal, thousands), style: SandType.headline.copyWith(color: c.text)),

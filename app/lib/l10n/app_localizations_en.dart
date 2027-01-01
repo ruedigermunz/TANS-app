@@ -793,11 +793,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'ate. Stress: against your own notes once the journal exists.';
 
   @override
-  String attachDATABASEP0ASRestoreSrc(String p0) {
-    return 'ATTACH DATABASE \'$p0\' AS restore_src';
-  }
-
-  @override
   String get aug => 'Aug';
 
   @override
@@ -1360,14 +1355,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String deleteFROMP0(String p0) {
-    return 'DELETE FROM \"$p0\"';
-  }
-
-  @override
-  String get deleteFROMSqliteSequence => 'DELETE FROM sqlite_sequence';
-
-  @override
   String get deleteProgram => 'Delete program';
 
   @override
@@ -1375,9 +1362,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deloadEvery0Never => 'Deload every (0 = never)';
-
-  @override
-  String get detachDATABASERestoreSrc => 'DETACH DATABASE restore_src';
 
   @override
   String get deviationsOnTheLogScale => 'deviations on the log scale.';
@@ -2299,15 +2283,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get input => 'Input';
-
-  @override
-  String insertINTOP0SELECTFROMRestoreSrc(String p0, String p1) {
-    return 'INSERT INTO \"$p0\" SELECT * FROM restore_src.\"$p1\"';
-  }
-
-  @override
-  String get insertINTOSqliteSequenceSELECTFROMRestore =>
-      'INSERT INTO sqlite_sequence SELECT * FROM restore_src.sqlite_sequence';
 
   @override
   String get insideTheLikelyRange => 'Inside the likely range';
@@ -3945,18 +3920,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pragmaForeignKeysOFF => 'PRAGMA foreign_keys = OFF';
-
-  @override
-  String get pragmaForeignKeysON => 'PRAGMA foreign_keys = ON';
-
-  @override
-  String get pragmaIntegrityCheck => 'PRAGMA integrity_check';
-
-  @override
-  String get pragmaUserVersion => 'PRAGMA user_version';
-
-  @override
   String get predictionForTheNextMorningStoredBefore =>
       'prediction for the next morning, stored before that morning existed. Stages: your stage shares against ';
 
@@ -4513,47 +4476,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeTheGap => 'See the gap';
 
   @override
-  String get select1 => 'SELECT 1';
-
-  @override
-  String get select1ASNFROMRestoreSrc =>
-      'SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = \'table\' AND name = \'sqlite_sequence\'';
-
-  @override
-  String get select1ASNFROMRestoreSrc2 =>
-      'SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = \'table\' AND name = ?';
-
-  @override
-  String get select1FROMSqliteMasterWHEREType =>
-      'SELECT 1 FROM sqlite_master WHERE type = \'table\' AND name = ?';
-
-  @override
   String get selectASANDExport => 'Select a SAND export';
-
-  @override
-  String get selectCOUNTASNFROMSleepNights =>
-      'SELECT COUNT(*) AS n FROM sleep_nights';
-
-  @override
-  String get selectCOUNTASNFROMTrainingSessions =>
-      'SELECT COUNT(*) AS n FROM training_sessions';
-
-  @override
-  String selectCOUNTASNFROMP0(String p0) {
-    return 'SELECT COUNT(*) AS n FROM $p0';
-  }
-
-  @override
-  String get selectNameFROMSqliteMasterWHEREType =>
-      'SELECT name FROM sqlite_master WHERE type = \'table\'';
-
-  @override
-  String get selectNameFROMSqliteMasterWHEREType2 =>
-      'SELECT name FROM sqlite_master WHERE type = \'table\' AND name NOT LIKE \'sqlite_%\'';
-
-  @override
-  String get selectPageCountPageSizeASB =>
-      'SELECT page_count * page_size AS b FROM pragma_page_count(), pragma_page_size()';
 
   @override
   String get selectYourWHOOPExportCSVsOrNOOP =>
@@ -4889,9 +4812,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sport => 'Sport';
-
-  @override
-  String get sqliteFormat3 => 'SQLite format 3';
 
   @override
   String get stage => 'Stage';
@@ -5712,10 +5632,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get update => 'Update';
 
   @override
-  String get updateRawStrapRecordsSETTsEpoch =>
-      'UPDATE raw_strap_records SET ts_epoch = NULL WHERE ts_epoch > received_at_utc + 120';
-
-  @override
   String get upperAPlanned => 'Upper A planned';
 
   @override
@@ -5787,9 +5703,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String usuallyAboutP0P1TodaySRoom(String p0, String p1) {
     return 'Usually about $p0 $p1. Today\'s room is used up.';
   }
-
-  @override
-  String get vacuumINTO => 'VACUUM INTO ?';
 
   @override
   String get valuesMayStillChange => 'Values may still change.';
@@ -7756,4 +7669,240 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onTarget => '✓ On target';
+
+  @override
+  String get estShort => 'est.';
+
+  @override
+  String labelEst(String label) {
+    return '$label · est.';
+  }
+
+  @override
+  String get liveHeartRateStrapLink => 'LIVE HEART RATE · STRAP LINK';
+
+  @override
+  String get traceIsAStylisedBeat =>
+      'The trace is a stylised beat, timed to your pulse. It is not an ECG.';
+
+  @override
+  String get aboutThisTrace => 'About this trace';
+
+  @override
+  String get strapMotionMoving => 'Strap motion: Moving';
+
+  @override
+  String get strapMotionStill => 'Strap motion: Still';
+
+  @override
+  String pulsePattern(String pattern) {
+    return 'Pulse pattern: $pattern';
+  }
+
+  @override
+  String get pulseUsualEst => 'usual (est.)';
+
+  @override
+  String get pulseLowerEst => 'lower than usual (est.)';
+
+  @override
+  String get pulseHigherEst => 'higher than usual (est.)';
+
+  @override
+  String sandVersionRow(String version, String build, String sha) {
+    return 'SAND $version (build $build)$sha · open source';
+  }
+
+  @override
+  String sandVersionAbout(String version, String build) {
+    return 'SAND $version (build $build)';
+  }
+
+  @override
+  String get sandOpenSource => 'SAND · open source';
+
+  @override
+  String get bloodOxygen => 'Blood oxygen';
+
+  @override
+  String get estimateNotMedical => 'Estimate, not medical';
+
+  @override
+  String get relativeIndexLastNight => 'Relative index, last night';
+
+  @override
+  String spo2NightLine(String low, String dips, String delta) {
+    return 'Low $low  ·  $dips dips/h$delta';
+  }
+
+  @override
+  String spo2VsNormal(String delta) {
+    return '  ·  $delta vs your normal';
+  }
+
+  @override
+  String get fromWhoopExportLastNight => 'From your WHOOP export, last night';
+
+  @override
+  String get noOvernightOxygenYet => 'No overnight oxygen yet';
+
+  @override
+  String get noOvernightOxygenDetail =>
+      'No overnight oxygen yet. SAND needs a night of WHOOP 5.0 red and infrared optical windows, or a WHOOP export with Blood oxygen %.';
+
+  @override
+  String get last30Nights => 'Last 30 nights';
+
+  @override
+  String get trendAppearsSecondNight =>
+      'The trend appears with the second night.';
+
+  @override
+  String whoopExportReference(String pct) {
+    return 'WHOOP export for this night: $pct %. That is WHOOP\'s own figure, used as a reference.';
+  }
+
+  @override
+  String get howThisIsWorkedOut => 'How this is worked out';
+
+  @override
+  String get spo2MethodRatio =>
+      'Pulse oximetry compares how much red and infrared light the blood absorbs. SAND reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.';
+
+  @override
+  String get spo2MethodNight =>
+      'Each night SAND reports the mean index, the night\'s high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.';
+
+  @override
+  String get spo2MethodByte =>
+      'The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.';
+
+  @override
+  String get indexUnit => 'index';
+
+  @override
+  String get whoopExportEstimate => 'WHOOP export · Estimate, not medical';
+
+  @override
+  String get plusFood => '+ Food';
+
+  @override
+  String get eatenToday => 'Eaten today';
+
+  @override
+  String get eatenThatDay => 'Eaten that day';
+
+  @override
+  String get editFood => 'Edit food';
+
+  @override
+  String get food => 'Food';
+
+  @override
+  String get scanBarcode => 'Scan barcode';
+
+  @override
+  String get lookingUpBarcode => 'Looking up the barcode…';
+
+  @override
+  String get barcodeNotFound =>
+      'That barcode is not in Open Food Facts. Type the numbers from the pack.';
+
+  @override
+  String get barcodeOffline => 'No connection. Type the numbers from the pack.';
+
+  @override
+  String get offAttribution =>
+      'Contains information from Open Food Facts, available under the Open Database License.';
+
+  @override
+  String get grams => 'grams';
+
+  @override
+  String get proteinG => 'Protein g';
+
+  @override
+  String get carbsG => 'Carbs g';
+
+  @override
+  String get fatG => 'Fat g';
+
+  @override
+  String get mealTime => 'Meal time';
+
+  @override
+  String get favourites => 'Favourites';
+
+  @override
+  String get scanTheBarcode => 'Scan the barcode';
+
+  @override
+  String get scanNeedsCamera =>
+      'Scanning needs the camera. You can type the numbers instead.';
+
+  @override
+  String get cameraDidNotStart =>
+      'The camera did not start. Type the numbers instead.';
+
+  @override
+  String get holdBarcodeInFrame => 'Hold the barcode inside the frame.';
+
+  @override
+  String eatenOfTarget(String eaten, String target) {
+    return '$eaten of $target kcal';
+  }
+
+  @override
+  String kcalAmount(String kcal) {
+    return '$kcal kcal';
+  }
+
+  @override
+  String proteinOf(String n, String of) {
+    return 'Protein $n$of g';
+  }
+
+  @override
+  String carbsOf(String n, String of) {
+    return 'Carbs $n$of g';
+  }
+
+  @override
+  String fatOf(String n, String of) {
+    return 'Fat $n$of g';
+  }
+
+  @override
+  String ofAmount(String n) {
+    return ' of $n';
+  }
+
+  @override
+  String eatingOnDay(String day) {
+    return 'Eating on $day';
+  }
+
+  @override
+  String whatThatDayBurned(String date) {
+    return '$date · what that day burned';
+  }
+
+  @override
+  String targetFollowsBurn(String date) {
+    return '$date · target follows what you burn';
+  }
+
+  @override
+  String get noEnergyStored => 'No energy was stored for this day.';
+
+  @override
+  String eatAbout(String kcal, String when, String protein) {
+    return 'Eat about $kcal $when. Protein first: $protein g.';
+  }
+
+  @override
+  String get todayWord => 'today';
+
+  @override
+  String get thatDayWord => 'that day';
 }

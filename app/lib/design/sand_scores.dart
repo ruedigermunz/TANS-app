@@ -108,7 +108,7 @@ class _MiniRing extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(estimated ? '$label · est.' : label, style: SandType.tabLabel.copyWith(color: ink2)),
+          Text(estimated ? sandL10n.labelEst(label) : label, style: SandType.tabLabel.copyWith(color: ink2)),
         ],
       ),
     );

@@ -1400,12 +1400,6 @@ abstract class AppLocalizations {
   /// **'ate. Stress: against your own notes once the journal exists.'**
   String get ateStressAgainstYourOwnNotesOnce;
 
-  /// No description provided for @attachDATABASEP0ASRestoreSrc.
-  ///
-  /// In en, this message translates to:
-  /// **'ATTACH DATABASE \'{p0}\' AS restore_src'**
-  String attachDATABASEP0ASRestoreSrc(String p0);
-
   /// No description provided for @aug.
   ///
   /// In en, this message translates to:
@@ -2396,18 +2390,6 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
-  /// No description provided for @deleteFROMP0.
-  ///
-  /// In en, this message translates to:
-  /// **'DELETE FROM \"{p0}\"'**
-  String deleteFROMP0(String p0);
-
-  /// No description provided for @deleteFROMSqliteSequence.
-  ///
-  /// In en, this message translates to:
-  /// **'DELETE FROM sqlite_sequence'**
-  String get deleteFROMSqliteSequence;
-
   /// No description provided for @deleteProgram.
   ///
   /// In en, this message translates to:
@@ -2425,12 +2407,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deload every (0 = never)'**
   String get deloadEvery0Never;
-
-  /// No description provided for @detachDATABASERestoreSrc.
-  ///
-  /// In en, this message translates to:
-  /// **'DETACH DATABASE restore_src'**
-  String get detachDATABASERestoreSrc;
 
   /// No description provided for @deviationsOnTheLogScale.
   ///
@@ -4033,18 +4009,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Input'**
   String get input;
-
-  /// No description provided for @insertINTOP0SELECTFROMRestoreSrc.
-  ///
-  /// In en, this message translates to:
-  /// **'INSERT INTO \"{p0}\" SELECT * FROM restore_src.\"{p1}\"'**
-  String insertINTOP0SELECTFROMRestoreSrc(String p0, String p1);
-
-  /// No description provided for @insertINTOSqliteSequenceSELECTFROMRestore.
-  ///
-  /// In en, this message translates to:
-  /// **'INSERT INTO sqlite_sequence SELECT * FROM restore_src.sqlite_sequence'**
-  String get insertINTOSqliteSequenceSELECTFROMRestore;
 
   /// No description provided for @insideTheLikelyRange.
   ///
@@ -6818,30 +6782,6 @@ abstract class AppLocalizations {
   /// **'PR: {p0} {p1} kg × {p2}'**
   String prP0P1KgP2(String p0, String p1, String p2);
 
-  /// No description provided for @pragmaForeignKeysOFF.
-  ///
-  /// In en, this message translates to:
-  /// **'PRAGMA foreign_keys = OFF'**
-  String get pragmaForeignKeysOFF;
-
-  /// No description provided for @pragmaForeignKeysON.
-  ///
-  /// In en, this message translates to:
-  /// **'PRAGMA foreign_keys = ON'**
-  String get pragmaForeignKeysON;
-
-  /// No description provided for @pragmaIntegrityCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'PRAGMA integrity_check'**
-  String get pragmaIntegrityCheck;
-
-  /// No description provided for @pragmaUserVersion.
-  ///
-  /// In en, this message translates to:
-  /// **'PRAGMA user_version'**
-  String get pragmaUserVersion;
-
   /// No description provided for @predictionForTheNextMorningStoredBefore.
   ///
   /// In en, this message translates to:
@@ -7772,71 +7712,11 @@ abstract class AppLocalizations {
   /// **'See the gap'**
   String get seeTheGap;
 
-  /// No description provided for @select1.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT 1'**
-  String get select1;
-
-  /// No description provided for @select1ASNFROMRestoreSrc.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = \'table\' AND name = \'sqlite_sequence\''**
-  String get select1ASNFROMRestoreSrc;
-
-  /// No description provided for @select1ASNFROMRestoreSrc2.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = \'table\' AND name = ?'**
-  String get select1ASNFROMRestoreSrc2;
-
-  /// No description provided for @select1FROMSqliteMasterWHEREType.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT 1 FROM sqlite_master WHERE type = \'table\' AND name = ?'**
-  String get select1FROMSqliteMasterWHEREType;
-
   /// No description provided for @selectASANDExport.
   ///
   /// In en, this message translates to:
   /// **'Select a SAND export'**
   String get selectASANDExport;
-
-  /// No description provided for @selectCOUNTASNFROMSleepNights.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT COUNT(*) AS n FROM sleep_nights'**
-  String get selectCOUNTASNFROMSleepNights;
-
-  /// No description provided for @selectCOUNTASNFROMTrainingSessions.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT COUNT(*) AS n FROM training_sessions'**
-  String get selectCOUNTASNFROMTrainingSessions;
-
-  /// No description provided for @selectCOUNTASNFROMP0.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT COUNT(*) AS n FROM {p0}'**
-  String selectCOUNTASNFROMP0(String p0);
-
-  /// No description provided for @selectNameFROMSqliteMasterWHEREType.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT name FROM sqlite_master WHERE type = \'table\''**
-  String get selectNameFROMSqliteMasterWHEREType;
-
-  /// No description provided for @selectNameFROMSqliteMasterWHEREType2.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT name FROM sqlite_master WHERE type = \'table\' AND name NOT LIKE \'sqlite_%\''**
-  String get selectNameFROMSqliteMasterWHEREType2;
-
-  /// No description provided for @selectPageCountPageSizeASB.
-  ///
-  /// In en, this message translates to:
-  /// **'SELECT page_count * page_size AS b FROM pragma_page_count(), pragma_page_size()'**
-  String get selectPageCountPageSizeASB;
 
   /// No description provided for @selectYourWHOOPExportCSVsOrNOOP.
   ///
@@ -8395,12 +8275,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sport'**
   String get sport;
-
-  /// No description provided for @sqliteFormat3.
-  ///
-  /// In en, this message translates to:
-  /// **'SQLite format 3'**
-  String get sqliteFormat3;
 
   /// No description provided for @stage.
   ///
@@ -9793,12 +9667,6 @@ abstract class AppLocalizations {
   /// **'Update'**
   String get update;
 
-  /// No description provided for @updateRawStrapRecordsSETTsEpoch.
-  ///
-  /// In en, this message translates to:
-  /// **'UPDATE raw_strap_records SET ts_epoch = NULL WHERE ts_epoch > received_at_utc + 120'**
-  String get updateRawStrapRecordsSETTsEpoch;
-
   /// No description provided for @upperAPlanned.
   ///
   /// In en, this message translates to:
@@ -9912,12 +9780,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Usually about {p0} {p1}. Today\'s room is used up.'**
   String usuallyAboutP0P1TodaySRoom(String p0, String p1);
-
-  /// No description provided for @vacuumINTO.
-  ///
-  /// In en, this message translates to:
-  /// **'VACUUM INTO ?'**
-  String get vacuumINTO;
 
   /// No description provided for @valuesMayStillChange.
   ///
@@ -12548,6 +12410,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'✓ On target'**
   String get onTarget;
+
+  /// No description provided for @estShort.
+  ///
+  /// In en, this message translates to:
+  /// **'est.'**
+  String get estShort;
+
+  /// No description provided for @labelEst.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · est.'**
+  String labelEst(String label);
+
+  /// No description provided for @liveHeartRateStrapLink.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE HEART RATE · STRAP LINK'**
+  String get liveHeartRateStrapLink;
+
+  /// No description provided for @traceIsAStylisedBeat.
+  ///
+  /// In en, this message translates to:
+  /// **'The trace is a stylised beat, timed to your pulse. It is not an ECG.'**
+  String get traceIsAStylisedBeat;
+
+  /// No description provided for @aboutThisTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'About this trace'**
+  String get aboutThisTrace;
+
+  /// No description provided for @strapMotionMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap motion: Moving'**
+  String get strapMotionMoving;
+
+  /// No description provided for @strapMotionStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap motion: Still'**
+  String get strapMotionStill;
+
+  /// No description provided for @pulsePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse pattern: {pattern}'**
+  String pulsePattern(String pattern);
+
+  /// No description provided for @pulseUsualEst.
+  ///
+  /// In en, this message translates to:
+  /// **'usual (est.)'**
+  String get pulseUsualEst;
+
+  /// No description provided for @pulseLowerEst.
+  ///
+  /// In en, this message translates to:
+  /// **'lower than usual (est.)'**
+  String get pulseLowerEst;
+
+  /// No description provided for @pulseHigherEst.
+  ///
+  /// In en, this message translates to:
+  /// **'higher than usual (est.)'**
+  String get pulseHigherEst;
+
+  /// No description provided for @sandVersionRow.
+  ///
+  /// In en, this message translates to:
+  /// **'SAND {version} (build {build}){sha} · open source'**
+  String sandVersionRow(String version, String build, String sha);
+
+  /// No description provided for @sandVersionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'SAND {version} (build {build})'**
+  String sandVersionAbout(String version, String build);
+
+  /// No description provided for @sandOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'SAND · open source'**
+  String get sandOpenSource;
+
+  /// No description provided for @bloodOxygen.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood oxygen'**
+  String get bloodOxygen;
+
+  /// No description provided for @estimateNotMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate, not medical'**
+  String get estimateNotMedical;
+
+  /// No description provided for @relativeIndexLastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative index, last night'**
+  String get relativeIndexLastNight;
+
+  /// No description provided for @spo2NightLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Low {low}  ·  {dips} dips/h{delta}'**
+  String spo2NightLine(String low, String dips, String delta);
+
+  /// No description provided for @spo2VsNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'  ·  {delta} vs your normal'**
+  String spo2VsNormal(String delta);
+
+  /// No description provided for @fromWhoopExportLastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'From your WHOOP export, last night'**
+  String get fromWhoopExportLastNight;
+
+  /// No description provided for @noOvernightOxygenYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No overnight oxygen yet'**
+  String get noOvernightOxygenYet;
+
+  /// No description provided for @noOvernightOxygenDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No overnight oxygen yet. SAND needs a night of WHOOP 5.0 red and infrared optical windows, or a WHOOP export with Blood oxygen %.'**
+  String get noOvernightOxygenDetail;
+
+  /// No description provided for @last30Nights.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 nights'**
+  String get last30Nights;
+
+  /// No description provided for @trendAppearsSecondNight.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend appears with the second night.'**
+  String get trendAppearsSecondNight;
+
+  /// No description provided for @whoopExportReference.
+  ///
+  /// In en, this message translates to:
+  /// **'WHOOP export for this night: {pct} %. That is WHOOP\'s own figure, used as a reference.'**
+  String whoopExportReference(String pct);
+
+  /// No description provided for @howThisIsWorkedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'How this is worked out'**
+  String get howThisIsWorkedOut;
+
+  /// No description provided for @spo2MethodRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse oximetry compares how much red and infrared light the blood absorbs. SAND reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.'**
+  String get spo2MethodRatio;
+
+  /// No description provided for @spo2MethodNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Each night SAND reports the mean index, the night\'s high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.'**
+  String get spo2MethodNight;
+
+  /// No description provided for @spo2MethodByte.
+  ///
+  /// In en, this message translates to:
+  /// **'The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.'**
+  String get spo2MethodByte;
+
+  /// No description provided for @indexUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'index'**
+  String get indexUnit;
+
+  /// No description provided for @whoopExportEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'WHOOP export · Estimate, not medical'**
+  String get whoopExportEstimate;
+
+  /// No description provided for @plusFood.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Food'**
+  String get plusFood;
+
+  /// No description provided for @eatenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Eaten today'**
+  String get eatenToday;
+
+  /// No description provided for @eatenThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Eaten that day'**
+  String get eatenThatDay;
+
+  /// No description provided for @editFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit food'**
+  String get editFood;
+
+  /// No description provided for @food.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get food;
+
+  /// No description provided for @scanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get scanBarcode;
+
+  /// No description provided for @lookingUpBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up the barcode…'**
+  String get lookingUpBarcode;
+
+  /// No description provided for @barcodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That barcode is not in Open Food Facts. Type the numbers from the pack.'**
+  String get barcodeNotFound;
+
+  /// No description provided for @barcodeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Type the numbers from the pack.'**
+  String get barcodeOffline;
+
+  /// No description provided for @offAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains information from Open Food Facts, available under the Open Database License.'**
+  String get offAttribution;
+
+  /// No description provided for @grams.
+  ///
+  /// In en, this message translates to:
+  /// **'grams'**
+  String get grams;
+
+  /// No description provided for @proteinG.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein g'**
+  String get proteinG;
+
+  /// No description provided for @carbsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs g'**
+  String get carbsG;
+
+  /// No description provided for @fatG.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat g'**
+  String get fatG;
+
+  /// No description provided for @mealTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal time'**
+  String get mealTime;
+
+  /// No description provided for @favourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favourites;
+
+  /// No description provided for @scanTheBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the barcode'**
+  String get scanTheBarcode;
+
+  /// No description provided for @scanNeedsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning needs the camera. You can type the numbers instead.'**
+  String get scanNeedsCamera;
+
+  /// No description provided for @cameraDidNotStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera did not start. Type the numbers instead.'**
+  String get cameraDidNotStart;
+
+  /// No description provided for @holdBarcodeInFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the barcode inside the frame.'**
+  String get holdBarcodeInFrame;
+
+  /// No description provided for @eatenOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{eaten} of {target} kcal'**
+  String eatenOfTarget(String eaten, String target);
+
+  /// No description provided for @kcalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal'**
+  String kcalAmount(String kcal);
+
+  /// No description provided for @proteinOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein {n}{of} g'**
+  String proteinOf(String n, String of);
+
+  /// No description provided for @carbsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs {n}{of} g'**
+  String carbsOf(String n, String of);
+
+  /// No description provided for @fatOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat {n}{of} g'**
+  String fatOf(String n, String of);
+
+  /// No description provided for @ofAmount.
+  ///
+  /// In en, this message translates to:
+  /// **' of {n}'**
+  String ofAmount(String n);
+
+  /// No description provided for @eatingOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating on {day}'**
+  String eatingOnDay(String day);
+
+  /// No description provided for @whatThatDayBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · what that day burned'**
+  String whatThatDayBurned(String date);
+
+  /// No description provided for @targetFollowsBurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · target follows what you burn'**
+  String targetFollowsBurn(String date);
+
+  /// No description provided for @noEnergyStored.
+  ///
+  /// In en, this message translates to:
+  /// **'No energy was stored for this day.'**
+  String get noEnergyStored;
+
+  /// No description provided for @eatAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat about {kcal} {when}. Protein first: {protein} g.'**
+  String eatAbout(String kcal, String when, String protein);
+
+  /// No description provided for @todayWord.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get todayWord;
+
+  /// No description provided for @thatDayWord.
+  ///
+  /// In en, this message translates to:
+  /// **'that day'**
+  String get thatDayWord;
 }
 
 class _AppLocalizationsDelegate

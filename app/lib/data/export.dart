@@ -66,7 +66,7 @@ Future<File> exportDatabase(AppDatabase db, {void Function(double)? onProgress, 
     if (cancel?.isCancelled ?? false) throw const ExportCancelled();
   }
 
-  final size = (await db.customSelect(sandL10n.selectPageCountPageSizeASB).getSingle()).read<int>('b');
+  final size = (await db.customSelect('SELECT page_count * page_size AS b FROM pragma_page_count(), pragma_page_size()').getSingle()).read<int>('b');
   try {
     check();
     report(0);
@@ -77,7 +77,7 @@ Future<File> exportDatabase(AppDatabase db, {void Function(double)? onProgress, 
       if (size > 0 && tmp.existsSync()) report((tmp.lengthSync() / size).clamp(0, 1) * _copyShare);
     });
     try {
-      await db.customStatement(sandL10n.vacuumINTO, [tmp.path]);
+      await db.customStatement('VACUUM INTO ?', [tmp.path]);
     } finally {
       watch.cancel();
     }

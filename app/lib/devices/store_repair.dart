@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store/store.dart';
 
 import 'strap_gaps.dart';
-import '../sand_l10n.dart';
 
 /// Repairs of stored strap data that run once on each phone, in order. Each
 /// one is idempotent, so one cut short simply runs again at the next start;
@@ -53,7 +52,7 @@ Future<String?> runStoreRepairs(AppDatabase db, Directory archive) async {
 /// after the packet arrived, so it is filed under its arrival hour. The
 /// packet's bytes keep the strap's own stamp.
 Future<int> repairFutureRaw(AppDatabase db) =>
-    db.customUpdate(sandL10n.updateRawStrapRecordsSETTsEpoch,
+    db.customUpdate('UPDATE raw_strap_records SET ts_epoch = NULL WHERE ts_epoch > received_at_utc + 120',
         updates: {db.rawStrapRecords});
 
 /// Repair 1. The day files still on the phone are repaired from their own raw

@@ -16,6 +16,7 @@ import '../design/sand_live.dart' show SandField;
 import '../design/sand_motion_nav.dart' show showSandSheetRoute;
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
+import '../sand_l10n.dart';
 import '../scan/barcode_reader.dart';
 
 /// Opens the food sheet. [day] is the calendar day being logged; meal time
@@ -131,11 +132,11 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
         _name.text = p.brand.isEmpty ? p.label : '${p.label} (${p.brand})';
         _grams.text = _plain(p.defaultPortionG);
         _rescale();
-        setState(() => _scanNote = kOffAttribution);
+        setState(() => _scanNote = sandL10n.offAttribution);
       case OffOutcome.notFound:
-        setState(() => _scanNote = 'That barcode is not in Open Food Facts. Type the numbers from the pack.');
+        setState(() => _scanNote = sandL10n.barcodeNotFound);
       case OffOutcome.unreachable:
-        setState(() => _scanNote = 'No connection. Type the numbers from the pack.');
+        setState(() => _scanNote = sandL10n.barcodeOffline);
     }
   }
 
@@ -261,7 +262,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
         Row(
           children: [
             Expanded(
-              child: Text(editing ? 'Edit food' : 'Food', style: SandType.title.copyWith(color: c.text)),
+              child: Text(editing ? sandL10n.editFood : sandL10n.food, style: SandType.title.copyWith(color: c.text)),
             ),
             SandPress(
               onTap: () => Navigator.of(context).pop(),
@@ -275,7 +276,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
             children: [
               if (!editing) ...[
                 SandButton(
-                  'Scan barcode',
+                  sandL10n.scanBarcode,
                   color: c.recovery,
                   icon: SandIcons.barcode,
                   kind: SandButtonKind.tinted,
@@ -283,7 +284,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                 ),
                 if (_looking) ...[
                   const SizedBox(height: Gap.s8),
-                  Text('Looking up the barcode…', style: SandType.footnote.copyWith(color: c.textSecondary)),
+                  Text(sandL10n.lookingUpBarcode, style: SandType.footnote.copyWith(color: c.textSecondary)),
                 ],
                 if (_scanNote != null) ...[
                   const SizedBox(height: Gap.s8),
@@ -291,7 +292,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                 ],
                 const SizedBox(height: Gap.s16),
               ],
-              SandField(controller: _name, hint: 'Name', words: true, color: c.recovery),
+              SandField(controller: _name, hint: sandL10n.name, words: true, color: c.recovery),
               const SizedBox(height: Gap.s8),
               Row(
                 children: [
@@ -308,7 +309,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                   Expanded(
                     child: SandField(
                       controller: _grams,
-                      hint: 'grams',
+                      hint: sandL10n.grams,
                       capitalise: false,
                       keyboard: const TextInputType.numberWithOptions(decimal: true),
                       color: c.recovery,
@@ -322,7 +323,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                   Expanded(
                     child: SandField(
                       controller: _protein,
-                      hint: 'Protein g',
+                      hint: sandL10n.proteinG,
                       capitalise: false,
                       keyboard: const TextInputType.numberWithOptions(decimal: true),
                       color: c.recovery,
@@ -332,7 +333,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                   Expanded(
                     child: SandField(
                       controller: _carbs,
-                      hint: 'Carbs g',
+                      hint: sandL10n.carbsG,
                       capitalise: false,
                       keyboard: const TextInputType.numberWithOptions(decimal: true),
                       color: c.recovery,
@@ -342,7 +343,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                   Expanded(
                     child: SandField(
                       controller: _fat,
-                      hint: 'Fat g',
+                      hint: sandL10n.fatG,
                       capitalise: false,
                       keyboard: const TextInputType.numberWithOptions(decimal: true),
                       color: c.recovery,
@@ -352,16 +353,16 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
               ),
               const SizedBox(height: Gap.s8),
               SandGroup(
-                children: [SandRow(title: 'Meal time', value: _hhmm(_at), onTap: _pickTime)],
+                children: [SandRow(title: sandL10n.mealTime, value: _hhmm(_at), onTap: _pickTime)],
               ),
               const SizedBox(height: Gap.s16),
-              SandButton(editing ? 'Save' : 'Log', color: c.recovery, onTap: _saving ? null : _save),
+              SandButton(editing ? sandL10n.save : sandL10n.log, color: c.recovery, onTap: _saving ? null : _save),
               if (editing) ...[
                 const SizedBox(height: Gap.s8),
-                SandButton('Delete', color: c.warning, kind: SandButtonKind.text, onTap: _delete),
+                SandButton(sandL10n.delete, color: c.warning, kind: SandButtonKind.text, onTap: _delete),
               ],
               if (!editing && _favs.isNotEmpty) ...[
-                const SandSectionTitle('Favourites', top: Gap.s32),
+                SandSectionTitle(sandL10n.favourites, top: Gap.s32),
                 SandGroup(
                   children: [
                     for (final f in _favs)
@@ -394,7 +395,7 @@ class _LogFoodSheetState extends State<LogFoodSheet> {
                 ),
               ],
               if (!editing && _recent.isNotEmpty) ...[
-                const SandSectionTitle('Recent', top: Gap.s32),
+                SandSectionTitle(sandL10n.recent, top: Gap.s32),
                 SandGroup(
                   children: [
                     for (final r in _recent)
@@ -453,7 +454,7 @@ class _ScanSheet extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Scan the barcode', style: SandType.title.copyWith(color: c.text)),
+              child: Text(sandL10n.scanTheBarcode, style: SandType.title.copyWith(color: c.text)),
             ),
             SandPress(
               onTap: () => Navigator.of(context).pop(),
@@ -474,8 +475,8 @@ class _ScanSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(Gap.s16),
                   child: Text(
                     e.permissionDenied
-                        ? 'Scanning needs the camera. You can type the numbers instead.'
-                        : 'The camera did not start. Type the numbers instead.',
+                        ? sandL10n.scanNeedsCamera
+                        : sandL10n.cameraDidNotStart,
                     textAlign: TextAlign.center,
                     style: SandType.body.copyWith(color: c.textSecondary),
                   ),
@@ -485,7 +486,7 @@ class _ScanSheet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Gap.s12),
-        Text('Hold the barcode inside the frame.', style: SandType.footnote.copyWith(color: c.textSecondary)),
+        Text(sandL10n.holdBarcodeInFrame, style: SandType.footnote.copyWith(color: c.textSecondary)),
       ],
     );
   }

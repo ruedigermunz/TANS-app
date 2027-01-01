@@ -519,19 +519,19 @@ class _DataTabState extends State<DataTab> {
     final String note;
     if (last != null) {
       value = last.meanRelR.toStringAsFixed(2);
-      unit = 'index';
-      note = 'Estimate, not medical';
+      unit = sandL10n.indexUnit;
+      note = sandL10n.estimateNotMedical;
     } else if (importedLast?.spo2Pct != null) {
       value = importedLast!.spo2Pct!.toStringAsFixed(0);
       unit = '%';
-      note = 'WHOOP export · Estimate, not medical';
+      note = sandL10n.whoopExportEstimate;
     } else {
       value = '—';
       unit = null;
-      note = 'No overnight oxygen yet';
+      note = sandL10n.noOvernightOxygenYet;
     }
     return DashCard(
-      title: 'Blood oxygen',
+      title: sandL10n.bloodOxygen,
       color: c.recovery,
       value: value,
       unit: unit,

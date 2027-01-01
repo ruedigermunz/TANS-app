@@ -4,6 +4,7 @@ import 'package:store/store.dart';
 
 import '../data/imported_days.dart';
 import '../data/nightly.dart';
+import '../sand_l10n.dart';
 import '../design/components.dart' show BackLink;
 import '../design/sand_dashboard.dart';
 import '../design/sand_ui.dart';
@@ -29,57 +30,60 @@ class Spo2Screen extends StatelessWidget {
     final importTrend = _importTrend();
 
     return SandPage(
-      title: 'Blood oxygen',
+      title: sandL10n.bloodOxygen,
       tone: Tone.data,
       quietSky: true,
-      leading: const BackLink('Data'),
+      leading: BackLink(sandL10n.data),
       children: [
-        Text('Estimate, not medical', style: SandType.footnote.copyWith(color: c.textTertiary)),
+        Text(sandL10n.estimateNotMedical, style: SandType.footnote.copyWith(color: c.textTertiary)),
         const SizedBox(height: Gap.s16),
         if (lastEst != null) ...[
           Text(lastEst.meanRelR.toStringAsFixed(3), style: SandType.title.copyWith(color: c.text)),
-          Text('Relative index, last night', style: SandType.subhead.copyWith(color: c.textSecondary)),
+          Text(sandL10n.relativeIndexLastNight, style: SandType.subhead.copyWith(color: c.textSecondary)),
           const SizedBox(height: Gap.s8),
           Text(
-            'Low ${lastEst.highRelR.toStringAsFixed(3)}  ·  ${lastEst.odiPerHour.toStringAsFixed(1)} dips/h'
-            '${lastEst.deviation == null ? '' : '  ·  ${lastEst.deviation! >= 0 ? '+' : ''}${lastEst.deviation!.toStringAsFixed(3)} vs your normal'}',
+            sandL10n.spo2NightLine(
+              lastEst.highRelR.toStringAsFixed(3),
+              lastEst.odiPerHour.toStringAsFixed(1),
+              lastEst.deviation == null ? '' : sandL10n.spo2VsNormal('${lastEst.deviation! >= 0 ? '+' : ''}${lastEst.deviation!.toStringAsFixed(3)}'),
+            ),
             style: SandType.footnote.copyWith(color: c.textSecondary),
           ),
         ] else if (lastImport != null) ...[
           Text('${lastImport.toStringAsFixed(0)} %', style: SandType.title.copyWith(color: c.text)),
-          Text('From your WHOOP export, last night', style: SandType.subhead.copyWith(color: c.textSecondary)),
+          Text(sandL10n.fromWhoopExportLastNight, style: SandType.subhead.copyWith(color: c.textSecondary)),
         ] else
           Text(
-            'No overnight oxygen yet. SAND needs a night of WHOOP 5.0 red and infrared optical windows, or a WHOOP export with Blood oxygen %.',
+            sandL10n.noOvernightOxygenDetail,
             style: SandType.subhead.copyWith(color: c.textSecondary),
           ),
-        const SandSectionTitle('Last 30 nights'),
+        SandSectionTitle(sandL10n.last30Nights),
         if (trend.whereType<double>().length >= 2)
           SizedBox(height: 96, child: TrendPicture(values: trend, color: c.recovery))
         else if (importTrend.whereType<double>().length >= 2)
           SizedBox(height: 96, child: TrendPicture(values: importTrend, color: c.recovery))
         else
-          Text('The trend appears with the second night.', style: SandType.footnote.copyWith(color: c.textTertiary)),
+          Text(sandL10n.trendAppearsSecondNight, style: SandType.footnote.copyWith(color: c.textTertiary)),
         if (lastImport != null && lastEst != null) ...[
           const SizedBox(height: Gap.s12),
           Text(
-            'WHOOP export for this night: ${lastImport.toStringAsFixed(0)} %. That is WHOOP\'s own figure, used as a reference.',
+            sandL10n.whoopExportReference(lastImport.toStringAsFixed(0)),
             style: SandType.footnote.copyWith(color: c.textSecondary),
           ),
         ],
-        const SandSectionTitle('How this is worked out'),
+        SandSectionTitle(sandL10n.howThisIsWorkedOut),
         Text(
-          'Pulse oximetry compares how much red and infrared light the blood absorbs. SAND reads those two channels from the WHOOP 5.0 optical windows and forms a relative ratio. A higher index tracks lower oxygenation. There is no calibration against blood samples, so the number is never shown as a percentage.',
+          sandL10n.spo2MethodRatio,
           style: SandType.body.copyWith(color: c.text),
         ),
         const SizedBox(height: Gap.s12),
         Text(
-          'Each night SAND reports the mean index, the night\'s high (the low-oxygen end), a desaturation index of dips at least 3 % above a 120-second baseline, and the change from your own earlier nights. WHOOP 4.0 only stores one red and one infrared count per second, and those two bytes drift together, so WHOOP 4.0 has no estimate.',
+          sandL10n.spo2MethodNight,
           style: SandType.body.copyWith(color: c.text),
         ),
         const SizedBox(height: Gap.s12),
         Text(
-          'The strap also stores a candidate SpO₂ byte whose encoding is not pinned; SAND keeps it and does not show it as a percentage. Imported WHOOP Blood oxygen % values are history and a reference, not a SAND measurement. Estimate, not medical.',
+          sandL10n.spo2MethodByte,
           style: SandType.body.copyWith(color: c.text),
         ),
       ],

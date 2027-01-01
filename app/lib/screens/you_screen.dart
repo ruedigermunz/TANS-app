@@ -383,7 +383,7 @@ class _VersionRowState extends State<_VersionRow> {
 
   @override
   Widget build(BuildContext context) => SandRow(
-        title: _version?.row ?? 'SAND · open source',
+        title: _version?.row ?? sandL10n.sandOpenSource,
         onTap: () => showSandSheet<void>(context, (_) => _AboutSheet(version: _version)),
       );
 }

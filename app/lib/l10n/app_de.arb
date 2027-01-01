@@ -596,14 +596,6 @@
     }
   },
   "ateStressAgainstYourOwnNotesOnce": "gegessen hast. Stress: gegen deine eigenen Notizen, sobald das Tagebuch da ist.",
-  "attachDATABASEP0ASRestoreSrc": "ATTACH DATABASE '{p0}' AS restore_src",
-  "@attachDATABASEP0ASRestoreSrc": {
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
   "aug": "Aug",
   "august": "August",
   "average": "Durchschnitt",
@@ -920,19 +912,9 @@
   "deepSleepCameLateItUsuallyLeads": "Tiefschlaf kam spät; sonst steht er am Anfang der Nacht.",
   "defaultNeed": "Standardbedarf",
   "delete": "Löschen",
-  "deleteFROMP0": "DELETE FROM \"{p0}\"",
-  "@deleteFROMP0": {
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "deleteFROMSqliteSequence": "DELETE FROM sqlite_sequence",
   "deleteProgram": "Programm löschen",
   "deleteSession": "Einheit löschen",
   "deloadEvery0Never": "Entlastung alle (0 = nie)",
-  "detachDATABASERestoreSrc": "DETACH DATABASE restore_src",
   "deviationsOnTheLogScale": "abweichungen auf der Log-Skala.",
   "device": "Gerät",
   "dip": "Abfall",
@@ -1512,18 +1494,6 @@
   "initial": "Initiale",
   "injured": "Verletzt",
   "input": "Eingabe",
-  "insertINTOP0SELECTFROMRestoreSrc": "INSERT INTO \"{p0}\" SELECT * FROM restore_src.\"{p1}\"",
-  "@insertINTOP0SELECTFROMRestoreSrc": {
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      },
-      "p1": {
-        "type": "String"
-      }
-    }
-  },
-  "insertINTOSqliteSequenceSELECTFROMRestore": "INSERT INTO sqlite_sequence SELECT * FROM restore_src.sqlite_sequence",
   "insideTheLikelyRange": "Im wahrscheinlichen Bereich",
   "isFittedThroughThemPaceAtYour": "wird durch sie gelegt. Das Tempo bei deiner Referenz-Herzfrequenz ist, wo diese Linie sie kreuzt, damit Läufe unterschiedlicher Geschwindigkeiten ",
   "isTheNetShortfallOverTheLast": "ist das Netto-Defizit der letzten 7 Nächte, weil Einschränkung sich summiert; heute Nacht kommt ein Siebtel ",
@@ -2796,10 +2766,6 @@
       }
     }
   },
-  "pragmaForeignKeysOFF": "PRAGMA foreign_keys = OFF",
-  "pragmaForeignKeysON": "PRAGMA foreign_keys = ON",
-  "pragmaIntegrityCheck": "PRAGMA integrity_check",
-  "pragmaUserVersion": "PRAGMA user_version",
   "predictionForTheNextMorningStoredBefore": "Prognose für den nächsten Morgen, gespeichert bevor dieser Morgen da war. Phasen: deine Phasenanteile gegen ",
   "previousExercise": "Vorherige Übung",
   "previousMonth": "Vorheriger Monat",
@@ -3241,24 +3207,7 @@
   "secondHalf": "zweite Hälfte",
   "secondsEach": "Sekunden je",
   "seeTheGap": "Lücke ansehen",
-  "select1": "SELECT 1",
-  "select1ASNFROMRestoreSrc": "SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = 'table' AND name = 'sqlite_sequence'",
-  "select1ASNFROMRestoreSrc2": "SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = 'table' AND name = ?",
-  "select1FROMSqliteMasterWHEREType": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
   "selectASANDExport": "SAND-Export wählen",
-  "selectCOUNTASNFROMSleepNights": "SELECT COUNT(*) AS n FROM sleep_nights",
-  "selectCOUNTASNFROMTrainingSessions": "SELECT COUNT(*) AS n FROM training_sessions",
-  "selectCOUNTASNFROMP0": "SELECT COUNT(*) AS n FROM {p0}",
-  "@selectCOUNTASNFROMP0": {
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "selectNameFROMSqliteMasterWHEREType": "SELECT name FROM sqlite_master WHERE type = 'table'",
-  "selectNameFROMSqliteMasterWHEREType2": "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
-  "selectPageCountPageSizeASB": "SELECT page_count * page_size AS b FROM pragma_page_count(), pragma_page_size()",
   "selectYourWHOOPExportCSVsOrNOOP": "Wähle deine WHOOP-Export-CSVs oder das Export-Zip von NOOP",
   "selfCheck": "Selbstcheck",
   "sep": "Sep",
@@ -3556,7 +3505,6 @@
   },
   "splits": "Zwischenzeiten",
   "sport": "Sport",
-  "sqliteFormat3": "SQLite format 3",
   "stage": "Phase",
   "stagechartNightCutShort": "StageChart, Nacht abgebrochen",
   "stagesAreAnEstimate": "Phasen sind eine Schätzung",
@@ -4090,7 +4038,6 @@
     }
   },
   "update": "Aktualisieren",
-  "updateRawStrapRecordsSETTsEpoch": "UPDATE raw_strap_records SET ts_epoch = NULL WHERE ts_epoch > received_at_utc + 120",
   "upperAPlanned": "Oberkörper A geplant",
   "upperA1800": "Upper A · 18:00",
   "useThisRoute": "Diese Route nutzen",
@@ -4180,7 +4127,6 @@
       }
     }
   },
-  "vacuumINTO": "VACUUM INTO ?",
   "valuesMayStillChange": "Werte können sich noch ändern.",
   "vanDongenEtAl2003DocsMetrics": "Van Dongen et al. 2003; docs/metrics/21-sleep-details.md",
   "vanHees20152018PerezPozuelo2022": "van Hees 2015, 2018; Perez-Pozuelo 2022; Task Force 1996; Phillips 2017; Van Dongen 2003",
@@ -7490,5 +7436,221 @@
     }
   },
   "logged": "✓ erfasst",
-  "onTarget": "✓ Im Ziel"
+  "onTarget": "✓ Im Ziel",
+  "estShort": "gesch.",
+  "labelEst": "{label} · gesch.",
+  "@labelEst": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "liveHeartRateStrapLink": "LIVE-HERZFREQUENZ · BAND",
+  "traceIsAStylisedBeat": "Die Kurve ist ein stilisierter Schlag im Takt deines Pulses. Das ist kein EKG.",
+  "aboutThisTrace": "Zu dieser Kurve",
+  "strapMotionMoving": "Bandbewegung: in Bewegung",
+  "strapMotionStill": "Bandbewegung: ruhig",
+  "pulsePattern": "Pulsmuster: {pattern}",
+  "@pulsePattern": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "pulseUsualEst": "wie gewohnt (gesch.)",
+  "pulseLowerEst": "niedriger als gewohnt (gesch.)",
+  "pulseHigherEst": "höher als gewohnt (gesch.)",
+  "sandVersionRow": "SAND {version} (Build {build}){sha} · Open Source",
+  "@sandVersionRow": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "sandVersionAbout": "SAND {version} (Build {build})",
+  "@sandVersionAbout": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "sandOpenSource": "SAND · Open Source",
+  "bloodOxygen": "Sauerstoffsättigung",
+  "estimateNotMedical": "Schätzung, nicht medizinisch",
+  "relativeIndexLastNight": "Relativer Index, letzte Nacht",
+  "spo2NightLine": "Tief {low}  ·  {dips} Abfälle/h{delta}",
+  "@spo2NightLine": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "dips": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "spo2VsNormal": "  ·  {delta} gegenüber deinem Normal",
+  "@spo2VsNormal": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "fromWhoopExportLastNight": "Aus deinem WHOOP-Export, letzte Nacht",
+  "noOvernightOxygenYet": "Noch kein Sauerstoff über Nacht",
+  "noOvernightOxygenDetail": "Noch kein Sauerstoff über Nacht. SAND braucht eine Nacht mit den roten und infraroten Fenstern der WHOOP 5.0 oder einen WHOOP-Export mit Blutsauerstoff %.",
+  "last30Nights": "Letzte 30 Nächte",
+  "trendAppearsSecondNight": "Der Verlauf erscheint ab der zweiten Nacht.",
+  "whoopExportReference": "WHOOP-Export für diese Nacht: {pct} %. Das ist WHOOPs eigener Wert, als Vergleich.",
+  "@whoopExportReference": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "howThisIsWorkedOut": "So wird das gerechnet",
+  "spo2MethodRatio": "Die Pulsoxymetrie vergleicht, wie viel rotes und infrarotes Licht das Blut aufnimmt. SAND liest diese beiden Kanäle aus den optischen Fenstern der WHOOP 5.0 und bildet ein relatives Verhältnis. Ein höherer Index steht für eine niedrigere Sauerstoffsättigung. Es gibt keinen Abgleich mit Blutproben, deshalb erscheint die Zahl nie als Prozentwert.",
+  "spo2MethodNight": "Jede Nacht nennt SAND den mittleren Index, den Höchstwert der Nacht (das Ende mit wenig Sauerstoff), einen Entsättigungsindex für Abfälle von mindestens 3 % über einer Basis von 120 Sekunden und die Veränderung gegenüber deinen früheren Nächten. Die WHOOP 4.0 speichert nur einen roten und einen infraroten Wert pro Sekunde, und diese beiden Bytes driften gemeinsam. Deshalb gibt es für die WHOOP 4.0 keine Schätzung.",
+  "spo2MethodByte": "Das Band speichert außerdem ein mögliches SpO₂-Byte, dessen Kodierung nicht feststeht. SAND behält es und zeigt es nicht als Prozentwert. Importierte WHOOP-Werte für Blutsauerstoff % sind Verlauf und Vergleich, keine Messung von SAND. Schätzung, nicht medizinisch.",
+  "indexUnit": "Index",
+  "whoopExportEstimate": "WHOOP-Export · Schätzung, nicht medizinisch",
+  "plusFood": "+ Essen",
+  "eatenToday": "Heute gegessen",
+  "eatenThatDay": "An dem Tag gegessen",
+  "editFood": "Essen bearbeiten",
+  "food": "Essen",
+  "scanBarcode": "Barcode scannen",
+  "lookingUpBarcode": "Barcode wird nachgeschlagen…",
+  "barcodeNotFound": "Dieser Barcode steht nicht in Open Food Facts. Tipp die Zahlen von der Packung ab.",
+  "barcodeOffline": "Keine Verbindung. Tipp die Zahlen von der Packung ab.",
+  "offAttribution": "Enthält Angaben von Open Food Facts, verfügbar unter der Open Database License.",
+  "grams": "Gramm",
+  "proteinG": "Protein g",
+  "carbsG": "Kohlenhydrate g",
+  "fatG": "Fett g",
+  "mealTime": "Uhrzeit",
+  "favourites": "Favoriten",
+  "scanTheBarcode": "Barcode scannen",
+  "scanNeedsCamera": "Zum Scannen braucht SAND die Kamera. Du kannst die Zahlen auch eintippen.",
+  "cameraDidNotStart": "Die Kamera ist nicht gestartet. Tipp die Zahlen stattdessen ein.",
+  "holdBarcodeInFrame": "Halte den Barcode in den Rahmen.",
+  "eatenOfTarget": "{eaten} von {target} kcal",
+  "@eatenOfTarget": {
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalAmount": "{kcal} kcal",
+  "@kcalAmount": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "proteinOf": "Protein {n}{of} g",
+  "@proteinOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "carbsOf": "Kohlenhydrate {n}{of} g",
+  "@carbsOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "fatOf": "Fett {n}{of} g",
+  "@fatOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "ofAmount": " von {n}",
+  "@ofAmount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "eatingOnDay": "Essen am {day}",
+  "@eatingOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "whatThatDayBurned": "{date} · was der Tag verbrannt hat",
+  "@whatThatDayBurned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "targetFollowsBurn": "{date} · das Ziel folgt dem, was du verbrennst",
+  "@targetFollowsBurn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noEnergyStored": "Für diesen Tag ist kein Verbrauch gespeichert.",
+  "eatAbout": "Iss etwa {kcal} {when}. Zuerst Protein: {protein} g.",
+  "@eatAbout": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWord": "heute",
+  "thatDayWord": "an dem Tag"
 }

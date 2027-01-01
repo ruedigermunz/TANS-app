@@ -153,11 +153,11 @@ Future<void> _assertSqlite(File file) async {
 int _userVersion(File file) {
   final db = sqlite3.open(file.path);
   try {
-    final check = db.select(sandL10n.pragmaIntegrityCheck);
+    final check = db.select('PRAGMA integrity_check');
     if (check.isEmpty || check.first.values.first != 'ok') {
       throw RestoreInvalid(sandL10n.thisFileIsNotASANDDatabase);
     }
-    return db.select(sandL10n.pragmaUserVersion).first.values.first! as int;
+    return db.select('PRAGMA user_version').first.values.first! as int;
   } finally {
     db.close();
   }
@@ -167,7 +167,7 @@ void _assertSandTables(File file, int version) {
   final db = sqlite3.open(file.path);
   try {
     final names = {
-      for (final row in db.select(sandL10n.selectNameFROMSqliteMasterWHEREType)) row['name'] as String,
+      for (final row in db.select("SELECT name FROM sqlite_master WHERE type = 'table'")) row['name'] as String,
     };
     // daily_cycles and sleeps have been in every SAND schema.
     if (!names.contains('daily_cycles') || !names.contains('sleeps')) {
@@ -184,7 +184,7 @@ void _assertSandTables(File file, int version) {
 Future<void> _migrate(File file) async {
   final db = AppDatabase(NativeDatabase(file));
   try {
-    await db.customSelect(sandL10n.select1).get();
+    await db.customSelect('SELECT 1').get();
   } finally {
     await db.close();
   }
@@ -194,7 +194,7 @@ Future<void> _migrate(File file) async {
   final db = sqlite3.open(file.path);
   try {
     int count(String table) {
-      final has = db.select(sandL10n.select1FROMSqliteMasterWHEREType, [table]);
+      final has = db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [table]);
       if (has.isEmpty) return 0;
       return db.select('SELECT COUNT(*) AS n FROM $table').first['n'] as int;
     }
@@ -208,21 +208,21 @@ Future<void> _migrate(File file) async {
 }
 
 bool _has(Database db, String table) =>
-    db.select(sandL10n.select1FROMSqliteMasterWHEREType, [table]).isNotEmpty;
+    db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [table]).isNotEmpty;
 
 Future<void> _replaceContents(AppDatabase db, File prepared) async {
   final path = prepared.path.replaceAll("'", "''");
-  await db.customStatement(sandL10n.pragmaForeignKeysOFF);
+  await db.customStatement('PRAGMA foreign_keys = OFF');
   await db.customStatement("ATTACH DATABASE '$path' AS restore_src");
   try {
     await db.transaction(() async {
       final live = await db.customSelect(
-        sandL10n.selectNameFROMSqliteMasterWHEREType2,
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
       ).get();
       for (final row in live) {
         final name = row.read<String>('name');
         final incoming = await db.customSelect(
-          sandL10n.select1ASNFROMRestoreSrc2,
+          "SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = 'table' AND name = ?",
           variables: [Variable<String>(name)],
         ).get();
         if (incoming.isEmpty) continue;
@@ -230,16 +230,16 @@ Future<void> _replaceContents(AppDatabase db, File prepared) async {
         await db.customStatement('INSERT INTO "$name" SELECT * FROM restore_src."$name"');
       }
       final seq = await db.customSelect(
-        sandL10n.select1ASNFROMRestoreSrc,
+        "SELECT 1 AS n FROM restore_src.sqlite_master WHERE type = 'table' AND name = 'sqlite_sequence'",
       ).get();
       if (seq.isNotEmpty) {
-        await db.customStatement(sandL10n.deleteFROMSqliteSequence);
-        await db.customStatement(sandL10n.insertINTOSqliteSequenceSELECTFROMRestore);
+        await db.customStatement('DELETE FROM sqlite_sequence');
+        await db.customStatement('INSERT INTO sqlite_sequence SELECT * FROM restore_src.sqlite_sequence');
       }
     });
   } finally {
-    await db.customStatement(sandL10n.detachDATABASERestoreSrc);
-    await db.customStatement(sandL10n.pragmaForeignKeysON);
+    await db.customStatement('DETACH DATABASE restore_src');
+    await db.customStatement('PRAGMA foreign_keys = ON');
   }
   db.markTablesUpdated(db.allTables);
 }

@@ -1,5 +1,7 @@
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../sand_l10n.dart';
+
 /// Short git SHA baked in by CI (`--dart-define=GIT_SHA=…`). Empty in a local run.
 const kGitSha = String.fromEnvironment('GIT_SHA');
 
@@ -14,11 +16,11 @@ class SandVersion {
   /// "SAND 0.2.1 (build 14) · 2df5f12 · open source"
   String get row {
     final shaBit = sha.isEmpty ? '' : ' · $sha';
-    return 'SAND $version (build $build)$shaBit · open source';
+    return sandL10n.sandVersionRow(version, build, shaBit);
   }
 
   /// "SAND 0.2.1 (build 14)"
-  String get about => 'SAND $version (build $build)';
+  String get about => sandL10n.sandVersionAbout(version, build);
 
   static Future<SandVersion> load() async {
     final info = await PackageInfo.fromPlatform();
