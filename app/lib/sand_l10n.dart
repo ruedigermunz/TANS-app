@@ -1,14 +1,17 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
+import 'data/language_pref.dart';
 import 'l10n/app_localizations.dart';
 
+export 'data/language_pref.dart' show LanguagePref, languagePref, localeForPref;
 export 'l10n/app_localizations.dart';
 
 /// German when the device language is German, otherwise English.
+/// A saved language choice overrides the device.
 Locale sandLocale([Locale? locale]) {
-  final resolved = locale ?? _deviceLocale();
-  return resolved.languageCode == 'de' ? const Locale('de') : const Locale('en');
+  if (locale != null) return resolveSandLocale(locale);
+  return localeForPref(languagePref.value, [_deviceLocale()]);
 }
 
 Locale _deviceLocale() {
@@ -21,12 +24,7 @@ Locale _deviceLocale() {
 }
 
 /// Picks German if any preferred locale is German.
-Locale sandLocaleList(List<Locale>? locales) {
-  for (final locale in locales ?? const <Locale>[]) {
-    if (locale.languageCode == 'de') return const Locale('de');
-  }
-  return const Locale('en');
-}
+Locale sandLocaleList(List<Locale>? locales) => localeForPref(languagePref.value, locales);
 
 /// Localizations for the current device language. Safe outside [BuildContext]
 /// (word helpers, widgets, notifications).

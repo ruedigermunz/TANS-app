@@ -79,6 +79,7 @@ class _MiniRing extends StatelessWidget {
     final pct = score?.pct;
     final estimated = score?.estimated ?? false;
     final text = pct == null ? '--' : '${pct.round()} %';
+    final mark = score?.whoopLike == true;
     final ring = Semantics(
       button: onTap != null,
       label: pct == null
@@ -101,7 +102,7 @@ class _MiniRing extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  text,
+                  mark ? '$text·' : text,
                   style: SandType.footnote.copyWith(color: ink, fontFeatures: const [FontFeature.tabularFigures()]),
                 ),
               ),

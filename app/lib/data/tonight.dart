@@ -6,6 +6,7 @@ import 'package:metrics/metrics.dart'
 import 'clock.dart';
 import 'nightly.dart';
 import 'tank.dart';
+import 'whoop_like_mode.dart';
 
 /// Your usual wake time: median of recent nights.
 DateTime? usualWake(List<StoredNight> nights) {
@@ -64,14 +65,26 @@ class TonightPlan {
     this.earliest,
   });
 
-  factory TonightPlan.of(SleepPicture pic, {TankToday? tank}) => TonightPlan.from(
+  factory TonightPlan.of(SleepPicture pic, {TankToday? tank}) {
+    final overlay = whoopLikeScoresFor(DateTime.fromMillisecondsSinceEpoch(pic.last.wake * 1000));
+    final need = overlay?.sleepNeedMin == null
+        ? pic.need
+        : SleepNeed(
+            baselineNeedSeconds: overlay!.sleepNeedMin! * 60,
+            debtSeconds: pic.need.debtSeconds,
+            tonightNeedSeconds: overlay.sleepNeedMin! * 60,
+            lastNightPerformance: overlay.sleepPerformance == null ? pic.need.lastNightPerformance : overlay.sleepPerformance! / 100,
+            fromFreeNights: pic.need.fromFreeNights,
+          );
+    return TonightPlan.from(
         recent: pic.recent,
-        need: pic.need,
+        need: need,
         extraSleepHours: tank?.extraSleepHours ?? 0,
         naps: tank?.naps ?? const [],
         tomorrowForecast: tank?.tomorrow,
         usualMorning: tank?.usual,
       );
+  }
 
   /// The same plan from its inputs, for the Reserve projection, which runs
   /// before the sleep picture exists. [recent]: the last 30 nights.

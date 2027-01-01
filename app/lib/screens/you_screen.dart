@@ -19,6 +19,9 @@ import '../data/tonight.dart';
 import '../data/export.dart' show ExportNoSpace;
 import '../data/restore.dart';
 import '../data/whoop_import.dart';
+import '../data/language_pref.dart';
+import '../data/whoop_like_mode.dart';
+import 'whoop_compare_screen.dart';
 import '../design/analytics.dart' show MethodDisclosure;
 import '../design/charts.dart' show hhmm;
 import '../design/components.dart';
@@ -165,6 +168,33 @@ class _YouScreenState extends State<YouScreen> {
             index: mode.index,
             onChanged: (i) => appearance.value = ThemeMode.values[i],
           ),
+        ),
+        SandSectionTitle(sandL10n.language, top: Gap.s32),
+        ValueListenableBuilder<LanguagePref>(
+          valueListenable: languagePref,
+          builder: (context, pref, _) => Segmented(
+            expand: true,
+            options: [sandL10n.sameAsIPhone, sandL10n.deutsch, sandL10n.english],
+            index: pref.index,
+            onChanged: (i) => saveLanguagePref(LanguagePref.values[i]),
+          ),
+        ),
+        SandSectionTitle(sandL10n.scores, top: Gap.s32),
+        ValueListenableBuilder<WhoopLikeState>(
+          valueListenable: whoopLike,
+          builder: (context, state, _) => SandGroup(divided: false, children: [
+            SandRow(
+              title: sandL10n.closerToWhoop,
+              subtitle: sandL10n.closerToWhoopNote,
+              value: state.busy ? sandL10n.working : (state.enabled ? sandL10n.on : sandL10n.off),
+              onTap: state.busy ? null : () => setWhoopLikeEnabled(db, !state.enabled),
+            ),
+            if (state.enabled)
+              SandRow(
+                title: whoopDeviationLine(state.fit),
+                onTap: () => openPage(context, BackLabel(sandL10n.you, child: const WhoopCompareScreen())),
+              ),
+          ]),
         ),
         SandSectionTitle(sandL10n.yourData, top: Gap.s32),
         SandGroup(divided: false, children: [

@@ -23,6 +23,8 @@ export 'src/spo2.dart';
 export 'src/stress.dart';
 export 'src/daytime.dart';
 export 'src/scores.dart';
+export 'src/whoop_like.dart';
+export 'src/whoop_like_calibrate.dart';
 export 'src/training.dart';
 export 'src/run.dart';
 export 'src/performance.dart';

@@ -83,29 +83,33 @@ class TrainingOsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppScope(
-    db: db,
-    child: ValueListenableBuilder<ThemeMode>(
-      valueListenable: appearance,
-      builder: (context, mode, _) => MaterialApp(
-        title: 'SAND',
-        debugShowCheckedModeBanner: false,
-        localeListResolutionCallback: (locales, _) => sandLocaleList(locales),
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        theme: signalTheme(SignalColors.light),
-        darkTheme: signalTheme(SignalColors.dark),
-        themeMode: mode,
-        themeAnimationDuration: Motion.base,
-        themeAnimationCurve: Motion.settle,
-        home: Shell(opening: intro),
-      ),
-    ),
-  );
+        db: db,
+        child: ValueListenableBuilder<ThemeMode>(
+          valueListenable: appearance,
+          builder: (context, mode, _) => ValueListenableBuilder<LanguagePref>(
+            valueListenable: languagePref,
+            builder: (context, lang, _) => MaterialApp(
+              title: 'SAND',
+              debugShowCheckedModeBanner: false,
+              locale: lang == LanguagePref.system ? null : localeForPref(lang, null),
+              localeListResolutionCallback: (locales, _) => sandLocaleList(locales),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              theme: signalTheme(SignalColors.light),
+              darkTheme: signalTheme(SignalColors.dark),
+              themeMode: mode,
+              themeAnimationDuration: Motion.base,
+              themeAnimationCurve: Motion.settle,
+              home: Shell(opening: intro),
+            ),
+          ),
+        ),
+      );
 }
 
 class _Tab {

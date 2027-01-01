@@ -12878,6 +12878,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'that day'**
   String get thatDayWord;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @sameAsIPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as iPhone'**
+  String get sameAsIPhone;
+
+  /// No description provided for @deutsch.
+  ///
+  /// In en, this message translates to:
+  /// **'Deutsch'**
+  String get deutsch;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores'**
+  String get scores;
+
+  /// No description provided for @closerToWhoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Score closer to WHOOP'**
+  String get closerToWhoop;
+
+  /// No description provided for @closerToWhoopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses WHOOP-like formulas so the numbers sit nearer your WHOOP history. Off by default. Imported WHOOP days keep WHOOP\'s own scores.'**
+  String get closerToWhoopNote;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
+
+  /// No description provided for @working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get working;
+
+  /// No description provided for @whoopCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Closeness to WHOOP'**
+  String get whoopCompareTitle;
+
+  /// No description provided for @whoopCompareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This measures closeness to WHOOP, not medical accuracy.'**
+  String get whoopCompareNote;
+
+  /// No description provided for @whoopCompareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the mode on, or import WHOOP history, to compare.'**
+  String get whoopCompareEmpty;
+
+  /// No description provided for @whoopHeldOutDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} held-out days'**
+  String whoopHeldOutDays(int n);
+
+  /// No description provided for @meanAbsoluteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean absolute error'**
+  String get meanAbsoluteError;
+
+  /// No description provided for @sandStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'SAND standard'**
+  String get sandStandard;
+
+  /// No description provided for @publishedWhoopFormulas.
+  ///
+  /// In en, this message translates to:
+  /// **'Published whoop-formulas'**
+  String get publishedWhoopFormulas;
+
+  /// No description provided for @personallyCalibrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Personally calibrated'**
+  String get personallyCalibrated;
+
+  /// No description provided for @recalibrateWhoopLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit again'**
+  String get recalibrateWhoopLike;
+
+  /// No description provided for @whoopDeviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Deviation from WHOOP'**
+  String get whoopDeviation;
+
+  /// No description provided for @sleepPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep performance'**
+  String get sleepPerformance;
+
+  /// No description provided for @sleepNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep need'**
+  String get sleepNeed;
 }
 
 class _AppLocalizationsDelegate

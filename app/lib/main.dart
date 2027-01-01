@@ -6,6 +6,8 @@ import 'design/sand_symbols.dart';
 import 'data/database.dart';
 import 'data/profile.dart';
 import 'data/lift_units.dart';
+import 'data/language_pref.dart';
+import 'data/whoop_like_mode.dart';
 import 'data/training.dart' show closeStaleSessions;
 import 'screens/strap_entry.dart';
 
@@ -20,6 +22,8 @@ Future<void> main() async {
   loadProfile().then((_) => followWeightLog(db));
   loadLiftUnits();
   loadAppearance();
+  loadLanguagePref();
+  loadWhoopLike();
   runApp(SandRoot(db: db));
   // Save strap history to the database, and reconnect a remembered strap.
   strapAutoStart(db);
