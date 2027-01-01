@@ -26,6 +26,20 @@
 </p>
 <p align="center"><sub>Screenshots use synthetic sample data, not a real person's.</sub></p>
 
+## Screenshots
+
+Current fork UI, dark theme, synthetic demo data. How to regenerate: [docs/screenshots/README.md](docs/screenshots/README.md).
+
+| Today | Today (German) | Strap |
+|---|---|---|
+| <img src="docs/screenshots/01-home-rings.png" width="220" alt="Today with Strain, Recovery and Sleep rings"> | <img src="docs/screenshots/02-home-rings-de.png" width="220" alt="Heute with Belastung, Erholung and Schlaf rings"> | <img src="docs/screenshots/03-strap-live-hr.png" width="220" alt="Strap live heart-rate card and firmware"> |
+| Beach hero and score rings | Same screen, locale `de` | Live heart-rate trace and firmware line |
+
+| Nutrition | Scan barcode | Data | You |
+|---|---|---|---|
+| <img src="docs/screenshots/04-nutrition-food-log.png" width="180" alt="Nutrition food log"> | <img src="docs/screenshots/05-nutrition-scan-barcode.png" width="180" alt="Add food with Scan barcode"> | <img src="docs/screenshots/06-data-spo2.png" width="180" alt="Data tab SpO2 estimate"> | <img src="docs/screenshots/07-you-version.png" width="180" alt="You version row"> |
+| Food log | Scan barcode entry | SpO2 estimate | Version 0.2.1 and build |
+
 ## What it does
 - **Sleep:** when you fell asleep and woke, light, deep and REM (an estimate), HRV and resting heart rate overnight.
 - **Load and Reserve:** how hard your day has been, how much you have left, and how much the night gave back (the Overnight refill).
