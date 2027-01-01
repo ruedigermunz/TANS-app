@@ -21,7 +21,7 @@ final _mon = [sandL10n.jan, sandL10n.feb, sandL10n.mar, sandL10n.apr, sandL10n.m
 String noteDayName(DateTime d) => '${_wd[d.weekday - 1]} ${d.day} ${_mon[d.month - 1]}';
 
 /// The tags a note may have: Period only when Body says female.
-List<String> noteTagsFor(Sex? sex) => [for (final t in kNoteTags) if (t != 'Period' || sex == Sex.female) t];
+List<String> noteTagsFor(Sex? sex) => [for (final t in kNoteTags) if (t != sandL10n.period || sex == Sex.female) t];
 
 /// The Note page of the + sheet (add-sheet.md §5.4): who it is for, the tags
 /// (saved at once) and a line of text (the keyboard opens only on tapping it).

@@ -174,7 +174,7 @@ void main() {
     expect(find.text('The week ahead'), findsOneWidget);
     expectClean(tester, 'programs');
 
-    await _pump(tester, db, LibraryScreen());
+    await _pump(tester, db, const LibraryScreen());
     final lib = await tester.runAsync(() => ExerciseLibrary.load(db));
     expect(lib!.all.length, greaterThan(800));
     await tester.enterText(find.byType(TextField), 'barbell squat');

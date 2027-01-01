@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:store/store.dart';
-import '../sand_l10n.dart';
 
 /// Stops an [exportDatabase] under way: it then throws [ExportCancelled].
 /// The database copy cannot be interrupted, so during that first step the
@@ -31,7 +30,7 @@ class ExportNoSpace implements Exception {
 }
 
 /// How much of the progress bar the copy takes; packing takes the rest.
-final _copyShare = 0.3;
+const _copyShare = 0.3;
 
 /// Exports everything SAND has stored, as one compressed SQLite file in
 /// Files › SAND › exports (sand-YYYY-MM-DD-HHMM.sqlite.gz), to share for
@@ -117,7 +116,7 @@ Future<File> exportDatabase(AppDatabase db, {void Function(double)? onProgress, 
 /// SQLite's error reaches here across the database's isolate, so by its text.
 @visibleForTesting
 bool isNoSpace(Object e) =>
-    e is FileSystemException ? e.osError?.errorCode == 28 : e.toString().contains(sandL10n.diskIsFull);
+    e is FileSystemException ? e.osError?.errorCode == 28 : e.toString().contains('disk is full');
 
 /// Opens the share sheet on [file] (AirDrop, Files, Mail); the file stays
 /// where it is. An iPad anchors the sheet's popover on [origin], a rectangle

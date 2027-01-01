@@ -159,7 +159,7 @@ class ConsistencyScreen extends StatelessWidget {
             builder: (_) => SleepWindowsChart(nights: picture.recent),
           ),
         Findings([loose, bedtimeDrift(windows)], color: c.sleep),
-        if (loose != null && loose.text.startsWith(sandL10n.bedtime))
+        if (loose != null && loose.text.startsWith('Bedtime'))
           ActionLine('A bedtime within 30 min of ${_clock(median([for (final w in windows) w.$1])!.round())} is the biggest gain.'),
         DetailLink(
           children: () => [

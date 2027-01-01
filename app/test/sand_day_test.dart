@@ -53,7 +53,7 @@ void main() {
           chip: '+ 4 pts',
           chipKind: AgendaChip.refill,
         ),
-        NowRow(time: '12:41'),
+        const NowRow(time: '12:41'),
         AgendaQuestion(
           time: '12:40',
           icon: SandIcons.run,

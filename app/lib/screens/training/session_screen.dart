@@ -36,7 +36,7 @@ enum _Load { bar, dumbbell, kettlebell, pin, none }
 
 /// Machines you load with plates (leg press, hack squat, lever machines):
 /// plates, no pin. The Smith machine has a bar.
-final _plateLoaded = RegExp(sandL10n.smithLegPressHackSquatLeverageT, caseSensitive: false);
+final _plateLoaded = RegExp(r'smith|leg press|hack squat|leverage|t-bar|sled|lying machine squat', caseSensitive: false);
 bool _isSmith(Exercise? ex) => ex != null && ex.equipment == 'machine' && ex.name.toLowerCase().contains('smith');
 bool _isSled(Exercise? ex) => ex != null && ex.equipment == 'machine' && !_isSmith(ex) && _plateLoaded.hasMatch(ex.name);
 
@@ -65,7 +65,7 @@ List<double> _sides(double w, double bar, List<double> plates) {
 
 /// One card's state, worked out from its rows.
 /// How long a logged set stays lit (session-logging.md; motion.md §6).
-final _kFlashLength = const Duration(milliseconds: 1700);
+const _kFlashLength = Duration(milliseconds: 1700);
 
 class _Hand {
   _Hand({

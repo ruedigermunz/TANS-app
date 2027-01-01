@@ -569,14 +569,14 @@ class BjjSummaryScreen extends StatelessWidget {
               value: Quantity.of('${mins.round()}', sandL10n.minOnTheMat),
               color: c.strain,
               story: '${rounds.length} rounds${s.rpe == null ? '' : ', effort ${s.rpe!.round()} of 10'}'
-                  '${count('Submitted them') + count('Got submitted') == 0 ? '' : ', ${count('Submitted them')} submissions for, ${count('Got submitted')} against'}.',
+                  '${count(sandL10n.submittedThem) + count(sandL10n.gotSubmitted) == 0 ? '' : ', ${count(sandL10n.submittedThem)} submissions for, ${count(sandL10n.gotSubmitted)} against'}.',
             ),
             const SizedBox(height: Gap.s16),
             StatGrid([
               if (s.rpe != null) Stat(sandL10n.sessionLoad, Quantity.of('${(s.rpe! * mins).round()}', 'AU'), c.strain, note: sandL10n.effortMinutes),
               Stat(sandL10n.rounds, Quantity.of('${rounds.length}'), c.strain),
-              Stat(sandL10n.submissions, Quantity.of('${count('Submitted them')}–${count('Got submitted')}'), c.sand, note: 'for–against'),
-              Stat(sandL10n.sweepsAndPasses, Quantity.of('${count('Sweep') + count('Pass')}'), c.sand),
+              Stat(sandL10n.submissions, Quantity.of('${count(sandL10n.submittedThem)}–${count(sandL10n.gotSubmitted)}'), c.sand, note: 'for–against'),
+              Stat(sandL10n.sweepsAndPasses, Quantity.of('${count(sandL10n.sweep) + count(sandL10n.pass)}'), c.sand),
             ]),
             if (s.endUtc != null) SessionHeart(start: s.startUtc, end: s.endUtc!, what: 'class'),
             if (rounds.isNotEmpty) ...[
