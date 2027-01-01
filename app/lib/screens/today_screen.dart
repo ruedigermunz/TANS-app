@@ -17,6 +17,7 @@ import '../data/gaps.dart';
 import '../data/database.dart';
 import '../data/days.dart' show StoredDay, dayKey;
 import '../data/history.dart';
+import '../data/home_scores.dart';
 import '../data/live_session.dart';
 import '../data/nightly.dart';
 import '../data/tank.dart';
@@ -36,6 +37,7 @@ import '../design/sand_day.dart';
 import '../design/sand_days.dart';
 import '../design/sand_icons.dart';
 import '../design/sand_parts.dart';
+import '../design/sand_scores.dart';
 import '../design/sand_strap.dart' show BatteryRing;
 import '../design/sand_tide.dart';
 import '../design/sand_tide_slide.dart';
@@ -243,7 +245,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       if (scale != null && scale.attached) y = scale.localToGlobal(Offset(0, bar ? 7 : math.max(7, scale.size.height - 14))).dy - top;
       if (verdict != null && verdict.attached) {
         final bottom = verdict.localToGlobal(Offset(0, verdict.size.height)).dy - top;
-        horizon = (bottom + Gap.s12).clamp(Tide.horizon, Tide.horizonLowest);
+        // Rings sit above the verdict, so the horizon may drop further and
+        // the sun stays clear of the words.
+        const lowest = 448.0;
+        const gap = 58.0;
+        horizon = (bottom + gap).clamp(Tide.horizon, lowest);
       }
     }
     final sameY = y == _scaleY || (y != null && _scaleY != null && (y - _scaleY!).abs() < 1);
@@ -646,6 +652,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           ? GestureDetector(onTap: openReserve, child: TideBeach(scene: scene))
           : TideWindow(day: tide, moment: _slide, scene: sceneAt, onTap: openReserve),
     );
+    final scores = loaded
+        ? homeScores(tank: t, day: past ? null : TodayScope.of(context).day, picture: pic)
+        : const HomeScores();
     final page = SandPage(
       title: '',
       tone: Tone.today,
@@ -683,11 +692,26 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       turn: (_day, loaded),
       children: [
         if (!loaded)
-          _WindowCard(window: window, child: _VerdictSkeleton(color: scene.inkLine))
+          _WindowCard(
+            window: window,
+            rings: ScoreRings(
+              strainPct: scores.strainPct,
+              recoveryPct: scores.recoveryPct,
+              sleepPct: scores.sleepPct,
+              scene: scene,
+            ),
+            child: _VerdictSkeleton(color: scene.inkLine),
+          )
         else ...[
           if (onWindow)
           _WindowCard(
             window: window,
+            rings: ScoreRings(
+              strainPct: scores.strainPct,
+              recoveryPct: scores.recoveryPct,
+              sleepPct: scores.sleepPct,
+              scene: scene,
+            ),
             // The scale on glass at the card's foot, following the slide.
             foot: bedHero || learning || live == null
                 ? null
@@ -1385,9 +1409,12 @@ class _LearningBelow extends StatelessWidget {
 /// the shape and shadow of every other card. The scene keeps the page's
 /// geometry (`Tide`), shifted so the card starts [top] points into it.
 class _WindowCard extends StatelessWidget {
-  const _WindowCard({required this.window, required this.child, this.foot});
+  const _WindowCard({required this.window, required this.child, this.foot, this.rings});
   final Widget window;
   final Widget child;
+
+  /// Rings above the verdict; they grow the card and push the words down.
+  final Widget? rings;
 
   /// Reserve's scale on glass across the bottom; the card grows to keep
   /// the beach clear of it.
@@ -1403,7 +1430,7 @@ class _WindowCard extends StatelessWidget {
   static const height = Tide.windowBottom - top;
 
   /// The sand stays solid past the card's bottom edge.
-  static const sandTo = Tide.windowBottom + footRoom + 8;
+  static const sandTo = Tide.windowBottom + footRoom + 88;
 
   @override
   Widget build(BuildContext context) {
@@ -1417,10 +1444,19 @@ class _WindowCard extends StatelessWidget {
           children: [
             Positioned(top: -(Tide.above + top), left: 0, right: 0, height: TideBeach.height, child: window),
             ConstrainedBox(
-              constraints: BoxConstraints(minHeight: height + (foot == null ? 0 : footRoom)),
+              constraints: BoxConstraints(minHeight: height + (foot == null ? 0 : footRoom) + (rings == null ? 0 : 188)),
               child: Padding(
                 padding: EdgeInsets.fromLTRB(Gap.margin, Gap.margin, Gap.margin, Gap.s24 + (foot == null ? 0 : footRoom)),
-                child: child,
+                child: rings == null
+                    ? child
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          rings!,
+                          const SizedBox(height: Gap.s12),
+                          child,
+                        ],
+                      ),
               ),
             ),
             if (foot != null) Positioned(left: 10, right: 10, bottom: 10, child: foot!),

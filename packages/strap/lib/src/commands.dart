@@ -9,6 +9,8 @@ import 'generation.dart';
 /// Opcodes SAND sends or reads replies to.
 abstract final class Op {
   static const toggleRealtimeHr = 0x03;
+  /// WHOOP 4.0 firmware versions (Harvard and Boylston). Read-only.
+  static const reportVersion = 0x07;
   static const setClock = 0x0A;
   static const getClock = 0x0B;
   static const hapticsWhoop5 = 0x13;
@@ -29,7 +31,7 @@ abstract final class Op {
 
   /// Every opcode a [Command] can carry.
   static const sendable = {
-    toggleRealtimeHr, setClock, getClock, hapticsWhoop5, sendHistory, historyResult, getBattery, getDataRange, //
+    toggleRealtimeHr, reportVersion, setClock, getClock, hapticsWhoop5, sendHistory, historyResult, getBattery, getDataRange, //
     sendEvents, r10r11Realtime, getName, setName, hapticsWhoop4, startRawData, stopRawData, getExtendedBattery,
     imuMode, hello,
   };
@@ -83,6 +85,11 @@ class Commands {
   Command sendEvents(int seq) => _build(seq, Op.sendEvents, const [1], 'SEND_EVENT_PACKETS on');
 
   Command getBattery(int seq) => _build(seq, Op.getBattery, const [], 'GET_BATTERY_LEVEL');
+
+  /// WHOOP 4.0 firmware versions. Payload `[0]` is the form open-source
+  /// clients send (OpenStrap research playground; NOOP PROTOCOL_IMPLEMENTATION).
+  /// WHOOP 5.0 answers with a stub; its version comes from HELLO instead.
+  Command reportVersion(int seq) => _build(seq, Op.reportVersion, const [0], 'REPORT_VERSION_INFO');
 
   /// WHOOP 4.0 fuel-gauge record (docs/devices/whoop4-battery.md).
   Command getExtendedBattery(int seq) => _build(seq, Op.getExtendedBattery, const [], 'GET_EXTENDED_BATTERY_INFO');

@@ -48,3 +48,13 @@ const String heartRateService = '0000180d-0000-1000-8000-00805f9b34fb';
 const String heartRateMeasurement = '00002a37-0000-1000-8000-00805f9b34fb';
 const String batteryService = '0000180f-0000-1000-8000-00805f9b34fb';
 const String batteryLevel = '00002a19-0000-1000-8000-00805f9b34fb';
+
+/// Bluetooth SIG Device Information Service and Firmware Revision String.
+const String deviceInfoService = '0000180a-0000-1000-8000-00805f9b34fb';
+const String firmwareRevision = '00002a26-0000-1000-8000-00805f9b34fb';
+
+/// Printable firmware text from a Device Information read, or null.
+String? firmwareFromDisBytes(List<int> bytes) {
+  final text = String.fromCharCodes(bytes.where((b) => b >= 0x20 && b < 0x7F)).trim();
+  return text.isEmpty ? null : text;
+}

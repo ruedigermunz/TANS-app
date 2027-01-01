@@ -94,6 +94,7 @@ void main() {
           c.realtimeHr(1, true),
           c.sendEvents(1),
           c.getBattery(1),
+          c.reportVersion(1),
           c.getExtendedBattery(1),
           c.getName(1),
           c.setName(1, 'x'),
@@ -301,6 +302,26 @@ void main() {
       expect(batteryNewsOfReply(StrapGen.whoop4, r)!.pct, 28.2);
     });
 
+    test('WHOOP 4.0 REPORT_VERSION_INFO reads four Harvard components', () {
+      final inner = Uint8List(5 + 17)
+        ..[0] = Packet.reply
+        ..[2] = Op.reportVersion
+        ..[4] = 1
+        ..[5] = 1; // revision
+      ByteData.sublistView(inner)
+        ..setUint32(6, 41, Endian.little)
+        ..setUint32(10, 17, Endian.little)
+        ..setUint32(14, 6, Endian.little)
+        ..setUint32(18, 0, Endian.little);
+      expect(firmwareOfVersionReply(readReply(inner)!), '41.17.6.0');
+      expect(firmwareOfVersionReply(readReply(Uint8List.fromList([Packet.reply, 1, Op.reportVersion, 0, 1]))!), isNull);
+    });
+
+    test('Device Information firmware bytes become a trimmed string', () {
+      expect(firmwareFromDisBytes('50.38.1.0'.codeUnits), '50.38.1.0');
+      expect(firmwareFromDisBytes([0, 0]), isNull);
+    });
+
     test('a WHOOP 5.0 battery reply counts only on success', () {
       expect(batteryNewsOfReply(StrapGen.whoop5, readReply(hex('24011a03012f0000'))!)!.pct, 47);
       expect(batteryNewsOfReply(StrapGen.whoop5, readReply(hex('24011a03022f0000'))!), isNull);
@@ -316,11 +337,12 @@ void main() {
       body.setRange(14, 18, 'AB12'.codeUnits);
       body
         ..[91] = 50
-        ..[92] = 42
+        ..[92] = 38
         ..[93] = 1
+        ..[94] = 0
         ..[102] = 1;
       final h = Hello.read(body)!;
-      expect([h.batteryPct, h.charging, h.serial, h.firmware, h.onWrist], [85, true, 'AB12', '50.42.1', true]);
+      expect([h.batteryPct, h.charging, h.serial, h.firmware, h.onWrist], [85, true, 'AB12', '50.38.1.0', true]);
       expect(h.clockMs, 1792341563500);
       expect(Hello.read(Uint8List(50)), isNull);
     });

@@ -90,6 +90,8 @@ class _StrapScreenState extends State<StrapScreen> {
                   ],
                 ),
               ),
+              const SandSectionTitle('Device', top: Gap.s32),
+              _DeviceGroup(link: l),
               const SandSectionTitle('Battery', top: Gap.s32),
               _BatteryGroup(link: l),
               const SandSectionTitle('History', top: Gap.s32),
@@ -123,6 +125,8 @@ class _StrapScreenState extends State<StrapScreen> {
                     : 'Remembered, but connecting by itself is paused.',
                 style: SandType.footnote.copyWith(color: c.textSecondary),
               ),
+              const SandSectionTitle('Device', top: Gap.s32),
+              _DeviceGroup(link: l),
               if (l.batteryPct != null) ...[
                 const SandSectionTitle('Last known battery', top: Gap.s32),
                 _BatteryGroup(link: l),
@@ -274,6 +278,21 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
 }
 
 
+
+/// Firmware stored with the remembered strap. A dash when nothing has been
+/// read yet.
+class _DeviceGroup extends StatelessWidget {
+  const _DeviceGroup({required this.link});
+  final Whoop4Link link;
+
+  @override
+  Widget build(BuildContext context) {
+    final fw = link.firmware ?? link.hello?.firmware;
+    return SandGroup(children: [
+      SandRow(title: 'Firmware', value: (fw == null || fw.isEmpty) ? '–' : fw),
+    ]);
+  }
+}
 
 /// The battery beyond the lead card's ring and time left: the pack, when it
 /// goes flat (ember when that is before the usual wake), the voltage.

@@ -318,7 +318,7 @@ void main() {
       final content = t.getBottomLeft(find.text('sheet')).dy;
       expect(content, lessThanOrEqualTo(bar), reason: 'its content stops above the bar');
       expect(find.ancestor(of: find.byType(SandTabBar), matching: find.byType(ModalBarrier)), findsNothing);
-      await t.tap(find.text('Sleep'));
+      await t.tap(find.text('Sleep').last);
       expect(tab, 1);
     });
 

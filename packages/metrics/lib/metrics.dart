@@ -21,6 +21,7 @@ export 'src/stages.dart';
 export 'src/skin_temp.dart';
 export 'src/stress.dart';
 export 'src/daytime.dart';
+export 'src/scores.dart';
 export 'src/training.dart';
 export 'src/run.dart';
 export 'src/performance.dart';

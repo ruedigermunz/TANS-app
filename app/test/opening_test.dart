@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:training_os/app.dart';
 import 'package:training_os/data/clock.dart';
 import 'package:training_os/design/sand_opening.dart';
+import 'package:training_os/design/sand_ui.dart' show SandTabBar;
 import 'package:training_os/screens/opening.dart';
 
 import 'support.dart';
@@ -94,7 +95,7 @@ void main() {
     await _open(tester, db);
     await _play(tester, const Duration(seconds: 4)); // this morning's refill
 
-    await tester.tap(find.text('Sleep'));
+    await tester.tap(find.descendant(of: find.byType(SandTabBar), matching: find.text('Sleep')));
     await _play(tester, const Duration(milliseconds: 500));
     // As if a new morning had been calculated meanwhile.
     await (await SharedPreferences.getInstance()).remove('refillShownFor');
