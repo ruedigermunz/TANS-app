@@ -15,7 +15,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    # macos-latest is the current GitHub-hosted macOS image (macOS 26).
+    # The explicit macos-26 label never acquired a runner on this repo.
+    runs-on: macos-latest
     timeout-minutes: 45
     env:
       # pubspec.lock requires Flutter >=3.47.0 and Dart >=3.13.0.
