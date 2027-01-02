@@ -20,6 +20,8 @@ import '../data/live_step_feed.dart';
 import 'battery_life.dart';
 import 'link_journal.dart';
 import 'strap_contact.dart';
+import 'ringconn_ble_probe.dart';
+import 'ringconn_diagnostics.dart';
 
 /// Saves one batch of strap history. Must complete (data durably stored)
 /// before the batch is confirmed to the strap, which then deletes it.
@@ -123,6 +125,7 @@ class Whoop4Link extends ChangeNotifier {
   BluetoothAdapterState adapterState = BluetoothAdapterState.unknown;
   bool scanning = false;
   final Map<String, FoundStrap> found = {};
+  final Map<String, FoundRingConn> foundRings = {};
   BluetoothDevice? device;
   LinkPhase phase = LinkPhase.idle;
 
@@ -457,6 +460,7 @@ class Whoop4Link extends ChangeNotifier {
     if (scanning) return;
     _ensureAdapter();
     found.clear();
+    foundRings.clear();
     scanning = true;
     if (adapterState != BluetoothAdapterState.on) {
       // Stays "unknown" until the user answers the macOS permission prompt.
@@ -481,8 +485,14 @@ class Whoop4Link extends ChangeNotifier {
         final uuids = r.advertisementData.serviceUuids.map((u) => u.str128.toLowerCase());
         final gen5 = uuids.any((u) => u.startsWith(StrapGen.whoop5.uuids.scanPrefix));
         final hasService = gen5 || uuids.any((u) => u.startsWith(StrapGen.whoop4.uuids.scanPrefix));
-        if (!hasService && !name.toUpperCase().contains('WHOOP')) continue;
         final id = r.device.remoteId.str;
+        if (!hasService && !name.toUpperCase().contains('WHOOP')) {
+          if (isRingConnCandidate(name)) {
+            // Discovery only. Keep ring IDs and names out of the strap log.
+            foundRings[id] = FoundRingConn(r.device, name, r.rssi);
+          }
+          continue;
+        }
         if (!found.containsKey(id)) _log('scan: found "$name" $id rssi ${r.rssi}${gen5 ? ' (WHOOP 5.0)' : ''}');
         found[id] = FoundStrap(r.device, name.isEmpty ? '(no name)' : name, r.rssi,
             family: gen5 ? StrapGen.whoop5 : StrapGen.whoop4);
