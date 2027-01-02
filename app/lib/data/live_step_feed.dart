@@ -33,7 +33,9 @@ class LiveStepFeed extends ChangeNotifier {
   double? cadence(DateTime now) {
     final received = _received;
     if (received == null || _counts.isEmpty ||
-        now.difference(received).abs() >= const Duration(seconds: 10)) return null;
+        now.difference(received).abs() >= const Duration(seconds: 10)) {
+      return null;
+    }
     final end = _counts.keys.last;
     final age = now.millisecondsSinceEpoch ~/ 1000 - end;
     if (age < -2 || age >= 10) return null;
