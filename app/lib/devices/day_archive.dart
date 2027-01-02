@@ -107,3 +107,39 @@ class DayArchive {
   static String _day(DateTime t) =>
       '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
 }
+
+/// Optional second copy of pending days. Never issues a Mac receipt.
+/// Called serially by the packer, after the normal retention pass.
+Future<int> mirrorPendingDays(Directory docs, {required int maxBytes}) async {
+  final source = Directory('${docs.path}/archive');
+  final target = Directory('${docs.path}/local-days');
+  if (!await source.exists()) return 0;
+  await target.create(recursive: true);
+  var available = maxBytes;
+  await for (final file in target.list(followLinks: false)) {
+    if (file is File) available -= await file.length();
+  }
+  var skipped = 0;
+  await for (final file in source.list(followLinks: false)) {
+    if (file is! File || !file.path.endsWith('.sandday')) continue;
+    final name = file.uri.pathSegments.last;
+    final dest = File('${target.path}/$name');
+    if (await dest.exists()) continue;
+    final size = await file.length();
+    if (size > available) {
+      skipped++;
+      continue;
+    }
+    final tmp = await target.createTemp('.copy-');
+    try {
+      final copy = await file.copy('${tmp.path}/day');
+      final day = DayFile.parse(await copy.readAsBytes());
+      if (day.fileName != name) throw const FormatException('Day file name mismatch');
+      await copy.rename(dest.path);
+      available -= size;
+    } finally {
+      await tmp.delete(recursive: true);
+    }
+  }
+  return skipped;
+}

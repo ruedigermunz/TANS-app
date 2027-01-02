@@ -60,6 +60,25 @@ void main() {
     expect((await a.run()).written, 0); // nothing twice
   });
 
+  test('local mirror respects quota and stays independent of Mac confirmation', () async {
+    await fill(db, dayFrom(18), at(19, 6));
+    final pending = Directory('${dir.path}/archive');
+    final archive = DayArchive(db, pending, now: () => DateTime(2026, 10, 19));
+    await archive.run();
+    final source = pending.listSync().single as File;
+    final size = source.lengthSync();
+    expect(await mirrorPendingDays(dir, maxBytes: size - 1), 1);
+    expect(await mirrorPendingDays(dir, maxBytes: size), 0);
+    expect(await mirrorPendingDays(dir, maxBytes: size), 0);
+    expect(archive.onMacFile.existsSync(), isFalse);
+    final copy = Directory('${dir.path}/local-days').listSync().single as File;
+    expect(copy.readAsBytesSync(), source.readAsBytesSync());
+    await archive.onMacFile.writeAsString(source.uri.pathSegments.last);
+    expect((await archive.run()).confirmed, 1);
+    expect(source.existsSync(), isFalse);
+    expect(DayFile.parse(copy.readAsBytesSync()).device, dev);
+  });
+
   test('a day still being downloaded waits', () async {
     await fill(db, dayFrom(18), at(18, 20));
     expect((await DayArchive(db, dir, now: () => DateTime(2026, 10, 19, 7)).run()).written, 0);
