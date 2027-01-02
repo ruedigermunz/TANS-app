@@ -174,3 +174,54 @@ CounterSteps? stepsFromReadings(List<StepCounterReading> readings, {
     },
   );
 }
+
+ 
+/// Read-only comparison for controlled walks and seated arm-movement tests.
+/// It never changes the selected production counter or the filter default.
+class StepValidation {
+  const StepValidation({
+    required this.primary,
+    required this.secondary,
+    required this.strictPrimary,
+    required this.selected,
+    required this.experimental,
+    required this.secondarySamples,
+    required this.walkingSamples,
+    required this.runningSamples,
+    required this.unclassifiedSamples,
+  });
+
+  final CounterSteps primary, strictPrimary, selected, experimental;
+  /// Null when the secondary counter is not available for every timestamp.
+  final CounterSteps? secondary;
+  final int secondarySamples, walkingSamples, runningSamples, unclassifiedSamples;
+}
+
+/// Compare exactly the same timestamped readings using several step walks.
+/// Missing metadata is not treated as unclassified movement; a zero
+/// secondary counter remains visible here, even when it is not selected.
+StepValidation? compareStepCounters(List<StepCounterReading> readings) {
+  final rows = {for (final r in readings) if (r.primary >= 0 &&
+      r.primary < kStepCounterModulus) r.ts: r}.values.toList()
+    ..sort((a, b) => a.ts.compareTo(b.ts));
+  if (rows.length < 2) return null;
+  final primary = [for (final r in rows) (r.ts, r.primary)];
+  final secondary = [
+    for (final r in rows)
+      if (r.secondary != null && r.secondary! >= 0 &&
+          r.secondary! < kStepCounterModulus) (r.ts, r.secondary!),
+  ];
+  // A partial secondary walk would credit unobserved intervals and cannot
+  // be compared fairly to the primary on this interval.
+  return StepValidation(
+    primary: stepsFromCounter(primary)!,
+    secondary: secondary.length == rows.length ? stepsFromCounter(secondary) : null,
+    strictPrimary: stepsFromCounter(primary, strictShortDeltas: true)!,
+    selected: stepsFromReadings(rows, filterUnclassifiedMotion: false)!,
+    experimental: stepsFromReadings(rows, filterUnclassifiedMotion: true)!,
+    secondarySamples: secondary.length,
+    walkingSamples: rows.where((r) => r.activity == 1).length,
+    runningSamples: rows.where((r) => r.activity == 2).length,
+    unclassifiedSamples: rows.where((r) => r.activity == 0).length,
+  );
+}
