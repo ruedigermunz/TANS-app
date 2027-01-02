@@ -6,6 +6,37 @@ List<(int, int)> series(List<int> counts, {int start = 1000, int step = 1}) => [
     ];
 
 void main() {
+  test('validation compares same interval without enabling motion filter', () {
+    final readings = [
+      const StepCounterReading(10, 100, secondary: 200, activity: 0, stride: 100),
+      const StepCounterReading(11, 102, secondary: 203, activity: 0, stride: 100),
+      const StepCounterReading(12, 104, secondary: 205, activity: 1, stride: 100),
+      const StepCounterReading(13, 106, secondary: 207, activity: 1, stride: 100),
+    ];
+    final result = compareStepCounters(readings)!;
+    expect(result.primary.total, 6);
+    expect(result.secondary!.total, 7);
+    expect(result.selected.total, 7);
+    expect(result.experimental.total, 4);
+    expect(result.walkingSamples, 2);
+    expect(result.unclassifiedSamples, 2);
+    expect(kFilterUnclassifiedStepMotion, isFalse);
+  });
+
+  test('validation reports missing secondary coverage and impossible short bursts', () {
+    final result = compareStepCounters([
+      const StepCounterReading(10, 100, secondary: 0),
+      const StepCounterReading(11, 130),
+      const StepCounterReading(12, 132, secondary: 0),
+    ])!;
+    expect(result.primary.total, 32);
+    expect(result.strictPrimary.total, 2);
+    expect(result.secondarySamples, 2);
+    expect(result.secondary, isNull);
+    expect(result.unclassifiedSamples, 0);
+    expect(compareStepCounters([const StepCounterReading(10, 100)]), isNull);
+  });
+
   test('reject isolated secondary movement, resets and implausible bursts', () {
     for (final values in [[2, 2, 4, 4], [200, 202, 0, 2], [2, 4, 90, 92]]) {
       final rows = [
@@ -24,9 +55,10 @@ void main() {
       const StepCounterReading(6, 12, activity: 1, stride: 100),
       const StepCounterReading(7, 14, activity: 2, stride: 80),
     ];
-    expect(stepsFromReadings(rows)!.total, 6);
-    expect(stepsFromReadings(rows.take(6).toList())!.total, 10);
-    expect(stepsFromReadings([rows.first, rows[3], rows[4]])!.total, 8);
+    expect(stepsFromReadings(rows)!.total, 14);
+    expect(stepsFromReadings(rows, filterConservativeMotion: true)!.total, 6);
+    expect(stepsFromReadings(rows.take(6).toList(), filterConservativeMotion: true)!.total, 10);
+    expect(stepsFromReadings([rows.first, rows[3], rows[4]], filterConservativeMotion: true)!.total, 8);
     expect(stepsFromReadings([
       for (var i = 0; i < 6; i++)
         StepCounterReading(i, i * 2, activity: 0, stride: 100),
