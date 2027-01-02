@@ -70,4 +70,25 @@ void main() {
     expect(calls, 1);
     expect(rx.hasListener, isFalse);
   });
+  test('a stalled write times out even when the reply already arrived', () async {
+    final rx = StreamController<List<int>>.broadcast(sync: true);
+    addTearDown(rx.close);
+    final pending = Completer<void>();
+    addTearDown(() {
+      if (!pending.isCompleted) pending.complete();
+    });
+    var calls = 0;
+    await expectLater(readRingStatus(
+      systemId: [1,2,3,4,5,6],
+      notifications: rx.stream,
+      timeout: const Duration(milliseconds: 20),
+      send: (_) {
+        calls++;
+        rx.add(packet([0x81, 0, 0xab]));
+        return pending.future;
+      },
+    ), throwsA(isA<TimeoutException>()));
+    expect(calls, 1);
+    expect(rx.hasListener, isFalse);
+  });
 }
