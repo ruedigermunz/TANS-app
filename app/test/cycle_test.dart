@@ -11,6 +11,25 @@ void main() {
     expect(cycleDay(DateTime(2024, 4, 1), starts), 3);
   });
 
+  test('calendar estimate needs four dates and reports the observed range', () {
+    const starts = ['2026-01-01', '2026-01-29', '2026-02-27', '2026-03-30'];
+    expect(cycleCalendarEstimate(DateTime(2026, 3, 1), starts), isNull);
+    expect(recentCycleIntervals(DateTime(2026, 4, 1), starts), [31, 29, 28]);
+    final estimate = cycleCalendarEstimate(DateTime(2026, 4, 1), starts)!;
+    expect(estimate.typical, DateTime.utc(2026, 4, 28));
+    expect(estimate.earliest, DateTime.utc(2026, 4, 27));
+    expect(estimate.latest, DateTime.utc(2026, 4, 30));
+    expect(estimate.intervals, 3);
+    expect(cycleCalendarEstimate(DateTime(2026, 5, 1), starts), isNull);
+  });
+
+  test('calendar intervals ignore duplicates, invalid days and future starts', () {
+    const starts = ['2026-03-30', '2026-01-01', '2026-01-29', '2026-01-29', '2026-02-30', '2026-08-01'];
+    expect(recentCycleIntervals(DateTime(2026, 4, 1), starts), [60, 28]);
+    expect(cycleCalendarEstimate(DateTime(2026, 4, 1), starts), isNull);
+    expect(cycleDay(DateTime(2026, 2, 1), ['bad', '2026-01-29']), 4);
+  });
+
   test('trend excludes the current day, stale readings and missing nights', () {
     final values = <String, double>{
       '2025-12-31': 35,
