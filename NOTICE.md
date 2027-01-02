@@ -22,6 +22,9 @@ TANS, the gold t-and-heartbeat mark and this fork's app icon identify this fork 
 ## WHOOP
 WHOOP is a trademark of WHOOP, Inc. TANS is an independent project; it is not made, endorsed or supported by WHOOP. TANS contains no WHOOP source code, firmware or app code. It communicates with a strap its owner already has, so that person can read their own data on their own phone.
 
+## RingConn
+The experimental RingConn Gen 3 reader is independent of RingConn. SM3 and client authentication in `app/lib/devices/ringconn_auth.dart` are adapted from [OpenStrap/protocol b819ee0](https://github.com/OpenStrap/protocol/blob/b819ee0/lib/src/ringconn.dart), MIT, copyright 2026 OpenStrap. The full MIT notice is included in that file. See [protocol review](docs/devices/ringconn.md).
+
 ## Contributions
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
