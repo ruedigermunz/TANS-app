@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:metrics/metrics.dart' show LiftStatus, formatDuration, formatPace, skinTempSeries, spo2Series;
+import 'package:metrics/metrics.dart' show LiftStatus, Sex, formatDuration, formatPace, skinTempSeries, spo2Series;
 import 'package:store/store.dart';
 
 import '../data/clock.dart';
+import '../data/cycle_log.dart';
 import '../data/days.dart';
 import '../data/imported_days.dart';
 import '../data/lift_units.dart';
@@ -21,6 +22,7 @@ import '../design/sand_ui.dart';
 import '../design/signal.dart';
 import 'accuracy_screen.dart';
 import 'calendar_screen.dart';
+import 'cycle_screen.dart';
 import 'explore_screen.dart';
 import 'imported_history_screen.dart';
 import 'night_metric_screen.dart';
@@ -162,16 +164,21 @@ class _DataTabState extends State<DataTab> {
       SandSectionTitle(sandL10n.yourBody),
       ..._body2(context, p, days),
       SandSectionTitle(sandL10n.more),
-      SandGroup(children: [
-        SandRow(title: sandL10n.anyDayOrNight, onTap: () => openPage(context, CalendarScreen())),
-        if (_imported.isNotEmpty)
-          SandRow(
-            title: sandL10n.fromYourEarlierApp,
-            subtitle: sandL10n.nightsFromBeforeTansP0('${_imported.length}'),
-            onTap: () => openPage(context, ImportedHistoryScreen(before: _sandFirst(days))),
-          ),
-        SandRow(title: sandL10n.howAccurateSANDIs, onTap: () => openPage(context, AccuracyScreen())),
-      ]),
+      ListenableBuilder(
+        listenable: Listenable.merge([profile, cycleLog]),
+        builder: (context, _) => SandGroup(children: [
+          if (profile.value.sex == Sex.female && cycleLog.value.enabled)
+            const CycleSettingsRow(dataOnly: true),
+          SandRow(title: sandL10n.anyDayOrNight, onTap: () => openPage(context, CalendarScreen())),
+          if (_imported.isNotEmpty)
+            SandRow(
+              title: sandL10n.fromYourEarlierApp,
+              subtitle: sandL10n.nightsFromBeforeTansP0('${_imported.length}'),
+              onTap: () => openPage(context, ImportedHistoryScreen(before: _sandFirst(days))),
+            ),
+          SandRow(title: sandL10n.howAccurateSANDIs, onTap: () => openPage(context, AccuracyScreen())),
+        ]),
+      ),
     ];
   }
 
