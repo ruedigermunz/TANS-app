@@ -74,9 +74,11 @@ class _DayArchiveSheetState extends State<_DayArchiveSheet> {
         sharePositionOrigin: origin,
       ));
     } catch (_) {
-      if (mounted) setState(() => _message = _de
-          ? 'Tagesdatei konnte nicht geteilt werden. Bitte erneut versuchen.'
-          : 'Could not share the day file. Please try again.');
+      if (mounted) {
+        setState(() => _message = _de
+            ? 'Tagesdatei konnte nicht geteilt werden. Bitte erneut versuchen.'
+            : 'Could not share the day file. Please try again.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -100,9 +102,11 @@ class _DayArchiveSheetState extends State<_DayArchiveSheet> {
                 : 'Existing local copies are kept.');
       });
     } catch (_) {
-      if (mounted) setState(() => _message = _de
-          ? 'Einstellung konnte nicht gespeichert werden.'
-          : 'Could not save the setting.');
+      if (mounted) {
+        setState(() => _message = _de
+            ? 'Einstellung konnte nicht gespeichert werden.'
+            : 'Could not save the setting.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -172,11 +176,13 @@ class _DayArchiveSheetState extends State<_DayArchiveSheet> {
               if (docs == null) return const LinearProgressIndicator();
               final retained = Directory('${docs.path}/local-days');
               final files = availableDayArchives(Directory('${docs.path}/archive'), retainedDir: retained);
-              if (files.isEmpty) return Padding(
-                padding: const EdgeInsets.only(top: Gap.s8),
-                child: Text(_de ? 'Keine fertigen Tagesdateien verfügbar.' : 'No finished day files available.',
-                    style: SandType.subhead.copyWith(color: c.textSecondary)),
-              );
+              if (files.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.only(top: Gap.s8),
+                  child: Text(_de ? 'Keine fertigen Tagesdateien verfügbar.' : 'No finished day files available.',
+                      style: SandType.subhead.copyWith(color: c.textSecondary)),
+                );
+              }
               return Column(children: [
                 for (final file in files) SandRow(
                   title: file.uri.pathSegments.last,
