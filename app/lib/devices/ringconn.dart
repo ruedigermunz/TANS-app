@@ -70,7 +70,7 @@ Future<RingStatus> readRingStatus({
     try {
       await Future.wait<void>([
         reply.future.timeout(timeout),
-        send(command),
+        send(command).timeout(timeout),
       ], eagerError: true);
       return await reply.future;
     } finally {
