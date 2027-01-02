@@ -90,7 +90,7 @@ void main() {
     await _settle(tester);
     expect(find.textContaining('LIVE HEART RATE'), findsOneWidget);
     expect(find.text('Firmware'), findsOneWidget);
-    expect(find.text('50.38.1.0'), findsOneWidget);
+    expect(find.text('50.44.1.0'), findsOneWidget);
     await shot('03-strap-live-hr.png');
 
     // 3. Nutrition food log, then the add-food sheet with Scan barcode.
@@ -274,7 +274,7 @@ void _fakeLiveStrap() {
   strapLink.rr
     ..clear()
     ..addAll([for (var i = 0; i < 12; i++) 800 + (i.isEven ? 18 : -16)]);
-  strapLink.firmware = '50.38.1.0';
+  strapLink.firmware = '50.44.1.0';
   strapLink.batteryPct = 82;
   strapLink.charging = false;
   strapLink.wearing = true;

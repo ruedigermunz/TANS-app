@@ -28,6 +28,42 @@ class LiveStepFeed extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Rolling estimate from the last 4–10 seconds, independent of history.
+  /// Never bridge packet loss, resets, stale timestamps or a stopped counter.
+  double? cadence(DateTime now) {
+    final received = _received;
+    if (received == null || _counts.isEmpty ||
+        now.difference(received).abs() >= const Duration(seconds: 10)) {
+      return null;
+    }
+    final end = _counts.keys.last;
+    final age = now.millisecondsSinceEpoch ~/ 1000 - end;
+    if (age < -2 || age >= 10) return null;
+    int start = end, previous = end, steps = 0;
+    int? moved;
+    for (final ts in _counts.keys.where((ts) => ts >= end - 10)) {
+      final gap = ts - previous;
+      if (gap <= 0) {
+        start = previous = ts;
+        continue;
+      }
+      final delta = creditedCounterDelta(_counts[previous]!, _counts[ts]!,
+          gap, kStepCounterModulus, kMaxStepsPerSecond);
+      if (gap > 3 || delta == null || delta > gap * kMaxStepsPerSecond) {
+        start = ts;
+        steps = 0;
+        moved = null;
+      } else {
+        steps += delta;
+        if (delta > 0) moved = ts;
+      }
+      previous = ts;
+    }
+    if (end - start < 4 || moved == null || end - moved >= 3) return null;
+    final rate = steps * 60 / (end - start);
+    return rate >= 30 ? rate : null;
+  }
+
   /// Only overlay the tail of the very same raw counter, with an exact
   /// timestamp/value match. Never add a session/lifetime total as day steps.
   /// Reject resets, missing packets, and ambiguous day boundaries.

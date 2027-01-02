@@ -145,32 +145,108 @@ bool preferSecondarySteps(List<StepCounterReading> readings) {
   // Do not replace a whole day's counter with partial new-format coverage.
   if (readings.length < 2 || readings.any((r) => r.secondary == null)) return false;
   final rows = [...readings]..sort((a, b) => a.ts.compareTo(b.ts));
+  var increases = 0;
   for (var i = 1; i < rows.length; i++) {
     final a = rows[i - 1], b = rows[i];
-    if (b.ts <= a.ts || b.secondary == 0) continue;
+    if (b.ts <= a.ts) continue;
     final delta = creditedCounterDelta(a.secondary!, b.secondary!, b.ts - a.ts, kStepCounterModulus, kMaxStepsPerSecond);
-    if (delta != null && delta > 0 && delta <= kMaxStepsPerSecond * (b.ts - a.ts)) return true;
+    if (delta == null || delta > kMaxStepsPerSecond * (b.ts - a.ts)) return false;
+    if (delta > 0 && b.ts - a.ts <= 3) increases++;
   }
-  return false;
+  // A single jump or an increase across an outage cannot establish movement.
+  return increases >= 2;
 }
 
 CounterSteps? stepsFromReadings(List<StepCounterReading> readings, {
   int? from, int? to, List<(int, int)> excluded = const [],
   Set<(int, int)> phoneCoveredGaps = const {},
   bool filterUnclassifiedMotion = kFilterUnclassifiedStepMotion,
+  bool filterConservativeMotion = false,
 }) {
   final secondary = preferSecondarySteps(readings);
+  // Some firmware may leave all metadata fields at zero. Require
+  // independent evidence of usable walk/run metadata in the same window.
+  final hasGait = readings.any((r) => r.cadence != null);
   final byTime = {for (final r in readings) r.ts: r};
   return stepsFromCounter([
     for (final r in byTime.values) (r.ts, secondary ? r.secondary! : r.primary),
   ], from: from, to: to, excluded: excluded, phoneCoveredGaps: phoneCoveredGaps,
     rejectBoundary: (a, b) {
-      if (!filterUnclassifiedMotion || b - a > 1) return false;
+      if (b - a > 1) return false;
       final previous = byTime[a]!, current = byTime[b]!;
       if (current.activity != 0 || previous.activity != 0) return false;
       final period = current.stride;
       if (period == null || previous.stride == null) return false;
-      return period == previous.stride || period < 40 || period > 400;
+      if (filterUnclassifiedMotion) {
+        return period == previous.stride || period < 40 || period > 400;
+      }
+      // Conservative candidate (opt-in for replay only): three consecutive unclassified samples with
+      // impossible periods AND two plausible counter increases. Never
+      // reject a steady but plausible pace without recording evidence.
+      if (!filterConservativeMotion || !hasGait) return false;
+      final first = byTime[a - 1];
+      if (first == null || first.activity != 0 || first.stride == null) return false;
+      bool invalid(int p) => p < 40 || p > 400;
+      if (!invalid(first.stride!) || !invalid(previous.stride!) || !invalid(period)) return false;
+      int count(StepCounterReading r) => secondary ? r.secondary! : r.primary;
+      final prior = creditedCounterDelta(count(first), count(previous), 1,
+          kStepCounterModulus, kMaxStepsPerSecond);
+      final next = creditedCounterDelta(count(previous), count(current), 1,
+          kStepCounterModulus, kMaxStepsPerSecond);
+      return prior != null && prior > 0 && prior <= kMaxStepsPerSecond &&
+          next != null && next > 0 && next <= kMaxStepsPerSecond;
     },
+  );
+}
+
+/// Read-only comparison for controlled walks and seated arm-movement tests.
+/// It never changes the selected production counter or the filter default.
+class StepValidation {
+  const StepValidation({
+    required this.primary,
+    required this.secondary,
+    required this.strictPrimary,
+    required this.selected,
+    required this.conservative,
+    required this.experimental,
+    required this.secondarySamples,
+    required this.walkingSamples,
+    required this.runningSamples,
+    required this.unclassifiedSamples,
+  });
+
+  final CounterSteps primary, strictPrimary, selected, conservative, experimental;
+  /// Null when the secondary counter is not available for every timestamp.
+  final CounterSteps? secondary;
+  final int secondarySamples, walkingSamples, runningSamples, unclassifiedSamples;
+}
+
+/// Compare exactly the same timestamped readings using several step walks.
+/// Missing metadata is not treated as unclassified movement; a zero
+/// secondary counter remains visible here, even when it is not selected.
+StepValidation? compareStepCounters(List<StepCounterReading> readings) {
+  final rows = {for (final r in readings) if (r.primary >= 0 &&
+      r.primary < kStepCounterModulus) r.ts: r}.values.toList()
+    ..sort((a, b) => a.ts.compareTo(b.ts));
+  if (rows.length < 2) return null;
+  final primary = [for (final r in rows) (r.ts, r.primary)];
+  final secondary = [
+    for (final r in rows)
+      if (r.secondary != null && r.secondary! >= 0 &&
+          r.secondary! < kStepCounterModulus) (r.ts, r.secondary!),
+  ];
+  // A partial secondary walk would credit unobserved intervals and cannot
+  // be compared fairly to the primary on this interval.
+  return StepValidation(
+    primary: stepsFromCounter(primary)!,
+    secondary: secondary.length == rows.length ? stepsFromCounter(secondary) : null,
+    strictPrimary: stepsFromCounter(primary, strictShortDeltas: true)!,
+    selected: stepsFromReadings(rows, filterUnclassifiedMotion: false)!,
+    conservative: stepsFromReadings(rows, filterConservativeMotion: true)!,
+    experimental: stepsFromReadings(rows, filterUnclassifiedMotion: true)!,
+    secondarySamples: secondary.length,
+    walkingSamples: rows.where((r) => r.activity == 1).length,
+    runningSamples: rows.where((r) => r.activity == 2).length,
+    unclassifiedSamples: rows.where((r) => r.activity == 0).length,
   );
 }
