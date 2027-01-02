@@ -33,7 +33,9 @@ void main() {
     final rx = StreamController<List<int>>.broadcast(sync: true);
     addTearDown(rx.close);
     final writes = <List<int>>[];
+    final stages = <RingStage>[];
     final result = await readRingStatus(
+      onStage: stages.add,
       systemId: [1,2,3,255,254,4,5,6],
       notifications: rx.stream,
       send: (bytes) async {
@@ -46,6 +48,7 @@ void main() {
         });
       },
     );
+    expect(stages, [RingStage.identity, RingStage.hello, RingStage.auth, RingStage.status]);
     expect(writes, [
       [1,0,0],
       [1,1,0xaa,0xd1,0xd4,0],
@@ -60,13 +63,16 @@ void main() {
   test('a missing reply times out without further writes', () async {
     final rx = StreamController<List<int>>.broadcast();
     addTearDown(rx.close);
+    RingStage? last;
     var calls = 0;
     await expectLater(readRingStatus(
+      onStage: (stage) => last = stage,
       systemId: [1,2,3,4,5,6],
       notifications: rx.stream,
       timeout: const Duration(milliseconds: 20),
       send: (_) async {calls++;},
     ), throwsA(isA<TimeoutException>()));
+    expect(last, RingStage.hello);
     expect(calls, 1);
     expect(rx.hasListener, isFalse);
   });
@@ -77,8 +83,10 @@ void main() {
     addTearDown(() {
       if (!pending.isCompleted) pending.complete();
     });
+    RingStage? last;
     var calls = 0;
     await expectLater(readRingStatus(
+      onStage: (stage) => last = stage,
       systemId: [1,2,3,4,5,6],
       notifications: rx.stream,
       timeout: const Duration(milliseconds: 20),
@@ -88,6 +96,7 @@ void main() {
         return pending.future;
       },
     ), throwsA(isA<TimeoutException>()));
+    expect(last, RingStage.hello);
     expect(calls, 1);
     expect(rx.hasListener, isFalse);
   });

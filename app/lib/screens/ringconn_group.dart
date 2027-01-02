@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../design/sand_ui.dart';
@@ -20,6 +22,9 @@ class _RingConnGroupState extends State<RingConnGroup> {
   RingReading? reading;
   RingProbeResult? diagnostic;
   String? selected;
+  RingStage? stage;
+  bool timedOut = false;
+  FoundRingConn? target;
   bool busy = false;
   bool failed = false;
   bool scanned = false;
@@ -31,6 +36,9 @@ class _RingConnGroupState extends State<RingConnGroup> {
     if (ring != null && !inspectOnly && !isRingConn3(ring.name)) return;
     setState(() {
       busy = true;
+      target = inspectOnly ? null : ring;
+      stage = target == null ? null : RingStage.connect;
+      timedOut = false;
       failed = false;
       reading = null;
       diagnostic = null;
@@ -48,11 +56,14 @@ class _RingConnGroupState extends State<RingConnGroup> {
         if (!mounted) return;
         diagnostic = report;
       } else {
-        final result = await readRing(ring.device);
+        final result = await readRing(ring.device, onStage: (next) {
+          if (mounted) setState(() => stage = next);
+        });
         if (!mounted) return;
         reading = result;
       }
-    } catch (_) {
+    } catch (error) {
+      timedOut = error is TimeoutException;
       failed = true;
     } finally {
       if (mounted) setState(() => busy = false);
@@ -63,6 +74,10 @@ class _RingConnGroupState extends State<RingConnGroup> {
   Widget build(BuildContext context) {
     final de = sandLocale().languageCode == 'de';
     final c = context.signal;
+    final step = de ? stage?.de : stage?.en;
+    final failure = timedOut
+        ? (de ? 'Zeitüberschreitung' : 'Timed out')
+        : (de ? 'Auslesen fehlgeschlagen' : 'Read failed');
     final result = reading;
     final report = diagnostic;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -79,20 +94,22 @@ class _RingConnGroupState extends State<RingConnGroup> {
                   : (de ? 'Einmalige Messung über Bluetooth. Keine Cloud oder Speicherung.' : 'One Bluetooth snapshot. No cloud or storage.'),
           onTap: busy ? null : () => _run(),
         ),
-        if (!busy)
+        if (!busy || target != null)
           for (final ring in nearby.values) ...[
             SandRow(
               title: ring.name,
               subtitle: de ? 'BLE-Dienste · ${ring.rssi} dBm' : 'BLE services · ${ring.rssi} dBm',
               value: de ? 'Prüfen' : 'Inspect',
-              onTap: () => _run(ring: ring, inspectOnly: true),
+              onTap: busy ? null : () => _run(ring: ring, inspectOnly: true),
             ),
             if (isRingConn3(ring.name))
               SandRow(
                 title: de ? 'Gen-3-Momentaufnahme' : 'Gen 3 snapshot',
-                subtitle: ring.name,
-                value: de ? 'Auslesen' : 'Read',
-                onTap: () => _run(ring: ring),
+                subtitle: target == ring && step != null && (busy || failed)
+                    ? (busy ? '$step …' : '$failure · $step')
+                    : ring.name,
+                value: busy && target == ring ? '…' : (de ? 'Auslesen' : 'Read'),
+                onTap: busy ? null : () => _run(ring: ring),
               ),
           ],
         if (result != null) ...[
