@@ -200,6 +200,15 @@ class AppDatabase extends _$AppDatabase {
     };
   }
 
+  /// Only existence, never dates or values, so the settings can offer
+  /// deletion even when a profile is no longer eligible for tracking.
+  Future<bool> hasCycleEntries() async =>
+      (await customSelect('SELECT EXISTS(SELECT 1 FROM cycle_entries) AS has_entries').getSingle())
+          .read<int>('has_entries') == 1;
+
+  /// Existing exported backups cannot be recalled by deleting live entries.
+  Future<void> deleteCycleEntries() => customStatement('DELETE FROM cycle_entries');
+
   // ---- food log -------------------------------------------------------------
 
   Future<int> saveFood({
