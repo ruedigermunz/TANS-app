@@ -19,7 +19,9 @@ void main() {
     final db = AppDatabase(NativeDatabase(file));
     addTearDown(db.close);
     expect(await db.cycleEntries(day), isEmpty);
+    expect(await db.hasCycleEntries(), isFalse);
     await db.saveCycleEntry(day, start: true);
+    expect(await db.hasCycleEntries(), isTrue);
     expect((await db.cycleEntries(day)).values.single.start, isTrue);
     await db.saveCycleEntry(day, start: false, basalC: 36.72);
     expect((await db.cycleEntries(day)).values.single, (start: false, basalC: 36.72));
@@ -29,6 +31,11 @@ void main() {
     }
     await db.saveCycleEntry(day, start: false);
     expect(await db.cycleEntries(day), isEmpty);
+    await db.saveCycleEntry(day, start: true);
+    await db.saveCycleEntry(DateTime(2026, 2, 1), start: false, basalC: 36.7);
+    await db.deleteCycleEntries();
+    expect(await db.hasCycleEntries(), isFalse);
+    expect(await db.cycleEntries(DateTime(2026, 12, 31)), isEmpty);
     expect((await db.dayNote(dayKey(day), NoteFor.day))!.note, 'note');
   });
 }
