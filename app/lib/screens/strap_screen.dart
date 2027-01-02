@@ -209,21 +209,39 @@ class _StepDiagnostics extends StatelessWidget {
   Widget build(BuildContext context) {
     final de = sandLocaleName == 'de_DE';
     final live = link.freshLiveSteps;
-    final rate = liveStepFeed.cadence(DateTime.now());
     final details = link.latestStepDetails;
-    final recent = details != null && DateTime.now().millisecondsSinceEpoch ~/ 1000 - details.unix <= 180;
+    final rate = liveStepFeed.cadence(DateTime.now());
+    final age = details == null ? null : DateTime.now().millisecondsSinceEpoch ~/ 1000 - details.unix;
+    final recent = age != null && age >= 0 && age <= 180;
     final kind = switch (details?.activityClass) {
-      1 => de ? 'Gehen' : 'Walking',
-      2 => de ? 'Laufen' : 'Running',
-      _ => '–',
+      0 => de ? 'Nicht klassifiziert (0)' : 'Unclassified (0)',
+      1 => de ? 'Gehen (1)' : 'Walking (1)',
+      2 => de ? 'Laufen (2)' : 'Running (2)',
+      final int code => '$code',
+      null => '–',
     };
+    final firmware = link.firmware ?? link.hello?.firmware;
+    final primary = details?.stepCount;
+    final secondary = details?.secondaryStepCount;
+    final period = details?.strideCentiseconds;
+    final cadence = details?.cadence;
     return SandGroup(children: [
+      SandRow(title: sandL10n.firmware, value: (firmware == null || firmware.isEmpty) ? '–' : firmware),
       SandRow(title: de ? 'Live-Zähler (roh)' : 'Live counter (raw)', value: live == null ? '–' : formatThousands(live.count)),
+      SandRow(title: de ? 'Historischer Zähler (roh)' : 'Historical counter (raw)',
+        value: recent && primary != null ? formatThousands(primary) : '–'),
       SandRow(title: de ? 'Zweiter Zähler (roh)' : 'Second counter (raw)',
-        value: recent && details.secondaryStepCount != null ? formatThousands(details.secondaryStepCount!) : '–'),
+        value: recent && secondary != null ? formatThousands(secondary) : '–'),
       SandRow(title: de ? 'Bewegungsart' : 'Movement', value: recent ? kind : '–'),
+      SandRow(title: de ? 'Schrittdauer (roh)' : 'Stride period (raw)',
+        value: recent && period != null ? '$period cs' : '–'),
+      SandRow(title: de ? 'Kadenz (geschätzt)' : 'Cadence (estimated)',
+        value: recent && cadence != null ? '${cadence.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
       SandRow(title: de ? 'Live-Kadenz (geschätzt)' : 'Live cadence (estimated)',
         value: rate != null ? '${rate.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
+      if (age != null && age >= 0)
+        SandRow(title: de ? 'Alter der historischen Daten' : 'History sample age',
+          value: '$age s'),
     ]);
   }
 }
