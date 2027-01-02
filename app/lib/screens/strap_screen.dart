@@ -218,10 +218,10 @@ class _StepDiagnostics extends StatelessWidget {
     return SandGroup(children: [
       SandRow(title: de ? 'Live-Zähler (roh)' : 'Live counter (raw)', value: live == null ? '–' : formatThousands(live.count)),
       SandRow(title: de ? 'Zweiter Zähler (roh)' : 'Second counter (raw)',
-        value: recent && details != null && (details.secondaryStepCount ?? 0) > 0 ? formatThousands(details.secondaryStepCount!) : '–'),
+        value: recent && (details.secondaryStepCount ?? 0) > 0 ? formatThousands(details.secondaryStepCount!) : '–'),
       SandRow(title: de ? 'Bewegungsart' : 'Movement', value: recent ? kind : '–'),
       SandRow(title: de ? 'Kadenz (geschätzt)' : 'Cadence (estimated)',
-        value: recent && details != null && details.cadence != null ? '${details.cadence!.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
+        value: recent && details.cadence != null ? '${details.cadence!.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
     ]);
   }
 }

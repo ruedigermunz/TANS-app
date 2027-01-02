@@ -35,7 +35,9 @@ class LiveStepFeed extends ChangeNotifier {
     final received = _received;
     if (anchor == null || anchor.device != _device || received == null ||
         now.difference(received).abs() > const Duration(seconds: 10) ||
-        _counts[anchor.ts] != anchor.count) return null;
+        _counts[anchor.ts] != anchor.count) {
+      return null;
+    }
     final at = DateTime.fromMillisecondsSinceEpoch(anchor.ts * 1000);
     if (at.year != now.year || at.month != now.month || at.day != now.day) return null;
     int lastTs = anchor.ts, last = anchor.count, total = 0;
