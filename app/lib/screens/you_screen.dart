@@ -133,6 +133,22 @@ class _YouScreenState extends State<YouScreen> {
                 SandRow(
                   title: cycleTitle,
                   onTap: () => openPage(context, BackLabel(sandL10n.you, child: CycleScreen(db: db))),
+                )
+              else
+                FutureBuilder<bool>(
+                  future: db.hasCycleEntries(),
+                  builder: (context, snap) => snap.data != true
+                      ? const SizedBox.shrink()
+                      : SandRow(
+                          title: cycleTitle,
+                          onTap: () async {
+                            await openPage(
+                              context,
+                              BackLabel(sandL10n.you, child: CycleScreen(db: db, allowTracking: false)),
+                            );
+                            if (mounted) setState(() {});
+                          },
+                        ),
                 ),
             ]),
           ),
