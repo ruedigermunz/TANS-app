@@ -5,6 +5,7 @@ import 'app.dart';
 import 'design/sand_symbols.dart';
 import 'data/database.dart';
 import 'data/profile.dart';
+import 'data/cycle_log.dart';
 import 'data/lift_units.dart';
 import 'data/language_pref.dart';
 import 'data/whoop_like_mode.dart';
@@ -19,6 +20,7 @@ Future<void> main() async {
   final db = openAppDatabase();
   // Sessions left open by mistake would name every later activity.
   closeStaleSessions(db, DateTime.now());
+  await loadCycleLog();
   loadProfile().then((_) => followWeightLog(db));
   loadLiftUnits();
   loadAppearance();
