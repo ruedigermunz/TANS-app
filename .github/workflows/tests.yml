@@ -8,11 +8,43 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
-    # Analyzer and unit tests do not need Xcode. Keep Mac runners free for the iOS IPA build.
+  validate:
+    name: ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: static-analysis
+            directory: app
+            command: flutter analyze
+          - part: app-screens-light
+            directory: app
+            command: flutter test test/screens_test.dart --name 'light\)$'
+          - part: app-screens-other
+            directory: app
+            command: flutter test test/screens_test.dart --name '^(?!.*light\)$)'
+          - part: app-unit-widget
+            directory: app
+            command: flutter test $(ls test/*_test.dart | grep -v '/screens_test.dart$')
+          - part: metrics
+            directory: packages/metrics
+            command: dart test
+          - part: store
+            directory: packages/store
+            command: dart test
+          - part: strap
+            directory: packages/strap
+            command: dart analyze --fatal-infos && dart test
+          - part: importers
+            directory: packages/importers
+            command: dart test
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -24,5 +56,25 @@ jobs:
         run: |
           flutter pub get
           (cd app && flutter pub get)
-      - name: Analyze and test
-        run: tools/check.sh
+      - name: Analyze or test
+        working-directory: ${{ matrix.directory }}
+        run: ${{ matrix.command }}
+      - name: Save golden differences
+        if: failure() && matrix.part == 'app-unit-widget'
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-differences
+          path: app/test/failures/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  check:
+    # Preserve the existing required check; all shards must pass.
+    runs-on: ubuntu-latest
+    needs: validate
+    if: always()
+    steps:
+      - name: Require all validation jobs
+        env:
+          RESULT: ${{ needs.validate.result }}
+        run: test "$RESULT" = success

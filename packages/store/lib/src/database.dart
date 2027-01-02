@@ -37,8 +37,11 @@ class ImportCounts {
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
+  /// Shared by database migration and backup compatibility checks.
+  static const currentSchemaVersion = 19;
+
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => currentSchemaVersion;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
