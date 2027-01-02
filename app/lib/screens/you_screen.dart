@@ -37,6 +37,7 @@ import '../today/today_model.dart' show MethodNote;
 import 'notifications_screen.dart';
 import 'places_screen.dart';
 import 'profile_screen.dart';
+import 'cycle_screen.dart';
 import 'strap_entry.dart';
 import 'strap_lead.dart';
 import 'tab_common.dart' show openPage;
@@ -136,6 +137,7 @@ class _YouScreenState extends State<YouScreen> {
               onTap: () => _pickGoal(context),
             ),
           ),
+          const CycleSettingsRow(),
           StreamBuilder<List<PlaceRow>>(
             stream: db.watchPlaces(),
             builder: (context, snap) {
