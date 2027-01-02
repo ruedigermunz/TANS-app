@@ -57,6 +57,7 @@ import 'no_night_cards.dart';
 import 'reading_data.dart' show baselineOf;
 import 'sleep_measured_screen.dart';
 import 'steps_screen.dart';
+import '../data/live_step_feed.dart';
 import 'strap_entry.dart';
 import 'stress_screen.dart';
 import 'tab_common.dart' show openPage, LiveReading, PullSyncHeader;
@@ -1185,12 +1186,18 @@ class _SoFar extends StatelessWidget {
               ),
               // Nothing to say yet: the card waits (Load then takes the row).
               if (t.day.whoMinutes > 0 || steps != null)
-                DashCard(
-                  title: sandL10n.active,
-                  color: c.sand,
-                  value: _activeTime(t.day.whoMinutes),
-                  note: steps == null ? null : sandL10n.p0Steps(_thousands(steps)),
-                  onTap: () => openPage(context, StepsScreen(day: t.day, past: past)),
+                ListenableBuilder(
+                  listenable: liveStepFeed,
+                  builder: (context, _) {
+                    final shown = t.day.displaySteps(DateTime.now(), past: past) ?? steps;
+                    return DashCard(
+                      title: sandL10n.active,
+                      color: c.sand,
+                      value: _activeTime(t.day.whoMinutes),
+                      note: shown == null ? null : sandL10n.p0Steps(_thousands(shown)),
+                      onTap: () => openPage(context, StepsScreen(day: t.day, past: past)),
+                    );
+                  },
                 ),
               if (eat != null && t.day.energy != null)
                 DashCard(

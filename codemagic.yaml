@@ -1,19 +1,11 @@
 # Unsigned iOS IPA for SideStore or a signing service.
 # Manual builds: Codemagic UI → Start new build.
-# Automatic builds: push to main, after the Codemagic webhook is created.
+# IPA builds are manual; do not start one from a PR or main push.
 workflows:
   ios-unsigned-ipa:
     name: TANS unsigned iOS IPA
     instance_type: mac_mini_m2
     max_build_duration: 60
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: main
-          include: true
-          source: true
-      cancel_previous_builds: true
     environment:
       # Address stays in the Codemagic UI: group notify, variable NOTIFY_EMAIL.
       groups:

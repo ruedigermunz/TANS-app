@@ -6,6 +6,16 @@ All notable changes in this fork are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.3.2] - 2027-01-02
+
+App version in `app/pubspec.yaml`: `0.3.2+689`.
+
+- Decode WHOOP R18 secondary step counter, stride period and movement class; preserve metadata locally and recover it from raw packets still available. Prefer the secondary counter when complete and increasing; otherwise retain the primary counter.
+- Exclude counter increments entirely inside known sleep; phone fills uncovered spans. Add a disabled-by-default experimental armswing filter pending hardware validation.
+- Add guarded live step streaming for firmware 50.44+; fall back to historical steps on refusal or unsupported frames. No firmware update commands.
+- Display Sleep, Recovery, Strain in that order in shared Today gauges and the comparison page.
+- IPA workflows are manual; PR validation remains separate.
+
 ## [0.3.1] - 2027-01-01
 
 App version in `app/pubspec.yaml`: `0.3.1+688`.

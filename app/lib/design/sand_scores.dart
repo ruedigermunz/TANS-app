@@ -10,7 +10,7 @@ import 'signal.dart';
 import '../sand_l10n.dart';
 
 /// Three segmented semicircle gauges at the top of Today's tide window:
-/// Strain, Recovery, Sleep. Empty gauges show `--`. Labels stay plain even
+/// Sleep, Recovery, Strain. Empty gauges show `--`. Labels stay plain even
 /// when a value is an OpenStrap fallback; that note lives on the detail
 /// screen. Together the three gauges span the card width.
 class ScoreRings extends StatelessWidget {
@@ -52,11 +52,11 @@ class ScoreRings extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: gauge(sandL10n.strain, strain, c.strain, onStrain, strainScale: true)),
+        Expanded(child: gauge(sandL10n.sleep, sleep, c.sleep, onSleep, strainScale: false)),
         const SizedBox(width: 8),
         Expanded(child: gauge(sandL10n.recovery, recovery, c.recovery, onRecovery, strainScale: false)),
         const SizedBox(width: 8),
-        Expanded(child: gauge(sandL10n.sleep, sleep, c.sleep, onSleep, strainScale: false)),
+        Expanded(child: gauge(sandL10n.strain, strain, c.strain, onStrain, strainScale: true)),
       ],
     );
   }

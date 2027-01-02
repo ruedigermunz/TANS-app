@@ -47,3 +47,7 @@ TANS is not a medical device and does not give medical advice. Its numbers are e
 | Open Food Facts product data (looked up when you scan a barcode) | fetched at scan time from world.openfoodfacts.org | Open Database License (ODbL) |
 
 Dart and Flutter packages are fetched by `flutter pub get` and keep their own licences; `pubspec.lock` lists them. The app shows map tiles from OpenStreetMap (© OpenStreetMap contributors, ODbL) on route screens.
+
+### TANS step processing (0.3.2)
+
+Counter delta and sleep exclusion concepts: OpenStrap Edge (AGPL-3.0), `counterDeltasFromSubstrate` in `substrate.dart`. The new implementation uses TANS code and protocol facts supplied in the development handoff; no Gosling, NOOP, Meridian or decompiled WHOOP source code is incorporated.

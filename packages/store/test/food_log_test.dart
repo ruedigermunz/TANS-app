@@ -88,6 +88,6 @@ void main() {
     expect(await db.foodOnDay('2026-10-31'), hasLength(1));
     final v = await db.customSelect('PRAGMA user_version').getSingle();
     expect(v.data.values.first, db.schemaVersion);
-    expect(db.schemaVersion, 18);
+    expect(db.schemaVersion, 19);
   });
 }

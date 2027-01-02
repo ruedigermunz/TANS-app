@@ -44,7 +44,9 @@ void main() {
     });
 
     testWidgets('hero beach fills the card while Reserve is learning ($name)', (tester) async {
-      final db = await seededDb(tester, 2);
+      // The beach uses real solar/lunar positions. Pin the date used by the
+      // last green reference run, rather than changing the image every day.
+      final db = await seededDb(tester, 2, date: DateTime(2027, 1, 1));
       await pumpApp(tester, db, size, ThemeMode.dark);
       expect(find.textContaining('Reserve starts in'), findsWidgets);
       expect(find.textContaining('of 7'), findsOneWidget);

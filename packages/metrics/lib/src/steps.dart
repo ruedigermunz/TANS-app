@@ -52,6 +52,11 @@ CounterSteps? stepsFromCounter(
   int gapMinSeconds = 300,
   int? from,
   int? to,
+  List<(int, int)> excluded = const [],
+  bool skipLongGapDeltas = false,
+  bool strictShortDeltas = false,
+  bool Function(int previousTs, int ts)? rejectBoundary,
+  Set<(int, int)> phoneCoveredGaps = const {},
 }) {
   if (wrap <= 0) return null;
   final rows = [
@@ -77,9 +82,14 @@ CounterSteps? stepsFromCounter(
       if (gap > 1) gapSeconds += gap - 1;
       if (gap >= gapMinSeconds) gaps.add((prevTs, ts));
       final delta = creditedCounterDelta(prev, c, gap, wrap, maxStepsPerSecond);
-      if (delta == null) {
+      // A mixed sleep/wake boundary cannot be apportioned; keep it rather
+      // than discard potentially real waking steps.
+      final asleep = excluded.any((e) => e.$1 <= prevTs! && ts <= e.$2);
+      final tooFast = strictShortDeltas && gap <= 3 && delta != null && delta > maxStepsPerSecond * gap;
+      if (delta == null || tooFast) {
         dropped++;
-      } else {
+      } else if (!asleep && !(rejectBoundary?.call(prevTs, ts) ?? false) &&
+          !phoneCoveredGaps.contains((prevTs, ts)) && !(skipLongGapDeltas && gap >= gapMinSeconds)) {
         total += delta;
       }
     }
@@ -109,4 +119,58 @@ int? creditedCounterDelta(int prev, int c, int gap, int wrap, int maxStepsPerSec
   if (delta < 0) delta += wrap; // wrap candidate; a reset overshoots below
   if (delta > budget) return null;
   return delta > 0 ? delta : 0;
+}
+
+/// R18 step readings. Zero and absent secondary counters are distinct.
+class StepCounterReading {
+  const StepCounterReading(this.ts, this.primary, {this.secondary, this.stride, this.activity});
+  final int ts, primary;
+  final int? secondary, stride, activity;
+
+  double? get cadence {
+    final period = stride;
+    if (period == null || period <= 0 || (activity != 1 && activity != 2)) return null;
+    final value = 12000 / period;
+    return value >= 30 && value <= 300 ? value : null;
+  }
+}
+
+/// Experimental: require a positive delta, explicit unclassified activity,
+/// and an implausible or stale period on a short boundary. Stable plausible
+/// walking/running is never filtered merely for a constant period.
+/// Disabled pending validation against real walk and arm-swing recordings.
+const bool kFilterUnclassifiedStepMotion = false;
+
+bool preferSecondarySteps(List<StepCounterReading> readings) {
+  // Do not replace a whole day's counter with partial new-format coverage.
+  if (readings.length < 2 || readings.any((r) => r.secondary == null)) return false;
+  final rows = [...readings]..sort((a, b) => a.ts.compareTo(b.ts));
+  for (var i = 1; i < rows.length; i++) {
+    final a = rows[i - 1], b = rows[i];
+    if (b.ts <= a.ts || b.secondary == 0) continue;
+    final delta = creditedCounterDelta(a.secondary!, b.secondary!, b.ts - a.ts, kStepCounterModulus, kMaxStepsPerSecond);
+    if (delta != null && delta > 0 && delta <= kMaxStepsPerSecond * (b.ts - a.ts)) return true;
+  }
+  return false;
+}
+
+CounterSteps? stepsFromReadings(List<StepCounterReading> readings, {
+  int? from, int? to, List<(int, int)> excluded = const [],
+  Set<(int, int)> phoneCoveredGaps = const {},
+  bool filterUnclassifiedMotion = kFilterUnclassifiedStepMotion,
+}) {
+  final secondary = preferSecondarySteps(readings);
+  final byTime = {for (final r in readings) r.ts: r};
+  return stepsFromCounter([
+    for (final r in byTime.values) (r.ts, secondary ? r.secondary! : r.primary),
+  ], from: from, to: to, excluded: excluded, phoneCoveredGaps: phoneCoveredGaps,
+    rejectBoundary: (a, b) {
+      if (!filterUnclassifiedMotion || b - a > 1) return false;
+      final previous = byTime[a]!, current = byTime[b]!;
+      if (current.activity != 0 || previous.activity != 0) return false;
+      final period = current.stride;
+      if (period == null || previous.stride == null) return false;
+      return period == previous.stride || period < 40 || period > 400;
+    },
+  );
 }

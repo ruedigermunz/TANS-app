@@ -22,6 +22,9 @@ class StrapSecond {
     this.spo2Ir,
     this.spo2Raw,
     this.stepCount,
+    this.secondaryStepCount,
+    this.strideCentiseconds,
+    this.activityClass,
     this.sleepState,
   });
 
@@ -61,6 +64,23 @@ class StrapSecond {
   /// `stepMotionCounter`). Wraps at 65536; not a daily total. Null on WHOOP 4.0.
   /// Whether it counts real steps on firmware 50.38.1.0 is unverified.
   final int? stepCount;
+
+  /// Additional raw counter; zero may mean the hardware does not expose it.
+  final int? secondaryStepCount;
+
+  /// Observed duration of two steps (centiseconds); retained at rest.
+  final int? strideCentiseconds;
+
+  /// Raw movement code: 1 walking, 2 running; other codes are unclassified.
+  final int? activityClass;
+
+  /// Estimated steps/min, only while the strap classifies walking or running.
+  double? get cadence {
+    final stride = strideCentiseconds;
+    if (stride == null || stride <= 0 || (activityClass != 1 && activityClass != 2)) return null;
+    final spm = 12000 / stride;
+    return spm >= 30 && spm <= 300 ? spm : null;
+  }
 
   /// WHOOP 5.0 coarse sleep/wake envelope from inner[73] bits 4–5 (OpenStrap):
   /// 0 wake, 1 still, 2 sleep, 3 up. Not a sleep stage. Lags onset by ~10 min.
@@ -223,6 +243,10 @@ HistoryRecord? _whoop5(Uint8List inner) {
           spo2Raw: inner.length > 74 ? inner[74] : null,
           // Full u16: the low byte alone is a known misread (OpenStrap).
           stepCount: inner.length >= 51 ? v.getUint16(49, Endian.little) : null,
+          // Frame offsets 59, 61, 63 minus the eight-byte gen5 header.
+          strideCentiseconds: v.getUint16(51, Endian.little),
+          secondaryStepCount: v.getUint16(53, Endian.little),
+          activityClass: inner[55],
           sleepState: inner.length > 73 ? whoop5SleepState(inner[73]) : null,
         ),
       );

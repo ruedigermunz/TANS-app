@@ -24,6 +24,8 @@ void main() {
     expect(find.text('Recovery'), findsOneWidget);
     expect(find.text('Recovery · est.'), findsNothing);
     expect(find.text('Sleep'), findsOneWidget);
+    expect(tester.getCenter(find.text('Sleep')).dx, lessThan(tester.getCenter(find.text('Recovery')).dx));
+    expect(tester.getCenter(find.text('Recovery')).dx, lessThan(tester.getCenter(find.text('Strain')).dx));
     expect(find.text('54 %'), findsOneWidget);
     expect(find.text('68 %'), findsOneWidget);
     expect(find.text('--'), findsOneWidget);

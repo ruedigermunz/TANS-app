@@ -68,6 +68,7 @@ bool _verify(List<String> paths) {
         final n = switch (p.kind) {
           'seconds' => unpackHour(p.format, p.bytes, deviceId: d.device, hourStart: p.hour).length,
           'raw' => unpackRaw(p.bytes, deviceId: d.device, hourStart: p.hour).length,
+          'step-details' => readStepDetailPart(p, d.device).length,
           'motion' => unpackMotion(p.bytes, deviceId: d.device, hourStart: p.hour).length,
           _ => throw FormatException('unknown part ${p.kind}'),
         };
@@ -157,6 +158,8 @@ Future<void> _export(List<String> args) async {
           final rows = unpackRaw(p.bytes, deviceId: d.device, hourStart: p.hour);
           await db.saveStrapBatch(const [], [for (final r in rows) _raw(r)]);
           raws += rows.length;
+        case 'step-details':
+          await db.saveStepDetails(readStepDetailPart(p, d.device));
         case 'motion':
           final rows = unpackMotion(p.bytes, deviceId: d.device, hourStart: p.hour);
           await db.insertMotionSeconds([for (final r in rows) r.toCompanion(false)]);

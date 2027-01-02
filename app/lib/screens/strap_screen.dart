@@ -73,6 +73,10 @@ class _StrapScreenState extends State<StrapScreen> {
                 moving: _freshMotion(l),
                 usualHrvMs: _usualHrv(context),
               ),
+              if (l.freshLiveSteps != null || l.latestStepDetails != null) ...[
+                SandSectionTitle(sandL10n.steps, top: Gap.s32),
+                _StepDiagnostics(link: l),
+              ],
               SandSectionTitle(sandL10n.device, top: Gap.s32),
               _DeviceGroup(link: l),
               SandSectionTitle(sandL10n.battery, top: Gap.s32),
@@ -195,6 +199,33 @@ class _StrapScreenState extends State<StrapScreen> {
 }
 
 /// Motion from the last few seconds of the strap stream, or null when none arrived.
+/// Diagnostic counters are deliberately not presented as daily step totals.
+class _StepDiagnostics extends StatelessWidget {
+  const _StepDiagnostics({required this.link});
+  final Whoop4Link link;
+
+  @override
+  Widget build(BuildContext context) {
+    final de = sandLocaleName == 'de_DE';
+    final live = link.freshLiveSteps;
+    final details = link.latestStepDetails;
+    final recent = details != null && DateTime.now().millisecondsSinceEpoch ~/ 1000 - details.unix <= 180;
+    final kind = switch (details?.activityClass) {
+      1 => de ? 'Gehen' : 'Walking',
+      2 => de ? 'Laufen' : 'Running',
+      _ => '–',
+    };
+    return SandGroup(children: [
+      SandRow(title: de ? 'Live-Zähler (roh)' : 'Live counter (raw)', value: live == null ? '–' : formatThousands(live.count)),
+      SandRow(title: de ? 'Zweiter Zähler (roh)' : 'Second counter (raw)',
+        value: recent && (details.secondaryStepCount ?? 0) > 0 ? formatThousands(details.secondaryStepCount!) : '–'),
+      SandRow(title: de ? 'Bewegungsart' : 'Movement', value: recent ? kind : '–'),
+      SandRow(title: de ? 'Kadenz (geschätzt)' : 'Cadence (estimated)',
+        value: recent && details.cadence != null ? '${details.cadence!.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
+    ]);
+  }
+}
+
 bool? _freshMotion(Whoop4Link link) {
   final at = link.motionAt;
   if (at == null || link.strapMoving == null) return null;

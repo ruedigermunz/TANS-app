@@ -21,6 +21,9 @@ class StrapSample {
     this.spo2IrAc,
     this.spo2Raw,
     this.stepCount,
+    this.secondaryStepCount,
+    this.strideCentiseconds,
+    this.activityClass,
     this.sleepState,
     required this.layoutVersion,
   });
@@ -71,6 +74,9 @@ class StrapSample {
   /// WHOOP 5.0 cumulative on-chip counter (layout 18 inner[49:51]). Wraps at
   /// 65536. Null on WHOOP 4.0. Whether it counts real steps is unverified.
   final int? stepCount;
+  final int? secondaryStepCount;
+  final int? strideCentiseconds;
+  final int? activityClass;
 
   /// WHOOP 5.0 coarse sleep/wake from inner[73] bits 4–5: 0 wake, 1 still,
   /// 2 sleep, 3 up. Envelope only, not a stage. Null on WHOOP 4.0.

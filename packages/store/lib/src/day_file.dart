@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart' show getCrc32;
+import 'package:model/model.dart';
 
 const int kDayFileFormat = 1;
 const _magic = 'SANDDAY\n';
@@ -114,3 +115,30 @@ class DayFile {
 
 String dayFileName(String day, String device) =>
     '$day-${device.replaceAll('-', '').toLowerCase().padRight(8, '0').substring(0, 8)}.sandday';
+
+/// Optional, additive per-second step metadata part. Old day files have none.
+DayPart stepDetailPart(int hour, List<StrapSample> rows) => DayPart(
+  kind: 'step-details', hour: hour, format: 1, count: rows.length,
+  bytes: Uint8List.fromList(utf8.encode(jsonEncode([
+    for (final r in rows) [r.tsEpoch, r.secondaryStepCount, r.strideCentiseconds, r.activityClass],
+  ]))),
+);
+
+List<StrapSample> readStepDetailPart(DayPart part, String device) {
+  if (part.kind != 'step-details' || part.format != 1) {
+    throw const FormatException('unknown step detail format');
+  }
+  final data = jsonDecode(utf8.decode(part.bytes));
+  if (data is! List || data.length != part.count) throw const FormatException('invalid step details');
+  final rows = <StrapSample>[];
+  for (final row in data) {
+    if (row is! List || row.length != 4 || row[0] is! int ||
+        row[0] < part.hour || row[0] >= part.hour + 3600 ||
+        row.skip(1).any((v) => v != null && (v is! int || v < 0 || v > 65535))) {
+      throw const FormatException('invalid step detail row');
+    }
+    rows.add(StrapSample(deviceId: device, tsEpoch: row[0] as int, layoutVersion: 18,
+      secondaryStepCount: row[1] as int?, strideCentiseconds: row[2] as int?, activityClass: row[3] as int?));
+  }
+  return rows;
+}

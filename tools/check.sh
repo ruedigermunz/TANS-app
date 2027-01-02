@@ -56,7 +56,8 @@ for i in "${!names[@]}"; do
   if ! wait "${pids[$i]}"; then
     fail+=("${names[$i]}")
     echo "── ${names[$i]} failed ──" >&2
-    tail -40 "${logs[$i]}" >&2
+    # Keep the actual failure messages, not just the last passing tests.
+    cat "${logs[$i]}" >&2
   fi
 done
 rm -f "${logs[@]}"

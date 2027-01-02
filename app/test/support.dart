@@ -43,9 +43,9 @@ List<StrapSample> syntheticDay(int noon, {int variant = 0}) {
 
 /// An in-memory database with [nights] synthetic days ending this morning,
 /// analysed; the app clock pinned to 5 h after the last wake (12:00).
-Future<AppDatabase> seededDb(WidgetTester tester, int nights) async {
+Future<AppDatabase> seededDb(WidgetTester tester, int nights, {DateTime? date}) async {
   final db = AppDatabase(NativeDatabase.memory());
-  final today = DateTime.now();
+  final today = date ?? DateTime.now();
   final lastNoon = DateTime(today.year, today.month, today.day - 1, 12).millisecondsSinceEpoch ~/ 1000;
   await tester.runAsync(() async {
     for (var k = nights - 1; k >= 0; k--) {

@@ -17,7 +17,7 @@ import 'strap_gaps.dart';
 ///  5. Step counter and sleep/wake (schema 18) filled from raw packets still
 ///     on the phone, including day files waiting for the Mac (~14 days).
 const repairsDoneKey = 'store.repairsDone';
-const kStoreRepairs = 5;
+const kStoreRepairs = 6;
 
 /// Runs the repairs this phone has not finished. [archive] is the folder of
 /// day files waiting for the Mac (devices/day_archive.dart). Returns a line
@@ -50,7 +50,7 @@ Future<String?> runStoreRepairs(AppDatabase db, Directory archive) async {
     lines.add('spo2 channels: $spo2Hours hours filled from raw packets');
   }
   final steps = await repairStepArchive(db, archive);
-  await prefs.setInt(repairsDoneKey, 5);
+  await prefs.setInt(repairsDoneKey, 6);
   lines.add('strap steps and sleep/wake: database ${steps.database}; day files ${steps.files}');
   return lines.join('; ');
 }
