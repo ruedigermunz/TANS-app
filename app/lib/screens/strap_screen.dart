@@ -17,6 +17,7 @@ import '../devices/whoop4_link.dart';
 import '../devices/battery_life.dart';
 import 'strap_entry_native.dart' show motionCapture, strapCardInput;
 import 'strap_lead.dart';
+import 'ringconn_panel.dart';
 import '../sand_l10n.dart';
 
 /// One link for the whole app, so leaving this screen keeps the strap
@@ -175,6 +176,12 @@ class _StrapScreenState extends State<StrapScreen> {
                 style: SandType.footnote.copyWith(color: c.textTertiary),
               ),
             ],
+
+            RingConnPanel(
+              candidates: l.foundRings.values.toList(),
+              scanning: l.scanning,
+              scan: l.scan,
+            ),
 
             SandSectionTitle(
               sandL10n.technicalLog,
