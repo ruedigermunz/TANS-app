@@ -13,8 +13,9 @@ String _words(String en, String de) => sandLocale().languageCode == 'de' ? de : 
 String get cycleTitle => _words('Menstrual cycle', 'Menstruationszyklus');
 
 class CycleScreen extends StatefulWidget {
-  const CycleScreen({super.key, required this.db});
+  const CycleScreen({super.key, required this.db, this.allowTracking = true});
   final AppDatabase db;
+  final bool allowTracking;
 
   @override
   State<CycleScreen> createState() => _CycleScreenState();
@@ -23,7 +24,7 @@ class CycleScreen extends StatefulWidget {
 class _CycleScreenState extends State<CycleScreen> {
   static const _key = 'cycle.enabled';
   late final _prefs = SharedPreferences.getInstance();
-  bool _busy = true, _enabled = false, _error = false;
+  bool _busy = true, _enabled = false, _error = false, _hasEntries = false;
   Map<String, ({bool start, double? basalC})> _entries = {};
   Map<String, double> _skin = {};
 
@@ -40,12 +41,13 @@ class _CycleScreenState extends State<CycleScreen> {
     });
     try {
       final prefs = await _prefs;
+      if (save != null) await save();
       if (enable != null && !await prefs.setBool(_key, enable)) {
         throw StateError('cycle preference');
       }
-      _enabled = prefs.getBool(_key) ?? false;
+      _enabled = widget.allowTracking && (prefs.getBool(_key) ?? false);
+      _hasEntries = await widget.db.hasCycleEntries();
       if (_enabled) {
-        if (save != null) await save();
         _entries = await widget.db.cycleEntries(appNow());
         _skin = skinTemperatures(await widget.db.watchRecentNights(limit: 42).first);
       } else {
@@ -53,6 +55,8 @@ class _CycleScreenState extends State<CycleScreen> {
         _skin = {};
       }
     } catch (_) {
+      _entries = {};
+      _skin = {};
       _error = true;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -75,6 +79,33 @@ class _CycleScreenState extends State<CycleScreen> {
     }
   }
 
+  Future<void> _eraseAll() async {
+    final erase = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(_words('Erase all cycle entries?', 'Alle Zykluseinträge löschen?')),
+        content: Text(_words(
+          'Period starts and basal temperatures will be erased and tracking turned off. '
+          'Existing database exports may still contain entries. Skin temperature measurements are not deleted.',
+          'Periodenbeginne und Basaltemperaturen werden gelöscht, die Erfassung wird ausgeschaltet. '
+          'Bestehende Datenbankexporte können Einträge enthalten. Hauttemperaturmessungen werden nicht gelöscht.',
+        )),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(_words('Erase and turn off', 'Löschen und ausschalten')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || erase != true) return;
+    await _load(enable: false, save: widget.db.deleteCycleEntries);
+  }
+
   String _temp(DateTime date, Map<String, double> source) {
     final value = source[dayKey(date)];
     if (value == null) return '–';
@@ -89,32 +120,76 @@ class _CycleScreenState extends State<CycleScreen> {
     final now = appNow();
     final starts = _entries.keys.where((k) => _entries[k]!.start).toSet();
     final day = cycleDay(now, starts);
+    final estimate = cycleCalendarEstimate(now, starts);
+    final intervals = recentCycleIntervals(now, starts);
+    String formatDate(DateTime d) => MaterialLocalizations.of(context).formatMediumDate(d);
     final basal = {for (final e in _entries.entries) e.key: ?e.value.basalC};
     final dates = {..._entries.keys, ..._skin.keys}.where((k) => k.compareTo(dayKey(now)) <= 0).toList()
       ..sort((a, b) => b.compareTo(a));
     return SandPage(
       title: cycleTitle, tone: Tone.today, quietSky: true, leading: const BackLink(),
       children: [
-        SandGroup(children: [
-          SandRow(
-            title: _words('Track my cycle', 'Zyklus erfassen'),
-            subtitle: _words(
-              'Entries stay in the local database and its exports. Switching off hides them.',
-              'Einträge bleiben in der lokalen Datenbank und ihren Exporten. Ausschalten blendet sie aus.',
+        if (widget.allowTracking)
+          SandGroup(children: [
+            SandRow(
+              title: _words('Track my cycle', 'Zyklus erfassen'),
+              subtitle: _words(
+                'Optional. Entries stay in the local database and its exports. '
+                'Switching off hides them; erase them separately below.',
+                'Optional. Einträge bleiben in der lokalen Datenbank und ihren Exporten. '
+                'Ausschalten blendet sie aus; unten kannst du sie löschen.',
+              ),
+              trailing: Switch.adaptive(value: _enabled, onChanged: _busy ? null : (v) => _load(enable: v)),
             ),
-            trailing: Switch.adaptive(value: _enabled, onChanged: _busy ? null : (v) => _load(enable: v)),
-          ),
-        ]),
+          ]),
         if (_error)
           SandRow(
             title: _words('Could not load or save. Tap to reload.', 'Lesen oder Speichern fehlgeschlagen. Zum Laden antippen.'),
             onTap: () => _load(),
           ),
-        if (_enabled && !_busy) ...[
+        if (_enabled && !_busy && !_error) ...[
           SandSectionTitle(day == null
             ? _words('Log a period start', 'Periodenbeginn eintragen')
             : _words('Cycle day $day', 'Zyklustag $day'), top: Gap.s24),
           SandButton(_words('Choose date and log', 'Datum wählen und eintragen'), color: c.sand, onTap: () => _edit()),
+          SandSectionTitle(_words('Calendar estimate', 'Kalenderschätzung'), top: Gap.s24),
+          Text(
+            estimate == null
+                ? (intervals.length < 3
+                    ? _words('Record at least four period starts.', 'Erfasse mindestens vier Periodenbeginne.')
+                    : _words(
+                        'The historical range has passed. Log the latest start if known.',
+                        'Die bisherige Spanne ist verstrichen. Erfasse den letzten Beginn, falls bekannt.',
+                      ))
+                : _words(
+                    'Typical next start: ${formatDate(estimate.typical)}',
+                    'Typischer nächster Beginn: ${formatDate(estimate.typical)}',
+                  ),
+            style: SandType.body.copyWith(color: c.text),
+          ),
+          if (estimate != null)
+            Text(
+              _words(
+                'Historical range: ${formatDate(estimate.earliest)} – ${formatDate(estimate.latest)}',
+                'Bisherige Spanne: ${formatDate(estimate.earliest)} – ${formatDate(estimate.latest)}',
+              ),
+              style: SandType.subhead.copyWith(color: c.textSecondary),
+            ),
+          if (intervals.isNotEmpty)
+            Text(
+              _words('Recent intervals (days): ${intervals.join(' · ')}', 'Letzte Abstände (Tage): ${intervals.join(' · ')}'),
+              style: SandType.footnote.copyWith(color: c.textSecondary),
+            ),
+          const SizedBox(height: Gap.s8),
+          Text(
+            _words(
+              'Based only on your recorded starts. Missing dates can distort this estimate. '
+              'No fertility or ovulation prediction; do not use it for contraception.',
+              'Nur aus deinen erfassten Startdaten. Fehlende Einträge können die Schätzung verzerren. '
+              'Keine Fruchtbarkeits- oder Eisprungprognose; nicht zur Verhütung verwenden.',
+            ),
+            style: SandType.footnote.copyWith(color: c.textSecondary),
+          ),
           SandSectionTitle(_words('Temperatures', 'Temperaturen'), top: Gap.s24),
           Text(_words(
             'Change from the prior 7 days in parentheses (at least 3 readings per source). Skin temperature is shown by wake date. No fertility prediction.',
@@ -135,6 +210,16 @@ class _CycleScreenState extends State<CycleScreen> {
                   onTap: () => _edit(DateTime.parse(key)),
                 ),
             ]),
+        ],
+        if (_hasEntries && !_busy) ...[
+          const SizedBox(height: Gap.s24),
+          SandGroup(children: [
+            SandRow(
+              title: _words('Erase all cycle entries', 'Alle Zykluseinträge löschen'),
+              titleColor: c.warning,
+              onTap: _eraseAll,
+            ),
+          ]),
         ],
       ],
     );
