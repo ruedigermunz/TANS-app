@@ -6,6 +6,33 @@ List<(int, int)> series(List<int> counts, {int start = 1000, int step = 1}) => [
     ];
 
 void main() {
+  test('reject isolated secondary movement, resets and implausible bursts', () {
+    for (final values in [[2, 2, 4, 4], [200, 202, 0, 2], [2, 4, 90, 92]]) {
+      final rows = [
+        for (var i = 0; i < values.length; i++)
+          StepCounterReading(i, i, secondary: values[i]),
+      ];
+      expect(preferSecondarySteps(rows), isFalse);
+      expect(stepsFromReadings(rows)!.total, 3);
+    }
+  });
+
+  test('only sustained unclassified movement with invalid stride is suppressed', () {
+    final rows = [
+      for (var i = 0; i < 6; i++)
+        StepCounterReading(i, i * 2, activity: 0, stride: 0),
+      const StepCounterReading(6, 12, activity: 1, stride: 100),
+      const StepCounterReading(7, 14, activity: 2, stride: 80),
+    ];
+    expect(stepsFromReadings(rows)!.total, 6);
+    expect(stepsFromReadings(rows.take(6).toList())!.total, 10);
+    expect(stepsFromReadings([rows.first, rows[3], rows[4]])!.total, 8);
+    expect(stepsFromReadings([
+      for (var i = 0; i < 6; i++)
+        StepCounterReading(i, i * 2, activity: 0, stride: 100),
+    ])!.total, 10);
+  });
+
   test('secondary counter preferred only with complete increasing readings', () {
     final rows = [
       const StepCounterReading(1, 100, secondary: 200),

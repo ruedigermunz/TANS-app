@@ -8,7 +8,7 @@ import '../design/signal.dart';
 import '../sand_l10n.dart';
 
 /// Strap vs iPhone steps, side by side. The strap counter is not yet verified
-/// as real steps on firmware 50.38.1.0, so both counts stay visible.
+/// as real steps on every firmware, so both counts stay visible.
 class StepsScreen extends StatelessWidget {
   const StepsScreen({super.key, required this.day, this.past = false});
   final DayActivity day;
@@ -23,6 +23,7 @@ class StepsScreen extends StatelessWidget {
   Widget _reading(BuildContext context) {
     final c = context.signal;
     String n(int? v) => v == null ? sandL10n.notMeasured2 : formatThousands(v);
+    final rate = past ? null : liveStepFeed.cadence(DateTime.now());
     final primary = day.displaySteps(DateTime.now(), past: past);
     return ReadingPage(
       estimate: true,
@@ -37,6 +38,9 @@ class StepsScreen extends StatelessWidget {
         const SizedBox(height: Gap.s24),
         SandRow(title: sandL10n.strapSteps, value: n(day.strapSteps), subtitle: sandL10n.unverifiedOnThisFirmware),
         SandRow(title: sandL10n.iPhoneSteps, value: n(day.phoneSteps), subtitle: sandL10n.phonePedometer),
+        if (rate != null)
+          SandRow(title: sandLocale().languageCode == 'de' ? 'Live-Kadenz (geschätzt)' : 'Live cadence (estimated)',
+            value: '${rate.round()} ${sandLocale().languageCode == 'de' ? 'Schritte/min' : 'steps/min'}'),
         if (day.cadence != null)
           SandRow(title: sandLocale().languageCode == 'de' ? 'Ø Kadenz' : 'Average cadence',
             value: '${formatThousands(day.cadence!)} ${sandLocale().languageCode == 'de' ? 'Schritte/min' : 'steps/min'}'),

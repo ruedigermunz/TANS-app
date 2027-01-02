@@ -4932,7 +4932,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get strapStepsAreTheDailyCountWhenTheStrap =>
-      'Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+      'Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf dieser Firmware noch nicht geprüft.';
 
   @override
   String strapAndIPhoneStepsDifferBy(String p0) {
@@ -7812,7 +7812,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spo2MethodStrap =>
-      'Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. TANS fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.';
+      'Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. TANS fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf dieser Firmware noch nicht geprüft.';
 
   @override
   String spo2NightLine(String low, String dips, String delta) {

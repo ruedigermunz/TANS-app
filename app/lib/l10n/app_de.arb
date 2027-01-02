@@ -3548,7 +3548,7 @@
   "strapSteps": "Band",
   "iPhoneSteps": "iPhone",
   "unverifiedOnThisFirmware": "Auf dieser Firmware noch nicht geprüft",
-  "strapStepsAreTheDailyCountWhenTheStrap": "Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf Firmware 50.38.1.0 noch nicht geprüft.",
+  "strapStepsAreTheDailyCountWhenTheStrap": "Schritte vom Band zählen für den Tag, wenn das Band einen Zähler hatte. iPhone-Schritte füllen nur Lücken. Der Zähler ist auf dieser Firmware noch nicht geprüft.",
   "strapAndIPhoneStepsDifferBy": "Band und iPhone unterscheiden sich um {p0}.",
   "@strapAndIPhoneStepsDifferBy": {
     "placeholders": {
@@ -7535,7 +7535,7 @@
       }
     }
   },
-  "spo2MethodStrap": "Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. TANS fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf Firmware 50.38.1.0 noch nicht geprüft.",
+  "spo2MethodStrap": "Die WHOOP 5.0 speichert in Layout 18 ein Byte bei inner[74]. Werte 70–100 gelten als SpO₂-Prozent vom Band; andere Werte sind Statuscodes. TANS fasst gültige Sekunden zu Messfenstern zusammen, nimmt den Median jedes Fensters mit mindestens 5 gültigen Sekunden und nennt den Mittelwert dieser Mediane im Schlaffenster, dazu das tiefste Fenster und die Zahl der Fenster. Diese Kodierung ist auf dieser Firmware noch nicht geprüft.",
   "spo2NightLine": "Tief {low}  ·  {dips} Abfälle/h{delta}",
   "@spo2NightLine": {
     "placeholders": {

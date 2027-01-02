@@ -7,6 +7,7 @@ import 'reading_data.dart' show baselineOf;
 import '../design/signal.dart';
 import '../data/clock.dart';
 import '../data/database.dart';
+import '../data/live_step_feed.dart';
 import '../data/gaps.dart';
 import '../data/today_data.dart' show TodayScope;
 import '../data/tonight.dart' show usualWake;
@@ -208,6 +209,7 @@ class _StepDiagnostics extends StatelessWidget {
   Widget build(BuildContext context) {
     final de = sandLocaleName == 'de_DE';
     final live = link.freshLiveSteps;
+    final rate = liveStepFeed.cadence(DateTime.now());
     final details = link.latestStepDetails;
     final recent = details != null && DateTime.now().millisecondsSinceEpoch ~/ 1000 - details.unix <= 180;
     final kind = switch (details?.activityClass) {
@@ -218,10 +220,10 @@ class _StepDiagnostics extends StatelessWidget {
     return SandGroup(children: [
       SandRow(title: de ? 'Live-Zähler (roh)' : 'Live counter (raw)', value: live == null ? '–' : formatThousands(live.count)),
       SandRow(title: de ? 'Zweiter Zähler (roh)' : 'Second counter (raw)',
-        value: recent && (details.secondaryStepCount ?? 0) > 0 ? formatThousands(details.secondaryStepCount!) : '–'),
+        value: recent && details.secondaryStepCount != null ? formatThousands(details.secondaryStepCount!) : '–'),
       SandRow(title: de ? 'Bewegungsart' : 'Movement', value: recent ? kind : '–'),
-      SandRow(title: de ? 'Kadenz (geschätzt)' : 'Cadence (estimated)',
-        value: recent && details.cadence != null ? '${details.cadence!.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
+      SandRow(title: de ? 'Live-Kadenz (geschätzt)' : 'Live cadence (estimated)',
+        value: rate != null ? '${rate.round()} ${de ? 'Schritte/min' : 'steps/min'}' : '–'),
     ]);
   }
 }
