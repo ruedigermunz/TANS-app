@@ -23,7 +23,7 @@ double? temperatureDelta(DateTime day, Map<String, double> values) {
   if (now == null) return null;
   final prior = [
     for (var d = 1; d <= 7; d++)
-      if (values[dayKey(_date(day).subtract(Duration(days: d)))] case final t?) t,
+      ?values[dayKey(_date(day).subtract(Duration(days: d)))],
   ];
   if (prior.length < 3) return null;
   return now - prior.reduce((a, b) => a + b) / prior.length;

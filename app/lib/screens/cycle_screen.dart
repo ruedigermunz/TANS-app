@@ -89,7 +89,7 @@ class _CycleScreenState extends State<CycleScreen> {
     final now = appNow();
     final starts = _entries.keys.where((k) => _entries[k]!.start).toSet();
     final day = cycleDay(now, starts);
-    final basal = {for (final e in _entries.entries) if (e.value.basalC case final t?) e.key: t};
+    final basal = {for (final e in _entries.entries) e.key: ?e.value.basalC};
     final dates = {..._entries.keys, ..._skin.keys}.where((k) => k.compareTo(dayKey(now)) <= 0).toList()
       ..sort((a, b) => b.compareTo(a));
     return SandPage(
