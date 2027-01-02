@@ -98,6 +98,7 @@ Wenn GitHub Actions keinen Mac zuweist, kann Codemagic dieselbe unsignierte IPA 
 - **Stay with one way of installing.** Updates keep your data only when they come signed by the same Apple ID or service as before. Switching (say, from a signing service to SideStore) installs a fresh, empty TANS.
 - **Keep the app ID as it is** if your signing service offers to change it.
 - **Before a big update,** You › Export everything saves a copy of all your data.
+- **Daily raw strap data without a Mac:** You › Day archives › Export today (partial) shares what the phone has synced so far, including the current hour. Choose **Save to Files** in the share sheet. You can also share finished `.sandday` files from the last 14 days. A partial snapshot is not a completed archive and does not remove data or change normal archiving. Files contain sensitive health data and BLE device identifiers; never attach them to public issues. Keep a copy outside TANS before the local retention period expires.
 - **Existing SAND exports still restore.** You › Restore from SAND/TANS export reads the same backup format.
 
 ### Or build it yourself

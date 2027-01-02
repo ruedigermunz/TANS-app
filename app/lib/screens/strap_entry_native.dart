@@ -94,6 +94,14 @@ void strapAutoStart(AppDatabase db) {
       // Finished days go to the archive folder, on their way to the Mac.
       final docs = await getApplicationDocumentsDirectory();
       final a = await DayArchive(db, Directory('${docs.path}/archive')).run();
+      try {
+        if (await localArchiveEnabled()) {
+          final skipped = await mirrorPendingDays(docs, maxBytes: localArchiveQuotaMiB * 1024 * 1024);
+          if (skipped > 0) strapLink.note('Local archive full: $skipped days skipped');
+        }
+      } on Exception catch (e) {
+        strapLink.note('Local archive copy failed: ${e.runtimeType}');
+      }
       // Keep the phone small: thin hours past 90 days, trim motion captures,
       // tidy old files (step 4).
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;

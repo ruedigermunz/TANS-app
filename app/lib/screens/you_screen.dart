@@ -43,6 +43,7 @@ import 'tab_common.dart' show openPage;
 import 'training/common.dart' show showSandSheet;
 import 'training/lift_units_sheet.dart';
 import 'you_export_sheet.dart';
+import 'you_day_archive_sheet.dart';
 import 'you_restore_sheet.dart';
 import '../sand_l10n.dart';
 
@@ -199,6 +200,11 @@ class _YouScreenState extends State<YouScreen> {
         SandSectionTitle(sandL10n.yourData, top: Gap.s32),
         SandGroup(divided: false, children: [
           if (!kIsWeb) const _StorageRow(),
+          if (!kIsWeb) SandRow(
+            title: archiveTitle,
+            subtitle: archiveSubtitle,
+            onTap: () => showDayArchiveSheet(context),
+          ),
           const _ExportRow(),
           SandRow(
             title: sandL10n.restoreFromSANDExport,
@@ -501,7 +507,9 @@ class _StorageRowState extends State<_StorageRow> {
           title: sandL10n.onThisPhone,
           value: u == null ? '…' : storageSize(u.total),
           subtitle: lost == 0 ? 'Nothing leaves it unless you export it.' : null,
-          valueNote: lost == 0 ? null : '$lost ${lost == 1 ? 'day' : 'days'} never reached your Mac.',
+          valueNote: lost == 0 ? null : sandL10n.localeName.startsWith('de')
+              ? '$lost Tage: Tagesdateien aus der Warteschlange entfernt.'
+              : '$lost day(s): pending day files expired.',
           noteColor: c.strain,
           onTap: u == null
               ? null
@@ -529,7 +537,9 @@ class _StorageSheet extends StatelessWidget {
         Text(sandL10n.storage, style: SignalType.title.copyWith(color: c.text)),
         const SizedBox(height: Space.xs),
         Text(
-          '${storageSize(use.total)} on this phone. Each finished day goes to your Mac at full detail; ${sandL10n.thePhoneThenKeepsOnlyWhatThe}',
+          sandL10n.localeName.startsWith('de')
+              ? '${storageSize(use.total)} auf diesem iPhone. Tagesdateien in der Warteschlange können bis zu 14 Tage in voller Auflösung geteilt werden. Lokale Kopien sind optional.'
+              : '${storageSize(use.total)} on this phone. Pending full-detail day files can be shared for up to 14 days. Keeping local copies is optional.',
           style: SignalType.caption.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: Space.md),
@@ -557,7 +567,9 @@ class _StorageSheet extends StatelessWidget {
         if (use.lostDays.isNotEmpty) ...[
           const SizedBox(height: Space.sm),
           Text(
-            'Never reached the Mac (dropped after 14 days): ${use.lostDays.join(', ')}. ${sandL10n.heartRateForTheseDaysIsStill}',
+            sandL10n.localeName.startsWith('de')
+                ? 'Tagesdateien aus Warteschlange entfernt: ${use.lostDays.join(', ')}. Die Herzfrequenz ist weiterhin gespeichert. Bereits geteilte Kopien bleiben erhalten.'
+                : 'Pending day files expired: ${use.lostDays.join(', ')}. Heart rate is still stored. Previously shared copies remain available.',
             style: SignalType.caption.copyWith(color: c.textSecondary),
           ),
         ],

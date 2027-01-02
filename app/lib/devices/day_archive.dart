@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store/store.dart';
 
 /// Moves each finished strap day off the phone at full detail
@@ -106,4 +107,108 @@ class DayArchive {
 
   static String _day(DateTime t) =>
       '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
+}
+
+/// Optional second copy of pending days. Never issues a Mac receipt.
+/// Called serially by the packer, after the normal retention pass.
+Future<int> mirrorPendingDays(Directory docs, {required int maxBytes}) async {
+  final source = Directory('${docs.path}/archive');
+  final target = Directory('${docs.path}/local-days');
+  if (!await source.exists()) return 0;
+  await target.create(recursive: true);
+  var available = maxBytes;
+  await for (final file in target.list(followLinks: false)) {
+    if (file is File) available -= await file.length();
+  }
+  var skipped = 0;
+  await for (final file in source.list(followLinks: false)) {
+    if (file is! File || !file.path.endsWith('.sandday')) continue;
+    final name = file.uri.pathSegments.last;
+    final dest = File('${target.path}/$name');
+    if (await dest.exists()) continue;
+    final size = await file.length();
+    if (size > available) {
+      skipped++;
+      continue;
+    }
+    final tmp = await target.createTemp('.copy-');
+    try {
+      final copy = await file.copy('${tmp.path}/day');
+      final day = DayFile.parse(await copy.readAsBytes());
+      if (day.fileName != name) throw const FormatException('Day file name mismatch');
+      await copy.rename(dest.path);
+      available -= size;
+    } finally {
+      await tmp.delete(recursive: true);
+    }
+  }
+  return skipped;
+}
+
+/// Local full-detail archives still on the phone, newest first. Optional
+/// retained copies take precedence, avoiding duplicate rows in the picker.
+List<File> availableDayArchives(Directory archiveDir, {Directory? retainedDir}) {
+  final byName = <String, File>{};
+  for (final dir in [archiveDir, ?retainedDir]) {
+    if (!dir.existsSync()) continue;
+    for (final f in dir.listSync().whereType<File>()) {
+      if (f.path.endsWith('.sandday')) byName[f.uri.pathSegments.last] = f;
+    }
+  }
+  final files = byName.values.toList();
+  files.sort((a, b) => b.uri.pathSegments.last.compareTo(a.uri.pathSegments.last));
+  return files;
+}
+
+/// Writes a partial, read-only snapshot of today's stored strap data into a
+/// newly created export folder (never the automatic archive directory).
+/// Includes the live, not-yet-packed hour. Does not force a strap download,
+/// drop raw packets, acknowledge the day, or interfere with later archiving.
+/// Returns one file per device; an empty list means no data yet today.
+Future<List<File>> writeTodaySnapshot(AppDatabase db, Directory exportDir, {DateTime? now}) async {
+  final t = (now ?? DateTime.now()).toLocal();
+  final start = DateTime(t.year, t.month, t.day);
+  final end = DateTime(t.year, t.month, t.day + 1);
+  final from = DayArchive._epoch(start);
+  final to = DayArchive._epoch(end);
+  final parts = await db.snapshotDayParts(from, min(to, DayArchive._epoch(t) + 1));
+  if (parts.isEmpty) return [];
+  await exportDir.create(recursive: true);
+  final folder = await exportDir.createTemp('day-snapshot-');
+  try {
+    final files = <File>[];
+    var deviceIndex = 0;
+    for (final e in parts.entries) {
+      final day = DayFile(
+        device: e.key, day: DayArchive._day(start), dayStart: from, dayEnd: to,
+        utcOffsetMin: start.timeZoneOffset.inMinutes, writtenAt: t,
+        parts: e.value, isPartial: true,
+      );
+      // Distinguish incomplete snapshots even outside TANS. Device index
+      // prevents collisions when Bluetooth IDs share the same short prefix.
+      final stem = day.fileName.replaceFirst('.sandday', '');
+      final file = File('${folder.path}/$stem-${++deviceIndex}-partial.sandday');
+      await file.writeAsBytes(day.toBytes(), flush: true);
+      DayFile.parse(await file.readAsBytes());
+      files.add(file);
+    }
+    return files;
+  } catch (_) {
+    await folder.delete(recursive: true);
+    rethrow;
+  }
+}
+
+/// Optional local copies are off by default. Runtime preference wins over the
+/// existing compile-time flag when the user explicitly changes it.
+const _localArchiveEnabledKey = 'archive.localEnabled';
+const _buildQuotaMiB = int.fromEnvironment('TANS_LOCAL_ARCHIVE_MIB');
+const localArchiveQuotaMiB = _buildQuotaMiB > 0 ? _buildQuotaMiB : 256;
+
+Future<bool> localArchiveEnabled() async =>
+    (await SharedPreferences.getInstance()).getBool(_localArchiveEnabledKey) ?? (_buildQuotaMiB > 0);
+
+Future<void> setLocalArchiveEnabled(bool enabled) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(_localArchiveEnabledKey, enabled);
 }
