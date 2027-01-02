@@ -38,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   /// Shared by database migration and backup compatibility checks.
-  static const currentSchemaVersion = 19;
+  static const currentSchemaVersion = 20;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -47,6 +47,7 @@ class AppDatabase extends _$AppDatabase {
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+      await customStatement(_cycleTable);
       await customStatement(_stepDetailTable);
       await customStatement(_stepDetailIndex);
       await customStatement(_rawByHourIndex);
@@ -157,8 +158,56 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(_stepDetailTable);
         await customStatement(_stepDetailIndex);
       }
+      if (from < 20) await customStatement(_cycleTable);
     },
   );
+
+  // Local calendar dates, independent of strap records and of imported daily_cycles.
+  static const _cycleTable = """
+    CREATE TABLE IF NOT EXISTS cycle_entries (
+      day TEXT PRIMARY KEY NOT NULL,
+      period_start INTEGER NOT NULL CHECK(period_start IN (0,1)),
+      basal_c REAL CHECK(basal_c BETWEEN 30 AND 45),
+      CHECK(period_start = 1 OR basal_c IS NOT NULL)
+    )
+  """;
+
+  Future<void> saveCycleEntry(DateTime day, {required bool start, double? basalC}) async {
+    if (basalC != null && !(basalC >= 30 && basalC <= 45)) {
+      throw ArgumentError.value(basalC, 'basalC');
+    }
+    if (!start && basalC == null) {
+      await customStatement('DELETE FROM cycle_entries WHERE day = ?', [dayKey(day)]);
+      return;
+    }
+    await customStatement(
+      'INSERT OR REPLACE INTO cycle_entries (day, period_start, basal_c) VALUES (?, ?, ?)',
+      [dayKey(day), start ? 1 : 0, basalC],
+    );
+  }
+
+  Future<Map<String, ({bool start, double? basalC})>> cycleEntries(DateTime through) async {
+    final rows = await customSelect(
+      'SELECT day, period_start, basal_c FROM cycle_entries WHERE day <= ? ORDER BY day DESC',
+      variables: [Variable<String>(dayKey(through))],
+    ).get();
+    return {
+      for (final row in rows)
+        row.read<String>('day'): (
+          start: row.read<int>('period_start') == 1,
+          basalC: row.readNullable<double>('basal_c'),
+        ),
+    };
+  }
+
+  /// Only existence, never dates or values, so the settings can offer
+  /// deletion even when a profile is no longer eligible for tracking.
+  Future<bool> hasCycleEntries() async =>
+      (await customSelect('SELECT EXISTS(SELECT 1 FROM cycle_entries) AS has_entries').getSingle())
+          .read<int>('has_entries') == 1;
+
+  /// Existing exported backups cannot be recalled by deleting live entries.
+  Future<void> deleteCycleEntries() => customStatement('DELETE FROM cycle_entries');
 
   // ---- food log -------------------------------------------------------------
 

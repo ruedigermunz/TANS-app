@@ -97,6 +97,8 @@ void main() {
     addTearDown(live.close);
     final src = await filled(nights: 5, sessions: 3, days: 2);
     addTearDown(src.close);
+    final day = DateTime(2026, 1, 2);
+    await src.saveCycleEntry(day, start: true, basalC: 36.5);
     final preview = await inspectSandExport(await pack(src, 'sand-2026-11-01-0915'));
     addTearDown(preview.dispose);
 
@@ -106,9 +108,11 @@ void main() {
     expect(await count(live, 'training_sessions'), 3);
     expect(await count(live, 'daily_summaries'), 2);
 
+    expect((await live.cycleEntries(day)).values.single, (start: true, basalC: 36.5));
     final undo = await inspectSandExport(backup);
     addTearDown(undo.dispose);
     await restoreSandExport(live, undo);
+    expect(await live.cycleEntries(day), isEmpty);
     expect(await count(live, 'sleep_nights'), 1);
     expect(await count(live, 'training_sessions'), 1);
     expect(await count(live, 'daily_summaries'), 1);

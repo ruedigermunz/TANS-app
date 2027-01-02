@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:metrics/metrics.dart' show NutritionGoal, kMorningBaselineNights;
+import 'package:metrics/metrics.dart' show Sex, NutritionGoal, kMorningBaselineNights;
 import 'package:path_provider/path_provider.dart';
 import 'package:store/store.dart';
 
@@ -37,6 +37,7 @@ import '../today/today_model.dart' show MethodNote;
 import 'notifications_screen.dart';
 import 'places_screen.dart';
 import 'profile_screen.dart';
+import 'cycle_screen.dart';
 import 'strap_entry.dart';
 import 'strap_lead.dart';
 import 'tab_common.dart' show openPage;
@@ -127,7 +128,30 @@ class _YouScreenState extends State<YouScreen> {
         SandGroup(divided: false, children: [
           ValueListenableBuilder<ProfileData>(
             valueListenable: profile,
-            builder: (context, p, _) => _bodyRow(context, p),
+            builder: (context, p, _) => Column(children: [
+              _bodyRow(context, p),
+              if (p.sex == Sex.female)
+                SandRow(
+                  title: cycleTitle,
+                  onTap: () => openPage(context, BackLabel(sandL10n.you, child: CycleScreen(db: db))),
+                )
+              else
+                FutureBuilder<bool>(
+                  future: db.hasCycleEntries(),
+                  builder: (context, snap) => snap.data != true
+                      ? const SizedBox.shrink()
+                      : SandRow(
+                          title: cycleTitle,
+                          onTap: () async {
+                            await openPage(
+                              context,
+                              BackLabel(sandL10n.you, child: CycleScreen(db: db, allowTracking: false)),
+                            );
+                            if (mounted) setState(() {});
+                          },
+                        ),
+                ),
+            ]),
           ),
           ValueListenableBuilder<ProfileData>(
             valueListenable: profile,
