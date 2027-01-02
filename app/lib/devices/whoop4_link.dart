@@ -490,7 +490,11 @@ class Whoop4Link extends ChangeNotifier {
       notifyListeners();
     }, onError: (Object e) => _log('scan error: $e'));
     try {
-      await FlutterBluePlus.startScan(timeout: const Duration(seconds: 10));
+      // RingConn diagnostics share the native scanner. Join an active scan
+      // instead of restarting it and losing the ring's advertisements.
+      if (!FlutterBluePlus.isScanningNow) {
+        await FlutterBluePlus.startScan(timeout: const Duration(seconds: 10));
+      }
       await FlutterBluePlus.isScanning.where((s) => !s).first;
     } catch (e) {
       _log('scan failed: $e');
