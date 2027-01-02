@@ -43,14 +43,33 @@ class RingStatus {
   }
 }
 
+enum RingStage {
+  busy('Ring bereits verbunden', 'Ring already connected'),
+  connect('Verbindung', 'Connection'),
+  services('BLE-Dienste', 'BLE services'),
+  identity('System-ID', 'System ID'),
+  firmware('Firmware', 'Firmware'),
+  notify('Benachrichtigungen', 'Notifications'),
+  hello('Erste Antwort', 'Initial reply'),
+  auth('Authentifizierung', 'Authentication'),
+  status('Statusdaten', 'Status data'),
+  disconnect('Verbindung trennen', 'Disconnecting');
+
+  const RingStage(this.de, this.en);
+  final String de;
+  final String en;
+}
+
 /// One request at a time. Subscribe before writing so even an immediate
 /// notification is received. Only status commands, never open history.
 Future<RingStatus> readRingStatus({
   required List<int> systemId,
   required Stream<List<int>> notifications,
   required Future<void> Function(List<int>) send,
+  void Function(RingStage)? onStage,
   Duration timeout = const Duration(seconds: 8),
 }) async {
+  onStage?.call(RingStage.identity);
   final mac = switch (systemId) {
     [_, _, _, _, _, _] => systemId,
     [var a, var b, var c, 255, 254, var d, var e, var f] => [a,b,c,d,e,f],
@@ -78,10 +97,13 @@ Future<RingStatus> readRingStatus({
     }
   }
 
+  onStage?.call(RingStage.hello);
   final hello = await exchange(const [1,0,0],
       (f) => f.length == 4 && f[0] == 0x81 && f[1] == 0);
+  onStage?.call(RingStage.auth);
   await exchange([1,1,...ringConnAuthResponse(mac, hello[2]),0],
       (f) => f.length > 3 && f[0] == 0x81 && f[1] == 1);
+  onStage?.call(RingStage.status);
   final status = await exchange(const [0xd0,0,0], (f) => RingStatus.parse(f) != null);
   return RingStatus.parse(status)!;
 }

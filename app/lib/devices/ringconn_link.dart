@@ -45,10 +45,16 @@ Future<Map<String, FoundRingConn>> findRings() async {
   }
 }
 
-Future<RingReading> readRing(BluetoothDevice ring) async {
-  if (ring.isConnected) throw StateError('Ring already in use');
+Future<RingReading> readRing(BluetoothDevice ring, {void Function(RingStage)? onStage}) async {
+  if (ring.isConnected) {
+    onStage?.call(RingStage.busy);
+    throw StateError('Ring already in use');
+  }
+  var complete = false;
   try {
+    onStage?.call(RingStage.connect);
     await ring.connect(timeout: const Duration(seconds: 15), mtu: null);
+    onStage?.call(RingStage.services);
     final services = await ring.discoverServices();
     BluetoothCharacteristic find(String service, String id) => services
         .singleWhere((s) => s.uuid == Guid(service))
@@ -58,7 +64,9 @@ Future<RingReading> readRing(BluetoothDevice ring) async {
     if (!tx.properties.write || !rx.properties.notify) {
       throw const FormatException('Unsupported RingConn GATT profile');
     }
+    onStage?.call(RingStage.identity);
     final systemId = await find('180a','2a23').read();
+    onStage?.call(RingStage.firmware);
     String firmware;
     try {
       firmware = ascii.decode(await find('180a', '2a26').read())
@@ -66,13 +74,22 @@ Future<RingReading> readRing(BluetoothDevice ring) async {
     } catch (_) {
       firmware = '';
     }
+    onStage?.call(RingStage.notify);
     await rx.setNotifyValue(true);
     final status = await readRingStatus(
+      onStage: onStage,
       systemId: systemId, notifications: rx.onValueReceived,
       send: (command) => tx.write(command),
     );
+    complete = true;
     return (firmware: firmware, status: status);
   } finally {
-    await ring.disconnect();
+    if (complete) onStage?.call(RingStage.disconnect);
+    try {
+      await ring.disconnect(timeout: 8);
+    } catch (_) {
+      // Preserve the original failure and its stage if cleanup also fails.
+      if (complete) rethrow;
+    }
   }
 }
