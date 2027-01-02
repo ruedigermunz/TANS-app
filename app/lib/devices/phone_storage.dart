@@ -16,6 +16,14 @@ Future<void> tidyDocuments(Directory docs, {DateTime? now}) async {
   }
 
   await dropOlder(Directory('${docs.path}/exports'), const Duration(days: 1), (n) => n.endsWith('.sqlite.gz'));
+  final dayExports = Directory('${docs.path}/exports/day-files');
+  if (dayExports.existsSync()) {
+    for (final folder in dayExports.listSync().whereType<Directory>()) {
+      if (t.difference(folder.statSync().modified) > const Duration(days: 1)) {
+        await folder.delete(recursive: true);
+      }
+    }
+  }
   await dropOlder(Directory('${docs.path}/motion'), const Duration(days: 14), (n) => n.endsWith('.bin'));
   // The log rolls at 4 MB; a bigger previous log is from before rolling.
   final prev = File('${docs.path}/strap-log-previous.txt');
@@ -43,15 +51,19 @@ Future<({int total, List<StoragePart> parts, List<String> lostDays})> phoneStora
       ? [for (final l in lost.readAsLinesSync()) if (l.trim().length >= 10) l.trim().substring(0, 10)]
       : <String>[];
   final strap = use.seconds + use.fresh;
+  final de = sandL10n.localeName.startsWith('de');
   final parts = [
     StoragePart(sandL10n.strapData, strap, sandL10n.everySecondFor90DaysThenHeart),
     if (use.motion > 0) StoragePart(sandL10n.motionCaptures, use.motion, sandL10n.theLast14DaysAtMost50),
     StoragePart(sandL10n.otherAppData, (use.file - strap - use.motion - use.raw).clamp(0, 1 << 62), sandL10n.nightsDaysTrainingPlaces),
-    if (use.raw > 0) StoragePart(sandL10n.rawStrapPackets, use.raw, sandL10n.untilTheDayIsWrittenForThe),
-    StoragePart(sandL10n.waitingForTheMac, size(archive, (n) => n.endsWith('.sandday')),
-        '$waiting ${waiting == 1 ? 'day' : 'days'} at full detail; kept up to 14 days'),
+    if (use.raw > 0) StoragePart(sandL10n.rawStrapPackets, use.raw, de ? 'Bis die Tagesdatei fertig ist' : 'Until the day file is ready'),
+    StoragePart(de ? 'Tagesarchive' : 'Day archives', size(archive, (n) => n.endsWith('.sandday')),
+        de ? '$waiting Datei(en) in voller Auflösung; bis zu 14 Tage verfügbar' : '$waiting full-detail file(s); kept up to 14 days'),
+    StoragePart(de ? 'Lokale Archivkopien' : 'Local archive copies',
+        size(Directory('${docs.path}/local-days'), (n) => n.endsWith('.sandday')),
+        de ? 'Bleiben bis zum manuellen Löschen erhalten' : 'Kept until manually deleted'),
     StoragePart(sandL10n.strapLog, size(docs, (n) => n.startsWith('strap-log')), sandL10n.forFixingBluetoothProblemsAtMost8),
-    StoragePart(sandL10n.exports, size(Directory('${docs.path}/exports'), (n) => n.endsWith('.gz')), sandL10n.removedADayAfterYouMakeOne),
+    StoragePart(sandL10n.exports, size(Directory('${docs.path}/exports'), (n) => n.endsWith('.gz') || n.endsWith('.sandday')), sandL10n.removedADayAfterYouMakeOne),
   ];
   return (
     total: parts.fold(0, (a, p) => a + p.bytes),

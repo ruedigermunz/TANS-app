@@ -47,6 +47,55 @@ void main() {
   List<String> files() => dir.listSync().map((f) => f.uri.pathSegments.last).toList()..sort();
   Future<int> rawHours() async => (await db.select(db.rawHours).get()).length;
 
+  test('today snapshot includes packed and live data without changing automatic archiving', () async {
+    final start = dayFrom(19);
+    final now = DateTime(2026, 10, 19, 10, 30);
+    final ts = now.millisecondsSinceEpoch ~/ 1000;
+    await fill(db, start, start + 3600);
+    await db.saveStrapBatch([
+      StrapSample(deviceId: dev, tsEpoch: ts, hr: 72, layoutVersion: 18,
+          stepCount: 123, secondaryStepCount: 456),
+    ], [
+      RawStrapRecord(deviceId: dev, key: 'current', packetType: 47,
+          receivedAt: now, bytes: Uint8List(95), decoded: true, tsEpoch: ts),
+    ]);
+    final nPacked = await rawHours();
+    final nFresh = (await db.select(db.rawStrapRecords).get()).length;
+    final out = Directory('${dir.path}/exports');
+    final files = await writeTodaySnapshot(db, out, now: now);
+    expect(files.single.path, endsWith('-partial.sandday'));
+    final day = DayFile.parse(await files.single.readAsBytes());
+    expect(day.isPartial, isTrue);
+    expect(day.day, '2026-10-19');
+    expect(day.writtenAt, now.toUtc());
+    final samples = [
+      for (final p in day.parts.where((p) => p.kind == 'seconds'))
+        ...unpackHour(p.format, p.bytes, deviceId: dev, hourStart: p.hour),
+    ];
+    expect(samples.length, 361);
+    expect(samples.last.hr, 72);
+    expect(samples.last.stepCount, 123);
+    final raws = [
+      for (final p in day.parts.where((p) => p.kind == 'raw'))
+        ...unpackRaw(p.bytes, deviceId: dev, hourStart: p.hour),
+    ];
+    expect(raws.length, 361);
+    expect(raws.last.key, 'current');
+    expect(readStepDetailPart(day.parts.singleWhere((p) => p.kind == 'step-details'), dev)
+        .single.secondaryStepCount, 456);
+    expect(await rawHours(), nPacked);
+    expect((await db.select(db.rawStrapRecords).get()).length, nFresh);
+    expect(availableDayArchives(dir), isEmpty);
+    expect(File('${dir.path}/on-mac.txt').existsSync(), isFalse);
+  });
+
+  test('an empty today snapshot returns no files or automatic archive markers', () async {
+    final out = Directory('${dir.path}/exports');
+    expect(await writeTodaySnapshot(db, out, now: DateTime(2026, 10, 19, 10)), isEmpty);
+    expect(out.existsSync(), isFalse);
+    expect(files(), isEmpty);
+  });
+
   test('a finished day becomes a file, its raw packets leave the database, its seconds stay', () async {
     await fill(db, dayFrom(18), at(19, 6)); // the 18th, and the start of the 19th
     final a = DayArchive(db, dir, now: () => DateTime(2026, 10, 19, 7));
@@ -73,6 +122,7 @@ void main() {
     expect(archive.onMacFile.existsSync(), isFalse);
     final copy = Directory('${dir.path}/local-days').listSync().single as File;
     expect(copy.readAsBytesSync(), source.readAsBytesSync());
+    expect(availableDayArchives(pending, retainedDir: copy.parent).single.path, copy.path);
     await archive.onMacFile.writeAsString(source.uri.pathSegments.last);
     expect((await archive.run()).confirmed, 1);
     expect(source.existsSync(), isFalse);

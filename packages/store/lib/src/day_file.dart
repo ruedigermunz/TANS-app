@@ -40,6 +40,7 @@ class DayFile {
     required this.utcOffsetMin,
     required this.writtenAt,
     required this.parts,
+    this.isPartial = false,
   });
 
   /// The strap's Bluetooth id.
@@ -53,6 +54,9 @@ class DayFile {
   final DateTime writtenAt;
   final List<DayPart> parts;
 
+  /// True for a user-created snapshot of today's data, not a finished archive.
+  final bool isPartial;
+
   /// "2026-10-19-00000000.sandday": the day and the strap.
   String get fileName => dayFileName(day, device);
 
@@ -65,6 +69,7 @@ class DayFile {
       'dayEnd': dayEnd,
       'utcOffsetMin': utcOffsetMin,
       'writtenAt': writtenAt.toUtc().toIso8601String(),
+      if (isPartial) 'partial': true,
       'parts': [
         for (final p in parts)
           {'kind': p.kind, 'hour': p.hour, 'format': p.format, 'count': p.count, 'length': p.bytes.length, 'crc32': getCrc32(p.bytes)},
@@ -109,6 +114,7 @@ class DayFile {
       utcOffsetMin: h['utcOffsetMin'] as int,
       writtenAt: DateTime.parse(h['writtenAt'] as String),
       parts: parts,
+      isPartial: h['partial'] == true,
     );
   }
 }

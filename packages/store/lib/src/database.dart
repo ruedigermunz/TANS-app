@@ -1021,6 +1021,90 @@ class AppDatabase extends _$AppDatabase {
     ];
   }
 
+  /// Builds a read-only snapshot of the stored portion of [from, to), including
+  /// the newest unpacked seconds and raw packets. The bounds need not align
+  /// with UTC hours (local midnight can fall within an hour). No rows are
+  /// moved or deleted, and one transaction prevents a concurrent pack from
+  /// hiding rows or counting them twice.
+  Future<Map<String, List<DayPart>>> snapshotDayParts(int from, int to) async {
+    if (to <= from) return {};
+    return transaction(() async {
+      int hour(int ts) => ts - ts % 3600;
+      final seconds = <(String, int), List<StrapSampleRow>>{};
+      for (final r in await _samplesBetween(from, to, null)) {
+        seconds.putIfAbsent((r.deviceId, hour(r.tsEpoch)), () => []).add(r);
+      }
+
+      final raw = <(String, int), Map<String, RawStrapRow>>{};
+      void addRaw(RawStrapRow r) {
+        final ts = r.tsEpoch ?? r.receivedAtUtc;
+        if (ts < from || ts >= to) return;
+        raw.putIfAbsent((r.deviceId, hour(ts)), () => {}).putIfAbsent(r.key, () => r);
+      }
+
+      final devices = await _devices();
+      final packed = await (select(rawHours)
+            ..where((t) => t.hour.isBiggerOrEqualValue(hour(from)) & t.hour.isSmallerThanValue(to)))
+          .get();
+      for (final h in packed) {
+        for (final r in unpackRaw(h.packets, deviceId: devices[h.device]!, hourStart: h.hour)) {
+          addRaw(r);
+        }
+      }
+      final fresh = await (select(rawStrapRecords)
+            ..where((t) {
+              final at = coalesce([t.tsEpoch, t.receivedAtUtc]);
+              return at.isBiggerOrEqualValue(from) & at.isSmallerThanValue(to);
+            }))
+          .get();
+      for (final r in fresh) {
+        addRaw(r); // the original packed copy wins, as in _packHour
+      }
+
+      final motion = <(String, int), List<MotionSecondRow>>{};
+      for (final m in await motionAnyBetween(from, to - 1)) {
+        motion.putIfAbsent((m.deviceId, hour(m.tsEpoch)), () => []).add(m);
+      }
+      final details = <(String, int), List<StrapSample>>{};
+      for (final e in (await stepDetailsBetween(from, to)).entries) {
+        final (device, ts) = e.key;
+        details.putIfAbsent((device, hour(ts)), () => []).add(StrapSample(
+          deviceId: device, tsEpoch: ts, layoutVersion: 18,
+          secondaryStepCount: e.value.secondary, strideCentiseconds: e.value.stride,
+          activityClass: e.value.activity,
+        ));
+      }
+
+      final result = <String, List<DayPart>>{};
+      void add(String device, DayPart p) => result.putIfAbsent(device, () => []).add(p);
+      for (final e in seconds.entries) {
+        final (device, h) = e.key;
+        add(device, DayPart(kind: 'seconds', hour: h, format: kSecondsFormat,
+            count: e.value.length, bytes: packSeconds(e.value, hourStart: h)));
+      }
+      for (final e in raw.entries) {
+        final (device, h) = e.key;
+        add(device, DayPart(kind: 'raw', hour: h, format: kRawFormat,
+            count: e.value.length, bytes: packRaw(e.value.values.toList(), hourStart: h)));
+      }
+      for (final e in details.entries) {
+        add(e.key.$1, stepDetailPart(e.key.$2, e.value));
+      }
+      for (final e in motion.entries) {
+        final (device, h) = e.key;
+        add(device, DayPart(kind: 'motion', hour: h, format: kMotionFormat,
+            count: e.value.length, bytes: packMotion(e.value, hourStart: h)));
+      }
+      for (final parts in result.values) {
+        parts.sort((a, b) {
+          final order = a.hour.compareTo(b.hour);
+          return order != 0 ? order : a.kind.compareTo(b.kind);
+        });
+      }
+      return result;
+    });
+  }
+
   /// Hours older than this keep heart rate and beat gaps every second, but
   /// motion and skin temperature only per minute (strap_pack.dart, format 2).
   /// Their full detail is in the Mac's day files.
