@@ -6,6 +6,37 @@ List<(int, int)> series(List<int> counts, {int start = 1000, int step = 1}) => [
     ];
 
 void main() {
+  test('validation compares same interval without enabling motion filter', () {
+    final readings = [
+      const StepCounterReading(10, 100, secondary: 200, activity: 0, stride: 100),
+      const StepCounterReading(11, 102, secondary: 203, activity: 0, stride: 100),
+      const StepCounterReading(12, 104, secondary: 205, activity: 1, stride: 100),
+      const StepCounterReading(13, 106, secondary: 207, activity: 1, stride: 100),
+    ];
+    final result = compareStepCounters(readings)!;
+    expect(result.primary.total, 6);
+    expect(result.secondary!.total, 7);
+    expect(result.selected.total, 7);
+    expect(result.experimental.total, 4);
+    expect(result.walkingSamples, 2);
+    expect(result.unclassifiedSamples, 2);
+    expect(kFilterUnclassifiedStepMotion, isFalse);
+  });
+
+  test('validation reports missing secondary coverage and impossible short bursts', () {
+    final result = compareStepCounters([
+      const StepCounterReading(10, 100, secondary: 0),
+      const StepCounterReading(11, 130),
+      const StepCounterReading(12, 132, secondary: 0),
+    ])!;
+    expect(result.primary.total, 32);
+    expect(result.strictPrimary.total, 2);
+    expect(result.secondarySamples, 2);
+    expect(result.secondary, isNull);
+    expect(result.unclassifiedSamples, 0);
+    expect(compareStepCounters([const StepCounterReading(10, 100)]), isNull);
+  });
+
   test('secondary counter preferred only with complete increasing readings', () {
     final rows = [
       const StepCounterReading(1, 100, secondary: 200),
