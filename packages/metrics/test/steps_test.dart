@@ -6,6 +6,29 @@ List<(int, int)> series(List<int> counts, {int start = 1000, int step = 1}) => [
     ];
 
 void main() {
+  test('secondary counter preferred only with complete increasing readings', () {
+    final rows = [
+      const StepCounterReading(1, 100, secondary: 200),
+      const StepCounterReading(2, 101, secondary: 202),
+      const StepCounterReading(3, 102, secondary: 204),
+    ];
+    expect(stepsFromReadings(rows)!.total, 4);
+    expect(stepsFromReadings([rows.first, const StepCounterReading(2, 101)])!.total, 1);
+    expect(stepsFromReadings([const StepCounterReading(1, 100, secondary: 0),
+      const StepCounterReading(2, 102, secondary: 0)])!.total, 2);
+  });
+  test('experimental arm motion filter preserves classified walking', () {
+    final rows = [
+      const StepCounterReading(1, 100, activity: 0, stride: 100),
+      const StepCounterReading(2, 102, activity: 0, stride: 100),
+      const StepCounterReading(3, 104, activity: 1, stride: 100),
+      const StepCounterReading(4, 106, activity: 1, stride: 100),
+    ];
+    expect(stepsFromReadings(rows, filterUnclassifiedMotion: true)!.total, 4);
+    expect(stepsFromReadings(rows)!.total, 6);
+    expect(rows.last.cadence, 120);
+  });
+
   test('no counter is null, not zero', () {
     expect(stepsFromCounter(const []), isNull);
   });
@@ -34,6 +57,22 @@ void main() {
 
   test('an implausible forward jump is dropped', () {
     expect(stepsFromCounter(series([100, 9100, 9104]))!.total, 4);
+  });
+
+  test('sleep boundaries are excluded, then walking resumes without carry-over', () {
+    final s = stepsFromCounter(series([10, 12, 14, 16, 18, 20]), excluded: [(1002, 1004)])!;
+    expect(s.total, 6);
+  });
+
+  test('long covered-by-phone gap does not also credit the counter delta', () {
+    final s = stepsFromCounter([(1000, 100), (1400, 400), (1401, 402)], skipLongGapDeltas: true)!;
+    expect(s.total, 2);
+    expect(s.gaps, [(1000, 1400)]);
+  });
+
+  test('strict short boundary rejects impossible bursts without losing next step', () {
+    final s = stepsFromCounter(series([100, 130, 132]), strictShortDeltas: true)!;
+    expect(s.total, 2);
   });
 
   test('credited delta recovers a wrap and drops a reset', () {

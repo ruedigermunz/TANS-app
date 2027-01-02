@@ -28,12 +28,13 @@ abstract final class Op {
   static const getExtendedBattery = 0x62;
   static const imuMode = 0x6A;
   static const hello = 0x91;
+  static const toggleRealtimeSteps = 0xA0;
 
   /// Every opcode a [Command] can carry.
   static const sendable = {
     toggleRealtimeHr, reportVersion, setClock, getClock, hapticsWhoop5, sendHistory, historyResult, getBattery, getDataRange, //
     sendEvents, r10r11Realtime, getName, setName, hapticsWhoop4, startRawData, stopRawData, getExtendedBattery,
-    imuMode, hello,
+    imuMode, hello, toggleRealtimeSteps,
   };
 
   /// Persistent or destructive commands: never sent. Listed so nobody adds
@@ -80,6 +81,12 @@ class Commands {
 
   Command realtimeHr(int seq, bool on) =>
       _build(seq, Op.toggleRealtimeHr, [on ? 1 : 0], 'TOGGLE_REALTIME_HR ${on ? 'on' : 'off'}');
+
+  /// WHOOP 5.0/MG, firmware 50.44+: volatile step stream, not a firmware write.
+  Command realtimeSteps(int seq, bool on) {
+    if (!_w5) throw StateError('Realtime steps require WHOOP 5.0/MG');
+    return _build(seq, Op.toggleRealtimeSteps, [on ? 1 : 0], 'TOGGLE_REALTIME_STEPS');
+  }
 
   /// WHOOP 4.0: push events as they happen.
   Command sendEvents(int seq) => _build(seq, Op.sendEvents, const [1], 'SEND_EVENT_PACKETS on');

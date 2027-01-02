@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:strap/strap.dart';
 
 import '../data/live_hr.dart' show motionIsMoving;
+import '../data/live_step_feed.dart';
 import 'battery_life.dart';
 import 'link_journal.dart';
 import 'strap_contact.dart';
@@ -43,6 +44,9 @@ StrapSample strapSampleOf(StrapSecond s, String deviceId) {
     spo2Ir: s.spo2Ir,
     spo2Raw: s.spo2Raw,
     stepCount: s.stepCount,
+    secondaryStepCount: s.secondaryStepCount,
+    strideCentiseconds: s.strideCentiseconds,
+    activityClass: s.activityClass,
     sleepState: s.sleepState,
     layoutVersion: s.layout,
   );
@@ -67,6 +71,9 @@ StrapSample mergeOptical(StrapSample s, OpticalSecond o) => StrapSample(
       spo2IrAc: o.irAc,
       spo2Raw: s.spo2Raw,
       stepCount: s.stepCount,
+    secondaryStepCount: s.secondaryStepCount,
+    strideCentiseconds: s.strideCentiseconds,
+    activityClass: s.activityClass,
       sleepState: s.sleepState,
       layoutVersion: s.layoutVersion,
     );
@@ -139,6 +146,18 @@ class Whoop4Link extends ChangeNotifier {
   int? hr;
   DateTime? hrAt;
   bool? wearing;
+
+  /// The latest fresh live step counter, kept separate from historical daily totals.
+  LiveSteps? liveSteps;
+  DateTime? liveStepsAt;
+  bool _stepStreamEnabled = false;
+  StrapSecond? latestStepDetails;
+  Timer? _stepFreshness;
+  Timer? _stepRearm;
+  DateTime? _lastStepRaw;
+
+  LiveSteps? get freshLiveSteps => liveStepsAt != null &&
+      DateTime.now().difference(liveStepsAt!) < const Duration(seconds: 10) ? liveSteps : null;
 
   /// Latest HR from the standard Heart Rate Service, if the strap exposes it.
   int? hrsHr;
@@ -822,6 +841,20 @@ class Whoop4Link extends ChangeNotifier {
       }
     }
     await _send(_cmd.realtimeHr(_nextSeq(), true));
+    // A refusal or timeout on modified firmware must not interrupt pairing or sync.
+    if (supportsLiveSteps(h?.firmware)) {
+      final stepsReply = await _ask(_cmd.realtimeSteps(_nextSeq(), true));
+      _stepStreamEnabled = stepsReply?.status == 1;
+      if (!_stepStreamEnabled) _log('Live steps unavailable; continuing with history');
+      if (_stepStreamEnabled) {
+        _stepRearm?.cancel();
+        _stepRearm = Timer.periodic(const Duration(hours: 10), (_) async {
+          if (phase != LinkPhase.live || !_stepStreamEnabled) return;
+          final reply = await _ask(_cmd.realtimeSteps(_nextSeq(), true));
+          if (reply?.status != 1) _log('Live steps rearm not confirmed; continuing with history');
+        });
+      }
+    }
     await _startBatteryPoll();
   }
 
@@ -1206,6 +1239,9 @@ class Whoop4Link extends ChangeNotifier {
     // would be filed under a day still to come; its packet is kept above.
     if (second != null && second.unix <= DateTime.now().millisecondsSinceEpoch ~/ 1000 + 120) {
       _pendingSamples.add(strapSampleOf(second, _deviceId));
+      if (second.layout == 18 && (latestStepDetails == null || second.unix > latestStepDetails!.unix)) {
+        latestStepDetails = second;
+      }
     }
     if (optical != null && optical.unix <= DateTime.now().millisecondsSinceEpoch ~/ 1000 + 120) {
       _pendingOptical[optical.unix] = optical;
@@ -1300,6 +1336,36 @@ class Whoop4Link extends ChangeNotifier {
     framesOk++;
 
     switch (f.type) {
+      case Packet.realtimeSteps:
+        if (family == StrapGen.whoop5 && _stepStreamEnabled) {
+          final sample = readLiveSteps(f.inner);
+          final now = DateTime.now();
+          // Store a bounded diagnostic sample, even if packet layout differs.
+          if (_lastStepRaw == null || now.difference(_lastStepRaw!) >= const Duration(minutes: 1)) {
+            _lastStepRaw = now;
+            final sink = onBatch;
+            if (sink != null) {
+              final raw = RawStrapRecord(deviceId: _deviceId,
+                key: '${crc32(f.inner).toRadixString(16)}-${f.inner.length}',
+                packetType: f.type, receivedAt: now, bytes: List<int>.of(f.inner),
+                decoded: sample != null, tsEpoch: null);
+              unawaited(sink(const [], [raw]).catchError((Object e) => _log('Live step diagnostic: $e')));
+            }
+          }
+          if (sample != null && (sample.unix - now.millisecondsSinceEpoch ~/ 1000).abs() <= 120 &&
+              (liveSteps == null || sample.unix >= liveSteps!.unix)) {
+            liveSteps = sample;
+            liveStepsAt = now;
+            liveStepFeed.ingest(_deviceId, sample.unix, sample.count, now);
+            _stepFreshness?.cancel();
+            _stepFreshness = Timer(const Duration(seconds: 10), () {
+              liveStepFeed.clear();
+              notifyListeners();
+            });
+            notifyListeners();
+          }
+        }
+        return;
       case Packet.history:
         _onHistoryRecord(f);
         return;
@@ -1432,7 +1498,10 @@ class Whoop4Link extends ChangeNotifier {
     _setPhase(LinkPhase.disconnecting);
     // Only undo what was set up: a link that never got past pairing cannot
     // take commands anyway.
-    if (_cmdTo != null && d.isConnected && wasLive) await _send(_cmd.realtimeHr(_nextSeq(), false));
+    if (_cmdTo != null && d.isConnected && wasLive) {
+      if (_stepStreamEnabled) await _send(_cmd.realtimeSteps(_nextSeq(), false));
+      await _send(_cmd.realtimeHr(_nextSeq(), false));
+    }
     try {
       await d.disconnect();
     } catch (e) {
@@ -1442,6 +1511,16 @@ class Whoop4Link extends ChangeNotifier {
   }
 
   void _teardown() {
+    _stepStreamEnabled = false;
+    liveSteps = null;
+    liveStepsAt = null;
+    latestStepDetails = null;
+    _lastStepRaw = null;
+    liveStepFeed.clear();
+    _stepFreshness?.cancel();
+    _stepFreshness = null;
+    _stepRearm?.cancel();
+    _stepRearm = null;
     if (motionStreaming) {
       motionStreaming = false;
       _motionRearm?.cancel();
@@ -1476,6 +1555,8 @@ class Whoop4Link extends ChangeNotifier {
 
   @override
   void dispose() {
+    _stepFreshness?.cancel();
+    _stepRearm?.cancel();
     _lifecycle?.dispose();
     journal.dispose();
     _adapterSub?.cancel();

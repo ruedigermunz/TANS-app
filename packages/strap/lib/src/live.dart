@@ -36,6 +36,28 @@ LiveHr? readLiveHr(Uint8List inner) {
   return LiveHr(unix, inner[8], rr, inner.length > 18 ? inner[18] == 1 : null);
 }
 
+/// One live WHOOP 5.0/MG step report (36-byte frame, 24 inner bytes).
+/// The count is a raw counter, not necessarily a daily total.
+class LiveSteps {
+  const LiveSteps(this.sequence, this.unix, this.count, this.status);
+  final int sequence, unix, count, status;
+}
+
+LiveSteps? readLiveSteps(Uint8List inner) {
+  if (inner.length != 24 || inner[0] != Packet.realtimeSteps) return null;
+  final v = ByteData.sublistView(inner);
+  final unix = v.getUint32(6, Endian.little);
+  if (unix == 0) return null;
+  return LiveSteps(v.getUint32(2, Endian.little), unix, v.getUint16(12, Endian.little), inner[14]);
+}
+
+/// Enable only for a recognised 50.x firmware with minor version at least 44.
+bool supportsLiveSteps(String? firmware) {
+  final parts = firmware?.split('.');
+  if (parts == null || parts.length < 2) return false;
+  return int.tryParse(parts[0]) == 50 && (int.tryParse(parts[1]) ?? -1) >= 44;
+}
+
 /// One packet of 100 Hz motion: raw accelerometer counts, 4096 per g.
 class MotionSecond {
   const MotionSecond(this.unix, this.x, this.y, this.z, {this.index = 0});

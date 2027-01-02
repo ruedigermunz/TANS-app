@@ -12,6 +12,7 @@ import '../devices/phone_motion.dart';
 import '../today/today_model.dart';
 import 'clock.dart';
 import 'day_steps.dart';
+import 'live_step_feed.dart';
 import 'imported_nights.dart';
 import 'gaps.dart'
     show DayCoverage, NotCounted, dayCoverage, kDayFromHour, kDayMissingPartial, kMinScoredSleepSeconds, kNightGapMin, notCounted;
@@ -389,6 +390,8 @@ class DayActivity {
     required this.steps,
     this.strapSteps,
     this.phoneSteps,
+    this.cadence,
+    this.liveAnchor,
     required this.distanceM,
     required this.floors,
     required this.energy,
@@ -420,6 +423,15 @@ class DayActivity {
 
   /// iPhone pedometer since midnight; null without motion data.
   final int? phoneSteps;
+  final double? cadence;
+  final LiveStepAnchor? liveAnchor;
+
+  /// Transient estimate for today's display only; never written to history.
+  int? displaySteps(DateTime now, {bool past = false}) {
+    final stored = steps;
+    if (stored == null || past) return stored;
+    return stored + (liveStepFeed.delta(liveAnchor, now) ?? 0);
+  }
   final double? distanceM;
   final int? floors;
 
@@ -726,7 +738,7 @@ Future<TankToday?> loadTank(AppDatabase db, DateTime now) async {
   final busy = [for (final b in merged) (b.a.start, b.a.end)];
   final naps = detectNaps(seconds, restingHr: loadRest, hrMax: hrMax, exclude: busy, notBefore: last.wake + 3600);
   final illness = _illness(nights);
-  final day = await _dayActivity(nights, all, seconds, bouts, busy, midnight, now, loadRest, hrMax, sex, loadRest, samples);
+  final day = await _dayActivity(db, nights, all, seconds, bouts, busy, midnight, now, loadRest, hrMax, sex, loadRest, samples);
 
   final level = morning.score;
   if (level == null) {
@@ -960,16 +972,16 @@ Future<DayToday> loadMeasuredDay(AppDatabase db, DateTime now) async {
 
   final DayActivity day;
   if (imp != null) {
-    day = await _dayActivity(nights, all, waking, bouts, busy, midnight, now, rest!, hrMax, sex, rest, samples);
+    day = await _dayActivity(db, nights, all, waking, bouts, busy, midnight, now, rest!, hrMax, sex, rest, samples);
   } else {
     final midnightEpoch = midnight.millisecondsSinceEpoch ~/ 1000;
     final stepSamples = fromEpoch == midnightEpoch
         ? samples
         : await db.strapSamplesBetween(midnightEpoch, nowEpoch + 1);
-    final resolved = await resolveDaySteps(stepSamples, midnight, now);
+    final resolved = await resolveDaySteps(stepSamples, midnight, now, sleepWindows: _stepSleepWindows(nights), details: await db.stepDetailsBetween(midnight.millisecondsSinceEpoch ~/ 1000, now.millisecondsSinceEpoch ~/ 1000));
     final phone = await PhoneMotion.steps(midnight, now);
     day = DayActivity(
-      steps: resolved.steps, strapSteps: resolved.strapSteps, phoneSteps: resolved.phoneSteps,
+      steps: resolved.steps, strapSteps: resolved.strapSteps, phoneSteps: resolved.phoneSteps, cadence: resolved.cadence, liveAnchor: resolved.liveAnchor,
       distanceM: phone?.distanceM, floors: phone?.floorsUp,
       energy: null, zones: const [], whoMinutes: 0, vo2max: null, restingHrTrend: null,
     );
@@ -1115,7 +1127,14 @@ Stream<TodayNumbers> watchTank(AppDatabase db) {
   return out.stream;
 }
 
+// Known sleep windows exclude confirmed awakenings; naps are kept separate.
+List<(int, int)> _stepSleepWindows(List<StoredNight> nights) => [
+  for (final n in nights) ...awakeStepWindows(n.onset, n.wake, mergeStepSleepWindows(n.wakeBouts)),
+  for (final n in nights) ...n.naps,
+];
+
 Future<DayActivity> _dayActivity(
+  AppDatabase db,
   List<StoredNight> nights,
   List<Second> sinceMidnight,
   List<Second> awake,
@@ -1132,7 +1151,7 @@ Future<DayActivity> _dayActivity(
   // The calendar day from [midnight], up to now.
   final dayEnd = DateTime(midnight.year, midnight.month, midnight.day + 1);
   final until = now.isBefore(dayEnd) ? now : dayEnd;
-  final resolved = await resolveDaySteps(samples, midnight, until);
+  final resolved = await resolveDaySteps(samples, midnight, until, sleepWindows: _stepSleepWindows(nights), details: await db.stepDetailsBetween(midnight.millisecondsSinceEpoch ~/ 1000, now.millisecondsSinceEpoch ~/ 1000));
   final steps = await PhoneMotion.steps(midnight, until);
   final last = nights.last;
   bool asleep(int ts) =>
@@ -1182,7 +1201,7 @@ Future<DayActivity> _dayActivity(
   return DayActivity(
     steps: resolved.steps,
     strapSteps: resolved.strapSteps,
-    phoneSteps: resolved.phoneSteps,
+    phoneSteps: resolved.phoneSteps, cadence: resolved.cadence, liveAnchor: resolved.liveAnchor,
     distanceM: steps?.distanceM,
     floors: steps?.floorsUp,
     energy: energyToday,

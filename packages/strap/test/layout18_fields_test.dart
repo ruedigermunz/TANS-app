@@ -27,6 +27,22 @@ void main() {
     expect(s.stepCount, isNot(0x34));
   });
 
+  test('layout 18 reads the second counter, stride and class independently', () {
+    final bytes = v18(steps: 123);
+    ByteData.sublistView(bytes)
+      ..setUint16(51, 120, Endian.little)
+      ..setUint16(53, 321, Endian.little)
+      ..setUint8(55, 1);
+    final s = readHistory(StrapGen.whoop5, bytes)!.second!;
+    expect(s.stepCount, 123);
+    expect(s.secondaryStepCount, 321);
+    expect(s.strideCentiseconds, 120);
+    expect(s.activityClass, 1);
+    expect(s.cadence, 100);
+    bytes[55] = 0;
+    expect(readHistory(StrapGen.whoop5, bytes)!.second!.cadence, isNull);
+  });
+
   test('WHOOP 5.0 layout 18 reads sleep/wake from inner[73] bits 4-5', () {
     expect(whoop5SleepState(0x00), 0); // wake
     expect(whoop5SleepState(0x10), 1); // still

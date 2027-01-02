@@ -6,6 +6,7 @@
 import 'dart:typed_data';
 
 import 'package:drift/drift.dart';
+import 'package:model/model.dart';
 import 'package:strap/strap.dart';
 
 import 'database.dart';
@@ -74,6 +75,24 @@ DayFile? fillStepsDayFile(DayFile d) {
           );
         }(),
   ];
+  // Preserve decoded metadata alongside raw history in already-written files.
+  final existing = {for (final p in parts) if (p.kind == 'step-details') p.hour};
+  for (final p in raw.values) {
+    if (existing.contains(p.hour)) continue;
+    final extra = <StrapSample>[];
+    for (final r in unpackRaw(p.bytes, deviceId: d.device, hourStart: p.hour)) {
+      if (r.bytes.length < 2 || r.bytes[0] != Packet.history || r.bytes[1] != 18) continue;
+      final s = readHistory(StrapGen.whoop5, Uint8List.fromList(r.bytes))?.second;
+      if (s == null || s.unix < p.hour || s.unix >= p.hour + 3600) continue;
+      extra.add(StrapSample(deviceId: d.device, tsEpoch: s.unix, layoutVersion: 18,
+        secondaryStepCount: s.secondaryStepCount, strideCentiseconds: s.strideCentiseconds,
+        activityClass: s.activityClass));
+    }
+    if (extra.isNotEmpty) {
+      parts.add(stepDetailPart(p.hour, extra));
+      changed = true;
+    }
+  }
   if (!changed) return null;
   return DayFile(
     device: d.device,
@@ -87,6 +106,21 @@ DayFile? fillStepsDayFile(DayFile d) {
 }
 
 extension StepsRepair on AppDatabase {
+  /// Re-decode optional R18 metadata from raw packets while still available.
+  Future<void> _repairStepDetails(List<StrapSampleRow> seconds, List<RawStrapRow> raws) async {
+    final known = {for (final s in seconds) (s.deviceId, s.tsEpoch)};
+    final samples = <StrapSample>[];
+    for (final r in raws) {
+      if (r.bytes.length < 2 || r.bytes[0] != Packet.history || r.bytes[1] != 18) continue;
+      final s = readHistory(StrapGen.whoop5, Uint8List.fromList(r.bytes))?.second;
+      if (s == null || !known.contains((r.deviceId, s.unix))) continue;
+      samples.add(StrapSample(deviceId: r.deviceId, tsEpoch: s.unix, layoutVersion: 18,
+        secondaryStepCount: s.secondaryStepCount, strideCentiseconds: s.strideCentiseconds,
+        activityClass: s.activityClass));
+    }
+    await saveStepDetails(samples);
+  }
+
   /// Walks stored hours and fills step counter and sleep/wake from raw
   /// packets in the database, then from [extraRaw] (day files). Returns how
   /// many hours changed.
@@ -104,8 +138,9 @@ extension StepsRepair on AppDatabase {
       await transaction(() async {
         final rows = unpackHour(h.format, h.seconds, deviceId: uuid, hourStart: h.hour);
         if (rows.every((r) => r.layoutVersion != 18)) return;
-        if (rows.every((r) => r.stepCount != null && r.sleepState != null)) return;
         final raw = await _rawHour(h.device, uuid, h.hour, extraRaw);
+        await _repairStepDetails(rows, raw);
+        if (rows.every((r) => r.stepCount != null && r.sleepState != null)) return;
         final fixed = fillStepsAndSleep(rows, raw);
         if (fixed == null) return;
         await (update(strapHours)..where((t) => t.device.equals(h.device) & t.hour.equals(h.hour))).write(
@@ -127,7 +162,7 @@ extension StepsRepair on AppDatabase {
     for (final e in byHour.entries) {
       final uuid = e.key.$1, hour = e.key.$2;
       if (e.value.every((r) => r.layoutVersion != 18)) continue;
-      if (e.value.every((r) => r.stepCount != null && r.sleepState != null)) continue;
+
       await transaction(() async {
         final rawFresh = await (select(rawStrapRecords)..where((t) => t.deviceId.equals(uuid))).get();
         final rawPacked = await _rawHour(null, uuid, hour, extraRaw);
@@ -136,6 +171,7 @@ extension StepsRepair on AppDatabase {
           for (final r in rawFresh)
             if ((r.tsEpoch ?? r.receivedAtUtc) >= hour && (r.tsEpoch ?? r.receivedAtUtc) < hour + 3600) r,
         ];
+        await _repairStepDetails(e.value, raw);
         final fixed = fillStepsAndSleep(e.value, raw);
         if (fixed == null) return;
         await batch((b) {

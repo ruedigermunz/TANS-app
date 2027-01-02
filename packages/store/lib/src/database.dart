@@ -38,12 +38,14 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 18;
+  int get schemaVersion => 19;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+      await customStatement(_stepDetailTable);
+      await customStatement(_stepDetailIndex);
       await customStatement(_rawByHourIndex);
     },
     onUpgrade: (m, from, to) async {
@@ -147,6 +149,10 @@ class AppDatabase extends _$AppDatabase {
         };
         if (!cols.contains('step_count')) await m.addColumn(strapSamples, strapSamples.stepCount);
         if (!cols.contains('sleep_state')) await m.addColumn(strapSamples, strapSamples.sleepState);
+      }
+      if (from < 19) {
+        await customStatement(_stepDetailTable);
+        await customStatement(_stepDetailIndex);
       }
     },
   );
@@ -621,6 +627,7 @@ class AppDatabase extends _$AppDatabase {
           for (final r in raws) ?_wristOf(r.packetType, r.bytes, r.receivedAt.millisecondsSinceEpoch ~/ 1000),
         ], mode: InsertMode.insertOrIgnore);
       });
+      await saveStepDetails(samples);
       if (samples.isNotEmpty) {
         var lo = samples.first.tsEpoch, hi = lo;
         for (final x in samples) {
@@ -631,6 +638,44 @@ class AppDatabase extends _$AppDatabase {
       }
     });
     _strapSaved.add(null);
+  }
+
+  // Separate sparse table: keeps the optional R18 fields independently of
+  // the existing packed-hour format, so older day files remain readable.
+  static const _stepDetailTable = 'CREATE TABLE IF NOT EXISTS step_details ('
+      'device_id TEXT NOT NULL, ts_epoch INTEGER NOT NULL, secondary_count INTEGER, '
+      'stride_cs INTEGER, activity_class INTEGER, PRIMARY KEY(device_id, ts_epoch))';
+
+  static const _stepDetailIndex = 'CREATE INDEX IF NOT EXISTS step_details_time ON step_details(ts_epoch)';
+
+  Future<void> saveStepDetails(List<StrapSample> samples) async {
+    final rows = samples.where((s) => s.layoutVersion == 18 &&
+        (s.secondaryStepCount != null || s.strideCentiseconds != null || s.activityClass != null)).toList();
+    for (var i = 0; i < rows.length; i += 100) {
+      final chunk = rows.skip(i).take(100).toList();
+      await customStatement(
+        'INSERT OR REPLACE INTO step_details (device_id,ts_epoch,secondary_count,stride_cs,activity_class) VALUES '
+        + List.filled(chunk.length, '(?,?,?,?,?)').join(','),
+        [for (final r in chunk) ...[r.deviceId, r.tsEpoch, r.secondaryStepCount, r.strideCentiseconds, r.activityClass]],
+      );
+    }
+  }
+
+  /// Optional extra step fields, keyed by device and second, without changing
+  /// the original per-second table. Unknown fields remain null.
+  Future<Map<(String, int), ({int? secondary, int? stride, int? activity})>> stepDetailsBetween(int from, int to) async {
+    final rows = await customSelect(
+      'SELECT * FROM step_details WHERE ts_epoch >= ? AND ts_epoch < ?',
+      variables: [Variable.withInt(from), Variable.withInt(to)],
+    ).get();
+    return {
+      for (final r in rows)
+        (r.read<String>('device_id'), r.read<int>('ts_epoch')): (
+          secondary: r.readNullable<int>('secondary_count'),
+          stride: r.readNullable<int>('stride_cs'),
+          activity: r.readNullable<int>('activity_class'),
+        ),
+    };
   }
 
   // ---- coverage and gaps (data-gaps-and-notifications P2, P3) ---------------
@@ -954,9 +999,20 @@ class AppDatabase extends _$AppDatabase {
     for (final m in motion) {
       motionByHour.putIfAbsent(m.tsEpoch - m.tsEpoch % 3600, () => []).add(m);
     }
+    final details = await stepDetailsBetween(from, to);
+    final detailsByHour = <int, List<StrapSample>>{};
+    for (final e in details.entries) {
+      if (e.key.$1 != device) continue;
+      final ts = e.key.$2;
+      detailsByHour.putIfAbsent(ts - ts % 3600, () => []).add(StrapSample(
+        deviceId: device, tsEpoch: ts, layoutVersion: 18, secondaryStepCount: e.value.secondary,
+        strideCentiseconds: e.value.stride, activityClass: e.value.activity,
+      ));
+    }
     return [
       for (final h in secs) DayPart(kind: 'seconds', hour: h.hour, format: h.format, count: h.count, bytes: h.seconds),
       for (final h in raw) DayPart(kind: 'raw', hour: h.hour, format: h.format, count: h.count, bytes: h.packets),
+      for (final h in (detailsByHour.keys.toList()..sort())) stepDetailPart(h, detailsByHour[h]!),
       for (final h in (motionByHour.keys.toList()..sort()))
         DayPart(kind: 'motion', hour: h, format: kMotionFormat, count: motionByHour[h]!.length, bytes: packMotion(motionByHour[h]!, hourStart: h)),
     ];

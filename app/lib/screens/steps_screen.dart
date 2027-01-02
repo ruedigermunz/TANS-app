@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/tank.dart';
+import '../data/live_step_feed.dart';
 import '../design/analytics.dart';
 import '../design/sand_ui.dart';
 import '../design/signal.dart';
@@ -14,10 +15,15 @@ class StepsScreen extends StatelessWidget {
   final bool past;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: liveStepFeed,
+    builder: (context, _) => _reading(context),
+  );
+
+  Widget _reading(BuildContext context) {
     final c = context.signal;
     String n(int? v) => v == null ? sandL10n.notMeasured2 : formatThousands(v);
-    final primary = day.steps;
+    final primary = day.displaySteps(DateTime.now(), past: past);
     return ReadingPage(
       estimate: true,
       children: [
@@ -25,12 +31,15 @@ class StepsScreen extends StatelessWidget {
           eyebrow: sandL10n.steps,
           value: Quantity.of(primary == null ? sandL10n.notMeasured2 : formatThousands(primary)),
           color: c.sand,
-          detail: past ? sandL10n.thatDay : sandL10n.soFarToday,
+          detail: past ? sandL10n.thatDay : primary != day.steps ? (sandLocale().languageCode == 'de' ? 'Heute · Live (geschätzt)' : 'Today · Live (estimated)') : sandL10n.soFarToday,
           story: sandL10n.strapStepsAreTheDailyCountWhenTheStrap,
         ),
         const SizedBox(height: Gap.s24),
         SandRow(title: sandL10n.strapSteps, value: n(day.strapSteps), subtitle: sandL10n.unverifiedOnThisFirmware),
         SandRow(title: sandL10n.iPhoneSteps, value: n(day.phoneSteps), subtitle: sandL10n.phonePedometer),
+        if (day.cadence != null)
+          SandRow(title: sandLocale().languageCode == 'de' ? 'Ø Kadenz' : 'Average cadence',
+            value: '${formatThousands(day.cadence!)} ${sandLocale().languageCode == 'de' ? 'Schritte/min' : 'steps/min'}'),
         if (day.strapSteps != null && day.phoneSteps != null) ...[
           const SizedBox(height: Gap.s8),
           Text(

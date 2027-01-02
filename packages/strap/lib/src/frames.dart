@@ -11,6 +11,7 @@ abstract final class Packet {
   static const command = 0x23;
   static const reply = 0x24;
   static const realtimeHr = 0x28;
+  static const realtimeSteps = 0x29;
   static const realtimeRaw = 0x2B;
   static const history = 0x2F;
   static const event = 0x30;
@@ -22,6 +23,7 @@ abstract final class Packet {
     command => 'COMMAND',
     reply => 'CMD_RESPONSE',
     realtimeHr => 'REALTIME_DATA',
+    realtimeSteps => 'REALTIME_STEPS',
     realtimeRaw => 'REALTIME_RAW',
     history => 'HISTORICAL',
     event => 'EVENT',
